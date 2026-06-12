@@ -5,6 +5,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:revun/app_pages/my_investments/offers/offer_information/offer_information.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/extensions/screen_dimensions.dart';
 import 'package:revun/models/offer/offer.dart';
 import 'package:revun/models/tour_and_task/tour_and_task.dart';
@@ -63,7 +64,7 @@ class _OfferDetailScreenState extends State<OfferDetailScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      appBar: CommonAppbar(title: "Offer"),
+      appBar: CommonAppbar(title: AppLocalizations.of(context).offerDetailTitle),
       body: Stack(
         children: [
           SingleChildScrollView(
@@ -121,7 +122,7 @@ class _OfferDetailScreenState extends State<OfferDetailScreen> {
                           ),
                           alignment: Alignment.center,
                           child: Text(
-                            "View offer",
+                            AppLocalizations.of(context).offerDetailViewOffer,
                             style: AppTextStyleSU.semiBold18(
                               AppColors.textWhiteColor,
                             ),
@@ -296,11 +297,11 @@ class _OfferDetailScreenState extends State<OfferDetailScreen> {
         children: [
           RichText(
             text: TextSpan(
-              text: "Tenants  ",
+              text: AppLocalizations.of(context).offerDetailTenants,
               style: AppTextStyleSU.semiBold20(AppColors.primaryColor),
               children: [
                 TextSpan(
-                  text: " Total - 2 Tenants",
+                  text: AppLocalizations.of(context).offerDetailTotalTwoTenants,
                   style: AppTextStyleSU.regular16(
                     AppColors.subTextColor,
                   ).copyWith(fontStyle: FontStyle.italic),
@@ -398,7 +399,7 @@ class _OfferDetailScreenState extends State<OfferDetailScreen> {
         children: [
           RichText(
             text: TextSpan(
-              text: "The Tenants Agent",
+              text: AppLocalizations.of(context).offerDetailTenantsAgent,
               style: AppTextStyleSU.semiBold20(AppColors.primaryColor),
             ),
           ),
@@ -459,7 +460,7 @@ class _OfferDetailScreenState extends State<OfferDetailScreen> {
 </svg>
 ''',
                 value: "4.7",
-                label: "Rating",
+                label: AppLocalizations.of(context).offerDetailRating,
               ),
               Container(
                 height: 32.h,
@@ -473,7 +474,7 @@ class _OfferDetailScreenState extends State<OfferDetailScreen> {
 </svg>
 ''',
                 value: "1358",
-                label: "Points",
+                label: AppLocalizations.of(context).offerDetailPoints,
               ),
               Container(
                 height: 40.h,
@@ -488,7 +489,7 @@ class _OfferDetailScreenState extends State<OfferDetailScreen> {
 </svg>
 ''',
                 value: "6",
-                label: "Properties",
+                label: AppLocalizations.of(context).offerDetailProperties,
               ),
             ],
           ),

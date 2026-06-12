@@ -10,6 +10,7 @@ import 'package:revun/app_pages/properties/widgets/auth_verification.dart';
 import 'package:revun/app_pages/wishlist/cubit/wishlist_cubit.dart';
 import 'package:revun/app_pages/wishlist/widgets/wishlist_bottom_sheet.dart';
 import 'package:revun/config/static_function.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/models/properties_list_model.dart';
 import 'package:revun/routes/app_pages.dart';
 import 'package:revun/theme/app_colors.dart';
@@ -135,7 +136,10 @@ class _PropertyDetailsWidgetState extends State<PropertyDetailsWidget> {
                                                       ),
                                                   children: [
                                                     TextSpan(
-                                                      text: "/month",
+                                                      text:
+                                                          AppLocalizations.of(
+                                                            context,
+                                                          ).propertyDetailsPerMonth,
                                                       style:
                                                           AppTextStyleSU.regular14(
                                                             AppColors
@@ -292,7 +296,9 @@ class _PropertyDetailsWidgetState extends State<PropertyDetailsWidget> {
                                   borderRadius: BorderRadius.circular(100),
                                 ),
                                 child: Text(
-                                  "New Listing",
+                                  AppLocalizations.of(
+                                    context,
+                                  ).propertyDetailsNewListing,
                                   style: AppTextStyleSU.semiBold16(
                                     AppColors.textWhiteColor,
                                   ),
@@ -333,7 +339,7 @@ class _PropertyDetailsWidgetState extends State<PropertyDetailsWidget> {
           Align(
             alignment: Alignment.center,
             child: Text(
-              "Amazing properties",
+              AppLocalizations.of(context).propertyDetailsAmazingProperties,
               style: AppTextStyleSU.semiBold16(AppColors.primaryText),
             ),
           ),

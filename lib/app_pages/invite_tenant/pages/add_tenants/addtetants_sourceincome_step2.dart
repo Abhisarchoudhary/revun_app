@@ -5,6 +5,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl/intl.dart';
 import 'package:revun/app_pages/invite_tenant/cubit/addtetant_sourceIcome_cubit.dart';
 import 'package:revun/app_pages/invite_tenant/cubit/addtetants_sourceincome_state.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../../common_widget/app_common_button_container.dart';
@@ -118,12 +119,12 @@ class _AddTetantStep2SourceOfIncomeViewState
                 children: [
                   20.verticalSpace,
                   Text(
-                    "Source of income",
+                    AppLocalizations.of(context).inviteTenantSourceOfIncomeHeading,
                     style: AppTextStyleSU.semiBold18(AppColors.primaryText),
                   ),
                   12.verticalSpace,
                   Text(
-                    "Tell us about your financial source",
+                    AppLocalizations.of(context).inviteTenantFinancialSourceSubtitle,
                     style: AppTextStyleSU.regular14(AppColors.lightText),
                   ),
                   4.verticalSpace,
@@ -163,7 +164,7 @@ class _AddTetantStep2SourceOfIncomeViewState
                                 focusedErrorBorder: border,
                               ),
                               hint: Text(
-                                'Select',
+                                AppLocalizations.of(context).inviteTenantSelect,
                                 style: AppTextStyleSU.regular16(
                                   AppColors.lightText,
                                 ),
@@ -186,7 +187,7 @@ class _AddTetantStep2SourceOfIncomeViewState
                                       .toList(),
                               validator: (value) {
                                 if (value == null) {
-                                  return 'Please select source of income.';
+                                  return AppLocalizations.of(context).inviteTenantSelectSourceOfIncomeError;
                                 }
                                 return null;
                               },
@@ -304,7 +305,7 @@ class _AddTetantStep2SourceOfIncomeViewState
                     FocusScope.of(context).unfocus();
                     if (isFormDisabled(state)) {
                       ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(content: Text("Fill all required fields")),
+                        SnackBar(content: Text(AppLocalizations.of(context).inviteTenantFillRequiredFields)),
                       );
                       return;
                     }
@@ -400,7 +401,7 @@ class _AddTetantStep2SourceOfIncomeViewState
                     }
                   },
                   isDisabled: isFormDisabled(state),
-                  text: "Save & Next",
+                  text: AppLocalizations.of(context).inviteTenantSaveAndNext,
                   borderRadius: BorderRadius.circular(16.r),
                 );
               },
@@ -418,7 +419,7 @@ class _AddTetantStep2SourceOfIncomeViewState
       children: [
         24.verticalSpace,
         Text(
-          "Monthly income",
+          AppLocalizations.of(context).inviteTenantMonthlyIncome,
           style: AppTextStyleSU.semiBold18(AppColors.primaryText),
         ),
         12.verticalSpace,
@@ -433,7 +434,7 @@ class _AddTetantStep2SourceOfIncomeViewState
           },
           keyboardType: TextInputType.number,
           inputFormatters: [CurrencyInputFormatter()],
-          labelText: "Gross income (before tax) CAD",
+          labelText: AppLocalizations.of(context).inviteTenantGrossIncomeLabel,
           labelTextSize: 14.sp,
           onChanged: (value) {
             context.read<AddTetantSourceOfIncomeCubit>().onMonthlyIncomeChanged(
@@ -451,7 +452,7 @@ class _AddTetantStep2SourceOfIncomeViewState
       children: [
         // 16.verticalSpace,
         Text(
-          "School Name",
+          AppLocalizations.of(context).inviteTenantSchoolName,
           style: AppTextStyleSU.semiBold18(AppColors.primaryText),
         ),
         12.verticalSpace,
@@ -462,7 +463,7 @@ class _AddTetantStep2SourceOfIncomeViewState
           onSubmitted: (value) {
             _monthlyIncomeFocusNode.requestFocus();
           },
-          labelText: "Write your current school name",
+          labelText: AppLocalizations.of(context).inviteTenantWriteSchoolName,
           labelTextSize: 14.sp,
           onChanged: (value) {
             context.read<AddTetantSourceOfIncomeCubit>().onSchoolNameChanged(
@@ -479,12 +480,12 @@ class _AddTetantStep2SourceOfIncomeViewState
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          "Occupation",
+          AppLocalizations.of(context).inviteTenantOccupation,
           style: AppTextStyleSU.semiBold18(AppColors.primaryText),
         ),
         12.verticalSpace,
         Text(
-          "Job title or type of work",
+          AppLocalizations.of(context).inviteTenantJobTitleOrTypeOfWork,
           style: AppTextStyleSU.regular14(AppColors.lightText),
         ),
         4.verticalSpace,
@@ -528,7 +529,7 @@ class _AddTetantStep2SourceOfIncomeViewState
                           horizontal: 10,
                           vertical: 8,
                         ),
-                        hintText: 'Search occupation...',
+                        hintText: AppLocalizations.of(context).inviteTenantSearchOccupation,
                         hintStyle: AppTextStyleSU.regular14(
                           AppColors.lightText,
                         ),
@@ -571,7 +572,7 @@ class _AddTetantStep2SourceOfIncomeViewState
                   focusedErrorBorder: border,
                 ),
                 hint: Text(
-                  'Select',
+                  AppLocalizations.of(context).inviteTenantSelect,
                   style: AppTextStyleSU.regular16(AppColors.lightText),
                 ),
                 selectedItemBuilder: (context) {
@@ -608,7 +609,7 @@ class _AddTetantStep2SourceOfIncomeViewState
                         .toList(),
                 validator: (value) {
                   if (value == null) {
-                    return 'Please select occupation.';
+                    return AppLocalizations.of(context).inviteTenantSelectOccupationError;
                   }
                   return null;
                 },
@@ -643,7 +644,7 @@ class _AddTetantStep2SourceOfIncomeViewState
 
         24.verticalSpace,
         Text(
-          "Position/ Title",
+          AppLocalizations.of(context).inviteTenantPositionTitle,
           style: AppTextStyleSU.semiBold18(AppColors.primaryText),
         ),
         12.verticalSpace,
@@ -655,7 +656,7 @@ class _AddTetantStep2SourceOfIncomeViewState
           onSubmitted: (value) {
             _monthlyIncomeFocusNode.requestFocus();
           },
-          labelText: "Current role",
+          labelText: AppLocalizations.of(context).inviteTenantCurrentRole,
           labelTextSize: 14.sp,
           onChanged: (value) {
             context.read<AddTetantSourceOfIncomeCubit>().onCurrentRoleChanged(
@@ -665,7 +666,7 @@ class _AddTetantStep2SourceOfIncomeViewState
         ),
         24.verticalSpace,
         Text(
-          "Start date",
+          AppLocalizations.of(context).inviteTenantStartDate,
           style: AppTextStyleSU.semiBold18(AppColors.primaryText),
         ),
         12.verticalSpace,
@@ -673,8 +674,8 @@ class _AddTetantStep2SourceOfIncomeViewState
           hasError: state.startDateError?.isError == true,
           readOnly: true,
           showCalendarIcon: true,
-          hintText: "Choose date",
-          labelText: "Specify the official start date of your job.",
+          hintText: AppLocalizations.of(context).inviteTenantChooseDate,
+          labelText: AppLocalizations.of(context).inviteTenantStartDateLabel,
           labelTextSize: 14.sp,
           initialValue:
               state.startDate != null
@@ -697,12 +698,12 @@ class _AddTetantStep2SourceOfIncomeViewState
       children: [
         // 16.verticalSpace,
         Text(
-          "Service Provided",
+          AppLocalizations.of(context).inviteTenantServiceProvided,
           style: AppTextStyleSU.semiBold18(AppColors.primaryText),
         ),
         12.verticalSpace,
         Text(
-          "What kind of a service you provide",
+          AppLocalizations.of(context).inviteTenantServiceProvidedSubtitle,
           style: AppTextStyleSU.regular14(AppColors.lightText),
         ),
         4.verticalSpace,
@@ -743,7 +744,7 @@ class _AddTetantStep2SourceOfIncomeViewState
                         ? state.serviceProvider
                         : null,
                 hint: Text(
-                  'Select',
+                  AppLocalizations.of(context).inviteTenantSelect,
                   style: AppTextStyleSU.regular16(AppColors.lightText),
                 ),
                 selectedItemBuilder: (context) {
@@ -792,7 +793,7 @@ class _AddTetantStep2SourceOfIncomeViewState
 
                 validator: (value) {
                   if (value == null) {
-                    return 'Please select service provider.';
+                    return AppLocalizations.of(context).inviteTenantSelectServiceProviderError;
                   }
                   return null;
                 },
@@ -835,12 +836,12 @@ class _AddTetantStep2SourceOfIncomeViewState
       children: [
         // 16.verticalSpace,
         Text(
-          "Government assistant programs",
+          AppLocalizations.of(context).inviteTenantGovernmentAssistantPrograms,
           style: AppTextStyleSU.semiBold18(AppColors.primaryText),
         ),
         12.verticalSpace,
         Text(
-          "Choose applicable government program",
+          AppLocalizations.of(context).inviteTenantChooseGovernmentProgram,
           style: AppTextStyleSU.regular14(AppColors.lightText),
         ),
         4.verticalSpace,
@@ -878,7 +879,7 @@ class _AddTetantStep2SourceOfIncomeViewState
                   focusedErrorBorder: errorBorder,
                 ),
                 hint: Text(
-                  'Select',
+                  AppLocalizations.of(context).inviteTenantSelect,
                   style: AppTextStyleSU.regular16(AppColors.lightText),
                 ),
 
@@ -920,7 +921,7 @@ class _AddTetantStep2SourceOfIncomeViewState
                         .toList(),
                 validator: (value) {
                   if (value == null) {
-                    return 'Please select government assistance program.';
+                    return AppLocalizations.of(context).inviteTenantSelectGovernmentProgramError;
                   }
                   return null;
                 },
@@ -1054,7 +1055,7 @@ class _AddTetantStep2SourceOfIncomeViewState
                 Padding(
                   padding: const EdgeInsets.all(20),
                   child: Text(
-                    "Additional Business Information",
+                    AppLocalizations.of(context).inviteTenantAdditionalBusinessInfo,
                     style: AppTextStyleSU.semiBold16(AppColors.primaryText),
                   ),
                 ),
@@ -1066,35 +1067,35 @@ class _AddTetantStep2SourceOfIncomeViewState
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          "Business registration number (if applicable)",
+                          AppLocalizations.of(context).inviteTenantBusinessRegistrationNumberLabel,
                           style: AppTextStyleSU.semiBold16(
                             AppColors.primaryText,
                           ),
                         ),
                         16.verticalSpace,
                         MyAccountTextField(
-                          labelText: "Business registration number",
+                          labelText: AppLocalizations.of(context).inviteTenantBusinessRegistrationNumberHint,
                           onChanged: (value) {
                             // Handle business registration number
                           },
                         ),
                         20.verticalSpace,
                         Text(
-                          "Business name",
+                          AppLocalizations.of(context).inviteTenantBusinessName,
                           style: AppTextStyleSU.semiBold16(
                             AppColors.primaryText,
                           ),
                         ),
                         16.verticalSpace,
                         MyAccountTextField(
-                          labelText: "Enter your business name",
+                          labelText: AppLocalizations.of(context).inviteTenantEnterBusinessName,
                           onChanged: (value) {
                             // Handle business name
                           },
                         ),
                         20.verticalSpace,
                         Text(
-                          "Years in business",
+                          AppLocalizations.of(context).inviteTenantYearsInBusiness,
                           style: AppTextStyleSU.semiBold16(
                             AppColors.primaryText,
                           ),
@@ -1102,7 +1103,7 @@ class _AddTetantStep2SourceOfIncomeViewState
                         16.verticalSpace,
                         MyAccountTextField(
                           labelText:
-                              "How many years have you been in business?",
+                              AppLocalizations.of(context).inviteTenantYearsInBusinessHint,
                           keyboardType: TextInputType.number,
                           onChanged: (value) {
                             // Handle years in business
@@ -1110,14 +1111,14 @@ class _AddTetantStep2SourceOfIncomeViewState
                         ),
                         20.verticalSpace,
                         Text(
-                          "Business address",
+                          AppLocalizations.of(context).inviteTenantBusinessAddress,
                           style: AppTextStyleSU.semiBold16(
                             AppColors.primaryText,
                           ),
                         ),
                         16.verticalSpace,
                         MyAccountTextField(
-                          labelText: "Enter your business address",
+                          labelText: AppLocalizations.of(context).inviteTenantEnterBusinessAddress,
                           onChanged: (value) {
                             // Handle business address
                           },
@@ -1141,7 +1142,7 @@ class _AddTetantStep2SourceOfIncomeViewState
                                 .read<AddTetantSourceOfIncomeCubit>()
                                 .showAdditionalIncomeDialog(context);
                           },
-                          text: "Save & Continue",
+                          text: AppLocalizations.of(context).inviteTenantSaveAndContinue,
                           borderRadius: BorderRadius.circular(16.r),
                         ),
                       ),

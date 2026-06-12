@@ -17,6 +17,7 @@ import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/keyboard_toolbar.dart';
 import 'package:revun/common_widget/show_app_message.dart';
 import 'package:revun/common_widget/step_indicator.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/utils/image_path.dart';
 import 'package:revun/utils/svg_icon.dart';
 
@@ -224,14 +225,14 @@ class _SignUpViewState extends State<SignUpView> {
     }
     if (!isVerified) {
       ShowAppMessage.showToast(
-        "Please verify and add all details",
+        AppLocalizations.of(context).signUpVerifyAllDetails,
         type: ToastType.error,
       );
       return;
     }
     if (!state.toggleAgreement) {
       ShowAppMessage.showToast(
-        "Please accept terms conditions",
+        AppLocalizations.of(context).signUpAcceptTermsConditions,
         type: ToastType.error,
       );
       return;
@@ -267,7 +268,7 @@ class _SignUpViewState extends State<SignUpView> {
                 (context) => Scaffold(
                   resizeToAvoidBottomInset: false,
                   appBar: CommonAppbar(
-                    title: "Personal Information",
+                    title: AppLocalizations.of(context).signUpPersonalInformation,
                     leading: InkWell(
                       onTap: () {
                         NavigationService.goBack;
@@ -365,28 +366,28 @@ class _SignUpViewState extends State<SignUpView> {
                             // ),
                             children: [
                               TextSpan(
-                                text: 'By selecting ',
+                                text: AppLocalizations.of(context).signUpAgreementBySelecting,
                                 style: AppTextStyleSU.regular14(
                                   AppColors.primaryText,
                                   textHeight: 1.6,
                                 ),
                               ),
                               TextSpan(
-                                text: 'Agree and Continue',
+                                text: AppLocalizations.of(context).signUpAgreeAndContinue,
                                 style: AppTextStyleSU.semiBold14(
                                   AppColors.newPrimaryColor,
                                   textHeight: 1.6,
                                 ),
                               ),
                               TextSpan(
-                                text: ", I agree to Revun's ",
+                                text: AppLocalizations.of(context).signUpAgreementIAgreeTo,
                                 style: AppTextStyleSU.regular14(
                                   AppColors.primaryText,
                                   textHeight: 1.6,
                                 ),
                               ),
                               TextSpan(
-                                text: 'Terms of Services',
+                                text: AppLocalizations.of(context).signUpTermsOfServices,
                                 style: AppTextStyleSU.semiBold14(
                                   AppColors.newPrimaryColor,
                                   textHeight: 1.6,
@@ -395,14 +396,14 @@ class _SignUpViewState extends State<SignUpView> {
                                     TapGestureRecognizer()..onTap = () {},
                               ),
                               TextSpan(
-                                text: ' and ',
+                                text: AppLocalizations.of(context).signUpAgreementAnd,
                                 style: AppTextStyleSU.regular14(
                                   AppColors.primaryText,
                                   textHeight: 1.6,
                                 ),
                               ),
                               TextSpan(
-                                text: 'Privacy Policy',
+                                text: AppLocalizations.of(context).signUpPrivacyPolicy,
                                 style: AppTextStyleSU.semiBold14(
                                   AppColors.newPrimaryColor,
                                 ).copyWith(height: 1.6),
@@ -423,7 +424,7 @@ class _SignUpViewState extends State<SignUpView> {
                 child: AppCommonButton(
                   width: double.infinity,
                   height: 50.h,
-                  text: 'Agree and continue',
+                  text: AppLocalizations.of(context).signUpAgreeAndContinueButton,
                   backgroundColor: AppColors.newPrimaryColor,
                   isLoading: state.isLoading,
                   isDisabled: !isVerified,
@@ -463,18 +464,18 @@ class _SignUpViewState extends State<SignUpView> {
                           24.verticalSpace,
                           RichText(
                             text: TextSpan(
-                              text: "Help Us Get To",
+                              text: AppLocalizations.of(context).signUpHelpUsGetToPrefix,
                               style: AppTextStyleSU.semiBold24(
                                 AppColors.primaryText,
                               ),
                               children: [
                                 TextSpan(
-                                  text: " Know",
+                                  text: AppLocalizations.of(context).signUpHelpUsGetToHighlight,
                                   style: AppTextStyleSU.semiBold24(
                                     AppColors.newPrimaryColor,
                                   ),
                                 ),
-                                TextSpan(text: " You."),
+                                TextSpan(text: AppLocalizations.of(context).signUpHelpUsGetToSuffix),
                               ],
                             ),
                           ),
@@ -488,7 +489,7 @@ class _SignUpViewState extends State<SignUpView> {
                           //   ),
                           32.verticalSpace,
                           Text(
-                            'First name (as per ID)',
+                            AppLocalizations.of(context).signUpFirstNameLabel,
                             textAlign: TextAlign.left,
                             style: AppTextStyleSU.regular16(
                               AppColors.secondaryText,
@@ -529,7 +530,7 @@ class _SignUpViewState extends State<SignUpView> {
 
                           16.verticalSpace,
                           Text(
-                            'Last name (as per ID)',
+                            AppLocalizations.of(context).signUpLastNameLabel,
                             textAlign: TextAlign.left,
                             style: AppTextStyleSU.regular16(
                               AppColors.secondaryText,
@@ -569,14 +570,14 @@ class _SignUpViewState extends State<SignUpView> {
                           ),
                           8.verticalSpace,
                           Text(
-                            'Make sure it matches with your government ID name',
+                            AppLocalizations.of(context).signUpNameMatchIdHint,
                             style: AppTextStyleSU.regular14(
                               AppColors.secondaryText,
                             ).copyWith(letterSpacing: 0.38),
                           ),
                           32.verticalSpace,
                           Text(
-                            'Mobile number',
+                            AppLocalizations.of(context).signUpMobileNumberLabel,
                             textAlign: TextAlign.left,
                             style: AppTextStyleSU.regular16(
                               AppColors.secondaryText,
@@ -659,7 +660,7 @@ class _SignUpViewState extends State<SignUpView> {
                                                     AppColors.fieldBorderColor,
                                               ),
                                             ),
-                                            hintText: 'Search',
+                                            hintText: AppLocalizations.of(context).search,
                                             hintStyle: AppTextStyleSU.regular18(
                                               AppColors.primaryText.withOpacity(
                                                 .3,
@@ -808,7 +809,7 @@ class _SignUpViewState extends State<SignUpView> {
                                                       MainAxisAlignment.end,
                                                   children: [
                                                     Text(
-                                                      'Verified',
+                                                      AppLocalizations.of(context).signUpVerified,
                                                       style:
                                                           AppTextStyleSU.semiBold16(
                                                             AppColors
@@ -880,8 +881,8 @@ class _SignUpViewState extends State<SignUpView> {
                                                             )
                                                             : Text(
                                                               state.isSendOtpClickedMobile
-                                                                  ? 'Re-Send'
-                                                                  : 'Send OTP',
+                                                                  ? AppLocalizations.of(context).signUpResendOtp
+                                                                  : AppLocalizations.of(context).signUpSendOtp,
                                                               style: AppTextStyleSU.semiBold14(
                                                                 isActive
                                                                     ? AppColors
@@ -919,7 +920,7 @@ class _SignUpViewState extends State<SignUpView> {
                                 !state.isSendOtpClickedMobile &&
                                 !state.isVerifyPhoneClicked,
                             child: Text(
-                              'Get your phone number verified',
+                              AppLocalizations.of(context).signUpGetPhoneVerified,
                               textAlign: TextAlign.left,
                               style: AppTextStyleSU.regular14(
                                 AppColors.secondaryText,
@@ -943,7 +944,7 @@ class _SignUpViewState extends State<SignUpView> {
                               children: [
                                 16.verticalSpace,
                                 Text(
-                                  'Enter OTP',
+                                  AppLocalizations.of(context).signUpEnterOtp,
                                   textAlign: TextAlign.left,
                                   style: AppTextStyleSU.regular16(
                                     AppColors.subHeadingText,
@@ -1011,7 +1012,7 @@ class _SignUpViewState extends State<SignUpView> {
                                                       ),
                                                 )
                                                 : Text(
-                                                  'Verify',
+                                                  AppLocalizations.of(context).signUpOtpVerify,
                                                   style:
                                                       AppTextStyleSU.semiBold14(
                                                         AppColors.primaryText,
@@ -1044,7 +1045,7 @@ class _SignUpViewState extends State<SignUpView> {
                         _otpPhoneFocusNode,
                       ],
                     ],
-                    doneLabel: "Agree and Continue",
+                    doneLabel: AppLocalizations.of(context).signUpAgreeAndContinue,
                     onDone: () => _onAgreeAndContinue(context, state, isVerified),
                   ),
                 ),

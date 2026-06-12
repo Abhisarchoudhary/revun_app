@@ -6,6 +6,7 @@ import 'package:intl/intl.dart' as intl;
 import 'package:revun/app_pages/properties/cubit/rental_preferences_cubit.dart';
 import 'package:revun/app_pages/properties/cubit/rental_preferences_state.dart';
 import 'package:revun/config/preferences_manager.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/constants.dart';
@@ -59,7 +60,7 @@ class _MoveInDateSectionWidgetState extends State<MoveInDateSectionWidget> {
         return Row(
           children: [
             Text(
-              "Move-In Date",
+              AppLocalizations.of(context).propertyFilterMoveInDate,
               style: AppTextStyleSU.regular18(AppColors.primaryText),
             ),
             Spacer(),
@@ -123,7 +124,7 @@ class _MoveInDateSectionWidgetState extends State<MoveInDateSectionWidget> {
                       width: 24,
                     ),
                   ),
-                  hintText: "dd/mm/yyyy",
+                  hintText: AppLocalizations.of(context).propertyFilterDateHint,
                   hintStyle: AppTextStyleSU.regular16(AppColors.lightText),
                 ),
               ),

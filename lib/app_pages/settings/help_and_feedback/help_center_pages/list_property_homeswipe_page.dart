@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:revun/app_pages/settings/help_and_feedback/help_center_pages/list_property_revun_page.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/routes/app_pages.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
@@ -12,72 +13,72 @@ class ListPropertyHomeSwipePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CommonAppbar(title: 'FAQs'),
+      appBar: CommonAppbar(title: AppLocalizations.of(context).faqs),
       body: SingleChildScrollView(
         padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 16.0),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             _buildBreadcrumb(
-              "Help center > Property Management > ",
-              "How do I list a new property on HomeSwipe?",
+              AppLocalizations.of(context).listHomeSwipeBreadcrumbPrefix,
+              AppLocalizations.of(context).listHomeSwipeTitle,
             ),
             const SizedBox(height: 20),
             Text(
-              "How do I list a new property on HomeSwipe?",
+              AppLocalizations.of(context).listHomeSwipeTitle,
               style: AppTextStyleSU.semiBold24(AppColors.primaryColor).copyWith(height: 1.4),
             ),
             const SizedBox(height: 28),
             Text(
-              "Steps",
+              AppLocalizations.of(context).listHomeSwipeSteps,
               style: AppTextStyleSU.semiBold20(AppColors.primaryColor),
             ),
             const SizedBox(height: 12),
-            _buildNumberedStep(1, const [
-              TextSpan(text: "Tap the "),
+            _buildNumberedStep(1, [
+              TextSpan(text: AppLocalizations.of(context).listHomeSwipeStep1Part1),
               TextSpan(
-                text: "Profile",
-                style: TextStyle(fontWeight: FontWeight.w700),
+                text: AppLocalizations.of(context).listHomeSwipeProfile,
+                style: const TextStyle(fontWeight: FontWeight.w700),
               ),
-              TextSpan(text: " icon in the bottom navigation bar."),
+              TextSpan(text: AppLocalizations.of(context).listHomeSwipeStep1Part2),
             ]),
-            _buildNumberedStep(2, const [
-              TextSpan(text: "Tap on "),
+            _buildNumberedStep(2, [
+              TextSpan(text: AppLocalizations.of(context).listHomeSwipeStep2Part1),
               TextSpan(
-                text: "List a property",
-                style: TextStyle(fontWeight: FontWeight.w700),
+                text: AppLocalizations.of(context).listHomeSwipeListAProperty,
+                style: const TextStyle(fontWeight: FontWeight.w700),
               ),
-              TextSpan(text: "."),
+              const TextSpan(text: "."),
             ]),
-            _buildNumberedStep(3, const [
+            _buildNumberedStep(3, [
               TextSpan(
-                  text:
-                      "Follow easy steps: Select type of property, add location, add basic information of your property, and select a listing option."),
+                  text: AppLocalizations.of(context).listHomeSwipeStep3),
             ]),
-            _buildNumberedStep(4, const [
-              TextSpan(text: "Tap "),
+            _buildNumberedStep(4, [
+              TextSpan(text: AppLocalizations.of(context).listHomeSwipeStep4Part1),
               TextSpan(
-                text: "Save",
-                style: TextStyle(fontWeight: FontWeight.w700),
+                text: AppLocalizations.of(context).save,
+                style: const TextStyle(fontWeight: FontWeight.w700),
               ),
-              TextSpan(text: " to save your property."),
+              TextSpan(text: AppLocalizations.of(context).listHomeSwipeStep4Part2),
             ]),
             const SizedBox(height: 20),
             Text(
-              "It generally takes around 5 days to verify the property and onboard.",
+              AppLocalizations.of(context).listHomeSwipeVerifyNote,
               style: AppTextStyleSU.regular16(AppColors.primaryText)
                   .copyWith(height: 1.4),
             ),
             const SizedBox(height: 24),
-            _buildActionLink("Go to My profile"),
+            _buildActionLink(AppLocalizations.of(context).listHomeSwipeGoToProfile),
             const SizedBox(height: 40),
             Text(
-              "Related topics",
+              AppLocalizations.of(context).relatedTopics,
               style: AppTextStyleSU.semiBold16(AppColors.subTextColor2)
                   .copyWith(fontWeight: FontWeight.w700),
             ),
             const SizedBox(height: 16),
-            _buildRelatedLink(context, "How do I list a new property on Revun?"),
+            _buildRelatedLink(
+                context, AppLocalizations.of(context).listHomeSwipeRelatedRevun),
             const SizedBox(height: 40),
             _buildFooterSupport(context),
             const SizedBox(height: 30),
@@ -174,7 +175,7 @@ class ListPropertyHomeSwipePage extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          "Did not find your answer? Write to us",
+          AppLocalizations.of(context).helpCenterDidNotFindAnswerWriteToUs,
           style: AppTextStyleSU.semiBold20(AppColors.subTextColor2),
         ),
         const SizedBox(height: 23),
@@ -188,7 +189,7 @@ class ListPropertyHomeSwipePage extends StatelessWidget {
         ),
         const SizedBox(height: 24),
         Text(
-          "Could not find your answer?",
+          AppLocalizations.of(context).helpCenterCouldNotFindAnswer,
           style: AppTextStyleSU.semiBold16(AppColors.subTextColor2),
         ),
         const SizedBox(height: 16),
@@ -210,7 +211,7 @@ class ListPropertyHomeSwipePage extends StatelessWidget {
               ),
             ),
             child: Text(
-              "Raise a ticket",
+              AppLocalizations.of(context).helpCenterRaiseATicket,
               style: AppTextStyleSU.semiBold16(AppColors.primaryColor)
                   .copyWith(fontSize: 16),
             ),

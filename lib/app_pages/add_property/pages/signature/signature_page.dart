@@ -10,6 +10,7 @@ import 'package:revun/common_widget/app_common_button_container.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/show_app_message.dart';
 import 'package:revun/extensions/screen_dimensions.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
@@ -50,7 +51,7 @@ class _SignatureScreenState extends State<SignatureScreen> {
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: CommonAppbar(
-        title: "Signature",
+        title: AppLocalizations.of(context).signatureTitle,
         onBackPressed: () => Navigator.pop(context),
       ),
       body: Column(
@@ -67,14 +68,14 @@ class _SignatureScreenState extends State<SignatureScreen> {
                     text: TextSpan(
                       children: [
                         TextSpan(
-                          text: "Choose How You Want to ",
+                          text: AppLocalizations.of(context).signatureChooseHowToSignPrefix,
                           style: AppTextStyleSU.semiBold24(
                             AppColors.primaryColor,
                             textHeight: 24 / 20,
                           ),
                         ),
                         TextSpan(
-                          text: "sign",
+                          text: AppLocalizations.of(context).signatureSignWord,
                           style: AppTextStyleSU.semiBold24(
                             const Color(0xFF005CE6),
                             textHeight: 24 / 20,
@@ -94,7 +95,7 @@ class _SignatureScreenState extends State<SignatureScreen> {
                   // "Or draw your signature below"
                   Center(
                     child: Text(
-                      "Or Draw Your Signature Below",
+                      AppLocalizations.of(context).signatureOrDrawBelow,
                       style: AppTextStyleSU.semiBold18(
                         AppColors.primaryColor,
                         textHeight: 20 / 18,
@@ -177,14 +178,14 @@ class _SignatureScreenState extends State<SignatureScreen> {
                     text: TextSpan(
                       children: [
                         TextSpan(
-                          text: "I confirm ",
+                          text: AppLocalizations.of(context).signatureConfirmPrefix,
                           style: AppTextStyleSU.semiBold14(
                             AppColors.primaryColor,
                             textHeight: 18 / 14,
                           ),
                         ),
                         TextSpan(
-                          text: "my e-signature or initials are legally valid.",
+                          text: AppLocalizations.of(context).signatureLegallyValid,
                           style: AppTextStyleSU.regular14(
                             AppColors.primaryColor,
                             textHeight: 18 / 14,
@@ -273,7 +274,7 @@ class _SignatureScreenState extends State<SignatureScreen> {
                       ),
                       4.verticalSpace,
                       Text(
-                        "Initials",
+                        AppLocalizations.of(context).signatureInitials,
                         style: AppTextStyleSU.regular18(
                           const Color(0xFF6A7282),
                           textHeight: 20 / 18,
@@ -320,7 +321,7 @@ class _SignatureScreenState extends State<SignatureScreen> {
                       ),
                       4.verticalSpace,
                       Text(
-                        "Signature",
+                        AppLocalizations.of(context).signatureLabel,
                         style: AppTextStyleSU.regular18(
                           const Color(0xFF6A7282),
                           textHeight: 20 / 18,
@@ -433,7 +434,7 @@ class _SignatureScreenState extends State<SignatureScreen> {
 
               if (image == null) {
                 ShowAppMessage.showToast(
-                  "Please draw your signature before proceeding.",
+                  AppLocalizations.of(context).signatureDrawBeforeProceeding,
                   type: ToastType.error,
                 );
                 return;

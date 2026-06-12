@@ -4,6 +4,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:revun/app_pages/invite_tenant/pages/keys_access/order_lockbox/order_lockbox_payment_view.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/extensions/screen_dimensions.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
 class OrderLockboxIntroView extends StatelessWidget {
@@ -52,7 +53,7 @@ class OrderLockboxIntroView extends StatelessWidget {
       backgroundColor: Colors.white,
       appBar: CommonAppbar(
         titleWidget: Text(
-          "Order a Lockbox",
+          AppLocalizations.of(context).orderLockboxIntroTitle,
           style: AppTextStyleSU.semiBold16(_primary),
         ),
       ),
@@ -63,18 +64,24 @@ class OrderLockboxIntroView extends StatelessWidget {
             16.verticalSpace,
             _hero(),
             24.verticalSpace,
-            _featureRow(_cloudIcon, "Weather-resistant metal body"),
+            _featureRow(
+              _cloudIcon,
+              AppLocalizations.of(context).orderLockboxFeatureWeatherResistant,
+            ),
             16.verticalSpace,
-            _featureRow(_resetIcon, "Resettable security code"),
+            _featureRow(
+              _resetIcon,
+              AppLocalizations.of(context).orderLockboxFeatureResettableCode,
+            ),
             16.verticalSpace,
             _featureRow(
               _installIcon,
-              "Easy to install on a door handle or railing",
+              AppLocalizations.of(context).orderLockboxFeatureEasyInstall,
             ),
             16.verticalSpace,
             _featureRow(
               _agentIcon,
-              "Ideal for showings, maintenance, and agent access",
+              AppLocalizations.of(context).orderLockboxFeatureAgentAccess,
             ),
             24.verticalSpace,
             _shipRow(),
@@ -223,7 +230,7 @@ class OrderLockboxIntroView extends StatelessWidget {
               borderRadius: BorderRadius.circular(16.r),
             ),
             child: Text(
-              "Continue",
+              AppLocalizations.of(context).continueButton,
               style: AppTextStyleSU.semiBold18(Colors.white),
             ),
           ),

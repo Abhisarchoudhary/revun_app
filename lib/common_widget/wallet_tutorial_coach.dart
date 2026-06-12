@@ -3,6 +3,7 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:revun/config/preferences_manager.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:tutorial_coach_mark/tutorial_coach_mark.dart';
@@ -27,7 +28,7 @@ class WalletTutorialCoach {
     if (!shouldShow) return;
 
     _tutorialCoachMark = TutorialCoachMark(
-      targets: _createTargets(),
+      targets: _createTargets(context),
       colorShadow: AppColors.primaryColor,
       opacityShadow: 0.85,
       imageFilter: ImageFilter.blur(sigmaX: 4, sigmaY: 4),
@@ -45,32 +46,34 @@ class WalletTutorialCoach {
     _tutorialCoachMark.show(context: context);
   }
 
-  List<TargetFocus> _createTargets() {
+  List<TargetFocus> _createTargets(BuildContext context) {
     return [
       _buildTarget(
         key: duesKey,
         index: 1,
-        title: 'Your dues',
+        title: AppLocalizations.of(context).commonWalletTutorialDuesTitle,
         description:
-            "All your current and previous dues will be shown here.\n\nDon't forget to pay on time!",
+            AppLocalizations.of(context).commonWalletTutorialDuesDescription,
         contentAlign: ContentAlign.bottom,
         alignment: Alignment.topCenter,
       ),
       _buildTarget(
         key: walletCardKey,
         index: 2,
-        title: 'Personal Wallet',
-        description:
-            'You will receive money in your wallet and can use it to pay for anything on the app.\n\nOn wallet, feel free to send, withdraw and add money any time you want!',
+        title:
+            AppLocalizations.of(context).commonWalletTutorialPersonalWalletTitle,
+        description: AppLocalizations.of(
+          context,
+        ).commonWalletTutorialPersonalWalletDescription,
         contentAlign: ContentAlign.top,
         alignment: Alignment.bottomCenter,
       ),
       _buildTarget(
         key: bannerKey,
         index: 3,
-        title: 'Loans',
+        title: AppLocalizations.of(context).commonWalletTutorialLoansTitle,
         description:
-            'Get financial support through loans at market rates on your fingertips',
+            AppLocalizations.of(context).commonWalletTutorialLoansDescription,
         contentAlign: ContentAlign.bottom,
         isLast: true,
         alignment: Alignment.topCenter,
@@ -187,7 +190,7 @@ class _TutorialTooltip extends StatelessWidget {
                         padding: EdgeInsets.symmetric(vertical: 12.h),
                         child: Center(
                           child: Text(
-                            'Skip',
+                            AppLocalizations.of(context).commonSkip,
                             style: AppTextStyleSU.regular16(
                               AppColors.primaryColor,
                             ),
@@ -204,7 +207,7 @@ class _TutorialTooltip extends StatelessWidget {
                         padding: EdgeInsets.symmetric(vertical: 12.h),
                         child: Center(
                           child: Text(
-                            'Next',
+                            AppLocalizations.of(context).commonNext,
                             style: AppTextStyleSU.semiBold16(
                               AppColors.primaryColor,
                             ),
@@ -221,7 +224,7 @@ class _TutorialTooltip extends StatelessWidget {
                         padding: EdgeInsets.symmetric(vertical: 12.h),
                         child: Center(
                           child: Text(
-                            'Done',
+                            AppLocalizations.of(context).commonDone,
                             style: AppTextStyleSU.bold16(
                               AppColors.primaryColor,
                             ),

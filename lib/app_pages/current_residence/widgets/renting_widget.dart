@@ -143,7 +143,8 @@ class _RentingWidgetState extends State<RentingWidget> {
               builder: (context, state) {
                 return MyAccountTextField(
                   showCalendarIcon: false,
-                  hintText: "Choose date",
+                  hintText:
+                      AppLocalizations.of(context).currentResidenceChooseDate,
                   suffixIcon: Padding(
                     padding: EdgeInsets.only(left: 16.w, right: 20.w),
                     child: GestureDetector(
@@ -162,7 +163,10 @@ class _RentingWidgetState extends State<RentingWidget> {
                   ),
 
                   readOnly: true,
-                  labelText: "Living Here Since",
+                  labelText:
+                      AppLocalizations.of(
+                        context,
+                      ).currentResidenceLivingHereSince,
                   labelTextSize: 16.sp,
                   initialValue:
                       state.livingSinceDate != null
@@ -187,7 +191,7 @@ class _RentingWidgetState extends State<RentingWidget> {
             MyAccountTextField(
               controller: rentAmountController,
               focusNode: rentAmountFocusNode,
-              labelText: "Current rent",
+              labelText: AppLocalizations.of(context).currentResidenceCurrentRent,
               labelTextSize: 16.sp,
               keyboardType: TextInputType.number,
               hintText: "\$0",
@@ -231,7 +235,7 @@ class _RentingWidgetState extends State<RentingWidget> {
             // ),
             // 12.verticalSpace,
             Text(
-              "Bedroom",
+              AppLocalizations.of(context).currentResidenceBedroom,
               style: AppTextStyleSU.regular16(AppColors.subTextColor2),
             ),
             8.verticalSpace,
@@ -271,7 +275,7 @@ class _RentingWidgetState extends State<RentingWidget> {
                     focusedErrorBorder: errorBorder,
                   ),
                   hint: Text(
-                    'Select',
+                    AppLocalizations.of(context).currentResidenceSelect,
                     style: AppTextStyleSU.regular16(AppColors.lightText),
                   ),
                   selectedItemBuilder: (context) {
@@ -308,7 +312,9 @@ class _RentingWidgetState extends State<RentingWidget> {
                           .toList(),
                   validator: (value) {
                     if (value == null) {
-                      return 'Please select number of bedrooms.';
+                      return AppLocalizations.of(
+                        context,
+                      ).currentResidencePleaseSelectBedrooms;
                     }
                     return null;
                   },
@@ -345,7 +351,7 @@ class _RentingWidgetState extends State<RentingWidget> {
             // ),
             // 12.verticalSpace,
             Text(
-              "Bathroom",
+              AppLocalizations.of(context).currentResidenceBathroom,
               style: AppTextStyleSU.regular16(AppColors.subTextColor2),
             ),
             4.verticalSpace,
@@ -384,7 +390,7 @@ class _RentingWidgetState extends State<RentingWidget> {
                     focusedErrorBorder: errorBorder,
                   ),
                   hint: Text(
-                    'Select',
+                    AppLocalizations.of(context).currentResidenceSelect,
                     style: AppTextStyleSU.regular16(AppColors.lightText),
                   ),
                   selectedItemBuilder: (context) {
@@ -421,7 +427,9 @@ class _RentingWidgetState extends State<RentingWidget> {
                           .toList(),
                   validator: (value) {
                     if (value == null) {
-                      return 'Please select number of bathrooms.';
+                      return AppLocalizations.of(
+                        context,
+                      ).currentResidencePleaseSelectBathrooms;
                     }
                     return null;
                   },

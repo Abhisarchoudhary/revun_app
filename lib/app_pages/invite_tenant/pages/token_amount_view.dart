@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/common_widget/app_common_button.dart';
 import 'package:revun/common_widget/app_common_outline_button.dart';
 import 'package:revun/common_widget/common_appbar.dart';
@@ -52,7 +53,7 @@ class _TokenAmountViewState extends State<TokenAmountView> {
       resizeToAvoidBottomInset: false,
       appBar: CommonAppbar(
         titleWidget: Text(
-          "Payment",
+          AppLocalizations.of(context).inviteTenantPaymentTitle,
           style: AppTextStyleSU.semiBold16(AppColors.primaryText),
         ),
         leading: InkWell(
@@ -89,10 +90,10 @@ class _TokenAmountViewState extends State<TokenAmountView> {
           Padding(
             padding: EdgeInsets.symmetric(horizontal: 16.w),
             child: RichText(text: TextSpan(
-              text: "Refundable",
+              text: AppLocalizations.of(context).inviteTenantRefundable,
               style: AppTextStyleSU.semiBold24(AppColors.primaryText),
               children: [
-                TextSpan(text: " Pre-Payment",
+                TextSpan(text: AppLocalizations.of(context).inviteTenantPrePayment,
                   style: AppTextStyleSU.semiBold24(AppColors.blueSegment),
                 )
               ]
@@ -144,7 +145,7 @@ class _TokenAmountViewState extends State<TokenAmountView> {
                 children: [
                   TextSpan(
                     text:
-                        "This deposit is fully refunded if the owner declines your offer. It is optional, but it shows the owner that you are serious. If your offer is accepted, the deposit will be used toward your rent. If you cancel your booking, the deposit will not be returned.",
+                        AppLocalizations.of(context).inviteTenantDepositDescription,
                     style: AppTextStyleSU.regular16(
                       AppColors.lightText,
                       textHeight: 1.6,
@@ -162,7 +163,7 @@ class _TokenAmountViewState extends State<TokenAmountView> {
                 Expanded(
                   child: AppCommonOutlineButton(
                     borderRadius: BorderRadius.circular(16),
-                    text: "Skip & Continue",
+                    text: AppLocalizations.of(context).inviteTenantSkipAndContinue,
                     onPressed: () {
                       NavigationService.navigateTo(AppRoutes.myStaysDetailsView);
                       // NavigationService.navigateToAndRemoveAll(AppRoutes.bottomNavigationBarView);
@@ -173,7 +174,7 @@ class _TokenAmountViewState extends State<TokenAmountView> {
                 Expanded(
                   child: AppCommonButton(
                     isDisabled: false,
-                    text: "Pay",
+                    text: AppLocalizations.of(context).inviteTenantPay,
                     onPressed: () {
                       Navigator.push(
                         context,
@@ -284,7 +285,7 @@ class _PaymentSuccessScreenState extends State<PaymentSuccessScreen> {
             ),
             // const SizedBox(height: ),
             Text(
-              'Payment\nSuccessful',
+              AppLocalizations.of(context).inviteTenantPaymentSuccessful,
               textAlign: TextAlign.center,
               style: AppTextStyleSU.semiBold24(
                 AppColors.primaryText,

@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/app_pages/identity_verification/cubit/identity_cubit.dart';
 import 'package:revun/app_pages/identity_verification/cubit/identity_state.dart';
 import 'package:revun/common_widget/app_common_button.dart';
@@ -36,7 +37,10 @@ class _IdUploadViewState extends State<IdUploadView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CommonAppbar(title: "Identity Verification", fontSize: 16.sp),
+      appBar: CommonAppbar(
+        title: AppLocalizations.of(context).identityVerificationTitle,
+        fontSize: 16.sp,
+      ),
       body: BlocBuilder<IdentityCubit, IdentityState>(
         builder: (context, state) {
           final identityCubit = context.read<IdentityCubit>();
@@ -133,7 +137,7 @@ class _IdUploadViewState extends State<IdUploadView> {
                                           child: Row(
                                             children: [
                                               Text(
-                                                "Government ID (Front side)",
+                                                AppLocalizations.of(context).identityVerificationGovernmentIdFrontSide,
                                                 style:
                                                     AppTextStyleSU.semiBold16(
                                                       AppColors.textWhiteColor,
@@ -156,7 +160,7 @@ class _IdUploadViewState extends State<IdUploadView> {
                                         CrossAxisAlignment.start,
                                     children: [
                                       Text(
-                                        "Front Side",
+                                        AppLocalizations.of(context).identityVerificationFrontSide,
                                         style: AppTextStyleSU.semiBold16(
                                           AppColors.primaryColor,
                                         ),
@@ -196,7 +200,7 @@ class _IdUploadViewState extends State<IdUploadView> {
                                                 CrossAxisAlignment.start,
                                             children: [
                                               Text(
-                                                "Upload Government ID",
+                                                AppLocalizations.of(context).identityVerificationUploadGovernmentId,
                                                 style:
                                                     AppTextStyleSU.semiBold14(
                                                       AppColors.primaryColor,
@@ -205,7 +209,7 @@ class _IdUploadViewState extends State<IdUploadView> {
                                               6.verticalSpace,
                                               // Optional spacing between title and subtitle
                                               Text(
-                                                "PDF, JPEG or PNG only",
+                                                AppLocalizations.of(context).identityVerificationPdfJpegOrPngOnly,
                                                 style: AppTextStyleSU.regular14(
                                                   AppColors.primaryColor,
                                                 ),
@@ -230,10 +234,10 @@ class _IdUploadViewState extends State<IdUploadView> {
                                   context: context,
                                   builder:
                                       (context) => CustomConfirmDialog(
-                                        title: "Replace This Item?",
+                                        title: AppLocalizations.of(context).identityVerificationReplaceThisItem,
                                         description:
-                                            "Are you sure you want to Replace This Item?",
-                                        confirmText: "Replace",
+                                            AppLocalizations.of(context).identityVerificationReplaceThisItemConfirm,
+                                        confirmText: AppLocalizations.of(context).identityVerificationReplace,
                                         confirmTextColor:
                                             AppColors.primaryColor,
                                         onConfirm: () {
@@ -241,7 +245,7 @@ class _IdUploadViewState extends State<IdUploadView> {
                                           NavigationService.goBack;
                                           identityCubit.idVerification();
                                         },
-                                        cancelText: "Cancel",
+                                        cancelText: AppLocalizations.of(context).identityVerificationCancel,
                                         onCancel:
                                             () => NavigationService.goBack,
                                       ),
@@ -256,7 +260,7 @@ class _IdUploadViewState extends State<IdUploadView> {
                                 ),
                                 4.horizontalSpace,
                                 Text(
-                                  "Replace",
+                                  AppLocalizations.of(context).identityVerificationReplace,
                                   style: AppTextStyleSU.regular18(
                                     AppColors.primaryColor,
                                   ),
@@ -283,7 +287,7 @@ class _IdUploadViewState extends State<IdUploadView> {
                               ),
                               4.horizontalSpace,
                               Text(
-                                "Download",
+                                AppLocalizations.of(context).identityVerificationDownload,
                                 style: AppTextStyleSU.semiBold18(
                                   showDownloadOption
                                       ? AppColors.primaryText
@@ -321,7 +325,7 @@ class _IdUploadViewState extends State<IdUploadView> {
                                           CrossAxisAlignment.start,
                                       children: [
                                         Text(
-                                          "Back Side",
+                                          AppLocalizations.of(context).identityVerificationBackSide,
                                           style: AppTextStyleSU.semiBold16(
                                             AppColors.primaryColor,
                                           ),
@@ -345,7 +349,7 @@ class _IdUploadViewState extends State<IdUploadView> {
                                             Align(
                                               alignment: Alignment.center,
                                               child: Text(
-                                                "Upload or scan Government ID",
+                                                AppLocalizations.of(context).identityVerificationUploadOrScanGovernmentId,
                                                 style:
                                                     AppTextStyleSU.semiBold16(
                                                       AppColors.primaryColor,
@@ -354,7 +358,7 @@ class _IdUploadViewState extends State<IdUploadView> {
                                             ),
                                             8.verticalSpace,
                                             Text(
-                                              "PDF, JPEG or PNG only",
+                                              AppLocalizations.of(context).identityVerificationPdfJpegOrPngOnly,
                                               style: AppTextStyleSU.regular16(
                                                 AppColors.primaryColor,
                                               ),
@@ -442,7 +446,7 @@ class _IdUploadViewState extends State<IdUploadView> {
                                             child: Row(
                                               children: [
                                                 Text(
-                                                  "Government ID (Back side)",
+                                                  AppLocalizations.of(context).identityVerificationGovernmentIdBackSide,
                                                   style:
                                                       AppTextStyleSU.semiBold16(
                                                         AppColors
@@ -472,16 +476,16 @@ class _IdUploadViewState extends State<IdUploadView> {
                                 context: context,
                                 builder:
                                     (context) => CustomConfirmDialog(
-                                      title: "Replace This Item?",
+                                      title: AppLocalizations.of(context).identityVerificationReplaceThisItem,
                                       description:
-                                          "Are you sure you want to Replace This Item?",
-                                      confirmText: "Replace",
+                                          AppLocalizations.of(context).identityVerificationReplaceThisItemConfirm,
+                                      confirmText: AppLocalizations.of(context).identityVerificationReplace,
                                       onConfirm: () {
                                         identityCubit.removeBackSideImage();
                                         NavigationService.goBack;
                                         identityCubit.idVerification();
                                       },
-                                      cancelText: "Cancel",
+                                      cancelText: AppLocalizations.of(context).identityVerificationCancel,
                                       onCancel: () => NavigationService.goBack,
                                     ),
                               );
@@ -500,7 +504,7 @@ class _IdUploadViewState extends State<IdUploadView> {
                                 ),
                                 4.horizontalSpace,
                                 Text(
-                                  "Replace",
+                                  AppLocalizations.of(context).identityVerificationReplace,
                                   style: AppTextStyleSU.regular18(
                                     state.backSideImage != null
                                         ? AppColors.primaryColor
@@ -535,8 +539,8 @@ class _IdUploadViewState extends State<IdUploadView> {
                                 4.horizontalSpace,
                                 Text(
                                   state.backSideImage == null
-                                      ? "Upload"
-                                      : "Download",
+                                      ? AppLocalizations.of(context).identityVerificationUpload
+                                      : AppLocalizations.of(context).identityVerificationDownload,
                                   style: AppTextStyleSU.semiBold18(
                                     _getColor(state),
                                   ),
@@ -555,7 +559,7 @@ class _IdUploadViewState extends State<IdUploadView> {
                   isDisabled:
                       state.frontSideImage == null ||
                       state.backSideImage == null,
-                  text: "Continue",
+                  text: AppLocalizations.of(context).identityVerificationContinue,
                   backgroundColor: AppColors.newPrimaryColor,
                   borderColor: Colors.transparent,
                   onPressed: () async {

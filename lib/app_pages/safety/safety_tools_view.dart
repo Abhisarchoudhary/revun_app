@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:revun/app_pages/safety/widgets/emergency_dialog.dart';
 import 'package:revun/extensions/screen_dimensions.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/routes/app_pages.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
@@ -43,7 +44,7 @@ class _SafetyToolsViewState extends State<SafetyToolsView> {
         ),
         centerTitle: true,
         title: Text(
-          "Safety Tools",
+          AppLocalizations.of(context).safetyToolsTitle,
           style: AppTextStyleSU.bold18(AppColors.primaryText),
         ),
         actions: [SizedBox(width: 48.w)],
@@ -54,7 +55,7 @@ class _SafetyToolsViewState extends State<SafetyToolsView> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              "Use these tools if you need them during a tour.",
+              AppLocalizations.of(context).safetyToolsSubtitle,
               style: AppTextStyleSU.regular16(AppColors.subTextColor),
             ),
             SizedBox(height: 16.h),
@@ -65,12 +66,12 @@ class _SafetyToolsViewState extends State<SafetyToolsView> {
             Divider(height: 2.h, color: AppColors.fieldBorderColor),
             SizedBox(height: 20.h),
             Text(
-              "Meet with confidence",
+              AppLocalizations.of(context).safetyMeetWithConfidence,
               style: AppTextStyleSU.bold24(AppColors.primaryText),
             ),
             SizedBox(height: 12.h),
             Text(
-              "Your safety is our priority.\nDon't hesitate to act if something feels wrong.",
+              AppLocalizations.of(context).safetyPriorityMessage,
               style: AppTextStyleSU.regular16(
                 AppColors.subTextColor,
                 textHeight: 1.5,
@@ -93,7 +94,7 @@ class _SafetyToolsViewState extends State<SafetyToolsView> {
 </defs>
 </svg>
 ''',
-              label: "Meet Audio Recording",
+              label: AppLocalizations.of(context).safetyMeetAudioRecording,
               value: _audioRecordingEnabled,
               onChanged: (val) {
                 setState(() => _audioRecordingEnabled = val);
@@ -114,7 +115,7 @@ class _SafetyToolsViewState extends State<SafetyToolsView> {
 </defs>
 </svg>
 ''',
-              label: "Verify Meet with codes",
+              label: AppLocalizations.of(context).safetyVerifyMeetWithCodes,
               value: _verifyWithCodesEnabled,
               onChanged: (val) {
                 setState(() => _verifyWithCodesEnabled = val);
@@ -154,7 +155,7 @@ class _SafetyToolsViewState extends State<SafetyToolsView> {
 </g>
 </svg>
 ''',
-          label: "Record audio",
+          label: AppLocalizations.of(context).safetyRecordAudio,
           onTap: () {
             // TODO: Implement record audio
           },
@@ -167,7 +168,7 @@ class _SafetyToolsViewState extends State<SafetyToolsView> {
 <path d="M31.6667 20.0004V15.8054C31.6667 11.0904 31.6667 8.7337 30.2017 7.2687C29.1333 6.20203 27.59 5.91203 25 5.8337M18.3333 36.667H15C10.2867 36.667 7.92833 36.667 6.465 35.2004C5 33.7387 5 31.382 5 26.667V15.8037C5 11.0887 5 8.73203 6.465 7.26703C7.53333 6.20036 9.07833 5.91036 11.665 5.83203M26.2283 36.0887L23.3333 36.667L23.9117 33.772C24.0283 33.1854 24.3183 32.6454 24.7433 32.222L31.5183 25.4454C31.6592 25.3043 31.8265 25.1923 32.0107 25.1159C32.1949 25.0396 32.3923 25.0003 32.5917 25.0003C32.791 25.0003 32.9885 25.0396 33.1726 25.1159C33.3568 25.1923 33.5241 25.3043 33.665 25.4454L34.555 26.3354C34.6961 26.4762 34.808 26.6435 34.8844 26.8277C34.9608 27.0119 35.0001 27.2093 35.0001 27.4087C35.0001 27.6081 34.9608 27.8055 34.8844 27.9897C34.808 28.1739 34.6961 28.3412 34.555 28.482L27.78 35.257C27.3576 35.6832 26.8171 35.9729 26.2283 36.0887Z" stroke="#001D3D" stroke-width="2.34" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
 ''',
-          label: "Report safety issue",
+          label: AppLocalizations.of(context).safetyReportSafetyIssue,
           onTap: () {
             NavigationService.navigateTo(
               AppRoutes.reportSafetyIssueView,
@@ -241,12 +242,12 @@ class _SafetyToolsViewState extends State<SafetyToolsView> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    "Call 911",
+                    AppLocalizations.of(context).safetyCall911,
                     style: AppTextStyleSU.bold16(AppColors.errorColor),
                   ),
                   SizedBox(height: 8.h),
                   Text(
-                    "Emergency services (outside the app)",
+                    AppLocalizations.of(context).safetyEmergencyServicesOutsideApp,
                     style: AppTextStyleSU.regular14(AppColors.subTextColor),
                   ),
                 ],

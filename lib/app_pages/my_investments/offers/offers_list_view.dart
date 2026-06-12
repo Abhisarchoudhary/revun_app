@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:revun/app_pages/my_investments/offers/offer_detail/offer_detail_screen.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/models/offer/offer.dart';
 import 'package:revun/app_pages/my_investments/offers/offer_item.dart';
 import 'package:revun/theme/app_colors.dart';
@@ -16,7 +17,7 @@ class OffersListView extends StatelessWidget {
     return offers.isEmpty
         ? Padding(
       padding: EdgeInsets.symmetric(horizontal: 16.w),
-      child: _noOffersView(),
+      child: _noOffersView(context),
     )
         : Expanded(
       child: ListView.separated(
@@ -37,18 +38,18 @@ class OffersListView extends StatelessWidget {
     );
   }
 
-  Widget _noOffersView() => Column(
+  Widget _noOffersView(BuildContext context) => Column(
     children: [
       Text(
-        "No offers yet",
+        AppLocalizations.of(context).offersNoOffersYet,
         style: AppTextStyleSU.semiBold18(AppColors.secondaryText),
       ),
       24.verticalSpace,
-      _findRightTenant(),
+      _findRightTenant(context),
     ],
   );
 
-  Widget _findRightTenant() {
+  Widget _findRightTenant(BuildContext context) {
     return Container(
       padding: const EdgeInsets.fromLTRB(16, 24, 16, 16),
       decoration: BoxDecoration(
@@ -68,18 +69,14 @@ class OffersListView extends StatelessWidget {
               Column(
                 children: [
                   Text(
-                    "No offers yet?\nLet us find the right tenant",
+                    AppLocalizations.of(context).offersFindRightTenantTitle,
                     style: AppTextStyleSU.semiBold18(
                       AppColors.primaryText,
                     ).copyWith(height: 1.1),
                   ),
                   12.verticalSpace,
                   Text(
-                    "• Professional photos & video\n"
-                        "• Market to the MLS and more\n"
-                        "• We conduct the tours\n"
-                        "• We screen the tenant\n"
-                        "• White glove move-in support",
+                    AppLocalizations.of(context).offersFindRightTenantBenefits,
                     style: AppTextStyleSU.regular16(
                       AppColors.subTextColor,
                     ).copyWith(height: 1.375),
@@ -96,7 +93,7 @@ class OffersListView extends StatelessWidget {
             ],
           ),
           Text(
-            "Pay only after the tenant moves in",
+            AppLocalizations.of(context).offersPayAfterMoveIn,
             style: AppTextStyleSU.semiBold16(
               AppColors.subTextColor,
             ).copyWith(fontStyle: FontStyle.italic),
@@ -111,7 +108,7 @@ class OffersListView extends StatelessWidget {
                   vertical: 4.0,
                 ),
                 child: Text(
-                  "Learn more",
+                  AppLocalizations.of(context).offersLearnMore,
                   style: AppTextStyleSU.semiBold16(AppColors.blueSegment),
                 ),
               ),
@@ -129,7 +126,7 @@ class OffersListView extends StatelessWidget {
                     color: AppColors.textWhiteColor,
                   ),
                   child: Text(
-                    "Hire Us!",
+                    AppLocalizations.of(context).offersHireUs,
                     style: AppTextStyleSU.semiBold16(AppColors.primaryText),
                   ),
                 ),

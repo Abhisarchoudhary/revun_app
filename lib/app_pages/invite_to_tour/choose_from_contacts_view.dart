@@ -11,6 +11,7 @@ import 'package:revun/models/tenant_search/tenant_search_response.dart';
 import 'package:revun/app_pages/invite_to_tour/widgets/contact_list_item.dart';
 import 'package:revun/common_widget/app_common_button.dart';
 import 'package:revun/common_widget/show_app_message.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
@@ -173,7 +174,7 @@ class _ChooseFromContactsViewState extends State<ChooseFromContactsView> {
     final tourId = widget.tourId;
     if (tourId == null || tourId.isEmpty) {
       ShowAppMessage.showToast(
-        'Missing tour reference. Please go back and retry.',
+        AppLocalizations.of(context).inviteToTourMissingTourReference,
         type: ToastType.error,
       );
       return;
@@ -308,7 +309,7 @@ class _ChooseFromContactsViewState extends State<ChooseFromContactsView> {
                     child: TextField(
                       controller: _searchController,
                       decoration: InputDecoration(
-                        hintText: 'Search',
+                        hintText: AppLocalizations.of(context).inviteToTourSearchHint,
                         hintStyle: AppTextStyleSU.regular16(
                           AppColors.textSecondary,
                         ),
@@ -391,7 +392,9 @@ class _ChooseFromContactsViewState extends State<ChooseFromContactsView> {
       child: Padding(
         padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
         child: AppCommonButton(
-          text: _isSending ? 'Sending...' : 'Send Invite',
+          text: _isSending
+              ? AppLocalizations.of(context).inviteToTourSending
+              : AppLocalizations.of(context).inviteToTourSendInvite,
           isDisabled: _isSending,
           backgroundColor: AppColors.newPrimaryColor,
           borderColor: AppColors.newPrimaryColor,

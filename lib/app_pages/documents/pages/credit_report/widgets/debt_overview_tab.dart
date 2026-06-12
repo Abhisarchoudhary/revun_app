@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
@@ -86,7 +87,7 @@ class DebtOverviewTab extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'Debt Summary',
+            AppLocalizations.of(context).creditReportDebtSummary,
             style: AppTextStyleSU.semiBold20(AppColors.primaryText),
           ),
           24.verticalSpace,
@@ -97,7 +98,7 @@ class DebtOverviewTab extends StatelessWidget {
             children: [
               Expanded(
                 child: _SummaryCard(
-                  label: 'Monthly debt payments',
+                  label: AppLocalizations.of(context).creditReportMonthlyDebtPayments,
                   value: '\$1,617',
                   gap: 23,
                 ),
@@ -105,7 +106,7 @@ class DebtOverviewTab extends StatelessWidget {
               12.horizontalSpace,
               Expanded(
                 child: _SummaryCard(
-                  label: 'Total debt owed',
+                  label: AppLocalizations.of(context).creditReportTotalDebtOwed,
                   value: '\$220,863',
                   gap: 40,
                 ),
@@ -351,9 +352,15 @@ class _DebtCardState extends State<_DebtCard> {
                   28.verticalSpace,
                   Container(height: 1, color: AppColors.dividerColor),
 
-                  _detailRow('Monthly payments', item.monthlyPayments),
+                  _detailRow(
+                    AppLocalizations.of(context).creditReportMonthlyPayments,
+                    item.monthlyPayments,
+                  ),
                   Container(height: 1, color: AppColors.dividerColor),
-                  _detailRow('Past due', item.pastDue),
+                  _detailRow(
+                    AppLocalizations.of(context).creditReportPastDue,
+                    item.pastDue,
+                  ),
                   Container(height: 1, color: AppColors.dividerColor),
                   _statusRow(item),
                 ],
@@ -389,7 +396,7 @@ class _DebtCardState extends State<_DebtCard> {
           Row(
             children: [
               Text(
-                'Payment status',
+                AppLocalizations.of(context).creditReportPaymentStatus,
                 style: AppTextStyleSU.regular16(AppColors.textSecondary),
               ),
               4.horizontalSpace,

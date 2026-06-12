@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/common_widget/app_common_text_button.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/routes/app_pages.dart';
@@ -17,7 +18,7 @@ class OwnerPropertiesPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: CommonAppbar(
-        title: 'Properties',
+        title: AppLocalizations.of(context).ownerPropertiesTitle,
       ),
       body: ListView.separated(
         shrinkWrap: true,
@@ -93,7 +94,7 @@ class OwnerPropertiesPage extends StatelessWidget {
                       fontStyle: AppTextStyleSU.semiBold16(AppColors.primaryColor),
                       child: Row(
                       children: [
-                          Text("View Details", style: AppTextStyleSU.semiBold16(AppColors.primaryText),),
+                          Text(AppLocalizations.of(context).propertyViewDetails, style: AppTextStyleSU.semiBold16(AppColors.primaryText),),
                           14.horizontalSpace,
                           SvgIcon(assetPath: ImagePath.rightArrow,height: 11.h,width: 5.w,),
                         ],

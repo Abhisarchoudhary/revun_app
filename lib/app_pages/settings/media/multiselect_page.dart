@@ -1,6 +1,7 @@
 
 
 import 'package:flutter/material.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
@@ -41,7 +42,7 @@ class _MobileDataScreenState extends State<MobileDataScreen> {
           onPressed: () => Navigator.pop(context),
         ),
         title: Text(
-          'Mobile data',
+          AppLocalizations.of(context).mediaMobileDataTitle,
           style: AppTextStyleSU.regular18(AppColors.primaryColor),
         ),
       ),

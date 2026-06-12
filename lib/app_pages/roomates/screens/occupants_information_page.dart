@@ -10,6 +10,7 @@ import 'package:revun/common_widget/app_bar_common.dart';
 import 'package:revun/common_widget/keyboard_toolbar.dart';
 import 'package:revun/common_widget/step_indicator.dart';
 import 'package:revun/common_widget/loading_indicator.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
@@ -295,7 +296,9 @@ class _OccupantsInformationPageState extends State<OccupantsInformationPage> {
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
-              content: Text('Occupants information saved successfully!'),
+              content: Text(
+                AppLocalizations.of(context).occupantsInfoSaveSuccess,
+              ),
               backgroundColor: Colors.green,
             ),
           );
@@ -306,7 +309,7 @@ class _OccupantsInformationPageState extends State<OccupantsInformationPage> {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
               content: Text(
-                'Failed to save occupants information. Please try again.',
+                AppLocalizations.of(context).occupantsInfoSaveFailed,
               ),
               backgroundColor: Colors.red,
             ),

@@ -127,8 +127,12 @@ class _LivingWithFamilyFriendsWidgetState
                       ),
                     ),
                   ),
-                  hintText: "Choose date",
-                  labelText: "Living Here Since",
+                  hintText:
+                      AppLocalizations.of(context).currentResidenceChooseDate,
+                  labelText:
+                      AppLocalizations.of(
+                        context,
+                      ).currentResidenceLivingHereSince,
                   labelTextSize: 16.sp,
                   initialValue:
                       state.livingSinceDate != null
@@ -155,7 +159,7 @@ class _LivingWithFamilyFriendsWidgetState
               focusNode: rentAmountFocusNode,
               labelWidget: RichText(
                 text: TextSpan(
-                  text: "Current rent",
+                  text: AppLocalizations.of(context).currentResidenceCurrentRent,
                   style: AppTextStyleSU.regular16(AppColors.subTextColor2),
                 ),
               ),

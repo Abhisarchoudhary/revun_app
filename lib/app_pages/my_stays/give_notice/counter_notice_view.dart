@@ -8,6 +8,7 @@ import 'package:revun/app_pages/my_stays/give_notice/choose_notice_type_view.dar
 import 'package:revun/app_pages/my_stays/give_notice/notice_terms_view.dart';
 import 'package:revun/common_widget/app_common_button.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
@@ -72,7 +73,9 @@ class _CounterNoticeViewState extends State<CounterNoticeView> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      appBar: CommonAppbar(title: "Counter Notice"),
+      appBar: CommonAppbar(
+        title: AppLocalizations.of(context).counterNoticeTitle,
+      ),
       body: SingleChildScrollView(
         padding: EdgeInsets.only(bottom: 120.h),
         child: Column(
@@ -83,11 +86,11 @@ class _CounterNoticeViewState extends State<CounterNoticeView> {
               padding: EdgeInsets.symmetric(horizontal: 16.w),
               child: RichText(
                 text: TextSpan(
-                  text: "Mutual Agreement ",
+                  text: AppLocalizations.of(context).counterNoticeMutualAgreement,
                   style: AppTextStyleSU.semiBold24(AppColors.primaryText),
                   children: [
                     TextSpan(
-                      text: "Form N11",
+                      text: AppLocalizations.of(context).counterNoticeFormN11,
                       style: AppTextStyleSU.semiBold24(
                         AppColors.newPrimaryColor,
                       ),
@@ -114,14 +117,14 @@ class _CounterNoticeViewState extends State<CounterNoticeView> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        "Review the owner lease termination date below and suggest a different date.",
+                        AppLocalizations.of(context).counterNoticeReviewDescription,
                         style: AppTextStyleSU.regular16(
                           AppColors.subTextColor,
                         ).copyWith(height: 22 / 16),
                       ),
                       32.verticalSpace,
                       Text(
-                        "Your termination date",
+                        AppLocalizations.of(context).counterNoticeYourTerminationDate,
                         style: AppTextStyleSU.regular16(
                           AppColors.subTextColor,
                         ),
@@ -146,7 +149,7 @@ class _CounterNoticeViewState extends State<CounterNoticeView> {
                                 child: Text(
                                   _selectedDate != null
                                       ? _formatShort(_selectedDate!)
-                                      : "Select date",
+                                      : AppLocalizations.of(context).counterNoticeSelectDate,
                                   style: AppTextStyleSU.regular18(
                                     _selectedDate != null
                                         ? AppColors.primaryText
@@ -173,7 +176,7 @@ class _CounterNoticeViewState extends State<CounterNoticeView> {
                         child: Row(
                           children: [
                             Text(
-                              "Owner lease termination date:",
+                              AppLocalizations.of(context).counterNoticeOwnerLeaseTerminationDate,
                               style: AppTextStyleSU.regular14(
                                 AppColors.subTextColor,
                               ),
@@ -202,7 +205,7 @@ class _CounterNoticeViewState extends State<CounterNoticeView> {
         child: Padding(
           padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 0),
           child: AppCommonButton(
-            text: "Next",
+            text: AppLocalizations.of(context).next,
             backgroundColor: AppColors.newPrimaryColor,
             isDisabled: _selectedDate == null,
             onPressed: () {

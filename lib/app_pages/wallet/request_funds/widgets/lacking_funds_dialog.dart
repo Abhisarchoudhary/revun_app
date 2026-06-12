@@ -2,6 +2,7 @@ import 'dart:ui';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
@@ -80,11 +81,15 @@ class LackingFundsDialog extends StatelessWidget {
                                       AppColors.primaryText,
                                     ).copyWith(height: 1.5),
                                     children: [
-                                      const TextSpan(
-                                        text: 'Lacking funds to repay?\n',
+                                      TextSpan(
+                                        text:
+                                            '${AppLocalizations.of(context).lackingFundsTitle}\n',
                                       ),
-                                      const TextSpan(
-                                        text: 'Get a loan of up to ',
+                                      TextSpan(
+                                        text:
+                                            AppLocalizations.of(
+                                              context,
+                                            ).lackingFundsGetLoanUpTo,
                                       ),
                                       TextSpan(
                                         text: _money(maxLoanAmount),
@@ -112,7 +117,7 @@ class LackingFundsDialog extends StatelessWidget {
                       Padding(
                         padding: EdgeInsets.symmetric(horizontal: 16.h),
                         child: Text(
-                          'No repayment limit!',
+                          AppLocalizations.of(context).lackingFundsNoRepaymentLimit,
                           style: AppTextStyleSU.regular14(
                             AppColors.secondaryText,
                           ),
@@ -130,7 +135,7 @@ class LackingFundsDialog extends StatelessWidget {
                             borderRadius: BorderRadius.circular(16.r),
                           ),
                           child: Text(
-                            'Get Flex Loan',
+                            AppLocalizations.of(context).lackingFundsGetFlexLoan,
                             style: AppTextStyleSU.semiBold18(Colors.white),
                           ),
                         ),

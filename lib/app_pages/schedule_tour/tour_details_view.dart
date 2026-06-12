@@ -93,7 +93,7 @@ class _TourDetailsViewState extends State<TourDetailsView> {
       permission = await Geolocator.requestPermission();
       if (permission == LocationPermission.denied) {
         ShowAppMessage.showToast(
-          'Location permission is denied',
+          AppLocalizations.of(context).scheduleTourLocationPermissionDenied,
           type: ToastType.error,
         );
         return;
@@ -127,7 +127,10 @@ class _TourDetailsViewState extends State<TourDetailsView> {
   Future<void> _openChatWithAgent() async {
     final chatState = context.read<ChatCubit>().state;
     if (!chatState.isConnected || chatState.client == null) {
-      ShowAppMessage.showToast('Chat is not connected', type: ToastType.error);
+      ShowAppMessage.showToast(
+        AppLocalizations.of(context).scheduleTourChatNotConnected,
+        type: ToastType.error,
+      );
       return;
     }
 
@@ -146,7 +149,10 @@ class _TourDetailsViewState extends State<TourDetailsView> {
 
       if (channelResponse == null || channelResponse.data == null) {
         if (mounted) Navigator.of(context, rootNavigator: true).pop();
-        ShowAppMessage.showToast('Failed to open chat', type: ToastType.error);
+        ShowAppMessage.showToast(
+          AppLocalizations.of(context).scheduleTourFailedToOpenChat,
+          type: ToastType.error,
+        );
         return;
       }
 
@@ -177,7 +183,10 @@ class _TourDetailsViewState extends State<TourDetailsView> {
     } catch (e) {
       debugPrint('Failed to open chat: $e');
       if (mounted) Navigator.of(context, rootNavigator: true).pop();
-      ShowAppMessage.showToast('Failed to open chat', type: ToastType.error);
+      ShowAppMessage.showToast(
+        AppLocalizations.of(context).scheduleTourFailedToOpenChat,
+        type: ToastType.error,
+      );
     }
   }
 
@@ -406,7 +415,7 @@ class _TourDetailsViewState extends State<TourDetailsView> {
                               PropertyScheduleStatus.completed)
                       ? AppBar(
                         title: Text(
-                          "Event",
+                          AppLocalizations.of(context).scheduleTourEventTitle,
                           style: AppTextStyleSU.semiBold16(
                             AppColors.primaryText,
                           ),
@@ -448,7 +457,7 @@ class _TourDetailsViewState extends State<TourDetailsView> {
                                 ),
                                 4.horizontalSpace,
                                 Text(
-                                  'Safety',
+                                  AppLocalizations.of(context).scheduleTourSafety,
                                   style: AppTextStyleSU.regular16(
                                     AppColors.primaryColor,
                                   ),
@@ -909,7 +918,7 @@ class _TourDetailsViewState extends State<TourDetailsView> {
   Widget _arrivalPinView() => Column(
     children: [
       Text(
-        "Start Your Property Tour Safely",
+        AppLocalizations.of(context).scheduleTourStartPropertyTourSafely,
         style: AppTextStyleSU.semiBold24(AppColors.primaryText),
       ),
       20.verticalSpace,
@@ -937,7 +946,7 @@ class _TourDetailsViewState extends State<TourDetailsView> {
             child: Column(
               children: [
                 Text(
-                  "For security, only provide your PIN to the agent when they ask for it.",
+                  AppLocalizations.of(context).scheduleTourPinSecurityNote,
                   style: AppTextStyleSU.regular16(
                     AppColors.subTextColor,
                     textHeight: 25 / 16,
@@ -974,7 +983,7 @@ class _TourDetailsViewState extends State<TourDetailsView> {
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16.0),
           child: Text(
-            "Tour Details",
+            AppLocalizations.of(context).scheduleTourDetailsTitle,
             style: AppTextStyleSU.semiBold20(AppColors.primaryText),
           ),
         ),
@@ -994,8 +1003,8 @@ class _TourDetailsViewState extends State<TourDetailsView> {
               8.horizontalSpace,
               Text(
                 tourDetailsData?.typeOfTour == "in_person"
-                    ? "In Person Tour"
-                    : "Virtual Tour",
+                    ? AppLocalizations.of(context).scheduleTourInPersonTour
+                    : AppLocalizations.of(context).scheduleTourVirtualTour,
                 style: AppTextStyleSU.regular18(AppColors.primaryText),
               ),
             ],
@@ -1099,7 +1108,7 @@ class _TourDetailsViewState extends State<TourDetailsView> {
                 Expanded(
                   child: Center(
                     child: Text(
-                      "Property details",
+                      AppLocalizations.of(context).scheduleTourPropertyDetails,
                       style: AppTextStyleSU.semiBold18(AppColors.primaryText),
                     ),
                   ),
@@ -1132,7 +1141,7 @@ class _TourDetailsViewState extends State<TourDetailsView> {
                     child: Align(
                       alignment: AlignmentGeometry.centerLeft,
                       child: Text(
-                        "Similar units",
+                        AppLocalizations.of(context).scheduleTourSimilarUnits,
                         style: AppTextStyleSU.semiBold20(AppColors.primaryText),
                       ),
                     ),
@@ -1166,7 +1175,7 @@ class _TourDetailsViewState extends State<TourDetailsView> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          "Meet The Agent",
+          AppLocalizations.of(context).scheduleTourMeetTheAgent,
           style: AppTextStyleSU.semiBold20(AppColors.primaryColor),
         ),
         24.verticalSpace,
@@ -1244,7 +1253,7 @@ class _TourDetailsViewState extends State<TourDetailsView> {
                         ),
                         11.horizontalSpace,
                         Text(
-                          "Chat",
+                          AppLocalizations.of(context).scheduleTourChat,
                           style: AppTextStyleSU.regular16(
                             AppColors.primaryColor,
                           ),
@@ -1294,7 +1303,7 @@ class _TourDetailsViewState extends State<TourDetailsView> {
                           Padding(
                             padding: const EdgeInsets.only(top: 3.0),
                             child: Text(
-                              "Rating",
+                              AppLocalizations.of(context).scheduleTourRating,
                               style: AppTextStyleSU.regular16(
                                 AppColors.subTextColor,
                               ),
@@ -1335,7 +1344,7 @@ class _TourDetailsViewState extends State<TourDetailsView> {
                         Padding(
                           padding: const EdgeInsets.only(top: 3.0),
                           child: Text(
-                            "Tours",
+                            AppLocalizations.of(context).scheduleTourTours,
                             style: AppTextStyleSU.regular16(
                               AppColors.subTextColor,
                             ),
@@ -1372,7 +1381,7 @@ class _TourDetailsViewState extends State<TourDetailsView> {
                         Padding(
                           padding: const EdgeInsets.only(top: 3.0),
                           child: Text(
-                            "Listings",
+                            AppLocalizations.of(context).scheduleTourListings,
                             style: AppTextStyleSU.regular16(
                               AppColors.lightText,
                             ),
@@ -1468,7 +1477,10 @@ class _TourDetailsViewState extends State<TourDetailsView> {
                                       ),
                                       children: [
                                         TextSpan(
-                                          text: "/month",
+                                          text:
+                                              AppLocalizations.of(
+                                                context,
+                                              ).scheduleTourPerMonthSuffix,
                                           style: AppTextStyleSU.regular14(
                                             AppColors.textWhiteColor,
                                           ),
@@ -1672,7 +1684,7 @@ class _TourDetailsViewState extends State<TourDetailsView> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'How was the tour?',
+          AppLocalizations.of(context).scheduleTourHowWasTheTour,
           style: AppTextStyleSU.bold24(AppColors.primaryColor),
         ),
         16.verticalSpace,
@@ -1691,7 +1703,7 @@ class _TourDetailsViewState extends State<TourDetailsView> {
                   ),
                   alignment: Alignment.center,
                   child: Text(
-                    'Not Interested',
+                    AppLocalizations.of(context).scheduleTourNotInterested,
                     style: AppTextStyleSU.regular18(AppColors.newPrimaryColor),
                   ),
                 ),
@@ -1714,7 +1726,7 @@ class _TourDetailsViewState extends State<TourDetailsView> {
                   ),
                   alignment: Alignment.center,
                   child: Text(
-                    'Reserve',
+                    AppLocalizations.of(context).scheduleTourReserve,
                     style: AppTextStyleSU.bold18(Colors.white),
                   ),
                 ),
@@ -1754,12 +1766,12 @@ class _TourDetailsViewState extends State<TourDetailsView> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'Thanks for attending the tour.',
+          AppLocalizations.of(context).scheduleTourThanksForAttending,
           style: AppTextStyleSU.bold20(AppColors.primaryText),
         ),
         12.verticalSpace,
         Text(
-          'How was your experience?',
+          AppLocalizations.of(context).scheduleTourHowWasYourExperience,
           style: AppTextStyleSU.regular18(AppColors.primaryText),
         ),
         24.verticalSpace,
@@ -1922,7 +1934,7 @@ class BottomTourButton extends StatelessWidget {
                           borderRadius: BorderRadius.circular(16),
                           borderColor: Colors.white,
                           textColor: AppColors.textWhiteColor,
-                          text: "On The Way",
+                          text: AppLocalizations.of(context).scheduleTourOnTheWay,
                           onPressed: () {
                             // on the way
                           },
@@ -1930,7 +1942,8 @@ class BottomTourButton extends StatelessWidget {
                       ),
                       16.horizontalSpace,
                       AppCommonButton(
-                        text: "Running Late",
+                        text:
+                            AppLocalizations.of(context).scheduleTourRunningLate,
                         textColor: AppColors.textWhiteColor,
                         backgroundColor: Colors.transparent,
                         borderColor: Colors.transparent,
@@ -1965,7 +1978,10 @@ class BottomTourButton extends StatelessWidget {
                         borderRadius: BorderRadius.circular(16),
                         borderColor: Colors.transparent,
                         textColor: AppColors.textWhiteColor,
-                        text: "Running late",
+                        text:
+                            AppLocalizations.of(
+                              context,
+                            ).scheduleTourRunningLateLower,
                         onPressed: () {
                           final tour = Tour(
                             id: tourDetails.id,
@@ -1991,7 +2007,7 @@ class BottomTourButton extends StatelessWidget {
                       16.horizontalSpace,
                       Expanded(
                         child: AppCommonButton(
-                          text: "Join meeting",
+                          text: AppLocalizations.of(context).scheduleTourJoinMeeting,
                           textColor: AppColors.newPrimaryColor,
                           backgroundColor: AppColors.textWhiteColor,
                           borderColor: Colors.transparent,
@@ -2031,14 +2047,14 @@ class BottomTourButton extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        "Your tour has started",
+                        AppLocalizations.of(context).scheduleTourYourTourStarted,
                         style: AppTextStyleSU.semiBold20(
                           AppColors.textWhiteColor,
                         ),
                       ),
                       8.verticalSpace,
                       Text(
-                        "Hope you have an amazing tour.",
+                        AppLocalizations.of(context).scheduleTourHopeAmazingTour,
                         style: AppTextStyleSU.regular16(
                           AppColors.textWhiteColor,
                         ),
@@ -2073,7 +2089,7 @@ class BottomTourButton extends StatelessWidget {
                           borderRadius: BorderRadius.circular(16),
                           borderColor: Colors.white,
                           textColor: AppColors.textWhiteColor,
-                          text: "On The Way",
+                          text: AppLocalizations.of(context).scheduleTourOnTheWay,
                           onPressed: () {
                             // on the way
                           },
@@ -2081,7 +2097,8 @@ class BottomTourButton extends StatelessWidget {
                       ),
                       16.horizontalSpace,
                       AppCommonButton(
-                        text: "Running Late",
+                        text:
+                            AppLocalizations.of(context).scheduleTourRunningLate,
                         textColor: AppColors.textWhiteColor,
                         backgroundColor: Colors.transparent,
                         borderColor: Colors.transparent,
@@ -2116,7 +2133,10 @@ class BottomTourButton extends StatelessWidget {
                         borderRadius: BorderRadius.circular(16),
                         borderColor: Colors.transparent,
                         textColor: AppColors.textWhiteColor,
-                        text: "Running late",
+                        text:
+                            AppLocalizations.of(
+                              context,
+                            ).scheduleTourRunningLateLower,
                         onPressed: () {
                           final tour = Tour(
                             id: tourDetails.id,
@@ -2142,7 +2162,7 @@ class BottomTourButton extends StatelessWidget {
                       16.horizontalSpace,
                       Expanded(
                         child: AppCommonButton(
-                          text: "Join meeting",
+                          text: AppLocalizations.of(context).scheduleTourJoinMeeting,
                           textColor: AppColors.newPrimaryColor,
                           backgroundColor: AppColors.textWhiteColor,
                           borderColor: Colors.transparent,
@@ -2253,7 +2273,7 @@ class BottomTourButton extends StatelessWidget {
                   16.horizontalSpace,
                   Expanded(
                     child: AppCommonButton(
-                      text: "Reserve",
+                      text: AppLocalizations.of(context).scheduleTourReserve,
                       backgroundColor: Colors.transparent,
                       borderColor: Colors.white,
                       onPressed: () async {

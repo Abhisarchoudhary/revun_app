@@ -420,6 +420,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:revun/app_pages/personal_information/cubit/personal_information_state.dart';
 import 'package:revun/app_pages/pets/cubit/pets_state.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 
 import '../../../api/api_service/account_details.dart';
 import '../../../api/base_service.dart';
@@ -507,7 +508,9 @@ class PetsCubit extends Cubit<PetsState> {
   void onNextStep(BuildContext context) async {
     if (!validatePetForm()) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text("Please fill all required fields")),
+        SnackBar(
+          content: Text(AppLocalizations.of(context).petsFillAllRequiredFields),
+        ),
       );
       return;
     }
@@ -526,7 +529,11 @@ class PetsCubit extends Cubit<PetsState> {
         Navigator.of(context).pop();
       } else {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text("Failed to save pet data. Please try again.")),
+          SnackBar(
+            content: Text(
+              AppLocalizations.of(context).petsFailedToSavePetData,
+            ),
+          ),
         );
       }
     } catch (e) {
@@ -566,7 +573,9 @@ class PetsCubit extends Cubit<PetsState> {
         }
       } else if (context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text("Failed to save. Please try again.")),
+          SnackBar(
+            content: Text(AppLocalizations.of(context).petsFailedToSave),
+          ),
         );
       }
     } catch (e) {
@@ -934,7 +943,7 @@ class PetsCubit extends Cubit<PetsState> {
         context.read<AccountDetailsCubit>().fetchAccountInformation();
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text("Data added successfully ✅"),
+            content: Text(AppLocalizations.of(context).petsDataAddedSuccessfully),
             backgroundColor: Colors.green,
           ),
         );

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/app_pages/invite_to_tour/add_new_user_view.dart';
 import 'package:revun/app_pages/invite_to_tour/choose_from_contacts_view.dart';
 import 'package:revun/app_pages/invite_to_tour/find_existing_user_view.dart';
@@ -25,7 +26,7 @@ class _InviteGuestViewState extends State<InviteGuestView> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      appBar: CommonAppbar(title: 'Invite Guest'),
+      appBar: CommonAppbar(title: AppLocalizations.of(context).inviteToTourInviteGuest),
       body: SingleChildScrollView(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -47,12 +48,12 @@ class _InviteGuestViewState extends State<InviteGuestView> {
         text: TextSpan(
           style: AppTextStyleSU.bold24(AppColors.primaryColor),
           children: [
-            const TextSpan(text: 'Invite a '),
+            TextSpan(text: AppLocalizations.of(context).inviteToTourInviteAPrefix),
             TextSpan(
-              text: 'Guest',
+              text: AppLocalizations.of(context).inviteToTourGuestHighlight,
               style: AppTextStyleSU.bold24(AppColors.newPrimaryColor),
             ),
-            const TextSpan(text: ' to the Event'),
+            TextSpan(text: AppLocalizations.of(context).inviteToTourToTheEventSuffix),
           ],
         ),
       ),
@@ -77,7 +78,7 @@ class _InviteGuestViewState extends State<InviteGuestView> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'Choose how to invite your guest.',
+            AppLocalizations.of(context).inviteToTourChooseHowToInvite,
             style: AppTextStyleSU.regular16(AppColors.textSecondary),
           ),
           24.verticalSpace,
@@ -92,7 +93,7 @@ class _InviteGuestViewState extends State<InviteGuestView> {
       children: [
         InviteOptionTile(
           svgIcon: _addNewUserSvg,
-          label: 'Add new user',
+          label: AppLocalizations.of(context).inviteToTourAddNewUser,
           isSelected: _selectedIndex == 0,
           onTap: () {
             setState(() => _selectedIndex = 0);
@@ -107,7 +108,7 @@ class _InviteGuestViewState extends State<InviteGuestView> {
         16.verticalSpace,
         InviteOptionTile(
           svgIcon: _findExistingUserSvg,
-          label: 'Find existing user',
+          label: AppLocalizations.of(context).inviteToTourFindExistingUser,
           isSelected: _selectedIndex == 1,
           onTap: () {
             setState(() => _selectedIndex = 1);
@@ -122,7 +123,7 @@ class _InviteGuestViewState extends State<InviteGuestView> {
         16.verticalSpace,
         InviteOptionTile(
           svgIcon: _chooseFromContactsSvg,
-          label: 'Choose from contacts',
+          label: AppLocalizations.of(context).inviteToTourChooseFromContacts,
           isSelected: _selectedIndex == 2,
           onTap: () {
             setState(() => _selectedIndex = 2);
@@ -137,7 +138,7 @@ class _InviteGuestViewState extends State<InviteGuestView> {
         16.verticalSpace,
         InviteOptionTile(
           svgIcon: _shareLinkSvg,
-          label: 'Share invite link',
+          label: AppLocalizations.of(context).inviteToTourShareInviteLink,
           isSelected: _selectedIndex == 3,
           onTap: () {
             setState(() => _selectedIndex = 3);

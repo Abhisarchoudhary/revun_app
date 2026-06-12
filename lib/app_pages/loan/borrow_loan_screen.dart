@@ -13,6 +13,7 @@ import 'package:revun/app_pages/wallet/autopay/view/autopay_intro_screen.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/show_app_message.dart';
 import 'package:revun/extensions/screen_dimensions.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/routes/app_pages.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
@@ -81,12 +82,17 @@ class _BorrowLoanScreenState extends State<BorrowLoanScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final title =
-        widget.type == LoanType.instant ? 'Instant loan' : 'Flex loan';
+        widget.type == LoanType.instant
+            ? l10n.loanTypeInstantLoan
+            : l10n.loanTypeFlexLoan;
     final otherType =
         widget.type == LoanType.instant ? LoanType.flex : LoanType.instant;
     final otherTitle =
-        otherType == LoanType.instant ? 'Instant loan' : 'Flex loan';
+        otherType == LoanType.instant
+            ? l10n.loanTypeInstantLoan
+            : l10n.loanTypeFlexLoan;
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: CommonAppbar(
@@ -114,13 +120,13 @@ class _BorrowLoanScreenState extends State<BorrowLoanScreen> {
                     children: [
                       Expanded(
                         child: _kvLabel(
-                          'Monthly rent',
+                          l10n.loanMonthlyRentLabel,
                           _money(widget.monthlyRent),
                         ),
                       ),
                       Expanded(
                         child: _kvLabel(
-                          'Lease end',
+                          l10n.loanLeaseEndLabel,
                           DateFormat('dd/MM/yyyy').format(widget.leaseEndDate),
                         ),
                       ),
@@ -186,7 +192,7 @@ class _BorrowLoanScreenState extends State<BorrowLoanScreen> {
               ),
               10.horizontalSpace,
               Text(
-                'Personalized',
+                AppLocalizations.of(context).loanPersonalized,
                 style: AppTextStyleSU.regular16(AppColors.primaryText),
               ),
             ],
@@ -250,9 +256,17 @@ class _BorrowLoanScreenState extends State<BorrowLoanScreen> {
             ],
           ),
           16.verticalSpace,
-          _freqRow(LoanFrequency.weekly, 'Weekly', q.weeklyPayment),
+          _freqRow(
+            LoanFrequency.weekly,
+            AppLocalizations.of(context).loanFrequencyWeekly,
+            q.weeklyPayment,
+          ),
           26.verticalSpace,
-          _freqRow(LoanFrequency.biWeekly, 'Bi-weekly', q.biWeeklyPayment),
+          _freqRow(
+            LoanFrequency.biWeekly,
+            AppLocalizations.of(context).loanFrequencyBiWeekly,
+            q.biWeeklyPayment,
+          ),
         ],
       ),
     );
@@ -316,7 +330,7 @@ class _BorrowLoanScreenState extends State<BorrowLoanScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'Credit score',
+                AppLocalizations.of(context).loanCreditScore,
                 style: AppTextStyleSU.regular14(AppColors.secondaryText),
               ),
               8.verticalSpace,
@@ -408,9 +422,17 @@ class _BorrowLoanScreenState extends State<BorrowLoanScreen> {
                         AppColors.primaryText,
                       ).copyWith(height: 1.5),
                       children: [
-                        const TextSpan(text: "I've read and agree to RYPM's "),
                         TextSpan(
-                          text: 'Terms &\nConditions',
+                          text:
+                              AppLocalizations.of(
+                                context,
+                              ).loanAgreeToTermsPrefix,
+                        ),
+                        TextSpan(
+                          text:
+                              AppLocalizations.of(
+                                context,
+                              ).loanTermsAndConditionsLink,
                           style: AppTextStyleSU.regular14(
                             AppColors.newPrimaryColor,
                           ).copyWith(decoration: TextDecoration.underline),
@@ -436,7 +458,9 @@ class _BorrowLoanScreenState extends State<BorrowLoanScreen> {
 
   void _onConfirmed() {
     if (!_agreed) {
-      ShowAppMessage.showToast('Please agree to Terms & Conditions');
+      ShowAppMessage.showToast(
+        AppLocalizations.of(context).loanPleaseAgreeToTerms,
+      );
       return;
     }
     if (_flexIneligible) {
@@ -517,7 +541,7 @@ class _SwipeToBorrowState extends State<_SwipeToBorrow> {
             alignment: Alignment.center,
             children: [
               Text(
-                'Swipe to borrow',
+                AppLocalizations.of(context).loanSwipeToBorrow,
                 style: AppTextStyleSU.semiBold18(textColor),
               ),
               AnimatedPositioned(

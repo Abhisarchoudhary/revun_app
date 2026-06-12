@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
 class MaintenancePaymentSuccessScreen extends StatefulWidget {
@@ -41,13 +42,13 @@ class _MaintenancePaymentSuccessScreenState
               ),
               24.verticalSpace,
               Text(
-                "The payment is complete",
+                AppLocalizations.of(context).maintenancePaymentSuccessTitle,
                 style: AppTextStyleSU.semiBold20(const Color(0xFF5EA500)),
                 textAlign: TextAlign.center,
               ),
               12.verticalSpace,
               Text(
-                "No further action is required from you.",
+                AppLocalizations.of(context).maintenancePaymentSuccessSubtitle,
                 style: AppTextStyleSU.regular16(const Color(0xFF5EA500)),
                 textAlign: TextAlign.center,
               ),

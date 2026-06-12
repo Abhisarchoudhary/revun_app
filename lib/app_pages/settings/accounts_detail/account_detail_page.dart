@@ -7,6 +7,7 @@ import 'package:revun/app_pages/settings/accounts_detail/email_detail_page.dart'
 import 'package:revun/app_pages/settings/accounts_detail/reset_password_page.dart';
 import 'package:revun/app_pages/settings/common_authentication_screen.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/models/me_model.dart';
 import 'package:revun/routes/app_pages.dart';
 import 'package:revun/theme/app_colors.dart';
@@ -32,7 +33,7 @@ class _AccountDetailPageState extends State<AccountDetailPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CommonAppbar(title: "Account"),
+      appBar: CommonAppbar(title: AppLocalizations.of(context).accountDetailTitle),
       body: BlocBuilder<AccountDetailCubit, AccountDetailState>(
         builder: (context, state) {
           if (state.isLoading) {
@@ -50,11 +51,11 @@ class _AccountDetailPageState extends State<AccountDetailPage> {
               child: Column(
                 children: [
                   _buildAccountItem(
-                    title: 'Name',
+                    title: AppLocalizations.of(context).accountDetailName,
                     subtitle: _getDisplayName(userData),
                   ),
                   _buildAccountItem(
-                    title: 'Phone number',
+                    title: AppLocalizations.of(context).accountDetailPhoneNumber,
                     onTap: () {
                       NavigationService.navigateTo(AppRoutes.phoneDetailPage);
                     },
@@ -72,7 +73,7 @@ class _AccountDetailPageState extends State<AccountDetailPage> {
                     ),
                   ),
                   _buildAccountItem(
-                    title: 'Email',
+                    title: AppLocalizations.of(context).email,
                     subtitle: _getDisplayEmail(userData),
                     onTap: () {
                       Navigator.push(
@@ -84,7 +85,7 @@ class _AccountDetailPageState extends State<AccountDetailPage> {
                     },
                   ),
                   _buildAccountItem(
-                    title: 'Password',
+                    title: AppLocalizations.of(context).password,
                     onTap: () {
                       final hasPassword =
                           context
@@ -99,8 +100,12 @@ class _AccountDetailPageState extends State<AccountDetailPage> {
                           MaterialPageRoute(
                             builder:
                                 (_) => AuthenticationScreen(
-                                  title: 'Verification',
-                                  titleText: 'Current password',
+                                  title: AppLocalizations.of(
+                                    context,
+                                  ).accountDetailVerification,
+                                  titleText: AppLocalizations.of(
+                                    context,
+                                  ).accountDetailCurrentPassword,
                                   onPasswordVerifiedWithPassword: (password) {
                                     navigator.pop();
                                     navigator.push(

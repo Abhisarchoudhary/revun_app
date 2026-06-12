@@ -9,6 +9,7 @@ import 'package:revun/utils/image_path.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:revun/app_pages/add_property/add_property_cubit.dart';
 import 'package:revun/app_pages/add_property/pages/pick_date_time/pick_date_time_page.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 
 class SchedulePage extends StatefulWidget {
   const SchedulePage({super.key});
@@ -28,7 +29,7 @@ class _SchedulePageState extends State<SchedulePage> {
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: CommonAppbar(
-        title: "Schedule",
+        title: AppLocalizations.of(context).schedulePageTitle,
         onBackPressed: () => Navigator.pop(context),
       ),
       body: Column(
@@ -60,14 +61,14 @@ class _SchedulePageState extends State<SchedulePage> {
                               _buildCallCard(
                                 index: 0,
                                 imagePath: ImagePath.scheduleVoiceCall,
-                                label: 'Voice Call',
+                                label: AppLocalizations.of(context).scheduleVoiceCall,
                                 cardHeight: cardHeight,
                               ),
                               24.verticalSpace,
                               _buildCallCard(
                                 index: 1,
                                 imagePath: ImagePath.scheduleVideoCall,
-                                label: 'Video Call',
+                                label: AppLocalizations.of(context).scheduleVideoCall,
                                 cardHeight: cardHeight,
                               ),
                             ],
@@ -92,14 +93,14 @@ class _SchedulePageState extends State<SchedulePage> {
       text: TextSpan(
         children: [
           TextSpan(
-            text: "Let's meet – ",
+            text: AppLocalizations.of(context).scheduleTitlePrefix,
             style: AppTextStyleSU.semiBold24(
               AppColors.primaryColor,
               textHeight: 24 / 24,
             ),
           ),
           TextSpan(
-            text: 'your way',
+            text: AppLocalizations.of(context).scheduleTitleHighlight,
             style: AppTextStyleSU.semiBold24(
               const Color(0xFF005CE6),
               textHeight: 24 / 24,
@@ -112,7 +113,7 @@ class _SchedulePageState extends State<SchedulePage> {
 
   Widget _buildSubtitle() {
     return Text(
-      "Choose how you'd like to connect with your specialist.",
+      AppLocalizations.of(context).scheduleSubtitle,
       style: AppTextStyleSU.regular16(
         const Color(0xFF6A7282),
         textHeight: 22 / 16,
@@ -236,7 +237,7 @@ class _SchedulePageState extends State<SchedulePage> {
         children: [
           12.verticalSpace,
           AppCommonButtonContainer(
-            text: "Next",
+            text: AppLocalizations.of(context).next,
             height: 50.h,
             onPressed:
                 _isFormValid

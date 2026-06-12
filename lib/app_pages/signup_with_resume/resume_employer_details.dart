@@ -9,6 +9,7 @@ import 'package:revun/app_pages/signup_with_resume/resume_parsed_data_store.dart
 import 'package:revun/common_widget/app_bar_common.dart';
 import 'package:revun/common_widget/keyboard_toolbar.dart';
 import 'package:revun/common_widget/show_app_message.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/routes/app_pages.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
@@ -132,7 +133,8 @@ class _ResumeEmployerDetailsState extends State<ResumeEmployerDetails> {
 
     if (response == null || response['success'] != true) {
       ShowAppMessage.showToast(
-        (response?['message'] as String?) ?? 'Failed to save. Please try again.',
+        (response?['message'] as String?) ??
+            AppLocalizations.of(context).signupResumeFailedToSave,
         type: ToastType.error,
       );
       return;
@@ -156,7 +158,7 @@ class _ResumeEmployerDetailsState extends State<ResumeEmployerDetails> {
       appBar: AppBarCommon(
         assetPath: ImagePath.backThemeIcon,
         iconHeight: 40.h,
-        titleText: 'Personal Information',
+        titleText: AppLocalizations.of(context).personalInformationTitle,
         onSkip: () => Navigator.pushNamedAndRemoveUntil(context, AppRoutes.resumeJobBoard, (route) => false),
       ),
       body: Column(
@@ -169,8 +171,8 @@ class _ResumeEmployerDetailsState extends State<ResumeEmployerDetails> {
                 children: [
                   20.verticalSpace,
                   _buildTextField(
-                    label: 'Employer (Who you work for?)',
-                    hint: 'Enter employer name',
+                    label: AppLocalizations.of(context).resumeEmployerLabel,
+                    hint: AppLocalizations.of(context).resumeEmployerHint,
                     controller: _employerController,
                     notifier: _employer,
                     focusNode: _employerFocusNode,
@@ -181,8 +183,8 @@ class _ResumeEmployerDetailsState extends State<ResumeEmployerDetails> {
                   ),
                   24.verticalSpace,
                   _buildTextField(
-                    label: "Manager's name",
-                    hint: "Enter manager's name",
+                    label: AppLocalizations.of(context).resumeManagerNameLabel,
+                    hint: AppLocalizations.of(context).resumeManagerNameHint,
                     controller: _managerNameController,
                     notifier: _managerName,
                     focusNode: _managerNameFocusNode,
@@ -195,8 +197,8 @@ class _ResumeEmployerDetailsState extends State<ResumeEmployerDetails> {
                   _buildManagerPhoneField(),
                   24.verticalSpace,
                   _buildTextField(
-                    label: "Manager's email",
-                    hint: "Enter manager's email",
+                    label: AppLocalizations.of(context).resumeManagerEmailLabel,
+                    hint: AppLocalizations.of(context).resumeManagerEmailHint,
                     controller: _managerEmailController,
                     notifier: _managerEmail,
                     keyboardType: TextInputType.emailAddress,
@@ -222,7 +224,7 @@ class _ResumeEmployerDetailsState extends State<ResumeEmployerDetails> {
               onDone: () {
                 FocusManager.instance.primaryFocus?.unfocus();
               },
-              doneLabel: 'Done',
+              doneLabel: AppLocalizations.of(context).commonDone,
             )
           else
             _buildBottomBar(),
@@ -288,7 +290,7 @@ class _ResumeEmployerDetailsState extends State<ResumeEmployerDetails> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _buildLabel("Manager's phone number"),
+        _buildLabel(AppLocalizations.of(context).resumeManagerPhoneLabel),
         IntlPhoneField(
           controller: _managerPhoneController,
           focusNode: _managerPhoneFocusNode,
@@ -309,7 +311,7 @@ class _ResumeEmployerDetailsState extends State<ResumeEmployerDetails> {
               border: OutlineInputBorder(
                 borderSide: BorderSide(color: AppColors.fieldBorderColor),
               ),
-              hintText: 'Search',
+              hintText: AppLocalizations.of(context).commonSearch,
               hintStyle: AppTextStyleSU.regular18(
                 AppColors.primaryText.withValues(alpha: 0.3),
               ),
@@ -347,7 +349,7 @@ class _ResumeEmployerDetailsState extends State<ResumeEmployerDetails> {
             _managerCountryCode = phone.countryCode;
           },
           decoration: InputDecoration(
-            hintText: '(XXX) XXX-XXXX',
+            hintText: AppLocalizations.of(context).resumeManagerPhoneHint,
             hintStyle: AppTextStyleSU.regular16(AppColors.lightText),
             contentPadding: EdgeInsets.symmetric(horizontal: 0, vertical: 0),
             border: OutlineInputBorder(
@@ -406,7 +408,7 @@ class _ResumeEmployerDetailsState extends State<ResumeEmployerDetails> {
               Padding(
                 padding: const EdgeInsets.only(top: 2.0),
                 child: Text(
-                  'Add employment',
+                  AppLocalizations.of(context).resumeAddEmployment,
                   style: AppTextStyleSU.semiBold14(AppColors.newPrimaryColor),
                 ),
               ),
@@ -450,7 +452,7 @@ class _ResumeEmployerDetailsState extends State<ResumeEmployerDetails> {
                                 height: 50.h,
                                 alignment: Alignment.center,
                                 child: Text(
-                                  'Skip',
+                                  AppLocalizations.of(context).commonSkip,
                                   style: AppTextStyleSU.semiBold18(
                                     AppColors.newPrimaryColor,
                                   ),
@@ -489,7 +491,7 @@ class _ResumeEmployerDetailsState extends State<ResumeEmployerDetails> {
                                             ),
                                           )
                                         : Text(
-                                            'Next',
+                                            AppLocalizations.of(context).commonNext,
                                             style: AppTextStyleSU.semiBold18(
                                               tappable
                                                   ? Colors.white

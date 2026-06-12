@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:revun/app_pages/my_stays/give_notice/legal_notice_detail_view.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
@@ -11,15 +12,15 @@ class LegalNoticesView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CommonAppbar(title: "Legal Notices"),
+      appBar: CommonAppbar(title: AppLocalizations.of(context).legalNoticesTitle),
       body: ListView(
         padding: EdgeInsets.only(top: 4.h),
         children: [
           _buildNoticeItem(
             context,
             formCode: "N9",
-            title: "Notice to End Tenancy for Interference, Damage, or Overcrowding",
-            status: "Sent",
+            title: AppLocalizations.of(context).legalNoticesN9Title,
+            status: AppLocalizations.of(context).legalNoticesStatusSent,
             date: "Mar 10, 2026",
             pdfPath: "assets/legal/form_400.pdf",
           ),

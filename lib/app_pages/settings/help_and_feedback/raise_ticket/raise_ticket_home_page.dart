@@ -7,6 +7,7 @@ import 'package:revun/app_pages/settings/help_and_feedback/raise_ticket/cubit/su
 import 'package:revun/app_pages/settings/help_and_feedback/raise_ticket/raise_ticket_detail_page.dart';
 import 'package:revun/app_pages/settings/help_and_feedback/raise_ticket/raise_ticket_page.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/models/settings/support_ticket_model.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
@@ -34,7 +35,9 @@ class _SupportRequestsScreenState extends State<SupportRequestsScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CommonAppbar(title: "Support requests"),
+      appBar: CommonAppbar(
+        title: AppLocalizations.of(context).raiseTicketSupportRequests,
+      ),
       body: BlocConsumer<SupportTicketCubit, SupportTicketState>(
         listener: (context, state) {
           if (state.errorMessage != null && state.errorMessage!.isNotEmpty) {
@@ -77,7 +80,7 @@ class _SupportRequestsScreenState extends State<SupportRequestsScreen> {
                     ),
                   ),
                   child: Text(
-                    'Raise a ticket',
+                    AppLocalizations.of(context).raiseTicketRaiseATicket,
                     style: AppTextStyleSU.regular16(
                       AppColors.primaryColor,
                     ).copyWith(fontWeight: FontWeight.w600),
@@ -88,12 +91,12 @@ class _SupportRequestsScreenState extends State<SupportRequestsScreen> {
               26.verticalSpace,
 
               Text(
-                'Your tickets',
+                AppLocalizations.of(context).raiseTicketYourTickets,
                 style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
               ),
               16.verticalSpace,
               Text(
-                'You can raise, edit, and resolve tickets.',
+                AppLocalizations.of(context).raiseTicketYourTicketsSubtitle,
                 style: AppTextStyleSU.regular16(AppColors.subTextColor),
               ),
 
@@ -113,7 +116,7 @@ class _SupportRequestsScreenState extends State<SupportRequestsScreen> {
                       ),
                       16.verticalSpace,
                       Text(
-                        "It seems like you don't have any issues on \n the app",
+                        AppLocalizations.of(context).raiseTicketNoIssues,
                         textAlign: TextAlign.center,
                         style: AppTextStyleSU.regular16(AppColors.subTextColor),
                       ),
@@ -135,7 +138,8 @@ class _SupportRequestsScreenState extends State<SupportRequestsScreen> {
     BuildContext context, {
     required SupportTicket ticket,
   }) {
-    final title = ticket.description ?? 'No description';
+    final title =
+        ticket.description ?? AppLocalizations.of(context).raiseTicketNoDescription;
     final truncatedTitle =
         title.length > 45 ? '${title.substring(0, 45)}...' : title;
     final comments = ticket.replyCount ?? 0;

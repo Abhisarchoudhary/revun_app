@@ -12,6 +12,7 @@ import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/keyboard_toolbar.dart';
 import 'package:revun/common_widget/loading_indicator.dart';
 import 'package:revun/common_widget/step_indicator.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
@@ -78,7 +79,9 @@ class _PropertyPreferencesPageState extends State<PropertyPreferencesPage> {
   Widget build(BuildContext context) {
     final allNodes = [..._locationNodes, ..._priceNodes];
     return Scaffold(
-      appBar: CommonAppbar(title: "Property Preferences"),
+      appBar: CommonAppbar(
+        title: AppLocalizations.of(context).roommatePropertyPreferences,
+      ),
       body: BlocBuilder<RoommateProfileCubit, RoommateProfileState>(
         builder: (context, state) {
           return SingleChildScrollView(
@@ -162,7 +165,7 @@ class _PropertyPreferencesPageState extends State<PropertyPreferencesPage> {
                       state.isSavingPreferences
                           ? const LoadingIndicator()
                           : Text(
-                            "Save & Next",
+                            AppLocalizations.of(context).roommateSaveAndNext,
                             style: AppTextStyleSU.semiBold18(
                               AppColors.textWhiteColor,
                             ),

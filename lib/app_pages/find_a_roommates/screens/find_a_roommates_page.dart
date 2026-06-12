@@ -8,6 +8,7 @@ import 'package:revun/app_pages/roomates/cubit/roommate_profile_cubit.dart';
 import 'package:revun/app_pages/roomates/screens/roommate_detailed_profile_page.dart';
 import 'package:revun/app_pages/roomates/screens/skiable_pages/skiable_pages/roommate_search_page.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
@@ -92,7 +93,7 @@ class _RoommateProfilePreviewPageState extends State<FindARoommatesPage>
       create: (context) => RoommateProfileCubit(),
       child: Scaffold(
         appBar: CommonAppbar(
-          title: "Find a roommate",
+          title: AppLocalizations.of(context).findRoommatesFindARoommate,
           actions: [
             InkWell(
               onTap: () {
@@ -347,7 +348,9 @@ class _RoommateProfilePreviewPageState extends State<FindARoommatesPage>
                                   ),
                                   4.horizontalSpace,
                                   Text(
-                                    "Portland St. Mississauga, ON",
+                                    AppLocalizations.of(
+                                      context,
+                                    ).findRoommatesLocationPortlandMississauga,
                                     style: AppTextStyleSU.regular14(
                                       Colors.white,
                                     ),
@@ -874,7 +877,7 @@ class _RoommateProfilePreviewPageState extends State<FindARoommatesPage>
             borderColor: AppColors.primaryColor,
             textColor: AppColors.primaryColor,
             icon: ImagePath.clear,
-            label: "Dislike",
+            label: AppLocalizations.of(context).findRoommatesDislike,
             width: 120.w,
             backgroundColor: AppColors.textWhiteColor,
             onTap: _swipeLeftDislike,
@@ -885,7 +888,7 @@ class _RoommateProfilePreviewPageState extends State<FindARoommatesPage>
             icon: ImagePath.star,
             // icon: Icons.star,
             width: 159.w,
-            label: "Like",
+            label: AppLocalizations.of(context).findRoommatesLike,
             backgroundColor: AppColors.primaryColor,
             onTap: _swipeRightLike,
           ),
@@ -1098,7 +1101,7 @@ class MatchFoundPage extends StatelessWidget {
         elevation: 0,
         leading: Container(),
         title: Text(
-          "You have found a",
+          AppLocalizations.of(context).findRoommatesYouHaveFoundA,
           style: AppTextStyleSU.semiBold16(AppColors.lightText),
         ),
         actions: [
@@ -1128,7 +1131,7 @@ class MatchFoundPage extends StatelessWidget {
             // mainAxisAlignment: MainAxisAlignment.cent
             children: [
               Text(
-                "MATCH!",
+                AppLocalizations.of(context).findRoommatesMatch,
                 style: AppTextStyleSU.semiBold40(AppColors.primaryColor),
               ),
               40.verticalSpace,
@@ -1151,19 +1154,27 @@ class MatchFoundPage extends StatelessWidget {
                       textHeight: 1.6,
                     ),
                     children: [
-                      const TextSpan(text: "Looks like "),
                       TextSpan(
-                        text: "You",
+                        text: AppLocalizations.of(
+                          context,
+                        ).findRoommatesMatchLooksLike,
+                      ),
+                      TextSpan(
+                        text: AppLocalizations.of(context).findRoommatesMatchYou,
                         style: AppTextStyleSU.semiBold16(AppColors.primaryText),
                       ),
-                      const TextSpan(text: " and"),
+                      TextSpan(
+                        text: AppLocalizations.of(context).findRoommatesMatchAnd,
+                      ),
                       TextSpan(
                         text: " Ravi K.",
                         style: AppTextStyleSU.semiBold16(AppColors.primaryText),
                       ),
                       const TextSpan(text: " "),
-                      const TextSpan(
-                        text: " are a great fit as potential roommates.",
+                      TextSpan(
+                        text: AppLocalizations.of(
+                          context,
+                        ).findRoommatesMatchGreatFit,
                       ),
                     ],
                   ),
@@ -1241,7 +1252,11 @@ class MatchFoundPage extends StatelessWidget {
                     onTap: () {
                       ScaffoldMessenger.of(context).showSnackBar(
                         SnackBar(
-                          content: Text("This feature is under development."),
+                          content: Text(
+                            AppLocalizations.of(
+                              context,
+                            ).findRoommatesFeatureUnderDevelopment,
+                          ),
                           duration: Duration(seconds: 2),
                         ),
                       );
@@ -1266,7 +1281,7 @@ class MatchFoundPage extends StatelessWidget {
                           ),
                           8.horizontalSpace,
                           Text(
-                            "Start Chat",
+                            AppLocalizations.of(context).findRoommatesStartChat,
                             style: AppTextStyleSU.regular16(
                               AppColors.primaryColor,
                             ),
@@ -1281,7 +1296,11 @@ class MatchFoundPage extends StatelessWidget {
                     onTap: () {
                       ScaffoldMessenger.of(context).showSnackBar(
                         SnackBar(
-                          content: Text("This feature is under development."),
+                          content: Text(
+                            AppLocalizations.of(
+                              context,
+                            ).findRoommatesFeatureUnderDevelopment,
+                          ),
                           duration: Duration(seconds: 2),
                         ),
                       );
@@ -1307,7 +1326,9 @@ class MatchFoundPage extends StatelessWidget {
                           ),
                           8.horizontalSpace,
                           Text(
-                            "Send Roommate Invite",
+                            AppLocalizations.of(
+                              context,
+                            ).findRoommatesSendRoommateInvite,
                             style: AppTextStyleSU.regular16(
                               AppColors.textWhiteColor,
                             ),
@@ -1325,7 +1346,7 @@ class MatchFoundPage extends StatelessWidget {
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: 10.w),
                 child: Text(
-                  "Building the perfect living match starts with a good connection - take the next step today!",
+                  AppLocalizations.of(context).findRoommatesPerfectMatchFooter,
                   style: AppTextStyleSU.regular16(
                     AppColors.lightText,
                     textHeight: 24 / 16,

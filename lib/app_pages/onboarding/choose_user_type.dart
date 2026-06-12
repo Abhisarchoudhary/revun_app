@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:revun/config/preferences_manager.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/routes/app_pages.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
@@ -123,7 +124,7 @@ class _ChooseUserTypeState extends State<ChooseUserType> {
               _buildTitle(),
               SizedBox(height: 20.h),
               Text(
-                "We'll personalize your experience based on what you want to do in Revun.",
+                AppLocalizations.of(context).chooseUserTypeSubtitle,
                 style: AppTextStyleSU.regular16(
                   AppColors.primaryColor,
                   textHeight: 1.375,
@@ -196,7 +197,7 @@ class _ChooseUserTypeState extends State<ChooseUserType> {
             colors: [AppColors.primaryColor, AppColors.newPrimaryColor],
           ).createShader(bounds),
       child: Text(
-        'Choose your role',
+        AppLocalizations.of(context).chooseUserTypeTitle,
         style: AppTextStyleSU.bold32(Colors.white, textHeight: 1.375),
       ),
     );
@@ -209,9 +210,11 @@ class _ChooseUserTypeState extends State<ChooseUserType> {
         text: TextSpan(
           style: AppTextStyleSU.regular14(AppColors.secondaryText),
           children: [
-            const TextSpan(text: 'By continuing, you agree to our '),
             TextSpan(
-              text: 'Terms of Service',
+              text: AppLocalizations.of(context).chooseUserTypeAgreementPrefix,
+            ),
+            TextSpan(
+              text: AppLocalizations.of(context).chooseUserTypeTermsOfService,
               style: AppTextStyleSU.regular12(AppColors.newPrimaryColor),
               recognizer:
                   TapGestureRecognizer()
@@ -219,9 +222,11 @@ class _ChooseUserTypeState extends State<ChooseUserType> {
                       // TODO: Open Terms of Service
                     },
             ),
-            const TextSpan(text: ' and\n'),
             TextSpan(
-              text: 'Privacy Policy',
+              text: AppLocalizations.of(context).chooseUserTypeAgreementAnd,
+            ),
+            TextSpan(
+              text: AppLocalizations.of(context).chooseUserTypePrivacyPolicy,
               style: AppTextStyleSU.regular12(AppColors.newPrimaryColor),
               recognizer:
                   TapGestureRecognizer()

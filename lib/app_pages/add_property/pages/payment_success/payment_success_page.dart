@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:revun/app_pages/add_property/pages/pick_date_time/pick_date_time_page.dart';
 import 'package:revun/app_pages/add_property/pages/schedule_tour/schedule_tour_page.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
@@ -135,7 +136,7 @@ class _PaymentSuccessPageState extends State<PaymentSuccessPage>
                 return Opacity(
                   opacity: _textOpacity.value,
                   child: Text(
-                    "Payment\nSuccessful",
+                    AppLocalizations.of(context).addPropertyPaymentSuccessful,
                     style: AppTextStyleSU.semiBold24(
                       AppColors.primaryColor,
                       textHeight: 33 / 24,

@@ -4,6 +4,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:revun/common_widget/app_common_button_container.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/keyboard_toolbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
@@ -92,7 +93,9 @@ class _KeyAccessPageState extends State<KeyAccessPage> {
     return Scaffold(
       resizeToAvoidBottomInset: false,
       backgroundColor: Colors.white,
-      appBar: CommonAppbar(title: "Keys Access"),
+      appBar: CommonAppbar(
+        title: AppLocalizations.of(context).addPropertyKeysAccess,
+      ),
       body: Stack(
         children: [
           Column(
@@ -110,14 +113,18 @@ class _KeyAccessPageState extends State<KeyAccessPage> {
                     text: TextSpan(
                       children: [
                         TextSpan(
-                          text: "Please tell us the key ",
+                          text: AppLocalizations.of(
+                            context,
+                          ).addPropertyPleaseTellKey,
                           style: AppTextStyleSU.semiBold24(
                             AppColors.primaryColor,
                             textHeight: 32 / 24,
                           ),
                         ),
                         TextSpan(
-                          text: "location",
+                          text: AppLocalizations.of(
+                            context,
+                          ).addPropertyKeyLocation,
                           style: AppTextStyleSU.semiBold24(
                             const Color(0xFF005CE6),
                             textHeight: 32 / 24,
@@ -131,7 +138,9 @@ class _KeyAccessPageState extends State<KeyAccessPage> {
 
                   // Subtitle
                   Text(
-                    "Select where the agent can access the key for this property.",
+                    AppLocalizations.of(
+                      context,
+                    ).addPropertyKeyAccessSubtitle,
                     style: AppTextStyleSU.regular16(
                       const Color(0xFF6A7282),
                       textHeight: 20 / 16,
@@ -195,7 +204,7 @@ class _KeyAccessPageState extends State<KeyAccessPage> {
         12.horizontalSpace,
         // Label
         Text(
-          "Keys location",
+          AppLocalizations.of(context).addPropertyKeysLocationLabel,
           style: AppTextStyleSU.regular16(
             AppColors.primaryColor,
             textHeight: 26 / 16,
@@ -216,7 +225,7 @@ class _KeyAccessPageState extends State<KeyAccessPage> {
               child: DropdownButton<String>(
                 value: _selectedLocation,
                 hint: Text(
-                  "Select",
+                  AppLocalizations.of(context).addPropertySelectHint,
                   style: AppTextStyleSU.regular16(const Color(0xFF9AA2B0)),
                 ),
                 icon: Icon(
@@ -274,7 +283,7 @@ class _KeyAccessPageState extends State<KeyAccessPage> {
         12.horizontalSpace,
         // Label
         Text(
-          "Code",
+          AppLocalizations.of(context).addPropertyCodeLabel,
           style: AppTextStyleSU.regular16(
             AppColors.primaryColor,
             textHeight: 26 / 16,
@@ -295,7 +304,7 @@ class _KeyAccessPageState extends State<KeyAccessPage> {
             },
             style: AppTextStyleSU.regular16(AppColors.primaryColor),
             decoration: InputDecoration(
-              hintText: "Enter the code",
+              hintText: AppLocalizations.of(context).addPropertyEnterCode,
               hintStyle: AppTextStyleSU.regular16(const Color(0xFF9AA2B0)),
               contentPadding: EdgeInsets.symmetric(
                 horizontal: 16.w,
@@ -337,7 +346,7 @@ class _KeyAccessPageState extends State<KeyAccessPage> {
           children: [
             // Title
             Text(
-              "Don't have a lockbox?",
+              AppLocalizations.of(context).addPropertyNoLockbox,
               style: AppTextStyleSU.semiBold20(
                 AppColors.primaryColor,
                 textHeight: 18 / 18,
@@ -364,7 +373,9 @@ class _KeyAccessPageState extends State<KeyAccessPage> {
                       mainAxisAlignment: MainAxisAlignment.start,
                       children: [
                         Text(
-                          "Order one now and have it\ndelivered directly to your\nproperty.",
+                          AppLocalizations.of(
+                            context,
+                          ).addPropertyLockboxOrderInfo,
                           style: AppTextStyleSU.medium16(
                             AppColors.primaryColor,
                           ).copyWith(height: 1.3),
@@ -387,7 +398,9 @@ class _KeyAccessPageState extends State<KeyAccessPage> {
                             ),
                             child: Center(
                               child: Text(
-                                "Order Now",
+                                AppLocalizations.of(
+                                  context,
+                                ).addPropertyOrderNow,
                                 style: AppTextStyleSU.semiBold18(
                                   AppColors.primaryColor,
                                   textHeight: 15 / 15,
@@ -418,7 +431,9 @@ class _KeyAccessPageState extends State<KeyAccessPage> {
           12.verticalSpace,
           // Next Button
           AppCommonButtonContainer(
-            text: widget.isEditMode ? "Save" : "Next",
+            text: widget.isEditMode
+                ? AppLocalizations.of(context).save
+                : AppLocalizations.of(context).next,
             height: 50.h,
             onPressed: () {
               if (_isNextEnabled) {

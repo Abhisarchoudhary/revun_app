@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
@@ -32,14 +33,14 @@ class _DeleteChatDialogState extends State<DeleteChatDialog> {
           children: [
             Center(
               child: Text(
-                'Delete chat?',
+                AppLocalizations.of(context).chatDeleteChatTitle,
                 style: AppTextStyleSU.bold18(AppColors.primaryText),
               ),
             ),
             SizedBox(height: 8.h),
             Center(
               child: Text(
-                'All the messages will be deleted from this chat.',
+                AppLocalizations.of(context).chatDeleteChatMessage,
                 style: AppTextStyleSU.regular14(AppColors.secondaryText),
                 textAlign: TextAlign.center,
               ),
@@ -72,7 +73,7 @@ class _DeleteChatDialogState extends State<DeleteChatDialog> {
                   ),
                   SizedBox(width: 12.w),
                   Text(
-                    'Delete the documents & media',
+                    AppLocalizations.of(context).chatDeleteDocumentsAndMedia,
                     style: AppTextStyleSU.regular14(AppColors.primaryText),
                   ),
                 ],
@@ -85,7 +86,7 @@ class _DeleteChatDialogState extends State<DeleteChatDialog> {
                 TextButton(
                   onPressed: () => Navigator.pop(context),
                   child: Text(
-                    'Cancel',
+                    AppLocalizations.of(context).cancel,
                     style: AppTextStyleSU.medium14(AppColors.primaryText),
                   ),
                 ),
@@ -98,7 +99,7 @@ class _DeleteChatDialogState extends State<DeleteChatDialog> {
                     ),
                   ),
                   child: Text(
-                    'Delete',
+                    AppLocalizations.of(context).chatDelete,
                     style: AppTextStyleSU.medium14(AppColors.errorColor),
                   ),
                 ),

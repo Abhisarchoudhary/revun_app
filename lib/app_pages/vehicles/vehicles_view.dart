@@ -10,6 +10,7 @@ import 'package:revun/common_widget/app_common_button_container.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/keyboard_toolbar.dart';
 import 'package:revun/common_widget/loading_indicator.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
@@ -150,7 +151,7 @@ class _VehiclesViewState extends State<VehiclesView> {
     return Scaffold(
       resizeToAvoidBottomInset: false,
       appBar: CommonAppbar(
-        title: "Vehicles",
+        title: AppLocalizations.of(context).vehiclesTitle,
         leading: InkWell(
           onTap: () {
             if (_currentStep > 1) {
@@ -194,7 +195,7 @@ class _VehiclesViewState extends State<VehiclesView> {
                           24.verticalSpace,
                           // Show the same dropdown with selected value on page 2
                           Text(
-                            "Do you have a vehicle?",
+                            AppLocalizations.of(context).vehiclesHaveVehicle,
                             style: AppTextStyleSU.regular16(
                               AppColors.subTextColor2,
                             ),
@@ -227,7 +228,7 @@ class _VehiclesViewState extends State<VehiclesView> {
                                   focusedErrorBorder: border,
                                 ),
                                 hint: Text(
-                                  'Select',
+                                  AppLocalizations.of(context).vehiclesSelect,
                                   style: AppTextStyleSU.regular18(
                                     AppColors.lightText,
                                   ),
@@ -260,7 +261,9 @@ class _VehiclesViewState extends State<VehiclesView> {
                                         .toList(),
                                 validator: (value) {
                                   if (value == null) {
-                                    return 'Please select whether you have a vehicle.';
+                                    return AppLocalizations.of(
+                                      context,
+                                    ).vehiclesHaveVehicleValidation;
                                   }
                                   return null;
                                 },
@@ -299,7 +302,7 @@ class _VehiclesViewState extends State<VehiclesView> {
                             // ),
                             // 12.verticalSpace,
                             Text(
-                              "Vehicle type",
+                              AppLocalizations.of(context).vehiclesVehicleType,
                               style: AppTextStyleSU.regular16(
                                 AppColors.subTextColor2,
                               ),
@@ -333,7 +336,7 @@ class _VehiclesViewState extends State<VehiclesView> {
                                     focusedErrorBorder: border,
                                   ),
                                   hint: Text(
-                                    'Select',
+                                    AppLocalizations.of(context).vehiclesSelect,
                                     style: AppTextStyleSU.regular16(
                                       AppColors.lightText,
                                     ),
@@ -366,7 +369,9 @@ class _VehiclesViewState extends State<VehiclesView> {
                                           .toList(),
                                   validator: (value) {
                                     if (value == null) {
-                                      return 'Please select vehicle type.';
+                                      return AppLocalizations.of(
+                                        context,
+                                      ).vehiclesTypeValidation;
                                     }
                                     return null;
                                   },
@@ -409,7 +414,10 @@ class _VehiclesViewState extends State<VehiclesView> {
                               text: TextSpan(
                                 children: [
                                   TextSpan(
-                                    text: "Manufacturer name",
+                                    text:
+                                        AppLocalizations.of(
+                                          context,
+                                        ).vehiclesManufacturerName,
                                     style: AppTextStyleSU.regular16(
                                       AppColors.subTextColor2,
                                     ),
@@ -451,7 +459,7 @@ class _VehiclesViewState extends State<VehiclesView> {
                                     focusedErrorBorder: border,
                                   ),
                                   hint: Text(
-                                    'Select',
+                                    AppLocalizations.of(context).vehiclesSelect,
                                     style: AppTextStyleSU.regular16(
                                       AppColors.lightText,
                                     ),
@@ -484,7 +492,9 @@ class _VehiclesViewState extends State<VehiclesView> {
                                           .toList(),
                                   validator: (value) {
                                     if (value == null) {
-                                      return 'Please select vehicle make.';
+                                      return AppLocalizations.of(
+                                        context,
+                                      ).vehiclesMakeValidation;
                                     }
                                     return null;
                                   },
@@ -539,7 +549,10 @@ class _VehiclesViewState extends State<VehiclesView> {
                                                 horizontal: 10,
                                                 vertical: 8,
                                               ),
-                                          hintText: 'Search...',
+                                          hintText:
+                                              AppLocalizations.of(
+                                                context,
+                                              ).vehiclesSearchHint,
                                           hintStyle: AppTextStyleSU.regular16(
                                             AppColors.lightText,
                                           ),
@@ -619,7 +632,10 @@ class _VehiclesViewState extends State<VehiclesView> {
                                               state.modelError?.isError == true,
                                           controller: vehicleModelController,
                                           focusNode: vehicleModelFocusNode,
-                                          labelText: "Vehicle model",
+                                          labelText:
+                                              AppLocalizations.of(
+                                                context,
+                                              ).vehiclesVehicleModel,
                                           labelTextSize: 16.sp,
                                           textInputAction: TextInputAction.next,
                                           onSubmitted: (_) {
@@ -677,7 +693,10 @@ class _VehiclesViewState extends State<VehiclesView> {
                                               vehicleLicensePlateController,
                                           focusNode:
                                               vehicleLicensePlateFocusNode,
-                                          labelText: "License plate",
+                                          labelText:
+                                              AppLocalizations.of(
+                                                context,
+                                              ).vehiclesLicensePlate,
                                           labelTextSize: 16.sp,
                                           inputFormatters: [
                                             licensePlateFormatter,
@@ -709,7 +728,7 @@ class _VehiclesViewState extends State<VehiclesView> {
                             // ),
                             // 12.verticalSpace,
                             Text(
-                              "Car ownership",
+                              AppLocalizations.of(context).vehiclesCarOwnership,
                               style: AppTextStyleSU.regular16(
                                 AppColors.subTextColor2,
                               ),
@@ -746,7 +765,7 @@ class _VehiclesViewState extends State<VehiclesView> {
                                     focusedErrorBorder: border,
                                   ),
                                   hint: Text(
-                                    'Select',
+                                    AppLocalizations.of(context).vehiclesSelect,
                                     style: AppTextStyleSU.regular16(
                                       AppColors.lightText,
                                     ),
@@ -779,7 +798,9 @@ class _VehiclesViewState extends State<VehiclesView> {
                                   },
                                   validator: (value) {
                                     if (value == null) {
-                                      return 'Please select ownership status.';
+                                      return AppLocalizations.of(
+                                        context,
+                                      ).vehiclesOwnershipValidation;
                                     }
                                     return null;
                                   },
@@ -845,7 +866,9 @@ class _VehiclesViewState extends State<VehiclesView> {
                                         ).showSnackBar(
                                           SnackBar(
                                             content: Text(
-                                              "Please fill all fields before adding another vehicle.",
+                                              AppLocalizations.of(
+                                                context,
+                                              ).vehiclesFillAllFieldsMessage,
                                             ),
                                           ),
                                         );
@@ -876,7 +899,9 @@ class _VehiclesViewState extends State<VehiclesView> {
                                           ),
                                           10.horizontalSpace,
                                           Text(
-                                            "Additional vehicle",
+                                            AppLocalizations.of(
+                                              context,
+                                            ).vehiclesAdditionalVehicleInline,
                                             style: AppTextStyleSU.semiBold14(
                                               AppColors.newPrimaryColor,
                                             ),
@@ -903,7 +928,7 @@ class _VehiclesViewState extends State<VehiclesView> {
                                     state.isLoading
                                         ? const LoadingIndicator()
                                         : Text(
-                                          "Save",
+                                          AppLocalizations.of(context).vehiclesSave,
                                           style: AppTextStyleSU.semiBold16(
                                             context
                                                     .read<VehiclesCubit>()

@@ -8,6 +8,7 @@ import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
 import 'package:revun/app_pages/invite_tenant/cubit/add_tetants_state.dart';
 import 'package:revun/app_pages/invite_tenant/cubit/addtetant_sourceIcome_cubit.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 
 import '../../../../common_widget/app_common_button.dart';
 import '../../../../common_widget/app_common_button_container.dart';
@@ -59,7 +60,9 @@ class _AddTenantInformationState extends State<AddTenantInformation> {
       listener: (context, state) {},
       builder: (context, state) {
         return Scaffold(
-          appBar: CommonAppbar(title: "Personal Information"),
+          appBar: CommonAppbar(
+            title: AppLocalizations.of(context).inviteTenantPersonalInformation,
+          ),
           body: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16.0),
             child: Column(
@@ -76,14 +79,16 @@ class _AddTenantInformationState extends State<AddTenantInformation> {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
-                                  "Gender",
+                                  AppLocalizations.of(context).inviteTenantGender,
                                   style: AppTextStyleSU.semiBold18(
                                     AppColors.primaryText,
                                   ),
                                 ),
                                 12.verticalSpace,
                                 Text(
-                                  "Select your gender",
+                                  AppLocalizations.of(
+                                    context,
+                                  ).inviteTenantSelectYourGender,
                                   style: AppTextStyleSU.regular14(
                                     AppColors.lightText,
                                   ),
@@ -129,7 +134,9 @@ class _AddTenantInformationState extends State<AddTenantInformation> {
                                           focusedErrorBorder: border,
                                         ),
                                         hint: Text(
-                                          'Select',
+                                          AppLocalizations.of(
+                                            context,
+                                          ).inviteTenantSelect,
                                           style: AppTextStyleSU.regular16(
                                             AppColors.lightText,
                                           ),
@@ -161,7 +168,9 @@ class _AddTenantInformationState extends State<AddTenantInformation> {
                                                 .toList(),
                                         validator: (value) {
                                           if (value == null) {
-                                            return 'Please select gender.';
+                                            return AppLocalizations.of(
+                                              context,
+                                            ).inviteTenantPleaseSelectGender;
                                           }
                                           return null;
                                         },
@@ -204,12 +213,14 @@ class _AddTenantInformationState extends State<AddTenantInformation> {
                       ),
                       16.verticalSpace,
                       Text(
-                        "Marital status",
+                        AppLocalizations.of(context).inviteTenantMaritalStatus,
                         style: AppTextStyleSU.semiBold18(AppColors.primaryText),
                       ),
                       12.verticalSpace,
                       Text(
-                        "Select marital status",
+                        AppLocalizations.of(
+                          context,
+                        ).inviteTenantSelectMaritalStatus,
                         style: AppTextStyleSU.regular14(AppColors.lightText),
                       ),
                       4.verticalSpace,
@@ -244,7 +255,7 @@ class _AddTenantInformationState extends State<AddTenantInformation> {
                                 focusedErrorBorder: border,
                               ),
                               hint: Text(
-                                'Select',
+                                AppLocalizations.of(context).inviteTenantSelect,
                                 style: AppTextStyleSU.regular16(
                                   AppColors.lightText,
                                 ),
@@ -270,7 +281,9 @@ class _AddTenantInformationState extends State<AddTenantInformation> {
                                       .toList(),
                               validator: (value) {
                                 if (value == null) {
-                                  return 'Please select gender.';
+                                  return AppLocalizations.of(
+                                    context,
+                                  ).inviteTenantPleaseSelectGender;
                                 }
                                 return null;
                               },
@@ -303,12 +316,14 @@ class _AddTenantInformationState extends State<AddTenantInformation> {
                       ),
                       24.verticalSpace,
                       Text(
-                        "Credit score",
+                        AppLocalizations.of(context).inviteTenantCreditScore,
                         style: AppTextStyleSU.semiBold18(AppColors.primaryText),
                       ),
                       12.verticalSpace,
                       Text(
-                        "Select your current credit score",
+                        AppLocalizations.of(
+                          context,
+                        ).inviteTenantSelectCreditScore,
                         style: AppTextStyleSU.regular14(AppColors.lightText),
                       ),
                       4.verticalSpace,
@@ -344,7 +359,7 @@ class _AddTenantInformationState extends State<AddTenantInformation> {
                                 focusedErrorBorder: border,
                               ),
                               hint: Text(
-                                'Select',
+                                AppLocalizations.of(context).inviteTenantSelect,
                                 style: AppTextStyleSU.regular16(
                                   AppColors.lightText,
                                 ),
@@ -370,7 +385,9 @@ class _AddTenantInformationState extends State<AddTenantInformation> {
                                       .toList(),
                               validator: (value) {
                                 if (value == null && !creditcard) {
-                                  return 'Please select credit score or order credit report.';
+                                  return AppLocalizations.of(
+                                    context,
+                                  ).inviteTenantPleaseSelectCreditScore;
                                 }
                                 return null;
                               },
@@ -435,7 +452,9 @@ class _AddTenantInformationState extends State<AddTenantInformation> {
                               Row(
                                 children: [
                                   Text(
-                                    "Credit report",
+                                    AppLocalizations.of(
+                                      context,
+                                    ).inviteTenantCreditReport,
                                     style: AppTextStyleSU.regular18(
                                       AppColors.primaryText,
                                     ),
@@ -446,7 +465,9 @@ class _AddTenantInformationState extends State<AddTenantInformation> {
                                   ? Row(
                                     children: [
                                       Text(
-                                        "Pending",
+                                        AppLocalizations.of(
+                                          context,
+                                        ).inviteTenantPending,
                                         style: AppTextStyleSU.regular12(
                                           AppColors.lightText,
                                         ).copyWith(fontStyle: FontStyle.italic),
@@ -504,7 +525,9 @@ class _AddTenantInformationState extends State<AddTenantInformation> {
                                         child: Row(
                                           children: [
                                             Text(
-                                              "Order Report",
+                                              AppLocalizations.of(
+                                                context,
+                                              ).inviteTenantOrderReport,
                                               style: AppTextStyleSU.semiBold14(
                                                 AppColors.textWhiteColor,
                                               ),
@@ -560,7 +583,7 @@ class _AddTenantInformationState extends State<AddTenantInformation> {
 
                       16.verticalSpace,
                       Text(
-                        "Unlock your full report today and discover where you\nstand—your report is 100% yours to use anytime.",
+                        AppLocalizations.of(context).inviteTenantUnlockFullReport,
                         style: AppTextStyleSU.regular14(
                           AppColors.lightText,
                           textHeight: 20 / 14,
@@ -611,7 +634,7 @@ class _AddTenantInformationState extends State<AddTenantInformation> {
                           state.isLoading
                               ? LoadingIndicator()
                               : Text(
-                                'Save & Next',
+                                AppLocalizations.of(context).inviteTenantSaveAndNext,
                                 style: AppTextStyleSU.semiBold18(
                                   AppColors.textWhiteColor,
                                 ),
@@ -663,7 +686,7 @@ class _AddTenantInformationState extends State<AddTenantInformation> {
                           child: Padding(
                             padding: const EdgeInsets.only(top: 8.0),
                             child: Text(
-                              "Generating....!",
+                              AppLocalizations.of(context).inviteTenantGenerating,
                               style: AppTextStyleSU.semiBold24(
                                 AppColors.primaryText,
                               ),
@@ -706,24 +729,42 @@ class _AddTenantInformationState extends State<AddTenantInformation> {
                               textHeight: 1.25,
                             ),
                             children: [
-                              const TextSpan(text: "Your"),
                               TextSpan(
-                                text: " credit report",
-                                style: AppTextStyleSU.semiBold16(
-                                  const Color(0xFF001D3D),
-                                ), // bold
-                              ),
-                              const TextSpan(
                                 text:
-                                    " is being generated. This may take a few moments. You can proceed, and once ready, it will be available in the ",
+                                    AppLocalizations.of(
+                                      context,
+                                    ).inviteTenantYourPrefix,
                               ),
                               TextSpan(
-                                text: '"My Details"',
+                                text:
+                                    AppLocalizations.of(
+                                      context,
+                                    ).inviteTenantCreditReportSpan,
                                 style: AppTextStyleSU.semiBold16(
                                   const Color(0xFF001D3D),
                                 ), // bold
                               ),
-                              const TextSpan(text: ' page.'),
+                              TextSpan(
+                                text:
+                                    AppLocalizations.of(
+                                      context,
+                                    ).inviteTenantReportGeneratingBody,
+                              ),
+                              TextSpan(
+                                text:
+                                    AppLocalizations.of(
+                                      context,
+                                    ).inviteTenantMyDetailsSpan,
+                                style: AppTextStyleSU.semiBold16(
+                                  const Color(0xFF001D3D),
+                                ), // bold
+                              ),
+                              TextSpan(
+                                text:
+                                    AppLocalizations.of(
+                                      context,
+                                    ).inviteTenantPageSuffix,
+                              ),
                             ],
                           ),
                         ),
@@ -742,7 +783,7 @@ class _AddTenantInformationState extends State<AddTenantInformation> {
                         AppCommonButton(
                           height: 50,
                           width: double.infinity,
-                          text: "Continue",
+                          text: AppLocalizations.of(context).continueButton,
                           onPressed: () {
                             setState(() {
                               creditcard = true;
@@ -802,7 +843,9 @@ class _AddTenantInformationState extends State<AddTenantInformation> {
                           child: Padding(
                             padding: const EdgeInsets.only(top: 8.0),
                             child: Text(
-                              "Credit Report Pending",
+                              AppLocalizations.of(
+                                context,
+                              ).inviteTenantCreditReportPending,
                               style: AppTextStyleSU.semiBold24(
                                 AppColors.primaryText,
                               ),
@@ -845,26 +888,41 @@ class _AddTenantInformationState extends State<AddTenantInformation> {
                               textHeight: 1.25,
                             ),
                             children: [
-                              const TextSpan(text: "Your"),
                               TextSpan(
-                                text: " credit report",
+                                text:
+                                    AppLocalizations.of(
+                                      context,
+                                    ).inviteTenantYourPrefix,
+                              ),
+                              TextSpan(
+                                text:
+                                    AppLocalizations.of(
+                                      context,
+                                    ).inviteTenantCreditReportSpan,
                                 style: AppTextStyleSU.semiBold16(
                                   const Color(0xFF001D3D),
                                 ), // bold
                               ),
-                              const TextSpan(
+                              TextSpan(
                                 text:
-                                    " is still Pending\nverification. It will be available in the",
+                                    AppLocalizations.of(
+                                      context,
+                                    ).inviteTenantReportPendingBody,
                               ),
                               TextSpan(
-                                text: ' "My\nDetails"',
+                                text:
+                                    AppLocalizations.of(
+                                      context,
+                                    ).inviteTenantMyDetailsSpan,
                                 style: AppTextStyleSU.semiBold16(
                                   const Color(0xFF001D3D),
                                 ), // bold
                               ),
-                              const TextSpan(
+                              TextSpan(
                                 text:
-                                    ' section. You can continue with\nproperty reservation.',
+                                    AppLocalizations.of(
+                                      context,
+                                    ).inviteTenantReportPendingSuffix,
                               ),
                             ],
                           ),
@@ -884,7 +942,7 @@ class _AddTenantInformationState extends State<AddTenantInformation> {
                         AppCommonButton(
                           height: 50,
                           width: double.infinity,
-                          text: "Continue",
+                          text: AppLocalizations.of(context).continueButton,
                           onPressed: () async {
                             Navigator.of(context).pop();
                             // Clear all source of income state values

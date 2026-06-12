@@ -349,7 +349,7 @@ class _TaskDetailsViewState extends State<TaskDetailsView> {
                       ),
                       4.horizontalSpace,
                       Text(
-                        "Share location",
+                        AppLocalizations.of(context).scheduleTourShareLocation,
                         style: AppTextStyleSU.semiBold16(
                           AppColors.textWhiteColor,
                         ),
@@ -407,7 +407,7 @@ class _TaskDetailsViewState extends State<TaskDetailsView> {
                   ),
                   6.horizontalSpace,
                   Text(
-                    "Directions",
+                    AppLocalizations.of(context).scheduleTourDirections,
                     style: AppTextStyleSU.regular16(AppColors.primaryText),
                   ),
                 ],
@@ -442,19 +442,22 @@ class _TaskDetailsViewState extends State<TaskDetailsView> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          "Service Details",
+          AppLocalizations.of(context).scheduleTourServiceDetails,
           style: AppTextStyleSU.semiBold20(AppColors.primaryText),
         ),
         16.verticalSpace,
         _serviceRow(
           icon: Icons.person_outline,
           //text: "${taskDetails?.consultation} Work Order",
-          text: "In-Person Work Order",
+          text: AppLocalizations.of(context).scheduleTourInPersonWorkOrder,
         ),
         16.verticalSpace,
         _serviceRow(
           icon: Icons.location_on_outlined,
-          text: _address.isNotEmpty ? _address : "Address unavailable",
+          text:
+              _address.isNotEmpty
+                  ? _address
+                  : AppLocalizations.of(context).scheduleTourAddressUnavailable,
         ),
         16.verticalSpace,
         _serviceRow(
@@ -462,7 +465,7 @@ class _TaskDetailsViewState extends State<TaskDetailsView> {
           text:
               date != null
                   ? DateFormat("EEEE, MMMM d, y").format(date)
-                  : "Date unavailable",
+                  : AppLocalizations.of(context).scheduleTourDateUnavailable,
         ),
         16.verticalSpace,
         _serviceRow(
@@ -470,7 +473,7 @@ class _TaskDetailsViewState extends State<TaskDetailsView> {
           text:
               time != null
                   ? "${DateFormat("h:mm a").format(time)} (Local Time)"
-                  : "Time unavailable",
+                  : AppLocalizations.of(context).scheduleTourTimeUnavailable,
         ),
       ],
     );
@@ -521,7 +524,7 @@ class _TaskDetailsViewState extends State<TaskDetailsView> {
             25.horizontalSpace,
             Expanded(
               child: Text(
-                "Maintenance\nDetails",
+                AppLocalizations.of(context).scheduleTourMaintenanceDetails,
                 style: AppTextStyleSU.semiBold18(
                   AppColors.primaryText,
                 ).copyWith(height: 24 / 18),
@@ -557,7 +560,7 @@ class _TaskDetailsViewState extends State<TaskDetailsView> {
           16.horizontalSpace,
           Expanded(
             child: Text(
-              "Physical Key\nConcierge Service",
+              AppLocalizations.of(context).scheduleTourPhysicalKeyConciergeService,
               style: AppTextStyleSU.semiBold18(
                 AppColors.primaryText,
               ).copyWith(height: 24 / 18),
@@ -584,7 +587,7 @@ class _TaskDetailsViewState extends State<TaskDetailsView> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            "Leave your keys at your chosen pick-up spot to make this process easier.",
+            AppLocalizations.of(context).scheduleTourLeaveKeysNotice,
             style: AppTextStyleSU.semiBold14(
               const Color(0xFF176FEB),
             ).copyWith(height: 1.2),
@@ -594,12 +597,12 @@ class _TaskDetailsViewState extends State<TaskDetailsView> {
             children: [
               Expanded(
                 child: Text(
-                  "Keys location",
+                  AppLocalizations.of(context).scheduleTourKeysLocation,
                   style: AppTextStyleSU.regular16(AppColors.subTextColor),
                 ),
               ),
               Text(
-                "Lockbox",
+                AppLocalizations.of(context).scheduleTourLockbox,
                 style: AppTextStyleSU.regular16(AppColors.primaryText),
                 textAlign: TextAlign.right,
               ),
@@ -615,7 +618,7 @@ class _TaskDetailsViewState extends State<TaskDetailsView> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          "Meet the Handy Worker",
+          AppLocalizations.of(context).scheduleTourMeetTheHandyWorker,
           style: AppTextStyleSU.semiBold20(AppColors.primaryText),
         ),
         24.verticalSpace,
@@ -660,7 +663,7 @@ class _TaskDetailsViewState extends State<TaskDetailsView> {
               Expanded(
                 child: _statBlock(
                   value: "4.7",
-                  label: "Rating",
+                  label: AppLocalizations.of(context).scheduleTourMetricRating,
                   iconPath: ImagePath.starOutLineIcon,
                 ),
               ),
@@ -672,7 +675,7 @@ class _TaskDetailsViewState extends State<TaskDetailsView> {
               Expanded(
                 child: _statBlock(
                   value: "1,358",
-                  label: "Tours",
+                  label: AppLocalizations.of(context).scheduleTourMetricTours,
                   iconPath: ImagePath.pointIcon,
                 ),
               ),
@@ -684,7 +687,7 @@ class _TaskDetailsViewState extends State<TaskDetailsView> {
               Expanded(
                 child: _statBlock(
                   value: "6",
-                  label: "Jobs",
+                  label: AppLocalizations.of(context).scheduleTourMetricJobs,
                   iconPath: ImagePath.jobIcon,
                 ),
               ),
@@ -700,7 +703,7 @@ class _TaskDetailsViewState extends State<TaskDetailsView> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          "Meet the Technician",
+          AppLocalizations.of(context).scheduleTourMeetTheTechnician,
           style: AppTextStyleSU.semiBold20(AppColors.primaryText),
         ),
         24.verticalSpace,
@@ -745,7 +748,7 @@ class _TaskDetailsViewState extends State<TaskDetailsView> {
               Expanded(
                 child: _statBlock(
                   value: "4.7",
-                  label: "Rating",
+                  label: AppLocalizations.of(context).scheduleTourMetricRating,
                   iconPath: ImagePath.starOutLineIcon,
                 ),
               ),
@@ -757,7 +760,7 @@ class _TaskDetailsViewState extends State<TaskDetailsView> {
               Expanded(
                 child: _statBlock(
                   value: "1358",
-                  label: "Points",
+                  label: AppLocalizations.of(context).scheduleTourMetricPoints,
                   iconPath: ImagePath.pointIcon,
                 ),
               ),
@@ -769,7 +772,7 @@ class _TaskDetailsViewState extends State<TaskDetailsView> {
               Expanded(
                 child: _statBlock(
                   value: "28",
-                  label: "Jobs",
+                  label: AppLocalizations.of(context).scheduleTourMetricJobs,
                   iconPath: ImagePath.maintenanceToolIcon,
                 ),
               ),
@@ -823,7 +826,7 @@ class _BottomTaskButton extends StatelessWidget {
           children: [
             _cancelButton(context),
             16.horizontalSpace,
-            Expanded(child: _primaryButton()),
+            Expanded(child: _primaryButton(context)),
           ],
         ),
         26.verticalSpace,
@@ -836,7 +839,7 @@ class _BottomTaskButton extends StatelessWidget {
     borderRadius: BorderRadius.circular(16),
     borderColor: Colors.transparent,
     textColor: AppColors.textWhiteColor,
-    text: "Cancel",
+    text: AppLocalizations.of(context).scheduleTourCancel,
     onPressed: () {
       showDialog(
         context: NavigationService.context,
@@ -864,10 +867,10 @@ class _BottomTaskButton extends StatelessWidget {
     },
   );
 
-  Widget _primaryButton() {
+  Widget _primaryButton(BuildContext context) {
     return AppCommonButton(
       borderColor: AppColors.textWhiteColor,
-      text: "Reschedule",
+      text: AppLocalizations.of(context).scheduleTourReschedule,
       backgroundColor: Colors.transparent,
       onPressed: () {
         NavigationService.navigateTo(

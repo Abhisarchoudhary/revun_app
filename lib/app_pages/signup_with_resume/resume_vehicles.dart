@@ -5,6 +5,7 @@ import 'package:revun/common_widget/app_bar_common.dart';
 import 'package:revun/common_widget/common_dropdown.dart';
 import 'package:revun/common_widget/keyboard_toolbar.dart';
 import 'package:revun/common_widget/show_app_message.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/routes/app_pages.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
@@ -141,7 +142,7 @@ class _ResumeVehiclesState extends State<ResumeVehicles> {
       if (response == null || response['success'] != true) {
         ShowAppMessage.showToast(
           (response?['message'] as String?) ??
-              'Failed to save. Please try again.',
+              AppLocalizations.of(context).vehiclesFailedToSave,
           type: ToastType.error,
         );
         return;
@@ -162,7 +163,7 @@ class _ResumeVehiclesState extends State<ResumeVehicles> {
       appBar: AppBarCommon(
         assetPath: ImagePath.backThemeIcon,
         iconHeight: 40.h,
-        titleText: 'Vehicles',
+        titleText: AppLocalizations.of(context).vehiclesTitle,
         onSkip: _onSkip,
       ),
       body: Column(
@@ -175,8 +176,8 @@ class _ResumeVehiclesState extends State<ResumeVehicles> {
                 children: [
                   20.verticalSpace,
                   _buildDropdownField(
-                    label: 'Do you have a vehicle ?',
-                    hint: 'Select',
+                    label: AppLocalizations.of(context).vehiclesDoYouHaveAVehicle,
+                    hint: AppLocalizations.of(context).vehiclesSelectHint,
                     notifier: _hasVehicle,
                     options: _yesNoOptions,
                     onChanged: (val) {
@@ -216,7 +217,7 @@ class _ResumeVehiclesState extends State<ResumeVehicles> {
               onDone: () {
                 FocusManager.instance.primaryFocus?.unfocus();
               },
-              doneLabel: 'Done',
+              doneLabel: AppLocalizations.of(context).vehiclesDone,
             )
           else
             _buildBottomBar(),
@@ -230,15 +231,15 @@ class _ResumeVehiclesState extends State<ResumeVehicles> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         _buildDropdownField(
-          label: 'Vehicle type',
-          hint: 'Select',
+          label: AppLocalizations.of(context).vehiclesVehicleType,
+          hint: AppLocalizations.of(context).vehiclesSelectHint,
           notifier: _vehicleType,
           options: _vehicleTypes,
         ),
         24.verticalSpace,
         _buildDropdownField(
-          label: 'Manufacturer name',
-          hint: 'Select',
+          label: AppLocalizations.of(context).vehiclesManufacturerName,
+          hint: AppLocalizations.of(context).vehiclesSelectHint,
           notifier: _manufacturer,
           options: _manufacturers,
         ),
@@ -248,8 +249,8 @@ class _ResumeVehiclesState extends State<ResumeVehicles> {
         _buildModelAndPlateRow(),
         24.verticalSpace,
         _buildDropdownField(
-          label: 'Car ownership',
-          hint: 'Select',
+          label: AppLocalizations.of(context).vehiclesCarOwnership,
+          hint: AppLocalizations.of(context).vehiclesSelectHint,
           notifier: _carOwnership,
           options: _ownershipOptions,
         ),
@@ -356,7 +357,7 @@ class _ResumeVehiclesState extends State<ResumeVehicles> {
 
   Widget _buildMileageField() {
     return _buildTextField(
-      label: 'Mileage on vehicle',
+      label: AppLocalizations.of(context).vehiclesMileageOnVehicle,
       hint: '',
       controller: _mileageController,
       notifier: _mileage,
@@ -367,7 +368,7 @@ class _ResumeVehiclesState extends State<ResumeVehicles> {
         FocusScope.of(context).requestFocus(_vehicleModelFocusNode);
       },
       suffixWidget: Text(
-        'kilometres',
+        AppLocalizations.of(context).vehiclesKilometres,
         style: AppTextStyleSU.regular16(
           AppColors.lightText,
         ).copyWith(letterSpacing: 0.32),
@@ -381,7 +382,7 @@ class _ResumeVehiclesState extends State<ResumeVehicles> {
       children: [
         Expanded(
           child: _buildTextField(
-            label: 'Vehicle model',
+            label: AppLocalizations.of(context).vehiclesVehicleModel,
             hint: '',
             controller: _vehicleModelController,
             notifier: _vehicleModel,
@@ -395,7 +396,7 @@ class _ResumeVehiclesState extends State<ResumeVehicles> {
         16.horizontalSpace,
         Expanded(
           child: _buildTextField(
-            label: 'License plate',
+            label: AppLocalizations.of(context).vehiclesLicensePlate,
             hint: '',
             controller: _licensePlateController,
             notifier: _licensePlate,
@@ -436,7 +437,7 @@ class _ResumeVehiclesState extends State<ResumeVehicles> {
                 height: 50.h,
                 alignment: Alignment.center,
                 child: Text(
-                  'Skip',
+                  AppLocalizations.of(context).vehiclesSkip,
                   style: AppTextStyleSU.semiBold18(
                     AppColors.newPrimaryColor,
                   ),
@@ -472,7 +473,7 @@ class _ResumeVehiclesState extends State<ResumeVehicles> {
                             ),
                           )
                         : Text(
-                            'Next',
+                            AppLocalizations.of(context).vehiclesNext,
                             style: AppTextStyleSU.semiBold18(
                               tappable
                                   ? Colors.white
@@ -534,7 +535,7 @@ class _ResumeVehiclesState extends State<ResumeVehicles> {
                                   ),
                                 )
                               : Text(
-                                  'Save & Finish',
+                                  AppLocalizations.of(context).vehiclesSaveAndFinish,
                                   style: AppTextStyleSU.semiBold18(
                                     tappable
                                         ? Colors.white

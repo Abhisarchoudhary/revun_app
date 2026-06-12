@@ -12,6 +12,7 @@ import 'package:revun/common_widget/app_common_button_container.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/keyboard_toolbar.dart';
 import 'package:revun/common_widget/loading_indicator.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/app_pages/account_details/cubit/account_details_cubit.dart';
@@ -116,7 +117,9 @@ class _CurrentResidenceView3State extends State<CurrentResidenceView3> {
 
         return Scaffold(
           resizeToAvoidBottomInset: false,
-          appBar: CommonAppbar(title: "Current Residence"),
+          appBar: CommonAppbar(
+            title: AppLocalizations.of(context).currentResidenceTitle,
+          ),
           body: Stack(
             children: [
               Column(
@@ -136,7 +139,7 @@ class _CurrentResidenceView3State extends State<CurrentResidenceView3> {
                         // ),
                         // 12.verticalSpace,
                         Text(
-                          "Current housing status",
+                          AppLocalizations.of(context).currentResidenceCurrentHousingStatus,
                           style: AppTextStyleSU.regular16(
                             AppColors.subTextColor2,
                           ),
@@ -191,7 +194,7 @@ class _CurrentResidenceView3State extends State<CurrentResidenceView3> {
                                 height: 20 / 18, // line-height
                               ),
                               hint: Text(
-                                'Select',
+                                AppLocalizations.of(context).currentResidenceSelect,
                                 style: AppTextStyleSU.regular18(
                                   AppColors.subTextColor2,
                                 ),
@@ -234,7 +237,7 @@ class _CurrentResidenceView3State extends State<CurrentResidenceView3> {
                                       .toList(),
                               validator: (value) {
                                 if (value == null) {
-                                  return 'Please select housing status.';
+                                  return AppLocalizations.of(context).currentResidenceSelectHousingStatusError;
                                 }
                                 return null;
                               },
@@ -363,8 +366,8 @@ class _CurrentResidenceView3State extends State<CurrentResidenceView3> {
                                       ? LoadingIndicator()
                                       : Text(
                                         state.selectedHousingStatus != 'Rented'
-                                            ? 'Save'
-                                            : 'Next',
+                                            ? AppLocalizations.of(context).currentResidenceSave
+                                            : AppLocalizations.of(context).currentResidenceNext,
                                         style: AppTextStyleSU.semiBold18(
                                           context
                                                   .read<CurrentResidenceCubit>()

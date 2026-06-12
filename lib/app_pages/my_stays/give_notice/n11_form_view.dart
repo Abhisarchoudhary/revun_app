@@ -7,6 +7,7 @@ import 'package:revun/app_pages/my_investments/offers/offer_action_dialogs/offer
 import 'package:revun/app_pages/my_stays/current_stay_view.dart';
 import 'package:revun/app_pages/my_stays/give_notice/counter_notice_view.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/models/offer/offer.dart';
 import 'package:revun/models/tour_and_task/tour_and_task.dart';
 import 'package:revun/theme/app_colors.dart';
@@ -41,7 +42,7 @@ class N11FormView extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      appBar: const CommonAppbar(title: 'N11 Form'),
+      appBar: CommonAppbar(title: AppLocalizations.of(context).n11FormTitle),
       body: Stack(
         children: [
           SingleChildScrollView(
@@ -50,14 +51,14 @@ class N11FormView extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Counter-Notice Overview',
+                  AppLocalizations.of(context).n11CounterNoticeOverview,
                   style: AppTextStyleSU.semiBold20(AppColors.primaryText),
                 ),
                 16.verticalSpace,
-                _buildOverviewCard(),
+                _buildOverviewCard(context),
                 32.verticalSpace,
                 Text(
-                  'Document Preview',
+                  AppLocalizations.of(context).n11DocumentPreview,
                   style: AppTextStyleSU.semiBold20(AppColors.primaryText),
                 ),
                 16.verticalSpace,
@@ -77,7 +78,7 @@ class N11FormView extends StatelessWidget {
     );
   }
 
-  Widget _buildOverviewCard() {
+  Widget _buildOverviewCard(BuildContext context) {
     return Container(
       width: double.infinity,
       padding: EdgeInsets.symmetric(vertical: 8.h),
@@ -91,7 +92,7 @@ class N11FormView extends StatelessWidget {
             children: [
               Expanded(
                 child: Text(
-                  'New Termination date',
+                  AppLocalizations.of(context).n11NewTerminationDate,
                   style: AppTextStyleSU.regular18(AppColors.subTextColor),
                 ),
               ),
@@ -112,7 +113,7 @@ class N11FormView extends StatelessWidget {
             child: Row(
               children: [
                 Text(
-                  'Your lease termination date:',
+                  AppLocalizations.of(context).n11YourLeaseTerminationDate,
                   style: AppTextStyleSU.regular14(AppColors.subTextColor),
                 ),
                 8.horizontalSpace,
@@ -149,7 +150,7 @@ class N11FormView extends StatelessWidget {
       context,
       MaterialPageRoute(
         builder: (_) => SignatureScreen(
-          submitText: "Submit",
+          submitText: AppLocalizations.of(context).n11Submit,
           showSteps: false,
           onSubmit: (_, __) => _popToCurrentStay(context),
         ),
@@ -179,29 +180,29 @@ class N11FormView extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             _N11Button(
-              label: 'Decline',
+              label: AppLocalizations.of(context).n11Decline,
               onTap: () {
                 OfferActionBottomSheet.showSheet(
                   context,
-                  title: 'Decline or Counter Notice?',
+                  title: AppLocalizations.of(context).n11DeclineOrCounterTitle,
                   subtitle:
-                      'You can decline this notice or send a counter '
-                      'Notice with updated termination date.',
-                  declineTitle: 'Decline Notice',
+                      AppLocalizations.of(context).n11DeclineOrCounterSubtitle,
+                  declineTitle: AppLocalizations.of(context).n11DeclineNotice,
                   declineSubtitle:
-                      'Reject the notice. The owner will be notified.',
-                  counterTitle: 'Counter Notice',
+                      AppLocalizations.of(context).n11DeclineNoticeSubtitle,
+                  counterTitle: AppLocalizations.of(context).n11CounterNotice,
                   counterSubtitle:
-                      'Suggest a different lease termination date.',
+                      AppLocalizations.of(context).n11CounterNoticeSubtitle,
                   declineTitleColor: AppColors.errorTextColor,
                   onDecline: () async {
                     var result = await OfferDeclineConfirmationDialog.show(
                       context,
                       declineOfferFrom: DeclineOfferFrom.owner,
-                      title: "Decline Notice",
+                      title: AppLocalizations.of(context).n11DeclineNotice,
                       description:
-                          "The Owner will be notified that their updated termination date was declined.",
-                      positiveBtn: "Decline Notice",
+                          AppLocalizations.of(context)
+                              .n11DeclineNoticeDescription,
+                      positiveBtn: AppLocalizations.of(context).n11DeclineNotice,
                     );
                     if (result) {
                       Navigator.pushAndRemoveUntil(
@@ -250,7 +251,7 @@ class N11FormView extends StatelessWidget {
               filled: false,
             ),
             _N11Button(
-              label: 'Accept',
+              label: AppLocalizations.of(context).n11Accept,
               onTap: () => _onAccept(context),
               filled: true,
             ),

@@ -5,6 +5,7 @@ import 'package:revun/api/api_service/persona_service.dart';
 import 'package:revun/app_pages/identity_verification/persona/persona_verification_launcher.dart';
 import 'package:revun/common_widget/app_common_button.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/common_widget/show_app_message.dart';
 import 'package:revun/routes/app_pages.dart';
 import 'package:revun/theme/app_colors.dart';
@@ -78,14 +79,17 @@ class _VerificationOnboardViewState extends State<VerificationOnboardView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CommonAppbar(title: "Identity Verification", fontSize: 16.sp),
+      appBar: CommonAppbar(
+        title: AppLocalizations.of(context).identityVerificationTitle,
+        fontSize: 16.sp,
+      ),
       bottomNavigationBar: Container(
         height: 104,
         alignment: Alignment.topCenter,
         padding: const EdgeInsets.only(top: 12, left: 16, right: 16),
         child: AppCommonButton(
           height: 50.h,
-          text: "Add ID",
+          text: AppLocalizations.of(context).identityVerificationAddId,
           isLoading: _isLoading,
           borderColor: Colors.transparent,
           backgroundColor: AppColors.newPrimaryColor,
@@ -106,11 +110,15 @@ class _VerificationOnboardViewState extends State<VerificationOnboardView> {
               24.verticalSpace,
               RichText(
                 text: TextSpan(
-                  text: "Verify Your ",
+                  text: AppLocalizations.of(
+                    context,
+                  ).identityVerificationVerifyYour,
                   style: AppTextStyleSU.semiBold24(AppColors.primaryText),
                   children: [
                     TextSpan(
-                      text: "Identity",
+                      text: AppLocalizations.of(
+                        context,
+                      ).identityVerificationIdentity,
                       style: AppTextStyleSU.semiBold24(
                         AppColors.newPrimaryColor,
                       ),
@@ -120,7 +128,7 @@ class _VerificationOnboardViewState extends State<VerificationOnboardView> {
               ),
               24.verticalSpace,
               Text(
-                "Identity verification is required for your safety and a trusted experience.",
+                AppLocalizations.of(context).identityVerificationRequiredSafety,
                 style: AppTextStyleSU.semiBold18(
                   AppColors.primaryText,
                   textHeight: 24 / 18,
@@ -128,7 +136,7 @@ class _VerificationOnboardViewState extends State<VerificationOnboardView> {
               ),
               24.verticalSpace,
               Text(
-                "Please upload a valid photo ID to confirm your identity. This helps keep our platform secure.",
+                AppLocalizations.of(context).identityVerificationUploadPhotoId,
                 style: AppTextStyleSU.regular16(
                   AppColors.subTextColor,
                   textHeight: 1.6,
@@ -157,11 +165,15 @@ class _VerificationOnboardViewState extends State<VerificationOnboardView> {
               8.verticalSpace,
               RichText(
                 text: TextSpan(
-                  text: "All information is handled according to our ",
+                  text: AppLocalizations.of(
+                    context,
+                  ).identityVerificationHandledPerPolicy,
                   style: AppTextStyleSU.regular14(AppColors.subTextColor),
                   children: [
                     TextSpan(
-                      text: "Privacy Policy",
+                      text: AppLocalizations.of(
+                        context,
+                      ).identityVerificationPrivacyPolicy,
                       style: AppTextStyleSU.regular14(AppColors.primaryColor),
                     ),
                     TextSpan(

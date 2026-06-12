@@ -9,6 +9,7 @@ import 'package:revun/common_widget/app_common_button.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/loading_indicator.dart';
 import 'package:revun/common_widget/step_indicator.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
@@ -42,7 +43,7 @@ class _RoommatePreferencesPage2State extends State<RoommatePreferencesPage2> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: CommonAppbar(
-        title: "Roommate preferences",
+        title: AppLocalizations.of(context).roommatePreferences,
         actions: [
           TextButton(
             onPressed: () {
@@ -56,7 +57,7 @@ class _RoommatePreferencesPage2State extends State<RoommatePreferencesPage2> {
               );
             },
             child: Text(
-              "Skip",
+              AppLocalizations.of(context).skip,
               style: AppTextStyleSU.regular14(
                 AppColors.primaryColor,
                 isUnderline: true,
@@ -73,7 +74,7 @@ class _RoommatePreferencesPage2State extends State<RoommatePreferencesPage2> {
             // Hero Image
             HeroImageOverlay(
               imagePath: ImagePath.roommatePreferencesImage4,
-              text: "How do you keep your home?",
+              text: AppLocalizations.of(context).roommatePrefHowKeepHome,
               blurIntensity: 15,
               height: 220,
             ),
@@ -87,7 +88,7 @@ class _RoommatePreferencesPage2State extends State<RoommatePreferencesPage2> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    "What's your cleanliness level?",
+                    AppLocalizations.of(context).roommatePrefCleanlinessLevel,
                     style: AppTextStyleSU.semiBold18(AppColors.primaryText),
                   ),
                   16.verticalSpace,
@@ -107,7 +108,7 @@ class _RoommatePreferencesPage2State extends State<RoommatePreferencesPage2> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    "How do you prefer to split chores?",
+                    AppLocalizations.of(context).roommatePrefSplitChores,
                     style: AppTextStyleSU.semiBold18(AppColors.primaryText),
                   ),
                   16.verticalSpace,
@@ -173,7 +174,7 @@ class _RoommatePreferencesPage2State extends State<RoommatePreferencesPage2> {
                       state.isSavingPreferences
                           ? const LoadingIndicator()
                           : Text(
-                            "Save & Next",
+                            AppLocalizations.of(context).roommatePrefSaveAndNext,
                             style: AppTextStyleSU.semiBold18(
                               AppColors.textWhiteColor,
                             ),

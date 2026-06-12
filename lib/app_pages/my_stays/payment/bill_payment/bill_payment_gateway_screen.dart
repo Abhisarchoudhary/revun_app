@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:revun/app_pages/my_stays/payment/bill_payment/bill_payment_models.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
@@ -52,7 +53,7 @@ class _BillPaymentGatewayScreenState extends State<BillPaymentGatewayScreen> {
         child: Padding(
           padding: EdgeInsets.symmetric(horizontal: 24.w),
           child: Text(
-            'Redirected to a payment gateway',
+            AppLocalizations.of(context).billPaymentGatewayRedirected,
             textAlign: TextAlign.center,
             style: AppTextStyleSU.semiBold18(AppColors.subTextColor),
           ),

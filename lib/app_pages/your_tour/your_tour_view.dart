@@ -23,6 +23,7 @@ import 'package:revun/common_widget/feature_onboarding_overlay.dart';
 import 'package:revun/common_widget/loading_indicator.dart';
 import 'package:revun/config/preferences_manager.dart';
 import 'package:revun/extensions/screen_dimensions.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/models/tour_and_task/tour_and_task.dart';
 import 'package:revun/routes/app_pages.dart';
 import 'package:revun/theme/app_colors.dart';
@@ -139,7 +140,7 @@ class _YourTourViewState extends State<YourTourView> {
       pages: _eventsOnboardingPages(),
       child: Scaffold(
         appBar: CommonAppbar(
-          title: isShowFilter ? "" : "My Events",
+          title: isShowFilter ? "" : AppLocalizations.of(context).yourTourMyEvents,
           actions:
               isShowFilter
                   ? [
@@ -162,7 +163,7 @@ class _YourTourViewState extends State<YourTourView> {
                           ),
                           8.horizontalSpace,
                           Text(
-                            "Clear",
+                            AppLocalizations.of(context).yourTourClear,
                             style: AppTextStyleSU.regular18(
                               isFilterEnable
                                   ? AppColors.activeBorderColor
@@ -198,7 +199,7 @@ class _YourTourViewState extends State<YourTourView> {
                           ),
                           8.horizontalSpace,
                           Text(
-                            "Apply",
+                            AppLocalizations.of(context).yourTourApply,
                             style: AppTextStyleSU.semiBold18(
                               AppColors.newPrimaryColor,
                             ),
@@ -325,7 +326,7 @@ class _YourTourViewState extends State<YourTourView> {
                                 labelWidget: SizedBox.shrink(),
                                 labelSpace: 0.verticalSpace,
                                 readOnly: true,
-                                hintText: "From",
+                                hintText: AppLocalizations.of(context).yourTourFrom,
                                 suffixIcon: SizedBox(
                                   height: 24.h,
                                   width: 24.w,
@@ -365,7 +366,7 @@ class _YourTourViewState extends State<YourTourView> {
                                 labelWidget: SizedBox.shrink(),
                                 labelSpace: 0.verticalSpace,
                                 readOnly: true,
-                                hintText: "To",
+                                hintText: AppLocalizations.of(context).yourTourTo,
                                 suffixIcon: SizedBox(
                                   height: 24.h,
                                   width: 24.w,
@@ -508,7 +509,9 @@ class _YourTourViewState extends State<YourTourView> {
                                     ),
                                     alignment: Alignment.center,
                                     child: Text(
-                                      'Loading Previous Events...',
+                                      AppLocalizations.of(
+                                        context,
+                                      ).yourTourLoadingPreviousEvents,
                                       style: AppTextStyleSU.regular14(
                                         const Color(0xFF1259BC),
                                       ),
@@ -618,7 +621,7 @@ class _YourTourViewState extends State<YourTourView> {
                                 ),
                                 8.horizontalSpace,
                                 Text(
-                                  "Map",
+                                  AppLocalizations.of(context).yourTourMap,
                                   style: AppTextStyleSU.regular16(
                                     AppColors.textWhiteColor,
                                   ),
@@ -1013,7 +1016,7 @@ class FilterWidget extends StatelessWidget {
                         children: [
                           24.horizontalSpace,
                           Text(
-                            "Filters",
+                            AppLocalizations.of(context).yourTourFilters,
                             style: AppTextStyleSU.semiBold18(
                               AppColors.primaryText,
                             ),

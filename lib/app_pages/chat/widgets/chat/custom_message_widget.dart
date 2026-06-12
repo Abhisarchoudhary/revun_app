@@ -4,6 +4,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:revun/app_pages/chat/utils.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/app_pages/wallet/request_funds/models/request_fund_payload.dart';
 import 'package:revun/app_pages/wallet/request_funds/view/repay_screen.dart';
 import 'package:revun/app_pages/wallet/request_funds/view/request_fund_transaction_details_screen.dart';
@@ -242,10 +243,10 @@ class CustomMessageWidget extends StatelessWidget {
               // NOTE: We can show sender name also.
               // if (_showSenderName) _buildSenderName(),
               if (_isDeleted)
-                _buildDeletedMessage()
+                _buildDeletedMessage(context)
               else ...[
-                if (message.quotedMessage != null) _buildQuotedMessage(),
-                ..._buildAttachments(),
+                if (message.quotedMessage != null) _buildQuotedMessage(context),
+                ..._buildAttachments(context),
                 if (message.text?.isNotEmpty == true) _buildText(),
                 if (_isEdited)
                   Padding(
@@ -255,7 +256,7 @@ class CustomMessageWidget extends StatelessWidget {
                       bottom: 8.h,
                     ),
                     child: Text(
-                      'Edited',
+                      AppLocalizations.of(context).chatEdited,
                       textAlign: TextAlign.right,
                       style: AppTextStyleSU.regular12(AppColors.secondaryText),
                     ),
@@ -318,17 +319,17 @@ class CustomMessageWidget extends StatelessWidget {
     // Title: "Video call" or "Voice call" or "Missed call"
     final String title;
     if (isMissed) {
-      title = 'Missed call';
+      title = AppLocalizations.of(context).chatMissedCall;
     } else if (isVideo) {
-      title = 'Video call';
+      title = AppLocalizations.of(context).chatVideoCall;
     } else {
-      title = 'Voice call';
+      title = AppLocalizations.of(context).chatVoiceCall;
     }
 
     // Duration text
     String? durationText;
     if (isNoAnswer) {
-      durationText = 'No answer';
+      durationText = AppLocalizations.of(context).chatNoAnswer;
     } else if (durationSeconds != null && durationSeconds > 0) {
       final minutes = durationSeconds ~/ 60;
       final secs = durationSeconds % 60;
@@ -339,7 +340,9 @@ class CustomMessageWidget extends StatelessWidget {
     final createdAt = message.createdAt;
     final hour = createdAt.hour;
     final minute = createdAt.minute;
-    final period = hour >= 12 ? 'PM' : 'AM';
+    final period = hour >= 12
+        ? AppLocalizations.of(context).chatTimePm
+        : AppLocalizations.of(context).chatTimeAm;
     final displayHour = hour == 0 ? 12 : (hour > 12 ? hour - 12 : hour);
     final timeText =
         '${displayHour.toString().padLeft(2, '0')}:${minute.toString().padLeft(2, '0')} $period';
@@ -422,7 +425,7 @@ class CustomMessageWidget extends StatelessWidget {
     );
   }
 
-  Widget _buildDeletedMessage() {
+  Widget _buildDeletedMessage(BuildContext context) {
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 10.h),
       child: Row(
@@ -431,7 +434,7 @@ class CustomMessageWidget extends StatelessWidget {
           Icon(Icons.block, size: 14.sp, color: AppColors.secondaryText),
           SizedBox(width: 4.w),
           Text(
-            'This message was deleted',
+            AppLocalizations.of(context).chatMessageDeleted,
             style: TextStyle(
               fontSize: 13.sp,
               fontStyle: FontStyle.italic,
@@ -443,14 +446,15 @@ class CustomMessageWidget extends StatelessWidget {
     );
   }
 
-  Widget _buildQuotedMessage() {
+  Widget _buildQuotedMessage(BuildContext context) {
     final quoted = message.quotedMessage!;
-    final senderName = quoted.user?.name ?? 'Unknown';
+    final senderName =
+        quoted.user?.name ?? AppLocalizations.of(context).chatUnknownSender;
     final quotedText =
         quoted.text?.isNotEmpty == true
             ? quoted.text!
             : quoted.attachments.isNotEmpty
-            ? 'Attachment'
+            ? AppLocalizations.of(context).chatAttachment
             : '';
 
     return Container(
@@ -497,8 +501,10 @@ class CustomMessageWidget extends StatelessWidget {
   }
 
   String _getStatusText(BuildContext context) {
-    if (message.state.isOutgoing) return 'Sending...';
-    if (message.state.isFailed) return 'Failed';
+    if (message.state.isOutgoing) {
+      return AppLocalizations.of(context).chatSending;
+    }
+    if (message.state.isFailed) return AppLocalizations.of(context).chatFailed;
 
     final currentUserId = StreamChat.of(context).currentUser?.id;
     final channelState = StreamChannel.of(context).channel.state;
@@ -512,11 +518,11 @@ class CustomMessageWidget extends StatelessWidget {
             ) ??
         false;
 
-    if (isRead) return 'Seen';
-    return 'Delivered';
+    if (isRead) return AppLocalizations.of(context).chatSeen;
+    return AppLocalizations.of(context).chatDelivered;
   }
 
-  List<Widget> _buildAttachments() {
+  List<Widget> _buildAttachments(BuildContext context) {
     if (message.attachments.isEmpty) return [];
 
     final widgets = <Widget>[];
@@ -558,7 +564,7 @@ class CustomMessageWidget extends StatelessWidget {
     }
 
     for (final att in grouped.remove('file') ?? <Attachment>[]) {
-      widgets.add(_buildFileAttachment(att));
+      widgets.add(_buildFileAttachment(context, att));
     }
 
     for (final att in grouped.remove('giphy') ?? <Attachment>[]) {
@@ -923,11 +929,11 @@ class CustomMessageWidget extends StatelessWidget {
     final amountText = _formatAmountForDialog(payload.amount);
     final confirmed = await _showFundActionDialog(
       context,
-      title: 'Complete payment?',
+      title: AppLocalizations.of(context).chatCompletePaymentTitle,
       message:
           'Tapping on "Yes" will make the payment of $amountText to ${payload.recipientName}.',
-      cancelLabel: 'No',
-      confirmLabel: 'Yes',
+      cancelLabel: AppLocalizations.of(context).no,
+      confirmLabel: AppLocalizations.of(context).yes,
       confirmColor: AppColors.primaryText,
     );
     if (confirmed != true || !context.mounted) return;
@@ -945,9 +951,9 @@ class CustomMessageWidget extends StatelessWidget {
   ) async {
     final confirmed = await _showFundActionDialog(
       context,
-      title: 'Cancel payment?',
-      cancelLabel: 'No',
-      confirmLabel: 'Yes, cancel',
+      title: AppLocalizations.of(context).chatCancelPaymentTitle,
+      cancelLabel: AppLocalizations.of(context).no,
+      confirmLabel: AppLocalizations.of(context).chatYesCancel,
       confirmColor: const Color(0xFFFB2C36),
     );
     if (confirmed != true || !context.mounted) return;
@@ -1134,8 +1140,9 @@ class CustomMessageWidget extends StatelessWidget {
     );
   }
 
-  Widget _buildFileAttachment(Attachment attachment) {
-    final fileName = attachment.title ?? 'File';
+  Widget _buildFileAttachment(BuildContext context, Attachment attachment) {
+    final fileName =
+        attachment.title ?? AppLocalizations.of(context).chatFile;
     final fileSize = attachment.extraData['file_size'] as int?;
 
     return Padding(

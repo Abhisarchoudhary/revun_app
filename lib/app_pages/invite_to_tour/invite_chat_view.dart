@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/app_pages/invite_to_tour/widgets/invite_card_widget.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
@@ -137,8 +138,8 @@ class _InviteChatViewState extends State<InviteChatView> {
 
   Widget _buildInviteCard() {
     return InviteCardWidget(
-      eventTitle: 'Consultation - Financing',
-      tourType: 'In Person Tour',
+      eventTitle: AppLocalizations.of(context).inviteToTourConsultationFinancing,
+      tourType: AppLocalizations.of(context).inviteToTourInPersonTour,
       address: '422 Cherry Street, Toronto, ON',
       date: 'Thursday, May 14, 2025',
       time: '10:30 AM (Local Time)',
@@ -203,7 +204,7 @@ class _InviteChatViewState extends State<InviteChatView> {
         textCapitalization: TextCapitalization.sentences,
         style: AppTextStyleSU.regular16(AppColors.primaryText),
         decoration: InputDecoration(
-          hintText: 'Start typing...',
+          hintText: AppLocalizations.of(context).inviteToTourStartTyping,
           hintStyle: AppTextStyleSU.regular13(AppColors.secondaryText),
           border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(8.r),

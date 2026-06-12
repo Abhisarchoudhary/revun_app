@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
@@ -29,7 +30,7 @@ class SafetyConfirmationSheet {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          "Thanks for letting us know",
+                          AppLocalizations.of(context).safetyThanksForLettingUsKnow,
                           style: AppTextStyleSU.bold24(
                             AppColors.primaryText,
                             textHeight: 1.2,
@@ -40,21 +41,22 @@ class SafetyConfirmationSheet {
                           text: TextSpan(
                             children: [
                               TextSpan(
-                                text: "Your safety matters to us.",
+                                text: AppLocalizations.of(context)
+                                    .safetyYourSafetyMattersToUs,
                                 style: AppTextStyleSU.regular16(
                                   AppColors.verifyColor,
                                 ),
                               ),
                               TextSpan(
-                                text:
-                                    "\n\nOur team is reviewing the report and will take appropriate action if needed.",
+                                text: AppLocalizations.of(context)
+                                    .safetyTeamReviewingReport,
                                 style: AppTextStyleSU.regular16(
                                   AppColors.subTextColor,
                                 ),
                               ),
                               TextSpan(
-                                text:
-                                    "\n\nWe appreciate you speaking up and helping make tours safer for everyone.",
+                                text: AppLocalizations.of(context)
+                                    .safetyAppreciateSpeakingUp,
                                 style: AppTextStyleSU.regular16(
                                   AppColors.subTextColor,
                                 ),
@@ -90,7 +92,7 @@ class SafetyConfirmationSheet {
                     elevation: 0,
                   ),
                   child: Text(
-                    "Done",
+                    AppLocalizations.of(context).safetyDone,
                     style: AppTextStyleSU.bold16(AppColors.textWhiteColor),
                   ),
                 ),

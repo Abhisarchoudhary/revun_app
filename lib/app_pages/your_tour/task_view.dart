@@ -12,6 +12,7 @@ import 'package:revun/common_widget/app_common_button_container.dart';
 import 'package:revun/common_widget/cancel_showing_dialog.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/config/static_function.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/models/tour_and_task/tour_and_task.dart';
 import 'package:revun/routes/app_pages.dart';
 import 'package:revun/theme/app_colors.dart';
@@ -197,7 +198,7 @@ class _TaskViewState extends State<TaskView> {
                 children: [
                   24.verticalSpace,
                   Text(
-                    "Location details:",
+                    AppLocalizations.of(context).taskLocationDetails,
                     style: AppTextStyleSU.semiBold16(AppColors.primaryText),
                   ),
                   16.verticalSpace,
@@ -321,7 +322,7 @@ class _TaskViewState extends State<TaskView> {
                             child: Center(
                               child: FittedBox(
                                 child: Text(
-                                  "Running Late?",
+                                  AppLocalizations.of(context).taskRunningLate,
                                   style: AppTextStyleSU.semiBold18(
                                     AppColors.textWhiteColor,
                                   ),
@@ -414,7 +415,7 @@ class _TaskViewState extends State<TaskView> {
                           ),
                           child: Center(
                             child: Text(
-                              "Cancel",
+                              AppLocalizations.of(context).cancel,
                               style: AppTextStyleSU.semiBold16(
                                 AppColors.primaryText,
                               ),
@@ -473,7 +474,7 @@ class YouAreVerifiedDialog extends StatelessWidget {
                     children: [
                       16.verticalSpace,
                       Text(
-                        "You're All Set!",
+                        AppLocalizations.of(context).taskAllSetTitle,
                         style: AppTextStyleSU.semiBold24(AppColors.primaryText),
                       ),
                       Material(
@@ -496,14 +497,17 @@ class YouAreVerifiedDialog extends StatelessWidget {
                     child: RichText(
                       textAlign: TextAlign.center,
                       text: TextSpan(
-                        text: "Your Event Is Locked In – ",
+                        text: AppLocalizations.of(context).taskEventLockedIn,
                         style: AppTextStyleSU.regular14(
                           AppColors.primaryText,
                           textHeight: 20 / 14,
                         ),
                         children: [
                           TextSpan(
-                            text: "Financing Consultation Confirmed",
+                            text:
+                                AppLocalizations.of(
+                                  context,
+                                ).taskFinancingConsultationConfirmed,
                             style: AppTextStyleSU.semiBold14(
                               AppColors.primaryText,
                               textHeight: 20 / 14,
@@ -663,7 +667,7 @@ class YouAreVerifiedDialog extends StatelessWidget {
                         Navigator.of(context).pop();
                       },
                       height: 50.h,
-                      text: "Done",
+                      text: AppLocalizations.of(context).done,
                       borderRadius: BorderRadius.circular(16.r),
                     ),
                   ),

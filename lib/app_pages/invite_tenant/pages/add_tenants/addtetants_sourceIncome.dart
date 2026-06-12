@@ -15,6 +15,7 @@ import 'package:revun/app_pages/source_of_income/cubit/source_of_icome_cubit.dar
 import 'package:revun/app_pages/source_of_income/cubit/source_of_income_state.dart';
 import 'package:revun/common_widget/app_common_bullet_dialog.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/common_widget/step_indicator.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
@@ -47,7 +48,7 @@ class _AddtetantsSourceincomeViewState
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: CommonAppbar(
-        title: "Income Sources",
+        title: AppLocalizations.of(context).inviteTenantIncomeSourcesTitle,
         leading: InkWell(
           onTap: () {
             Navigator.of(context).pop();
@@ -80,7 +81,7 @@ class _AddtetantsSourceincomeViewState
                     children: [
                       16.verticalSpace,
                       Text(
-                        "Your Income Sources",
+                        AppLocalizations.of(context).inviteTenantYourIncomeSources,
                         style: AppTextStyleSU.semiBold18(AppColors.primaryText),
                       ),
                       16.verticalSpace,
@@ -98,7 +99,7 @@ class _AddtetantsSourceincomeViewState
                             borderRadius: BorderRadius.circular(8.r),
                           ),
                           child: Text(
-                            "No income sources added yet",
+                            AppLocalizations.of(context).inviteTenantNoIncomeSourcesYet,
                             style: AppTextStyleSU.regular14(Colors.grey[600]!),
                             textAlign: TextAlign.center,
                           ),
@@ -123,7 +124,7 @@ class _AddtetantsSourceincomeViewState
                       );
                     },
                     backgroundColor: AppColors.primaryColor,
-                    text: "Add Additional Income",
+                    text: AppLocalizations.of(context).inviteTenantAddAdditionalIncome,
                     borderRadius: BorderRadius.circular(16.r),
                   ),
                 ),
@@ -259,7 +260,7 @@ class _AddTetantSourceOfIncomeViewState
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: CommonAppbar(
-        title: "Source of Income",
+        title: AppLocalizations.of(context).inviteTenantSourceOfIncomeTitle,
         leading: Padding(
           padding: const EdgeInsets.only(left: 16.0),
           child: InkWell(
@@ -343,7 +344,7 @@ class _AddTetantSourceOfIncomeView2State
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: CommonAppbar(
-        title: "Source of income",
+        title: AppLocalizations.of(context).inviteTenantSourceOfIncomeTitle,
 
         leading: InkWell(
           onTap: () {
@@ -393,7 +394,7 @@ class _AddTetantSourceOfIncomeView3State
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: CommonAppbar(
-        title: "Source of Income",
+        title: AppLocalizations.of(context).inviteTenantSourceOfIncomeTitle,
         leading: InkWell(
           onTap: () {
             print("back");

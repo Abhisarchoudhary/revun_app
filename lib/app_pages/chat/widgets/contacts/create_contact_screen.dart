@@ -11,6 +11,7 @@ import 'package:revun/common_widget/app_common_button_container.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/keyboard_toolbar.dart';
 import 'package:revun/common_widget/loading_indicator.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/constants.dart' as constants;
@@ -98,7 +99,7 @@ class _CreateContactBodyState extends State<_CreateContactBody> {
     return Scaffold(
       resizeToAvoidBottomInset: false,
       appBar: CommonAppbar(
-        title: 'New contact',
+        title: AppLocalizations.of(context).chatNewContact,
         actions: [
           IconButton(
             onPressed: () {
@@ -127,7 +128,7 @@ class _CreateContactBodyState extends State<_CreateContactBody> {
                     MyAccountTextField(
                       controller: _firstNameController,
                       focusNode: _firstNameFocus,
-                      labelText: 'First name',
+                      labelText: AppLocalizations.of(context).chatFirstName,
                       labelTextSize: 16.sp,
                       textInputAction: TextInputAction.next,
                       textCapitalization: TextCapitalization.words,
@@ -144,7 +145,7 @@ class _CreateContactBodyState extends State<_CreateContactBody> {
                     MyAccountTextField(
                       controller: _lastNameController,
                       focusNode: _lastNameFocus,
-                      labelText: 'Last name',
+                      labelText: AppLocalizations.of(context).chatLastName,
                       labelTextSize: 16.sp,
                       textInputAction: TextInputAction.next,
                       textCapitalization: TextCapitalization.words,
@@ -159,7 +160,7 @@ class _CreateContactBodyState extends State<_CreateContactBody> {
                     ),
                     24.verticalSpace,
                     Text(
-                      'Phone number',
+                      AppLocalizations.of(context).chatPhoneNumber,
                       style: AppTextStyleSU.regular16(AppColors.subTextColor2),
                     ),
                     4.verticalSpace,
@@ -207,7 +208,7 @@ class _CreateContactBodyState extends State<_CreateContactBody> {
           border: OutlineInputBorder(
             borderSide: BorderSide(color: AppColors.fieldBorderColor),
           ),
-          hintText: 'Search',
+          hintText: AppLocalizations.of(context).search,
           hintStyle: AppTextStyleSU.regular18(
             AppColors.primaryText.withOpacity(.3),
           ),
@@ -256,7 +257,7 @@ class _CreateContactBodyState extends State<_CreateContactBody> {
               number: _phoneController.text,
               isValid: isTenDigits && isValid,
               error: isTenDigits && !isValid
-                  ? 'Invalid mobile number. Try Again!'
+                  ? AppLocalizations.of(context).chatInvalidMobileNumber
                   : null,
             );
       },
@@ -275,7 +276,7 @@ class _CreateContactBodyState extends State<_CreateContactBody> {
               number: phone.number,
               isValid: isTenDigits && isValid,
               error: isTenDigits && !isValid
-                  ? 'Invalid mobile number. Try Again!'
+                  ? AppLocalizations.of(context).chatInvalidMobileNumber
                   : null,
             );
       },
@@ -284,7 +285,7 @@ class _CreateContactBodyState extends State<_CreateContactBody> {
           borderRadius: BorderRadius.circular(8),
           borderSide: BorderSide(color: Colors.red.shade400, width: 1),
         ),
-        hintText: '(XXX) XXX-XXXX',
+        hintText: AppLocalizations.of(context).chatPhoneNumberHint,
         hintStyle: AppTextStyleSU.regular16(AppColors.lightText),
         contentPadding: EdgeInsets.symmetric(
           horizontal: 12.w,
@@ -315,7 +316,7 @@ class _CreateContactBodyState extends State<_CreateContactBody> {
       style: AppTextStyleSU.regular18(AppColors.primaryText),
       validator: (value) {
         if (value?.number.isEmpty == true) {
-          return 'Please enter phone number';
+          return AppLocalizations.of(context).chatPleaseEnterPhoneNumber;
         }
         return null;
       },
@@ -327,7 +328,7 @@ class _CreateContactBodyState extends State<_CreateContactBody> {
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         Text(
-          'Sync contact to phone',
+          AppLocalizations.of(context).chatSyncContactToPhone,
           style: AppTextStyleSU.regular16(AppColors.primaryText),
         ),
         Switch.adaptive(
@@ -357,7 +358,7 @@ class _CreateContactBodyState extends State<_CreateContactBody> {
           ),
           12.horizontalSpace,
           Text(
-            'Add via QR code',
+            AppLocalizations.of(context).chatAddViaQrCode,
             style: AppTextStyleSU.medium16(AppColors.primaryText),
           ),
         ],
@@ -382,7 +383,7 @@ class _CreateContactBodyState extends State<_CreateContactBody> {
         child: state.isLoading
             ? const LoadingIndicator()
             : Text(
-                'Add contact',
+                AppLocalizations.of(context).chatAddContact,
                 style: AppTextStyleSU.semiBold18(
                   isValid
                       ? AppColors.textWhiteColor

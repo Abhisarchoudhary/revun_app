@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:revun/common_widget/app_common_text_button.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
@@ -64,11 +65,11 @@ class CreditGeneratingDialog extends StatelessWidget {
                 children: [
                   RichText(
                     text: TextSpan(
-                      text: "Generating ",
+                      text: AppLocalizations.of(context).scheduleTourGeneratingPrefix,
                       style: AppTextStyleSU.semiBold24(AppColors.primaryText),
                       children: [
                         TextSpan(
-                          text: "Credit Report",
+                          text: AppLocalizations.of(context).scheduleTourCreditReportHighlight,
                           style: AppTextStyleSU.semiBold24(
                             AppColors.newPrimaryColor,
                           ),
@@ -85,7 +86,7 @@ class CreditGeneratingDialog extends StatelessWidget {
                         children: [
                           TextSpan(
                             text:
-                                "We're generating your credit report now. This may take a moment. You can continue using the app in the meantime.",
+                                AppLocalizations.of(context).scheduleTourCreditReportGeneratingMessage,
                             style: AppTextStyleSU.regular16(
                               AppColors.primaryText,
                               textHeight: 1.25,
@@ -510,14 +511,14 @@ class CreditGeneratingDialog extends StatelessWidget {
                         children: [
                           TextSpan(
                             text:
-                                "Once it's ready, you'll be notified and can\nview it in ",
+                                AppLocalizations.of(context).scheduleTourCreditReportReadyNotice,
                             style: AppTextStyleSU.regular16(
                               AppColors.primaryText,
                               textHeight: 1.25,
                             ),
                           ),
                           TextSpan(
-                            text: "Documents Vault",
+                            text: AppLocalizations.of(context).scheduleTourDocumentsVault,
                             style: AppTextStyleSU.semiBold16(
                               AppColors.primaryText,
                               textHeight: 1.25,
@@ -538,7 +539,7 @@ class CreditGeneratingDialog extends StatelessWidget {
                   24.verticalSpace,
                   AppCommonTextButton(
                     width: double.infinity,
-                    text: "Done",
+                    text: AppLocalizations.of(context).scheduleTourDone,
                     textColor: AppColors.newPrimaryColor,
                     onPressed: () {
                       Navigator.of(context).pop();

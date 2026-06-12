@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
@@ -39,14 +40,14 @@ class _MuteNotificationDialogState extends State<MuteNotificationDialog> {
           children: [
             Center(
               child: Text(
-                'Mute message notifications',
+                AppLocalizations.of(context).chatMuteNotificationsTitle,
                 style: AppTextStyleSU.bold18(AppColors.primaryText),
               ),
             ),
             SizedBox(height: 8.h),
             Center(
               child: Text(
-                'The message notifications will be muted for the time period you select.',
+                AppLocalizations.of(context).chatMuteNotificationsDescription,
                 style: AppTextStyleSU.regular14(AppColors.secondaryText),
                 textAlign: TextAlign.center,
               ),
@@ -60,7 +61,7 @@ class _MuteNotificationDialogState extends State<MuteNotificationDialog> {
                 TextButton(
                   onPressed: () => Navigator.pop(context),
                   child: Text(
-                    'Cancel',
+                    AppLocalizations.of(context).cancel,
                     style: AppTextStyleSU.medium14(AppColors.primaryText),
                   ),
                 ),
@@ -71,7 +72,7 @@ class _MuteNotificationDialogState extends State<MuteNotificationDialog> {
                           ? () => Navigator.pop(context, _selected)
                           : null,
                   child: Text(
-                    'Mute',
+                    AppLocalizations.of(context).chatMuteAction,
                     style: AppTextStyleSU.medium14(
                       _selected != null
                           ? AppColors.primaryColor
@@ -85,6 +86,20 @@ class _MuteNotificationDialogState extends State<MuteNotificationDialog> {
         ),
       ),
     );
+  }
+
+  String _localizedLabel(BuildContext context, MuteDuration option) {
+    final l10n = AppLocalizations.of(context);
+    switch (option) {
+      case MuteDuration.oneDay:
+        return l10n.chatMuteDurationOneDay;
+      case MuteDuration.sevenDays:
+        return l10n.chatMuteDurationSevenDays;
+      case MuteDuration.fifteenDays:
+        return l10n.chatMuteDurationFifteenDays;
+      case MuteDuration.forever:
+        return l10n.chatMuteDurationForever;
+    }
   }
 
   Widget _buildOption(MuteDuration option) {
@@ -112,7 +127,7 @@ class _MuteNotificationDialogState extends State<MuteNotificationDialog> {
             ),
             SizedBox(width: 12.w),
             Text(
-              option.label,
+              _localizedLabel(context, option),
               style: AppTextStyleSU.regular16(AppColors.primaryText),
             ),
           ],

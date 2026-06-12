@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:revun/common_widget/app_common_button_container.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
 import 'package:revun/app_pages/add_property/pages/work_in_progress/work_in_progress_page.dart';
@@ -30,7 +31,7 @@ class ListingSuccessPage extends StatelessWidget {
                     ),
                   ),
                   Text(
-                    "Property Listed",
+                    AppLocalizations.of(context).listingSuccessAppBarTitle,
                     style: AppTextStyleSU.semiBold18(Colors.black),
                   ),
                 ],
@@ -51,8 +52,8 @@ class ListingSuccessPage extends StatelessWidget {
                       child: Column(
                         children: [
                           Text(
-                            "Congratulations!",
-                            style: AppTextStyleSU.semiBold28(const Color(0xFF001D3D)), 
+                            AppLocalizations.of(context).listingSuccessCongratulations,
+                            style: AppTextStyleSU.semiBold28(const Color(0xFF001D3D)),
                             textAlign: TextAlign.center,
                           ),
                            10.verticalSpace,
@@ -60,16 +61,16 @@ class ListingSuccessPage extends StatelessWidget {
                             textAlign: TextAlign.center,
                             text: TextSpan(
                               style: AppTextStyleSU.regular18(const Color(0xFF001D3D)).copyWith(
-                                fontFamily: 'Helvetica', 
+                                fontFamily: 'Helvetica',
                                 height: 1.5,
-                              ), 
+                              ),
                               children: [
-                                const TextSpan(text: "Your "),
+                                TextSpan(text: AppLocalizations.of(context).listingSuccessYourPrefix),
                                 TextSpan(
-                                  text: "Property",
+                                  text: AppLocalizations.of(context).listingSuccessProperty,
                                   style: AppTextStyleSU.semiBold18(const Color(0xFF001D3D)),
                                 ),
-                                const TextSpan(text: " has been listed!"),
+                                TextSpan(text: AppLocalizations.of(context).listingSuccessHasBeenListedSuffix),
                               ],
                             ),
                           ),
@@ -87,7 +88,7 @@ class ListingSuccessPage extends StatelessWidget {
             Padding(
               padding: EdgeInsets.fromLTRB(16.w, 16.h, 16.w, 16.h),
               child: AppCommonButtonContainer(
-                text: "My Investment",
+                text: AppLocalizations.of(context).listingSuccessMyInvestment,
                 textColor: Colors.white,
                 backgroundColor: const Color(0xFF001D3D),
                 borderColor: Colors.transparent, // Border
@@ -95,9 +96,9 @@ class ListingSuccessPage extends StatelessWidget {
                    Navigator.push(
                      context,
                      MaterialPageRoute(
-                       builder: (context) => const WorkInProgressPage(
-                         title: "My Investment",
-                         subtitle: "Detailed investment tracking is coming soon!",
+                       builder: (context) => WorkInProgressPage(
+                         title: AppLocalizations.of(context).listingSuccessMyInvestment,
+                         subtitle: AppLocalizations.of(context).listingSuccessInvestmentComingSoon,
                        ),
                      ),
                    );

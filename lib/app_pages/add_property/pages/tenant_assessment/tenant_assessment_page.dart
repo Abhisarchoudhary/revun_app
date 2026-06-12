@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:revun/app_pages/add_property/pages/pick_date_time/pick_date_time_page.dart';
 import 'package:revun/common_widget/app_common_button_container.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
@@ -26,7 +27,7 @@ class _TenantAssessmentPageState extends State<TenantAssessmentPage> {
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: CommonAppbar(
-        title: "Listing option",
+        title: AppLocalizations.of(context).tenantAssessmentListingOption,
         onBackPressed: () => Navigator.pop(context),
       ),
       body: Column(
@@ -42,32 +43,32 @@ class _TenantAssessmentPageState extends State<TenantAssessmentPage> {
                     // Tenant Placement Card
                     _buildOptionCard(
                       index: 0,
-                      title: "Tenant Placement",
+                      title: AppLocalizations.of(context).tenantAssessmentTenantPlacement,
                       imagePath: ImagePath.addPropertyTenantPlacement,
-                      hirePro: "Hire a Pro",
-                      priceLabel: "Recommended",
+                      hirePro: AppLocalizations.of(context).tenantAssessmentHireAPro,
+                      priceLabel: AppLocalizations.of(context).tenantAssessmentRecommended,
                       showRecommended: true,
-                      price: "1 Month's rent",
+                      price: AppLocalizations.of(context).tenantAssessmentOneMonthsRent,
                       feature1Icon: ImagePath.mobileCamera,
-                      feature1Text: "Photos, Virtual\ntours & CMA",
+                      feature1Text: AppLocalizations.of(context).tenantAssessmentPhotosVirtualToursCma,
                       feature2Icon: ImagePath.payOnce,
-                      feature2Text: "PAY ONLY once\na tenant moves in",
+                      feature2Text: AppLocalizations.of(context).tenantAssessmentPayOnceTenantMovesIn,
                       feature2Bold: true,
                     ),
                     14.verticalSpace,
                     // Property Assessment Card
                     _buildOptionCard(
                       index: 1,
-                      title: "Property Assessment",
+                      title: AppLocalizations.of(context).tenantAssessmentPropertyAssessment,
                       imagePath: ImagePath.addPropertyAssessment,
-                      hirePro: "Hire a Pro",
+                      hirePro: AppLocalizations.of(context).tenantAssessmentHireAPro,
                       priceLabel: "",
                       showRecommended: false,
                       price: "\$149",
                       feature1Icon: ImagePath.camera,
-                      feature1Text: "Professional\nphotos & Video",
+                      feature1Text: AppLocalizations.of(context).tenantAssessmentProfessionalPhotosVideo,
                       feature2Icon: ImagePath.marketAnalysis,
-                      feature2Text: "Comparative\nMarket Analysis",
+                      feature2Text: AppLocalizations.of(context).tenantAssessmentComparativeMarketAnalysis,
                       feature2Bold: false,
                     ),
                     24.verticalSpace,
@@ -372,7 +373,7 @@ class _TenantAssessmentPageState extends State<TenantAssessmentPage> {
                     ),
                   ),
                   child: Text(
-                    "Skip",
+                    AppLocalizations.of(context).skip,
                     style: AppTextStyleSU.semiBold18(
                       AppColors.primaryColor,
                       textHeight: 16 / 18,
@@ -384,7 +385,7 @@ class _TenantAssessmentPageState extends State<TenantAssessmentPage> {
               // Save Button - CSS: width 243px, height 50px
               Expanded(
                 child: AppCommonButtonContainer(
-                  text: "Save",
+                  text: AppLocalizations.of(context).save,
                   height: 50.h,
                   onPressed: () {
                     // Navigate to Pick Date Time page with selected option

@@ -7,6 +7,7 @@ import 'package:revun/app_pages/account_details/cubit/account_details_cubit.dart
 import '../../../../api/api_service/account_details.dart';
 import '../../../../api/base_service.dart';
 import 'introductory_video_state.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:video_compress/video_compress.dart';
 
 class IntroductoryVideoCubit extends Cubit<IntroductoryVideoState> {
@@ -256,7 +257,8 @@ class IntroductoryVideoCubit extends Cubit<IntroductoryVideoState> {
           state.copyWith(
             isLoading: false,
             hasError: true,
-            errorMessage: "Failed to upload video. Please try again.",
+            errorMessage:
+                AppLocalizations.of(context).bankDetailsVideoUploadFailed,
           ),
         );
       }
@@ -266,7 +268,8 @@ class IntroductoryVideoCubit extends Cubit<IntroductoryVideoState> {
         state.copyWith(
           isLoading: false,
           hasError: true,
-          errorMessage: "An error occurred while uploading. Please try again.",
+          errorMessage:
+              AppLocalizations.of(context).bankDetailsVideoUploadError,
         ),
       );
     }

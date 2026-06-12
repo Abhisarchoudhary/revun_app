@@ -11,6 +11,7 @@ import 'package:revun/app_pages/property_details/cubit/property_detail_state.dar
 import 'package:revun/common_widget/app_bar_common.dart';
 import 'package:revun/common_widget/app_common_button_container.dart';
 import 'package:revun/common_widget/keyboard_toolbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/constants.dart';
@@ -66,7 +67,7 @@ class _OfferRentSelectionState extends State<OfferRentSelection> {
         return Scaffold(
           appBar: AppBarCommon(
             assetPath: ImagePath.backThemeIcon,
-            titleText: "Offer to lease",
+            titleText: AppLocalizations.of(context).offerToLeaseTitle,
             iconHeight: 40,
           ),
           bottomNavigationBar: _isKeyboardVisible
@@ -94,7 +95,7 @@ class _OfferRentSelectionState extends State<OfferRentSelection> {
                               ),
                             );
                           },
-                          text: "Confirm",
+                          text: AppLocalizations.of(context).offerToLeaseConfirm,
                           isDisabled: priceController.text.isEmpty,
                           borderRadius: BorderRadius.circular(16.r),
                         ),
@@ -112,11 +113,11 @@ class _OfferRentSelectionState extends State<OfferRentSelection> {
                   padding: EdgeInsets.all(16),
                   child: RichText(
                     text: TextSpan(
-                      text: "Make your",
+                      text: AppLocalizations.of(context).offerToLeaseMakeYour,
                       style: AppTextStyleSU.semiBold24(AppColors.primaryText),
                       children: [
                         TextSpan(
-                          text: " offer!",
+                          text: AppLocalizations.of(context).offerToLeaseOfferSuffix,
                           style: AppTextStyleSU.semiBold24(
                             AppColors.newPrimaryColor,
                           ),
@@ -135,7 +136,7 @@ class _OfferRentSelectionState extends State<OfferRentSelection> {
                 Padding(
                   padding: EdgeInsets.all(16),
                   child: Text(
-                    "Enter the monthly rent you'd like to offer for this home.",
+                    AppLocalizations.of(context).offerToLeaseEnterMonthlyRent,
                     style: AppTextStyleSU.semiBold18(
                       AppColors.primaryText,
                       textHeight: 22 / 18,
@@ -181,7 +182,7 @@ class _OfferRentSelectionState extends State<OfferRentSelection> {
                       width: 120.w,
                       child: Center(
                         child: Text(
-                          "Asking Price",
+                          AppLocalizations.of(context).offerToLeaseAskingPrice,
                           style: AppTextStyleSU.regular16(
                             AppColors.activeBorderColor,
                           ),

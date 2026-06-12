@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
+import 'package:revun/l10n/gen/app_localizations.dart';
+
 import '../theme/app_colors.dart';
 import '../utils/app_textstyle_su.dart';
 import 'app_underline_text.dart';
@@ -49,7 +51,7 @@ class AppBarCommon extends StatelessWidget implements PreferredSizeWidget {
               ? TextButton(
                 onPressed: onSkip, // <-- define this callback in your widget
                 child: AppUnderlinedText(
-                  text: 'Skip',
+                  text: AppLocalizations.of(context).commonSkip,
                   style: AppTextStyleSU.regular14(
                     AppColors.primaryColor,
                     isUnderline: true,

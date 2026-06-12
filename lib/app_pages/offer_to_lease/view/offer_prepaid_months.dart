@@ -6,6 +6,7 @@ import 'package:revun/app_pages/offer_to_lease/cubit/reserve_cubit.dart';
 import 'package:revun/common_widget/app_bar_common.dart';
 import 'package:revun/common_widget/app_common_button_container.dart';
 import 'package:revun/common_widget/keyboard_toolbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/constants.dart';
@@ -53,7 +54,7 @@ class _OfferPrepaidMonthsState extends State<OfferPrepaidMonths> {
     return Scaffold(
       appBar: AppBarCommon(
         assetPath: ImagePath.backThemeIcon,
-        titleText: "Offer to Lease",
+        titleText: AppLocalizations.of(context).offerToLeaseTitle,
         iconHeight: 40,
       ),
       bottomNavigationBar: _isKeyboardVisible
@@ -74,7 +75,7 @@ class _OfferPrepaidMonthsState extends State<OfferPrepaidMonths> {
                             ),
                           );
                         },
-                        text: "Skip & Continue",
+                        text: AppLocalizations.of(context).offerToLeaseSkipAndContinue,
                         height: 50.h,
                         backgroundColor: Colors.transparent,
                         borderColor: Colors.transparent,
@@ -109,7 +110,7 @@ class _OfferPrepaidMonthsState extends State<OfferPrepaidMonths> {
                             ),
                           );
                         },
-                        text: "Confirm",
+                        text: AppLocalizations.of(context).offerToLeaseConfirm,
                         height: 50.h,
                         isDisabled: !hasValue,
                         borderRadius: BorderRadius.circular(16.r),
@@ -131,11 +132,11 @@ class _OfferPrepaidMonthsState extends State<OfferPrepaidMonths> {
               padding: EdgeInsets.all(16),
               child: RichText(
                 text: TextSpan(
-                  text: "Optional Prepaid ",
+                  text: AppLocalizations.of(context).offerToLeaseOptionalPrepaid,
                   style: AppTextStyleSU.semiBold24(AppColors.primaryText),
                   children: [
                     TextSpan(
-                      text: "Months",
+                      text: AppLocalizations.of(context).offerToLeaseMonthsSuffix,
                       style: AppTextStyleSU.semiBold24(
                         AppColors.newPrimaryColor,
                       ),
@@ -153,14 +154,14 @@ class _OfferPrepaidMonthsState extends State<OfferPrepaidMonths> {
             Padding(
               padding: EdgeInsets.fromLTRB(16.w, 32.h, 16.w, 0),
               child: Text(
-                "Prepay Additional Months",
+                AppLocalizations.of(context).offerToLeasePrepayAdditionalMonths,
                 style: AppTextStyleSU.semiBold18(AppColors.primaryText),
               ),
             ),
             Padding(
               padding: EdgeInsets.fromLTRB(16.w, 16.h, 16.w, 0),
               child: Text(
-                "Prepaid months are applied at the end of your lease term. (Separate from first & last month's rent.)\n\nThis step is optional and based on your preference.",
+                AppLocalizations.of(context).offerToLeasePrepaidMonthsDescription,
                 style: AppTextStyleSU.regular16(
                   AppColors.secondaryText,
                   textHeight: 1.2,

@@ -10,6 +10,7 @@ import 'package:revun/app_pages/chat/widgets/contacts/contact_list_screen.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
 import 'package:revun/utils/svg_icon.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:stream_chat_flutter/stream_chat_flutter.dart';
 
 import 'package:revun/theme/app_colors.dart';
@@ -120,9 +121,17 @@ class _ChannelListPageState extends State<ChannelListPage>
       automaticallyImplyLeading: false,
       title: Row(
         children: [
-          _buildTabButton('Chats', ImagePath.chatIcon, 0),
+          _buildTabButton(
+            AppLocalizations.of(context).chatTabChats,
+            ImagePath.chatIcon,
+            0,
+          ),
           SizedBox(width: 24.w),
-          _buildTabButton('Calls', ImagePath.callIcon, 1),
+          _buildTabButton(
+            AppLocalizations.of(context).chatTabCalls,
+            ImagePath.callIcon,
+            1,
+          ),
         ],
       ),
       actions: [
@@ -257,13 +266,13 @@ class _ChannelListPageState extends State<ChannelListPage>
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Text(
-                  'Error loading chats',
+                  AppLocalizations.of(context).chatErrorLoadingChats,
                   style: AppTextStyleSU.medium14(AppColors.secondaryText),
                 ),
                 SizedBox(height: 16.h),
                 ElevatedButton(
                   onPressed: () => _channelListCubit?.loadChannels(),
-                  child: const Text('Retry'),
+                  child: Text(AppLocalizations.of(context).retry),
                 ),
               ],
             ),
@@ -366,12 +375,12 @@ class _ChannelListPageState extends State<ChannelListPage>
           ),
           SizedBox(height: 16.h),
           Text(
-            'No conversations',
+            AppLocalizations.of(context).chatNoConversations,
             style: AppTextStyleSU.semiBold16(AppColors.blackColor),
           ),
           SizedBox(height: 8.h),
           Text(
-            "Start a new conversation to get started",
+            AppLocalizations.of(context).chatStartNewConversation,
             style: AppTextStyleSU.regular16(AppColors.primaryColor),
           ),
         ],
@@ -391,7 +400,7 @@ class _ChannelListPageState extends State<ChannelListPage>
           ),
           SizedBox(height: 16.h),
           Text(
-            'No conversations yet',
+            AppLocalizations.of(context).chatNoConversationsYet,
             style: TextStyle(fontSize: 16.sp, color: AppColors.secondaryText),
           ),
         ],
@@ -408,9 +417,9 @@ class _ChannelListPageState extends State<ChannelListPage>
       padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
       child: Row(
         children: [
-          _buildFilterChip('All', 0),
+          _buildFilterChip(AppLocalizations.of(context).chatFilterAll, 0),
           SizedBox(width: 8.w),
-          _buildFilterChip('Unread', 1),
+          _buildFilterChip(AppLocalizations.of(context).chatFilterUnread, 1),
         ],
       ),
     );
@@ -481,31 +490,31 @@ class _ChannelListPageState extends State<ChannelListPage>
     return [
       _buildPopupItem(
         svgPath: ImagePath.personOutlinedSvg,
-        label: 'Group info',
+        label: AppLocalizations.of(context).chatGroupInfo,
         value: 'group_info',
       ),
       _buildPopupItem(
         svgPath: ImagePath.muteIcon,
-        label: 'Mute',
+        label: AppLocalizations.of(context).chatMute,
         value: 'mute',
       ),
       _buildPopupItem(
         svgPath: ImagePath.messageCheck,
-        label: 'Mark as unread',
+        label: AppLocalizations.of(context).chatMarkAsUnread,
         value: 'mark_unread',
       ),
       _buildPopupItem(
         svgPath: ImagePath.pin,
-        label: 'Pin to top',
+        label: AppLocalizations.of(context).chatPinToTop,
         value: 'pin',
       ),
       _buildPopupItem(
         svgPath: ImagePath.delete,
-        label: 'Delete chat',
+        label: AppLocalizations.of(context).chatDeleteChat,
         value: 'delete',
       ),
       _buildPopupItem(
-        label: 'Report group',
+        label: AppLocalizations.of(context).chatReportGroup,
         value: 'report_group',
         color: AppColors.errorColor,
       ),
@@ -516,36 +525,36 @@ class _ChannelListPageState extends State<ChannelListPage>
     return [
       _buildPopupItem(
         svgPath: ImagePath.personOutlinedSvg,
-        label: 'Profile',
+        label: AppLocalizations.of(context).chatProfile,
         value: 'profile',
       ),
       _buildPopupItem(
         svgPath: ImagePath.muteIcon,
-        label: 'Mute',
+        label: AppLocalizations.of(context).chatMute,
         value: 'mute',
       ),
       _buildPopupItem(
         svgPath: ImagePath.messageCheck,
-        label: 'Mark as unread',
+        label: AppLocalizations.of(context).chatMarkAsUnread,
         value: 'mark_unread',
       ),
       _buildPopupItem(
         svgPath: ImagePath.pin,
-        label: 'Pin to top',
+        label: AppLocalizations.of(context).chatPinToTop,
         value: 'pin',
       ),
       _buildPopupItem(
         svgPath: ImagePath.delete,
-        label: 'Delete chat',
+        label: AppLocalizations.of(context).chatDeleteChat,
         value: 'delete',
       ),
       _buildPopupItem(
-        label: 'Block',
+        label: AppLocalizations.of(context).chatBlock,
         value: 'block',
         color: AppColors.errorColor,
       ),
       _buildPopupItem(
-        label: 'Report',
+        label: AppLocalizations.of(context).chatReport,
         value: 'report',
         color: AppColors.errorColor,
       ),
@@ -556,22 +565,22 @@ class _ChannelListPageState extends State<ChannelListPage>
     return [
       _buildPopupItem(
         svgPath: ImagePath.personAdd,
-        label: 'Create group chat',
+        label: AppLocalizations.of(context).chatCreateGroupChat,
         value: 'create_group',
       ),
       _buildPopupItem(
         svgPath: ImagePath.muteIcon,
-        label: 'Mute',
+        label: AppLocalizations.of(context).chatMute,
         value: 'mute',
       ),
       _buildPopupItem(
         svgPath: ImagePath.messageCheck,
-        label: 'Mark as unread',
+        label: AppLocalizations.of(context).chatMarkAsUnread,
         value: 'mark_unread',
       ),
       _buildPopupItem(
         svgPath: ImagePath.delete,
-        label: 'Delete chats',
+        label: AppLocalizations.of(context).chatDeleteChats,
         value: 'delete',
       ),
     ];
@@ -663,11 +672,15 @@ class _ChannelListPageState extends State<ChannelListPage>
       try {
         await channel.unmute();
         if (mounted) {
-          Fluttertoast.showToast(msg: 'Chat unmuted');
+          Fluttertoast.showToast(
+            msg: AppLocalizations.of(context).chatChatUnmuted,
+          );
         }
       } catch (e) {
         if (mounted) {
-          Fluttertoast.showToast(msg: 'Failed to unmute chat');
+          Fluttertoast.showToast(
+            msg: AppLocalizations.of(context).chatFailedToUnmuteChat,
+          );
         }
       }
       return;
@@ -686,13 +699,15 @@ class _ChannelListPageState extends State<ChannelListPage>
         Fluttertoast.showToast(
           msg:
               result == MuteDuration.forever
-                  ? 'Chat muted'
+                  ? AppLocalizations.of(context).chatChatMuted
                   : 'Chat muted for ${result.label}',
         );
       }
     } catch (e) {
       if (mounted) {
-        Fluttertoast.showToast(msg: 'Failed to mute chat');
+        Fluttertoast.showToast(
+          msg: AppLocalizations.of(context).chatFailedToMuteChat,
+        );
       }
     }
   }
@@ -704,11 +719,15 @@ class _ChannelListPageState extends State<ChannelListPage>
         await channel.markUnread(lastMessage.id);
       }
       if (mounted) {
-        Fluttertoast.showToast(msg: 'Marked as unread');
+        Fluttertoast.showToast(
+          msg: AppLocalizations.of(context).chatMarkedAsUnread,
+        );
       }
     } catch (e) {
       if (mounted) {
-        Fluttertoast.showToast(msg: 'Failed to mark as unread');
+        Fluttertoast.showToast(
+          msg: AppLocalizations.of(context).chatFailedToMarkAsUnread,
+        );
       }
     }
   }
@@ -718,11 +737,18 @@ class _ChannelListPageState extends State<ChannelListPage>
     try {
       await channel.updatePartial(set: {'pinned': !isPinned});
       if (mounted) {
-        Fluttertoast.showToast(msg: isPinned ? 'Unpinned' : 'Pinned to top');
+        Fluttertoast.showToast(
+          msg:
+              isPinned
+                  ? AppLocalizations.of(context).chatUnpinned
+                  : AppLocalizations.of(context).chatPinnedToTop,
+        );
       }
     } catch (e) {
       if (mounted) {
-        Fluttertoast.showToast(msg: 'Failed to update pin');
+        Fluttertoast.showToast(
+          msg: AppLocalizations.of(context).chatFailedToUpdatePin,
+        );
       }
     }
   }
@@ -738,12 +764,16 @@ class _ChannelListPageState extends State<ChannelListPage>
     try {
       await channel.hide(clearHistory: true);
       if (mounted) {
-        Fluttertoast.showToast(msg: 'Chat deleted');
+        Fluttertoast.showToast(
+          msg: AppLocalizations.of(context).chatChatDeleted,
+        );
         _channelListCubit?.refresh();
       }
     } catch (e) {
       if (mounted) {
-        Fluttertoast.showToast(msg: 'Failed to delete chat');
+        Fluttertoast.showToast(
+          msg: AppLocalizations.of(context).chatFailedToDeleteChat,
+        );
       }
     }
   }

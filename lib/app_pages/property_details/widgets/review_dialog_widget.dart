@@ -2,6 +2,7 @@ import 'dart:ui';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
@@ -65,15 +66,15 @@ class ReviewDialogWidget extends StatelessWidget {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   26.verticalSpace,
-                                  Text("Mark A.",style: AppTextStyleSU.semiBold20(AppColors.primaryColor),),
+                                  Text(AppLocalizations.of(context).reviewDialogReviewerName,style: AppTextStyleSU.semiBold20(AppColors.primaryColor),),
                                   8.verticalSpace,
-                                  Text("Landlord",style: AppTextStyleSU.regular16(AppColors.subTextColor),)
+                                  Text(AppLocalizations.of(context).reviewDialogReviewerRole,style: AppTextStyleSU.regular16(AppColors.subTextColor),)
                                 ],
                               ),
                             ],
                           ),
                           24.verticalSpace,
-                          Text("“I'd describe myself as more on the introverted side, but I enjoy occasional conversations, shared meals, or movie nights. I also value personal space and quiet time, so I'm respectful of boundaries. On weekends, I usually like to relax, catch up on reading, or explore new cafés around the city.”",style: AppTextStyleSU.regular16(AppColors.subTextColor,textHeight: 1.25),textAlign: TextAlign.center,),
+                          Text(AppLocalizations.of(context).reviewDialogReviewBody,style: AppTextStyleSU.regular16(AppColors.subTextColor,textHeight: 1.25),textAlign: TextAlign.center,),
                           24.verticalSpace,
                           Row(
                             spacing: 4,

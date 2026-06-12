@@ -16,6 +16,7 @@ import 'package:revun/common_widget/app_common_button_container.dart';
 import 'package:revun/common_widget/gif_loading_dialog_widget.dart';
 import 'package:revun/common_widget/keyboard_toolbar.dart';
 import 'package:revun/common_widget/step_indicator.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/constants.dart';
@@ -106,7 +107,9 @@ class _AddPropertyViewState extends State<AddPropertyView> {
             icon: BitmapDescriptor.bytes(markerIcon),
             position: newPosition,
             anchor: const Offset(0.5, 1.0),
-            infoWindow: const InfoWindow(title: "Selected Location"),
+            infoWindow: InfoWindow(
+              title: AppLocalizations.of(context).addPropertySelectedLocation,
+            ),
           ),
         };
       });
@@ -147,7 +150,7 @@ class _AddPropertyViewState extends State<AddPropertyView> {
       appBar: AppBarCommon(
         assetPath: ImagePath.backThemeIcon,
         iconHeight: 40,
-        titleText: 'Property location',
+        titleText: AppLocalizations.of(context).addPropertyPropertyLocation,
       ),
       body: Stack(
         children: [
@@ -241,8 +244,8 @@ class _AddPropertyViewState extends State<AddPropertyView> {
                       8.verticalSpace,
                       Text(
                         (hasDetails)
-                            ? "Your detail address"
-                            : "Let's pin your location",
+                            ? AppLocalizations.of(context).addPropertyDetailAddress
+                            : AppLocalizations.of(context).addPropertyPinYourLocation,
                         style: AppTextStyleSU.semiBold24(
                           AppColors.primaryText,
                           textHeight: 32 / 24,
@@ -260,7 +263,7 @@ class _AddPropertyViewState extends State<AddPropertyView> {
                       //   16.verticalSpace,
                       // ],
                       Text(
-                        "Add location",
+                        AppLocalizations.of(context).addPropertyAddLocation,
                         style: AppTextStyleSU.regular14(AppColors.lightText),
                       ),
                       4.verticalSpace,
@@ -344,7 +347,7 @@ class _AddPropertyViewState extends State<AddPropertyView> {
                                   .isError,
                           controller: unitNumberController,
                           isEnabled: state.addPropertyData!.unitNumberIsDisabled == false,
-                          labelText: "Unit number",
+                          labelText: AppLocalizations.of(context).addPropertyUnitNumber,
                           onChanged: (value) {
                             context
                                 .read<EventSchedulingCubit>()
@@ -586,7 +589,7 @@ class _AddPropertyViewState extends State<AddPropertyView> {
                     }
                     print("isDisabled ===> ${isDisabled()}");
                     return AppCommonButtonContainer(
-                      text: "Continue",
+                      text: AppLocalizations.of(context).addPropertyContinue,
                       isDisabled: controller.text.isEmpty,
                       onPressed: () async {
                         Future.delayed(Duration(seconds: 3),() => NavigationService.goBack,);

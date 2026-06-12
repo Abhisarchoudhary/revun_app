@@ -7,6 +7,7 @@ import 'package:revun/models/account_details/personal_information_step1_model.da
 import 'package:revun/common_widget/app_common_button.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/keyboard_toolbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
@@ -64,7 +65,9 @@ class _InviteOccupantInfoViewState extends State<InviteOccupantInfoView> {
   Widget build(BuildContext context) {
     return Scaffold(
       resizeToAvoidBottomInset: false,
-      appBar: CommonAppbar(title: "Personal Information"),
+      appBar: CommonAppbar(
+        title: AppLocalizations.of(context).inviteTenantPersonalInformation,
+      ),
       body: Stack(
         children: [
           Column(
@@ -80,7 +83,7 @@ class _InviteOccupantInfoViewState extends State<InviteOccupantInfoView> {
                       focusNode: _firstNameFocus,
                       textInputAction: TextInputAction.next,
                       onSubmitted: (_) => _lastNameFocus.requestFocus(),
-                      labelText: "First name",
+                      labelText: AppLocalizations.of(context).inviteTenantFirstName,
                       labelTextSize: 16.sp,
                       hasError: false,
                       onChanged: (_) => setState(() {}),
@@ -92,7 +95,7 @@ class _InviteOccupantInfoViewState extends State<InviteOccupantInfoView> {
                       focusNode: _lastNameFocus,
                       textInputAction: TextInputAction.done,
                       onSubmitted: (_) => FocusScope.of(context).unfocus(),
-                      labelText: "Last name",
+                      labelText: AppLocalizations.of(context).inviteTenantLastName,
                       labelTextSize: 16.sp,
                       hasError: false,
                       onChanged: (_) => setState(() {}),
@@ -100,7 +103,7 @@ class _InviteOccupantInfoViewState extends State<InviteOccupantInfoView> {
                     24.verticalSpace,
                     // Relationship
                     Text(
-                      "Relationship",
+                      AppLocalizations.of(context).inviteTenantRelationship,
                       style: AppTextStyleSU.regular16(AppColors.secondaryText),
                     ),
                     4.verticalSpace,
@@ -108,7 +111,7 @@ class _InviteOccupantInfoViewState extends State<InviteOccupantInfoView> {
                     24.verticalSpace,
                     // Date of birth
                     Text(
-                      "Date of birth",
+                      AppLocalizations.of(context).inviteTenantDateOfBirth,
                       style: AppTextStyleSU.regular16(AppColors.secondaryText),
                     ),
                     4.verticalSpace,
@@ -118,7 +121,9 @@ class _InviteOccupantInfoViewState extends State<InviteOccupantInfoView> {
                     if (_dateOfBirth != null && !_isUnder18) ...[
                       24.verticalSpace,
                       Text(
-                        "Does this occupant have a source of income?",
+                        AppLocalizations.of(
+                          context,
+                        ).inviteTenantOccupantIncomeQuestion,
                         style: AppTextStyleSU.regular16(
                           AppColors.secondaryText,
                         ),
@@ -127,7 +132,9 @@ class _InviteOccupantInfoViewState extends State<InviteOccupantInfoView> {
                       _buildIncomeDropdown(),
                       8.verticalSpace,
                       Text(
-                        "This includes government assistance, tax benefits, or any funds that are regularly deposited into their bank account.",
+                        AppLocalizations.of(
+                          context,
+                        ).inviteTenantIncomeSourceHelp,
                         style: AppTextStyleSU.regular16(
                           AppColors.subTextColor,
                           textHeight: 20 / 14,
@@ -143,7 +150,7 @@ class _InviteOccupantInfoViewState extends State<InviteOccupantInfoView> {
                 padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 42.h),
                 child: AppCommonButton(
                   isDisabled: !_isFormValid || _isSaving,
-                  text: "Continue",
+                  text: AppLocalizations.of(context).continueButton,
                   backgroundColor: AppColors.newPrimaryColor,
                   onPressed: () async {
                     final occupant = _buildOccupantResult();
@@ -209,7 +216,7 @@ class _InviteOccupantInfoViewState extends State<InviteOccupantInfoView> {
         contentPadding: EdgeInsets.only(right: 12.w),
       ),
       hint: Text(
-        'Select',
+        AppLocalizations.of(context).inviteTenantSelect,
         style: AppTextStyleSU.regular16(AppColors.lightText),
       ),
       items:
@@ -305,7 +312,7 @@ class _InviteOccupantInfoViewState extends State<InviteOccupantInfoView> {
               child: Text(
                 _dateOfBirth != null
                     ? '${_dateOfBirth!.day.toString().padLeft(2, '0')}/${_dateOfBirth!.month.toString().padLeft(2, '0')}/${_dateOfBirth!.year}'
-                    : 'Choose date',
+                    : AppLocalizations.of(context).inviteTenantChooseDate,
                 style: AppTextStyleSU.regular14(
                   _dateOfBirth != null
                       ? AppColors.primaryText
@@ -356,7 +363,7 @@ class _InviteOccupantInfoViewState extends State<InviteOccupantInfoView> {
         contentPadding: EdgeInsets.only(right: 12.w),
       ),
       hint: Text(
-        'Select',
+        AppLocalizations.of(context).inviteTenantSelect,
         style: AppTextStyleSU.regular16(AppColors.lightText),
       ),
       items:

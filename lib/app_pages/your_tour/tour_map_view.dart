@@ -11,6 +11,7 @@ import 'package:revun/app_pages/your_tour/cubit/your_tour_cubit.dart';
 import 'package:revun/app_pages/your_tour/cubit/your_tour_state.dart';
 import 'package:revun/app_pages/your_tour/widgets/tour_list_widget.dart';
 import 'package:revun/app_pages/your_tour/your_tour_view.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/routes/app_pages.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
@@ -89,7 +90,7 @@ class _TourMapViewState extends State<TourMapView> {
 ''',
                                     ),
                                     Text(
-                                      'List',
+                                      AppLocalizations.of(context).tourMapList,
                                       style: TextStyle(
                                         color: Colors.white /* White */,
                                         fontSize: 16,
@@ -187,7 +188,7 @@ class _TourMapViewState extends State<TourMapView> {
                         Expanded(
                           child: Center(
                             child: Text(
-                              "My events",
+                              AppLocalizations.of(context).tourMapMyEvents,
                               style: AppTextStyleSU.semiBold16(
                                 AppColors.textWhiteColor,
                               ),
@@ -283,7 +284,9 @@ class _TourMapViewState extends State<TourMapView> {
                                             ),
                                             8.horizontalSpace,
                                             Text(
-                                              "Clear",
+                                              AppLocalizations.of(
+                                                context,
+                                              ).tourMapClear,
                                               style: AppTextStyleSU.regular18(
                                                 clearEnabled.value
                                                     ? AppColors.textWhiteColor
@@ -315,7 +318,7 @@ class _TourMapViewState extends State<TourMapView> {
                                         ),
                                         8.horizontalSpace,
                                         Text(
-                                          "Apply",
+                                          AppLocalizations.of(context).tourMapApply,
                                           style: AppTextStyleSU.semiBold18(
                                             AppColors.textWhiteColor,
                                           ),
@@ -335,7 +338,9 @@ class _TourMapViewState extends State<TourMapView> {
                                       labelWidget: SizedBox.shrink(),
                                       labelSpace: 0.verticalSpace,
                                       readOnly: true,
-                                      hintText: "From",
+                                      hintText: AppLocalizations.of(
+                                        context,
+                                      ).tourMapFrom,
                                       hintStyle: AppTextStyleSU.regular16(
                                         AppColors.dividerColor,
                                       ),
@@ -386,7 +391,9 @@ class _TourMapViewState extends State<TourMapView> {
                                       labelWidget: SizedBox.shrink(),
                                       labelSpace: 0.verticalSpace,
                                       readOnly: true,
-                                      hintText: "Till",
+                                      hintText: AppLocalizations.of(
+                                        context,
+                                      ).tourMapTill,
                                       hintStyle: AppTextStyleSU.regular16(
                                         AppColors.dividerColor,
                                       ),

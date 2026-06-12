@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
@@ -13,7 +14,7 @@ class InsuranceInformationScreen extends StatelessWidget {
     return Scaffold(
       appBar: CommonAppbar(
         leading: const SizedBox.shrink(),
-        title: "Insurance Information",
+        title: AppLocalizations.of(context).insuranceInfoTitle,
         actions: [
           GestureDetector(
             onTap: () => Navigator.pop(context),
@@ -41,74 +42,74 @@ class InsuranceInformationScreen extends StatelessWidget {
                   24.verticalSpace,
                   _coverageSection(
                     icon: _shieldIcon,
-                    title: "Personal Belongings",
-                    coverage: "Up to \$15,000",
+                    title: AppLocalizations.of(context).insuranceInfoPersonalBelongingsTitle,
+                    coverage: AppLocalizations.of(context).insuranceInfoPersonalBelongingsCoverage,
                     whatItIs:
-                        "In case of a fire, water damage, or theft, you'll be covered for the cost of repairing or replacing your personal belongings.",
+                        AppLocalizations.of(context).insuranceInfoPersonalBelongingsWhat,
                     example:
-                        "If a visitor slips on your icy steps and breaks their leg, your coverage would help cover medical bills and legal fees.",
+                        AppLocalizations.of(context).insuranceInfoPersonalBelongingsExample,
                   ),
                   24.verticalSpace,
                   _coverageSection(
                     icon: _patientIcon,
-                    title: "Bodily Injury Liability",
-                    coverage: "Up to \$1,000,000",
+                    title: AppLocalizations.of(context).insuranceInfoBodilyInjuryTitle,
+                    coverage: AppLocalizations.of(context).insuranceInfoBodilyInjuryCoverage,
                     whatItIs:
-                        "If a guest in your home gets injured due to your negligence, your coverage would help pay for their medical bills and other costs.",
+                        AppLocalizations.of(context).insuranceInfoBodilyInjuryWhat,
                     example:
-                        "If your apartment is broken into and your valuables are stolen, your coverage would replace them.",
+                        AppLocalizations.of(context).insuranceInfoBodilyInjuryExample,
                   ),
                   24.verticalSpace,
                   _coverageSection(
                     icon: _repairIcon,
-                    title: "Property Damage",
-                    coverage: "Up to \$100,000",
+                    title: AppLocalizations.of(context).insuranceInfoPropertyDamageTitle,
+                    coverage: AppLocalizations.of(context).insuranceInfoPropertyDamageCoverage,
                     whatItIs:
-                        "The cost of repairs and replacements are covered if you accidentally damage your landlord's or neighbour's belongings.",
+                        AppLocalizations.of(context).insuranceInfoPropertyDamageWhat,
                   ),
                   24.verticalSpace,
                   _coverageSection(
                     icon: _healthcareIcon,
-                    title: "Medical Payments",
-                    coverage: "Up to \$10,000",
+                    title: AppLocalizations.of(context).insuranceInfoMedicalPaymentsTitle,
+                    coverage: AppLocalizations.of(context).insuranceInfoMedicalPaymentsCoverage,
                     whatItIs:
-                        "Medical expenses are paid for by your tenant coverage if a visitor accidentally hurts themselves in your home.",
+                        AppLocalizations.of(context).insuranceInfoMedicalPaymentsWhat,
                   ),
                   24.verticalSpace,
                   _coverageSection(
                     icon: _petPawIcon,
-                    title: "Animal Liability",
-                    coverage: "Up to \$100,000",
+                    title: AppLocalizations.of(context).insuranceInfoAnimalLiabilityTitle,
+                    coverage: AppLocalizations.of(context).insuranceInfoAnimalLiabilityCoverage,
                     whatItIs:
-                        "Medical bills and legal fees are covered if your pet injures a visitor in your home or damages someone else's property.",
+                        AppLocalizations.of(context).insuranceInfoAnimalLiabilityWhat,
                   ),
                   24.verticalSpace,
                   _coverageSection(
                     icon: _bedIcon,
-                    title: "Additional Living Expenses",
-                    coverage: "Up to \$4,000",
+                    title: AppLocalizations.of(context).insuranceInfoLivingExpensesTitle,
+                    coverage: AppLocalizations.of(context).insuranceInfoLivingExpensesCoverage,
                     whatItIs:
-                        "If you're unable to live in your rental home because of a fire or flood, you'll get covered for the cost of temporary housing during renovations.",
+                        AppLocalizations.of(context).insuranceInfoLivingExpensesWhat,
                     example:
-                        "If a fire makes your apartment unlivable, tenant insurance covers hotel and meal costs during repairs.",
+                        AppLocalizations.of(context).insuranceInfoLivingExpensesExample,
                   ),
                   32.verticalSpace,
                   _faqSection(
-                    title: "What is Personal Property Coverage?",
+                    title: AppLocalizations.of(context).insuranceInfoFaqPropertyCoverageTitle,
                     description:
-                        "In case of a fire, water damage, or theft, you'll be covered for the cost of repairing or replacing your personal belongings (like furniture, electronics, and clothing) up to your selected tier limit (\$0 to \$15,000).",
+                        AppLocalizations.of(context).insuranceInfoFaqPropertyCoverageDesc,
                   ),
                   24.verticalSpace,
                   _faqSection(
-                    title: "What is Personal Liability?",
+                    title: AppLocalizations.of(context).insuranceInfoFaqPersonalLiabilityTitle,
                     description:
-                        "SingleKey policies include up to \$1,000,000 in Bodily Injury Liability and \$100,000 in Property Damage. If a guest is injured in your home, or if you accidentally cause damage to your landlord's or neighbour's belongings (like accidentally flooding your apartment), this covers the medical bills, repair costs, and legal fees.",
+                        AppLocalizations.of(context).insuranceInfoFaqPersonalLiabilityDesc,
                   ),
                   24.verticalSpace,
                   _faqSection(
-                    title: "How does the Deductible work?",
+                    title: AppLocalizations.of(context).insuranceInfoFaqDeductibleTitle,
                     description:
-                        "SingleKey applies a flat \$500 deductible for all Personal Property coverage tiers. This is the out-of-pocket amount you pay before insurance covers the rest. There is no deductible for Bodily Injury, Property Damage, or Medical Payment claims.",
+                        AppLocalizations.of(context).insuranceInfoFaqDeductibleDesc,
                   ),
                   32.verticalSpace,
                   _footerSection(),

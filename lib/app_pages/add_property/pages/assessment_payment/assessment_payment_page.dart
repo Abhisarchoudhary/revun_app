@@ -5,6 +5,7 @@ import 'package:revun/app_pages/add_property/pages/pick_date_time/pick_date_time
 import 'package:revun/app_pages/add_property/pages/payment_success/payment_success_page.dart';
 import 'package:revun/common_widget/app_common_button_container.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
@@ -44,7 +45,7 @@ class _AssessmentPaymentPageState extends State<AssessmentPaymentPage> {
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: CommonAppbar(
-        title: 'Payment',
+        title: AppLocalizations.of(context).assessmentPaymentTitle,
         onBackPressed: () => Navigator.pop(context),
       ),
       body: Column(
@@ -88,9 +89,11 @@ class _AssessmentPaymentPageState extends State<AssessmentPaymentPage> {
           textHeight: 1.2,
         ),
         children: [
-          const TextSpan(text: "Select payment "),
           TextSpan(
-            text: "option",
+            text: AppLocalizations.of(context).assessmentPaymentSelectPaymentPrefix,
+          ),
+          TextSpan(
+            text: AppLocalizations.of(context).assessmentPaymentSelectPaymentOption,
             style: AppTextStyleSU.semiBold24(
               const Color(0xFF2972F5),
               textHeight: 1.2,
@@ -137,7 +140,7 @@ class _AssessmentPaymentPageState extends State<AssessmentPaymentPage> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    "Property Assessment",
+                    AppLocalizations.of(context).assessmentPaymentPropertyAssessment,
                     style: AppTextStyleSU.semiBold18(
                       Colors.white,
                       textHeight: 22 / 18,
@@ -145,7 +148,7 @@ class _AssessmentPaymentPageState extends State<AssessmentPaymentPage> {
                   ),
                   8.verticalSpace,
                   Text(
-                    "Let a professional assess your property for you, ensuring accuracy, appeal, & maximum market value.",
+                    AppLocalizations.of(context).assessmentPaymentHeroDescription,
                     style: AppTextStyleSU.regular14(
                       Colors.white,
                       textHeight: 16 / 14,
@@ -180,14 +183,14 @@ class _AssessmentPaymentPageState extends State<AssessmentPaymentPage> {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                "Description",
+                AppLocalizations.of(context).assessmentPaymentDescription,
                 style: AppTextStyleSU.semiBold14(
                   AppColors.primaryColor,
                   textHeight: 1.0,
                 ),
               ),
               Text(
-                "Amount",
+                AppLocalizations.of(context).assessmentPaymentAmount,
                 style: AppTextStyleSU.semiBold14(
                   AppColors.primaryColor,
                   textHeight: 1.0,
@@ -203,7 +206,7 @@ class _AssessmentPaymentPageState extends State<AssessmentPaymentPage> {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                "Property Assessment",
+                AppLocalizations.of(context).assessmentPaymentPropertyAssessment,
                 style: AppTextStyleSU.regular14(
                   AppColors.primaryColor,
                   textHeight: 1.0,
@@ -226,7 +229,7 @@ class _AssessmentPaymentPageState extends State<AssessmentPaymentPage> {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                "Tax (13% HST)",
+                AppLocalizations.of(context).assessmentPaymentTaxLabel,
                 style: AppTextStyleSU.regular14(
                   AppColors.primaryColor,
                   textHeight: 1.0,
@@ -249,7 +252,7 @@ class _AssessmentPaymentPageState extends State<AssessmentPaymentPage> {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                "Total",
+                AppLocalizations.of(context).assessmentPaymentTotal,
                 style: AppTextStyleSU.semiBold14(
                   AppColors.primaryColor,
                   textHeight: 1.0,
@@ -293,7 +296,7 @@ class _AssessmentPaymentPageState extends State<AssessmentPaymentPage> {
         children: [
           // Header
           Text(
-            "Choose payment method",
+            AppLocalizations.of(context).assessmentPaymentChooseMethod,
             style: AppTextStyleSU.semiBold14(
               AppColors.primaryColor,
               textHeight: 1.0,
@@ -313,7 +316,7 @@ class _AssessmentPaymentPageState extends State<AssessmentPaymentPage> {
                 ),
                 const Spacer(),
                 Text(
-                  "Recommended",
+                  AppLocalizations.of(context).assessmentPaymentRecommended,
                   style: AppTextStyleSU.regular12(
                     AppColors.primaryColor,
                     textHeight: 14 / 12,
@@ -337,7 +340,7 @@ class _AssessmentPaymentPageState extends State<AssessmentPaymentPage> {
                 ),
                 8.horizontalSpace,
                 Text(
-                  "Wallet",
+                  AppLocalizations.of(context).assessmentPaymentWallet,
                   style: AppTextStyleSU.regular18(
                     AppColors.primaryColor,
                     textHeight: 20 / 18,
@@ -418,7 +421,7 @@ class _AssessmentPaymentPageState extends State<AssessmentPaymentPage> {
         color: Colors.white,
       ),
       child: AppCommonButtonContainer(
-        text: "Complete Payment",
+        text: AppLocalizations.of(context).assessmentPaymentCompletePayment,
         height: 50.h,
         onPressed: () {
           // Navigate to Payment Success page (auto-redirects to Schedule Tour after 3 seconds)

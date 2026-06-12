@@ -8,6 +8,7 @@ import 'package:revun/app_pages/schedule_tour/widgets/screening_webview_page.dar
 import 'package:revun/models/account_details/personal_information_step1_model.dart';
 import 'package:revun/models/account_details/personal_information_step2_model.dart';
 import 'package:revun/models/account_details/account_information_model.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/routes/app_pages.dart';
 import 'package:revun/utils/constants.dart' as constants;
 import 'package:revun/utils/navigation.dart';
@@ -405,7 +406,8 @@ class PersonalInformationCubit extends Cubit<PersonalInformationState> {
           builder:
               (_) => ScreeningWebViewPage(
                 url: formUrl,
-                title: 'Identity Verification',
+                title:
+                    AppLocalizations.of(context).personalInformationIdentityVerification,
                 pollForCompletion: true,
               ),
         ),

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
@@ -30,7 +31,7 @@ class _PaymentSuccessPageState extends State<PaymentSuccessPage> {
             108.verticalSpace,
             Image.asset(ImagePath.paymentSuccess, height: 250.h, width: 250.w),
             Text(
-              "Payment\nSuccessful",
+              AppLocalizations.of(context).addPropertyPaymentSuccessful,
               textAlign: TextAlign.center,
               style: AppTextStyleSU.semiBold24(
                 AppColors.primaryColor,

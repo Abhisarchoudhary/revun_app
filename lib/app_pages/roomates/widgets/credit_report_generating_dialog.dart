@@ -2,6 +2,7 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:revun/common_widget/app_common_button.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
@@ -47,7 +48,7 @@ class CreditReportGeneratingDialog extends StatelessWidget {
                       child: Padding(
                         padding: const EdgeInsets.only(top: 8.0),
                         child: Text(
-                          "Generating....!",
+                          AppLocalizations.of(context).creditReportGeneratingTitle,
                           style: AppTextStyleSU.semiBold24(
                             AppColors.primaryText,
                           ),
@@ -89,24 +90,42 @@ class CreditReportGeneratingDialog extends StatelessWidget {
                           textHeight: 1.25,
                         ),
                         children: [
-                          const TextSpan(text: "We're generating your credit report now. This may take a moment. You can continue using the app in the meantime."),
                           TextSpan(
-                            text: " credit report",
-                            style: AppTextStyleSU.semiBold16(
-                              const Color(0xFF001D3D),
-                            ),
-                          ),
-                          const TextSpan(
                             text:
-                                " is being generated. This may take a few moments. You can proceed, and once ready, it will be available in the ",
+                                AppLocalizations.of(
+                                  context,
+                                ).creditReportGeneratingIntro,
                           ),
                           TextSpan(
-                            text: '"My Details"',
+                            text:
+                                AppLocalizations.of(
+                                  context,
+                                ).creditReportGeneratingCreditReport,
                             style: AppTextStyleSU.semiBold16(
                               const Color(0xFF001D3D),
                             ),
                           ),
-                          const TextSpan(text: ' page.'),
+                          TextSpan(
+                            text:
+                                AppLocalizations.of(
+                                  context,
+                                ).creditReportGeneratingMiddle,
+                          ),
+                          TextSpan(
+                            text:
+                                AppLocalizations.of(
+                                  context,
+                                ).creditReportGeneratingMyDetails,
+                            style: AppTextStyleSU.semiBold16(
+                              const Color(0xFF001D3D),
+                            ),
+                          ),
+                          TextSpan(
+                            text:
+                                AppLocalizations.of(
+                                  context,
+                                ).creditReportGeneratingPageSuffix,
+                          ),
                         ],
                       ),
                     ),
@@ -125,7 +144,7 @@ class CreditReportGeneratingDialog extends StatelessWidget {
                     AppCommonButton(
                       height: 50,
                       width: double.infinity,
-                      text: "Continue",
+                      text: AppLocalizations.of(context).continueButton,
                       onPressed: () {
                         Navigator.of(context).pop();
                         onContinue?.call();

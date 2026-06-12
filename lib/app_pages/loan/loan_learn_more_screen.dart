@@ -4,6 +4,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:revun/app_pages/loan/loan_models.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/extensions/screen_dimensions.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
@@ -42,7 +43,7 @@ class _LoanLearnMoreScreenState extends State<LoanLearnMoreScreen>
       backgroundColor: Colors.white,
       appBar: CommonAppbar(
         titleWidget: Text(
-          'Learn more',
+          AppLocalizations.of(context).loanLearnMoreAppBarTitle,
           style: AppTextStyleSU.semiBold16(AppColors.primaryText),
         ),
       ),
@@ -64,7 +65,10 @@ class _LoanLearnMoreScreenState extends State<LoanLearnMoreScreen>
   }
 
   Widget _tabBar() {
-    const labels = ['   Instant loan   ', '   Flex loan   '];
+    final labels = [
+      AppLocalizations.of(context).loanTabInstant,
+      AppLocalizations.of(context).loanTabFlex,
+    ];
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: 16.w),
       child: SizedBox(
@@ -113,12 +117,12 @@ class _LearnMoreContent extends StatelessWidget {
     final isInstant = type == LoanType.instant;
     final whatIs =
         isInstant
-            ? "An instant cash advance based on your Last Month's Rent (LMR) deposit."
-            : 'A flexible credit line tailored to your rent history. Borrow more, repay on your terms.';
+            ? AppLocalizations.of(context).loanLearnMoreInstantWhatIs
+            : AppLocalizations.of(context).loanLearnMoreFlexWhatIs;
     final howIntro =
         isInstant
-            ? "Get a loan instantly of up to the amount of your rent at an interest rate of 19% which needs to be repaid by the lease end date. Here's an example:"
-            : "Borrow up to 2.5x your rent at an interest rate set by your credit profile. Repay weekly or bi-weekly with no fixed term. Here's an example:";
+            ? AppLocalizations.of(context).loanLearnMoreInstantHowIntro
+            : AppLocalizations.of(context).loanLearnMoreFlexHowIntro;
 
     return SingleChildScrollView(
       padding: EdgeInsets.fromLTRB(16.w, 16.h, 16.w, 32.h),
@@ -126,7 +130,7 @@ class _LearnMoreContent extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           14.verticalSpace,
-          _sectionTitle('What is it?'),
+          _sectionTitle(AppLocalizations.of(context).loanLearnMoreWhatIsTitle),
           16.verticalSpace,
           Text(
             whatIs,
@@ -135,7 +139,9 @@ class _LearnMoreContent extends StatelessWidget {
             ).copyWith(height: 22 / 16),
           ),
           24.verticalSpace,
-          _sectionTitle('How it works'),
+          _sectionTitle(
+            AppLocalizations.of(context).loanLearnMoreHowItWorksTitle,
+          ),
           16.verticalSpace,
           Text(
             howIntro,
@@ -144,21 +150,23 @@ class _LearnMoreContent extends StatelessWidget {
             ).copyWith(height: 22 / 16),
           ),
           16.verticalSpace,
-          _exampleTable(isInstant),
+          _exampleTable(context, isInstant),
           24.verticalSpace,
-          _sectionTitle('Why it helps'),
+          _sectionTitle(
+            AppLocalizations.of(context).loanLearnMoreWhyItHelpsTitle,
+          ),
           16.verticalSpace,
           Text(
-            'It helps you use the funding for:',
+            AppLocalizations.of(context).loanLearnMoreUseFundingFor,
             style: AppTextStyleSU.regular16(AppColors.secondaryText),
           ),
           16.verticalSpace,
-          _bulletGrid(const [
-            'Rent payments',
-            'Property upgrades',
-            'Moving costs',
-            'Maintenance costs',
-            'And more...',
+          _bulletGrid([
+            AppLocalizations.of(context).loanLearnMoreBulletRentPayments,
+            AppLocalizations.of(context).loanLearnMoreBulletPropertyUpgrades,
+            AppLocalizations.of(context).loanLearnMoreBulletMovingCosts,
+            AppLocalizations.of(context).loanLearnMoreBulletMaintenanceCosts,
+            AppLocalizations.of(context).loanLearnMoreBulletAndMore,
           ]),
           32.verticalSpace,
           GestureDetector(
@@ -169,7 +177,7 @@ class _LearnMoreContent extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 Text(
-                  'Contact customer care',
+                  AppLocalizations.of(context).loanLearnMoreContactCustomerCare,
                   style: AppTextStyleSU.semiBold16(AppColors.newPrimaryColor),
                 ),
                 10.horizontalSpace,
@@ -191,25 +199,26 @@ class _LearnMoreContent extends StatelessWidget {
     return Text(text, style: AppTextStyleSU.semiBold20(AppColors.primaryText));
   }
 
-  Widget _exampleTable(bool isInstant) {
+  Widget _exampleTable(BuildContext context, bool isInstant) {
+    final l10n = AppLocalizations.of(context);
     final rows =
         isInstant
-            ? const [
-              ['Rent amount', '\$2,000'],
-              ['Loan amount', '\$1,500 (up to \$2,000)'],
-              ['Interest rate', '19%'],
-              ['Lease ends in', '12 weeks'],
-              ['Weekly payment', '\$148.75'],
-              ['Bi-weekly payment', '\$297.50'],
-              ['Repay by', 'Lease end date'],
+            ? [
+              [l10n.loanLearnMoreRowRentAmountLabel, l10n.loanLearnMoreInstantRentAmountValue],
+              [l10n.loanLearnMoreRowLoanAmountLabel, l10n.loanLearnMoreInstantLoanAmountValue],
+              [l10n.loanLearnMoreRowInterestRateLabel, l10n.loanLearnMoreInstantInterestRateValue],
+              [l10n.loanLearnMoreRowLeaseEndsInLabel, l10n.loanLearnMoreInstantLeaseEndsInValue],
+              [l10n.loanLearnMoreRowWeeklyPaymentLabel, l10n.loanLearnMoreInstantWeeklyPaymentValue],
+              [l10n.loanLearnMoreRowBiWeeklyPaymentLabel, l10n.loanLearnMoreInstantBiWeeklyPaymentValue],
+              [l10n.loanLearnMoreRowRepayByLabel, l10n.loanLearnMoreInstantRepayByValue],
             ]
-            : const [
-              ['Rent amount', '\$2,000'],
-              ['Loan amount', '\$3,500 (up to \$5,000)'],
-              ['Interest rate', '14%'],
-              ['Min payment', '\$50/week'],
-              ['Bi-weekly payment', '\$100'],
-              ['Repay by', 'Any time'],
+            : [
+              [l10n.loanLearnMoreRowRentAmountLabel, l10n.loanLearnMoreFlexRentAmountValue],
+              [l10n.loanLearnMoreRowLoanAmountLabel, l10n.loanLearnMoreFlexLoanAmountValue],
+              [l10n.loanLearnMoreRowInterestRateLabel, l10n.loanLearnMoreFlexInterestRateValue],
+              [l10n.loanLearnMoreRowMinPaymentLabel, l10n.loanLearnMoreFlexMinPaymentValue],
+              [l10n.loanLearnMoreRowBiWeeklyPaymentLabel, l10n.loanLearnMoreFlexBiWeeklyPaymentValue],
+              [l10n.loanLearnMoreRowRepayByLabel, l10n.loanLearnMoreFlexRepayByValue],
             ];
     return Column(children: rows.map((r) => _exampleRow(r[0], r[1])).toList());
   }

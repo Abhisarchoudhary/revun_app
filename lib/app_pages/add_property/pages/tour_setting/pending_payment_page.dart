@@ -6,6 +6,7 @@ import 'package:revun/app_pages/add_property/add_property_cubit.dart';
 import 'package:revun/common_widget/app_common_button_container.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/step_indicator.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
@@ -22,7 +23,9 @@ class _PendingPaymentPageState extends State<PendingPaymentPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CommonAppbar(title: "Pending Payment"),
+      appBar: CommonAppbar(
+        title: AppLocalizations.of(context).addPropertyPendingPaymentTitle,
+      ),
       body: Padding(
         padding: EdgeInsets.symmetric(horizontal: 16.w),
         child: Column(
@@ -30,7 +33,7 @@ class _PendingPaymentPageState extends State<PendingPaymentPage> {
           children: [
             8.verticalSpace,
             Text(
-              "Selected plan",
+              AppLocalizations.of(context).addPropertySelectedPlan,
               style: AppTextStyleSU.semiBold18(
                 AppColors.primaryText,
                 textHeight: 1.2,
@@ -67,14 +70,14 @@ class _PendingPaymentPageState extends State<PendingPaymentPage> {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Text(
-                          "Hire A Pro",
+                          AppLocalizations.of(context).addPropertyHireAPro,
                           style: AppTextStyleSU.semiBold18(
                             AppColors.textWhiteColor,
                             textHeight: 1.2,
                           ),
                         ),
                         Text(
-                          "1 Month's rent",
+                          AppLocalizations.of(context).addPropertyOneMonthRent,
                           style: AppTextStyleSU.semiBold16(
                             AppColors.textWhiteColor,
                             textHeight: 1.2,
@@ -83,7 +86,7 @@ class _PendingPaymentPageState extends State<PendingPaymentPage> {
                       ],
                     ),
                     Text(
-                      "Stop losing money with an empty unit!\nLet us help you lease your unit fast and efficiently!",
+                      AppLocalizations.of(context).addPropertyEmptyUnitMessage,
                       style: AppTextStyleSU.regular14(
                         AppColors.textWhiteColor,
                         textHeight: 16 / 14,
@@ -109,7 +112,7 @@ class _PendingPaymentPageState extends State<PendingPaymentPage> {
                         ),
                         8.horizontalSpace,
                         Text(
-                          "Photos, Virtual\ntours & CMA",
+                          AppLocalizations.of(context).addPropertyPhotosVirtualTours,
                           style: AppTextStyleSU.regular14(
                             AppColors.primaryText,
                             textHeight: 16 / 14,
@@ -130,7 +133,7 @@ class _PendingPaymentPageState extends State<PendingPaymentPage> {
                         ),
                         8.horizontalSpace,
                         Text(
-                          "Pay only once a\ntenant moves in.",
+                          AppLocalizations.of(context).addPropertyPayOnceTenantMovesIn,
                           style: AppTextStyleSU.regular14(
                             AppColors.primaryText,
                             textHeight: 16 / 14,
@@ -158,7 +161,7 @@ class _PendingPaymentPageState extends State<PendingPaymentPage> {
                         ),
                         8.horizontalSpace,
                         Text(
-                          "Fast & efficient\nLeasing",
+                          AppLocalizations.of(context).addPropertyFastEfficientLeasing,
                           style: AppTextStyleSU.regular14(
                             AppColors.primaryText,
                             textHeight: 16 / 14,
@@ -179,7 +182,7 @@ class _PendingPaymentPageState extends State<PendingPaymentPage> {
                         ),
                         8.horizontalSpace,
                         Text(
-                          "Maximize your\nrental income.",
+                          AppLocalizations.of(context).addPropertyMaximizeRentalIncome,
                           style: AppTextStyleSU.regular14(
                             AppColors.primaryText,
                             textHeight: 16 / 14,
@@ -209,11 +212,11 @@ class _PendingPaymentPageState extends State<PendingPaymentPage> {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text(
-                        "Description",
+                        AppLocalizations.of(context).addPropertyDescription,
                         style: AppTextStyleSU.semiBold14(AppColors.primaryText),
                       ),
                       Text(
-                        "Amount",
+                        AppLocalizations.of(context).addPropertyAmount,
                         style: AppTextStyleSU.semiBold14(AppColors.primaryText),
                       ),
                     ],
@@ -229,31 +232,11 @@ class _PendingPaymentPageState extends State<PendingPaymentPage> {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text(
-                        "Listing Package",
+                        AppLocalizations.of(context).addPropertyListingPackage,
                         style: AppTextStyleSU.regular14(AppColors.primaryText),
                       ),
                       Text(
-                        "1 month Rent",
-                        style: AppTextStyleSU.regular14(AppColors.primaryText),
-                      ),
-                    ],
-                  ),
-                  12.verticalSpace,
-                  Container(
-                    height: 1.h,
-                    width: double.infinity,
-                    color: AppColors.backButtonBorderColor,
-                  ),
-                  11.verticalSpace,
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text(
-                        "Tax (13% HST)",
-                        style: AppTextStyleSU.regular14(AppColors.primaryText),
-                      ),
-                      Text(
-                        "13% HST",
+                        AppLocalizations.of(context).addPropertyOneMonthRentValue,
                         style: AppTextStyleSU.regular14(AppColors.primaryText),
                       ),
                     ],
@@ -269,11 +252,31 @@ class _PendingPaymentPageState extends State<PendingPaymentPage> {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text(
-                        "Total",
+                        AppLocalizations.of(context).addPropertyTaxHst,
+                        style: AppTextStyleSU.regular14(AppColors.primaryText),
+                      ),
+                      Text(
+                        AppLocalizations.of(context).addPropertyHstValue,
+                        style: AppTextStyleSU.regular14(AppColors.primaryText),
+                      ),
+                    ],
+                  ),
+                  12.verticalSpace,
+                  Container(
+                    height: 1.h,
+                    width: double.infinity,
+                    color: AppColors.backButtonBorderColor,
+                  ),
+                  11.verticalSpace,
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        AppLocalizations.of(context).addPropertyTotal,
                         style: AppTextStyleSU.semiBold14(AppColors.primaryText),
                       ),
                       Text(
-                        "1 month Rent + 13% HST",
+                        AppLocalizations.of(context).addPropertyTotalValue,
                         style: AppTextStyleSU.semiBold18(
                           AppColors.primaryText,
                           textHeight: 14 / 18,
@@ -306,21 +309,21 @@ class _PendingPaymentPageState extends State<PendingPaymentPage> {
                   Expanded(
                     child: RichText(
                       text: TextSpan(
-                        text: "Payable ",
+                        text: AppLocalizations.of(context).addPropertyPayablePrefix,
                         style: AppTextStyleSU.regular16(
                           AppColors.primaryColor,
                           textHeight: 20 / 16,
                         ),
                         children: [
                           TextSpan(
-                            text: "only once a tenant moves in,",
+                            text: AppLocalizations.of(context).addPropertyOnlyOnceTenantMovesIn,
                             style: AppTextStyleSU.semiBold16(
                               AppColors.primaryColor,
                               textHeight: 20 / 16,
                             ),
                           ),
                           TextSpan(
-                            text: " Fees due after successful tenant placement",
+                            text: AppLocalizations.of(context).addPropertyFeesDueAfterPlacement,
                             style: AppTextStyleSU.regular14(
                               AppColors.lightText,
                               textHeight: 20 / 16,
@@ -336,7 +339,7 @@ class _PendingPaymentPageState extends State<PendingPaymentPage> {
             8.verticalSpace,
             16.verticalSpace,
             AppCommonButtonContainer(
-              text: "Confirm",
+              text: AppLocalizations.of(context).confirm,
               onPressed: () {
                 context.read<AddPropertyCubit>().pendingPaymentConfirmClicked();
               },

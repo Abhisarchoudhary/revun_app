@@ -12,6 +12,7 @@ import 'package:revun/common_widget/app_loader.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/step_indicator.dart';
 
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
@@ -47,7 +48,7 @@ class _RoommateProfilePreviewPageState
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CommonAppbar(title: "Preview"),
+      appBar: CommonAppbar(title: AppLocalizations.of(context).roommatePreviewTitle),
       body: BlocBuilder<RoommateProfileCubit, RoommateProfileState>(
         builder: (context, state) {
           if (state.isLoadingPreferences) {
@@ -252,7 +253,9 @@ class _RoommateProfilePreviewPageState
                                             ),
                                             10.horizontalSpace,
                                             Text(
-                                              "Single Occupant",
+                                              AppLocalizations.of(
+                                                context,
+                                              ).roommateSingleOccupant,
                                               style: AppTextStyleSU.regular16(
                                                 Colors.white,
                                               ),
@@ -315,7 +318,7 @@ class _RoommateProfilePreviewPageState
                     flex: 3,
                     child: AppCommonButton(
                       height: 50.h,
-                      text: 'Edit',
+                      text: AppLocalizations.of(context).roommateEditButton,
                       onPressed: () {
                         if (widget.isPropertyPreferences == true) {
                           Navigator.pop(context);
@@ -353,7 +356,7 @@ class _RoommateProfilePreviewPageState
                     flex: 7,
                     child: AppCommonButton(
                       height: 50.h,
-                      text: 'Confirm',
+                      text: AppLocalizations.of(context).confirm,
                       onPressed: () {
                         if (widget.isPropertyPreferences == true) {
                           Navigator.pop(context);
@@ -404,7 +407,10 @@ class _RoommateProfilePreviewPageState
                   return AppCommonButton(
                     width: double.infinity,
                     height: 50.h,
-                    text: state.isSavingPreferences ? "" : "Done",
+                    text:
+                        state.isSavingPreferences
+                            ? ""
+                            : AppLocalizations.of(context).done,
                     onPressed:
                         state.isSavingPreferences
                             ? () {}

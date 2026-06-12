@@ -43,19 +43,19 @@ class _ConfirmDialog extends StatelessWidget {
                     ),
                   ),
                   Text(
-                    "Are you sure you want to confirm this Event?",
+                    AppLocalizations.of(context).addEventConfirmEventPrompt,
                     textAlign: TextAlign.center,
                     style: AppTextStyleSU.semiBold18(AppColors.primaryText),
                   ),
                   20.verticalSpace,
                   Text(
-                    "Please review and confirm the time and date of the event before proceeding.",
+                    AppLocalizations.of(context).addEventReviewTimeDateBeforeProceeding,
                     textAlign: TextAlign.center,
                     style: AppTextStyleSU.regular16(AppColors.primaryText),
                   ),
                   24.verticalSpace,
                   Text(
-                    "Key Pickup",
+                    AppLocalizations.of(context).addEventKeyPickup,
                     textAlign: TextAlign.center,
                     style: AppTextStyleSU.semiBold18(AppColors.primaryText),
                   ),
@@ -79,7 +79,7 @@ class _ConfirmDialog extends StatelessWidget {
                         ),
                         4.horizontalSpace,
                         Text(
-                          "Key Pickup",
+                          AppLocalizations.of(context).addEventKeyPickup,
                           textAlign: TextAlign.center,
                           style: AppTextStyleSU.regular12(
                             AppColors.primaryText,
@@ -102,7 +102,7 @@ class _ConfirmDialog extends StatelessWidget {
                           ),
                           10.horizontalSpace,
                           Text(
-                            "Wednesday, 14 may 2025",
+                            AppLocalizations.of(context).addEventSampleDate,
                             textAlign: TextAlign.center,
                             style: AppTextStyleSU.regular14(
                               AppColors.primaryText,
@@ -121,7 +121,7 @@ class _ConfirmDialog extends StatelessWidget {
                           ),
                           10.horizontalSpace,
                           Text(
-                            "10:00 AM",
+                            AppLocalizations.of(context).addEventSampleTime,
                             textAlign: TextAlign.center,
                             style: AppTextStyleSU.regular14(
                               AppColors.primaryText,
@@ -140,7 +140,7 @@ class _ConfirmDialog extends StatelessWidget {
                           ),
                           10.horizontalSpace,
                           Text(
-                            "Toronto Head office",
+                            AppLocalizations.of(context).addEventSampleLocation,
                             textAlign: TextAlign.center,
                             style: AppTextStyleSU.regular14(
                               AppColors.primaryText,
@@ -178,7 +178,7 @@ class _ConfirmDialog extends StatelessWidget {
                               ),
                               child: Center(
                                 child: Text(
-                                  "Cancel",
+                                  AppLocalizations.of(context).addEventCancel,
                                   style: AppTextStyleSU.semiBold16(
                                     AppColors.primaryText,
                                   ),
@@ -206,7 +206,7 @@ class _ConfirmDialog extends StatelessWidget {
                               ),
                               child: Center(
                                 child: Text(
-                                  "Confirm",
+                                  AppLocalizations.of(context).addEventConfirm,
                                   style: AppTextStyleSU.semiBold16(
                                     AppColors.textWhiteColor,
                                   ),

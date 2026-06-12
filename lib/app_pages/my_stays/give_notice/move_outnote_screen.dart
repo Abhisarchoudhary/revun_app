@@ -5,6 +5,7 @@ import 'package:revun/app_pages/my_stays/give_notice/choose_notice_type_view.dar
 import 'package:revun/common_widget/app_common_button.dart';
 import 'package:revun/common_widget/app_common_outline_button.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
@@ -14,13 +15,13 @@ class MoveOutNoteScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CommonAppbar(title: "Give notice"),
+      appBar: CommonAppbar(title: AppLocalizations.of(context).moveOutNoteGiveNotice),
       bottomNavigationBar: SafeArea(
         child: Padding(
           padding: const EdgeInsets.fromLTRB(16, 12, 12, 0),
           child: AppCommonButton(
             backgroundColor: AppColors.newPrimaryColor,
-            text: "Next",
+            text: AppLocalizations.of(context).next,
             onPressed: () {
               Navigator.push(
                 context,
@@ -41,11 +42,11 @@ class MoveOutNoteScreen extends StatelessWidget {
               8.verticalSpace,
               RichText(
                 text: TextSpan(
-                  text: "Important Move-Out",
+                  text: AppLocalizations.of(context).moveOutNoteImportantMoveOut,
                   style: AppTextStyleSU.semiBold20(AppColors.primaryText),
                   children: [
                     TextSpan(
-                      text: " Note",
+                      text: AppLocalizations.of(context).moveOutNoteNoteSuffix,
                       style: AppTextStyleSU.semiBold20(AppColors.blueSegment),
                     ),
                   ],
@@ -53,7 +54,7 @@ class MoveOutNoteScreen extends StatelessWidget {
               ),
               const SizedBox(height: 24),
               Text(
-                "To ensure a smooth move-out & full deposit return:",
+                AppLocalizations.of(context).moveOutNoteSmoothMoveOut,
                 style: AppTextStyleSU.regular16(AppColors.primaryText),
               ),
               const SizedBox(height: 12),
@@ -63,12 +64,12 @@ class MoveOutNoteScreen extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     _buildBulletPoint(
-                      "Deep clean the home",
+                      AppLocalizations.of(context).moveOutNoteDeepClean,
                       AppColors.primaryText,
                     ),
                     const SizedBox(height: 8),
                     _buildBulletPoint(
-                      "Return the property in its original, undamaged condition",
+                      AppLocalizations.of(context).moveOutNoteReturnProperty,
                       AppColors.primaryText,
                     ),
                   ],
@@ -76,7 +77,7 @@ class MoveOutNoteScreen extends StatelessWidget {
               ),
               const SizedBox(height: 20),
               Text(
-                "Using professional cleaners is recommended to avoid deductions during the final inspection.",
+                AppLocalizations.of(context).moveOutNoteProfessionalCleaners,
                 style: AppTextStyleSU.semiBold16(
                   AppColors.primaryText,
                   textHeight: 22 / 16,
@@ -330,9 +331,9 @@ class MoveOutNoteScreen extends StatelessWidget {
 </defs>
 </svg>
 ''',
-                title: "Leave the Cleaning to Us!",
-                subtitle: "Moving out? We'll handle the cleaning for you.",
-                buttonText: "Book Now!",
+                title: AppLocalizations.of(context).moveOutNoteCleaningTitle,
+                subtitle: AppLocalizations.of(context).moveOutNoteCleaningSubtitle,
+                buttonText: AppLocalizations.of(context).moveOutNoteBookNow,
               ),
               const SizedBox(height: 16),
 
@@ -529,10 +530,10 @@ class MoveOutNoteScreen extends StatelessWidget {
 </defs>
 </svg>
 ''',
-                title: "Need Help Moving-out?",
+                title: AppLocalizations.of(context).moveOutNoteMovingHelpTitle,
                 subtitle:
-                    "Seamless move-out support for a stress-free transition.",
-                buttonText: "Get a Quote!",
+                    AppLocalizations.of(context).moveOutNoteMovingHelpSubtitle,
+                buttonText: AppLocalizations.of(context).moveOutNoteGetQuote,
               ),
               const SizedBox(height: 16),
 
@@ -740,10 +741,10 @@ class MoveOutNoteScreen extends StatelessWidget {
 <path d="M141.005 112.414C140.176 112.414 140.175 113.701 141.005 113.701C141.833 113.701 141.834 112.414 141.005 112.414Z" fill="#EBF5FF"/>
 </svg>
 ''',
-                title: "Combo Offer!",
-                subtitle: "Let us handle the heavy lifting and the cleaning.",
-                boldTitle: "Book a bundle and save 20%!",
-                buttonText: "Get a Quote!",
+                title: AppLocalizations.of(context).moveOutNoteComboTitle,
+                subtitle: AppLocalizations.of(context).moveOutNoteComboSubtitle,
+                boldTitle: AppLocalizations.of(context).moveOutNoteComboBold,
+                buttonText: AppLocalizations.of(context).moveOutNoteGetQuote,
               ),
             ],
           ),

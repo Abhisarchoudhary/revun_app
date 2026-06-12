@@ -9,6 +9,7 @@ import 'package:revun/common_widget/app_common_button_container.dart';
 
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/keyboard_toolbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
@@ -61,7 +62,7 @@ class _UtilitiesInfoPageState extends State<UtilitiesInfoPage> {
       backgroundColor: Colors.white,
       resizeToAvoidBottomInset: false,
       appBar: CommonAppbar(
-        title: 'Utilities Info',
+        title: AppLocalizations.of(context).addPropertyUtilitiesInfo,
         onBackPressed: () => Navigator.pop(context),
       ),
       body: BlocBuilder<AddPropertyCubit, AddPropertyState>(
@@ -95,9 +96,12 @@ class _UtilitiesInfoPageState extends State<UtilitiesInfoPage> {
                                   textHeight: 1.2,
                                 ),
                                 children: [
-                                  const TextSpan(text: "Tell us more in "),
                                   TextSpan(
-                                    text: "detail",
+                                      text: AppLocalizations.of(context)
+                                          .addPropertyTellUsMoreIn),
+                                  TextSpan(
+                                    text: AppLocalizations.of(context)
+                                        .addPropertyDetail,
                                     style: AppTextStyleSU.semiBold24(
                                       const Color(0xFF2972F5), // Blue color
                                       textHeight: 1.2,
@@ -160,7 +164,8 @@ class _UtilitiesInfoPageState extends State<UtilitiesInfoPage> {
                                       // "Property utilities" heading
                                       Center(
                                         child: Text(
-                                          "Property utilities",
+                                          AppLocalizations.of(context)
+                                              .addPropertyPropertyUtilities,
                                           style: AppTextStyleSU.bold18(
                                             AppColors.primaryColor,
                                           ),
@@ -177,7 +182,8 @@ class _UtilitiesInfoPageState extends State<UtilitiesInfoPage> {
                                         child: Column(
                                           children: [
                                             Text(
-                                              "Let's make it clear for your tenants!",
+                                              AppLocalizations.of(context)
+                                                  .addPropertyMakeItClearForTenants,
                                               style: AppTextStyleSU.bold16(
                                                 AppColors.primaryColor,
                                                 textHeight: 1.25,
@@ -188,21 +194,26 @@ class _UtilitiesInfoPageState extends State<UtilitiesInfoPage> {
                                             RichText(
                                               textAlign: TextAlign.center,
                                               text: TextSpan(
-                                                text: "Tick only the utility bills ",
+                                                text: AppLocalizations.of(context)
+                                                    .addPropertyTickOnlyUtilityBills,
                                                 style: AppTextStyleSU.regular16(
                                                   AppColors.primaryColor,
                                                   textHeight: 1.25,
                                                 ),
                                                 children: [
                                                   TextSpan(
-                                                    text: "not included in the rent",
+                                                    text: AppLocalizations.of(
+                                                            context)
+                                                        .addPropertyNotIncludedInRent,
                                                     style: AppTextStyleSU.bold16(
                                                       AppColors.primaryColor,
                                                       textHeight: 1.25,
                                                     ),
                                                   ),
                                                   TextSpan(
-                                                    text: ", so tenants know exactly which ones they are responsible for.",
+                                                    text: AppLocalizations.of(
+                                                            context)
+                                                        .addPropertyTenantsResponsibleSuffix,
                                                   ),
                                                 ],
                                               ),
@@ -338,7 +349,7 @@ class _UtilitiesInfoPageState extends State<UtilitiesInfoPage> {
                       fillColor: Colors.white,
                     ),
                     hint: Text(
-                      'Select Provider',
+                      AppLocalizations.of(context).addPropertySelectProvider,
                       style: AppTextStyleSU.regular14(
                         const Color(0xFF9CA3AF),
                       ),
@@ -435,7 +446,7 @@ class _UtilitiesInfoPageState extends State<UtilitiesInfoPage> {
           12.verticalSpace,
           // Save Button (Full Width)
           AppCommonButtonContainer(
-            text: "Save",
+            text: AppLocalizations.of(context).save,
             height: 50.h,
             onPressed: () {
                if (isValid) {

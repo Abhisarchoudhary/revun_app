@@ -15,6 +15,7 @@ import 'package:revun/app_pages/bottom_navigation_bar_view.dart';
 import 'package:revun/app_pages/chat/chat_view.dart';
 import 'package:revun/app_pages/properties/properties_view.dart';
 import 'package:revun/app_pages/add_property/pages/key_access/property_listed_dialog.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 
 class KeysProvidedPage extends StatefulWidget {
   final bool isEditMode;
@@ -29,7 +30,9 @@ class _KeysProvidedPageState extends State<KeysProvidedPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CommonAppbar(title: "Keys Provided"),
+      appBar: CommonAppbar(
+        title: AppLocalizations.of(context).addPropertyKeysProvided,
+      ),
       body: BlocBuilder<AddPropertyCubit, AddPropertyState>(
         builder: (context, state) {
           return Column(
@@ -46,14 +49,20 @@ class _KeysProvidedPageState extends State<KeysProvidedPage> {
                         text: TextSpan(
                           children: [
                             TextSpan(
-                              text: "Keys you will ",
+                              text:
+                                  AppLocalizations.of(
+                                    context,
+                                  ).addPropertyKeysYouWill,
                               style: AppTextStyleSU.semiBold24(
                                 AppColors.primaryColor,
                                 textHeight: 32 / 24,
                               ),
                             ),
                             TextSpan(
-                              text: "provide",
+                              text:
+                                  AppLocalizations.of(
+                                    context,
+                                  ).addPropertyProvide,
                               style: AppTextStyleSU.semiBold24(
                                 const Color(0xFF005CE6),
                                 textHeight: 32 / 24,
@@ -64,7 +73,9 @@ class _KeysProvidedPageState extends State<KeysProvidedPage> {
                       ),
                       12.verticalSpace,
                       Text(
-                        "Select which keys you are providing and how many copies for each access point.",
+                        AppLocalizations.of(
+                          context,
+                        ).addPropertyKeysProvidedSubtitle,
                         style: AppTextStyleSU.regular14(
                           const Color(0xFF6A7282),
                           textHeight: 20 / 14,
@@ -77,7 +88,7 @@ class _KeysProvidedPageState extends State<KeysProvidedPage> {
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             Text(
-                              "Selected",
+                              AppLocalizations.of(context).addPropertySelected,
                               style: AppTextStyleSU.semiBold18(
                                 AppColors.primaryColor,
                                 textHeight: 16 / 18,
@@ -224,7 +235,10 @@ class _KeysProvidedPageState extends State<KeysProvidedPage> {
                   children: [
                     12.verticalSpace,
                     AppCommonButtonContainer(
-                      text: widget.isEditMode ? "Save" : "Next",
+                      text:
+                          widget.isEditMode
+                              ? AppLocalizations.of(context).save
+                              : AppLocalizations.of(context).next,
                       height: 50.h,
                       isDisabled: false,
                       onPressed: () async {
@@ -255,10 +269,18 @@ class _KeysProvidedPageState extends State<KeysProvidedPage> {
                                       pages: [
                                         PropertiesView(),
                                         Center(
-                                          child: Text("Page in under build..."),
+                                          child: Text(
+                                            AppLocalizations.of(
+                                              context,
+                                            ).addPropertyPageUnderBuild,
+                                          ),
                                         ),
                                         Center(
-                                          child: Text("Page in under build..."),
+                                          child: Text(
+                                            AppLocalizations.of(
+                                              context,
+                                            ).addPropertyPageUnderBuild,
+                                          ),
                                         ),
                                         ChatView(),
                                         PropertyDashboardPage(),

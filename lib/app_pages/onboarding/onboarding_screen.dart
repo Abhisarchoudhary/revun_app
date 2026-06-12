@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:revun/extensions/screen_dimensions.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/routes/app_pages.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
@@ -113,7 +114,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             child: Padding(
               padding: EdgeInsets.symmetric(vertical: 4.h),
               child: Text(
-                'Skip',
+                AppLocalizations.of(context).skip,
                 style: AppTextStyleSU.regular16(AppColors.secondaryText),
               ),
             ),
@@ -139,7 +140,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   ),
                   alignment: Alignment.center,
                   child: Text(
-                    'Next',
+                    AppLocalizations.of(context).next,
                     style: AppTextStyleSU.semiBold18(Colors.white),
                   ),
                 ),

@@ -1,6 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/constants.dart';
@@ -20,7 +21,9 @@ class EventsAttachmentWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final extraData = attachment.extraData;
-    final eventTitle = extraData['event_title'] as String? ?? 'Event';
+    final eventTitle =
+        extraData['event_title'] as String? ??
+        AppLocalizations.of(context).chatAttachmentEvent;
     final eventDate = extraData['event_date'] as String? ?? '';
     final eventTime = extraData['event_time'] as String?;
     final eventLocation = extraData['event_location'] as String?;
@@ -167,7 +170,9 @@ class MeetingAttachmentWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final extraData = attachment.extraData;
-    final meetingTitle = extraData['meeting_title'] as String? ?? 'Meeting';
+    final meetingTitle =
+        extraData['meeting_title'] as String? ??
+        AppLocalizations.of(context).chatAttachmentMeeting;
     final meetingDate = extraData['meeting_date'] as String? ?? '';
     final meetingTime = extraData['meeting_time'] as String? ?? '';
     final durationMinutes = extraData['duration_minutes'] as int?;
@@ -414,7 +419,7 @@ class LocationAttachmentWidget extends StatelessWidget {
                       ),
                       SizedBox(height: 8.h),
                       Text(
-                        'Map preview unavailable',
+                        AppLocalizations.of(context).chatAttachmentMapUnavailable,
                         style: AppTextStyleSU.regular12(
                           AppColors.secondaryText,
                         ),
@@ -481,7 +486,9 @@ class DocumentAttachmentWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final extraData = attachment.extraData;
-    final documentName = extraData['document_name'] as String? ?? 'Document';
+    final documentName =
+        extraData['document_name'] as String? ??
+        AppLocalizations.of(context).chatAttachmentDocument;
     final documentType = extraData['document_type'] as String? ?? 'file';
     final fileSizeBytes = extraData['file_size_bytes'] as int?;
 

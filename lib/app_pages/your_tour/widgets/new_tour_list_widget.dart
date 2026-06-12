@@ -13,6 +13,7 @@ import 'package:revun/app_pages/your_tour/widgets/verify_identity_dialog_widget.
 import 'package:revun/common_widget/app_common_button.dart';
 import 'package:revun/common_widget/app_common_outline_button.dart';
 import 'package:revun/common_widget/cancel_showing_dialog.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/models/tour_and_task/tour_and_task.dart';
 import 'package:revun/routes/app_pages.dart';
 import 'package:revun/theme/app_colors.dart';
@@ -211,7 +212,7 @@ class NewTourListWidget extends StatelessWidget {
               borderColor: Colors.transparent,
               backgroundColor: Colors.transparent,
               padding: EdgeInsets.symmetric(horizontal: 16.w),
-              text: "Book Again",
+              text: AppLocalizations.of(context).tourBookAgain,
               onPressed: () {
                 NavigationService.navigateTo(
                   AppRoutes.scheduleTourView,
@@ -233,7 +234,7 @@ class NewTourListWidget extends StatelessWidget {
               fontStyle: AppTextStyleSU.semiBold16(AppColors.textWhiteColor),
               borderRadius: BorderRadius.circular(16.r),
               padding: EdgeInsets.symmetric(horizontal: 16.w),
-              text: "Reserve",
+              text: AppLocalizations.of(context).tourReserve,
               onPressed: () => _reserve(context),
             ),
           ],
@@ -252,7 +253,7 @@ class NewTourListWidget extends StatelessWidget {
               fontStyle: AppTextStyleSU.semiBold16(AppColors.textWhiteColor),
               borderRadius: BorderRadius.circular(16.r),
               padding: EdgeInsets.symmetric(horizontal: 16.w),
-              text: "Running Late?",
+              text: AppLocalizations.of(context).tourRunningLate,
               onPressed: () {
                 NavigationService.navigateTo(
                   AppRoutes.runningLateView,
@@ -277,7 +278,7 @@ class NewTourListWidget extends StatelessWidget {
                 fontStyle: AppTextStyleSU.semiBold16(AppColors.textWhiteColor),
                 padding: EdgeInsets.symmetric(horizontal: 34.w),
                 borderRadius: BorderRadius.circular(16.r),
-                text: "Confirm",
+                text: AppLocalizations.of(context).tourConfirm,
                 onPressed: () async {
                   if (!isUserFaceVerified) {
                     context.read<YourTourCubit>().updateTourDetail(tour);
@@ -309,7 +310,7 @@ class NewTourListWidget extends StatelessWidget {
                 fontStyle: AppTextStyleSU.semiBold16(AppColors.textWhiteColor),
                 padding: EdgeInsets.symmetric(horizontal: 20.w),
                 borderRadius: BorderRadius.circular(16.r),
-                text: "Reschedule",
+                text: AppLocalizations.of(context).tourReschedule,
                 onPressed: () {
                   NavigationService.navigateTo(
                     AppRoutes.scheduleTourView,
@@ -333,7 +334,7 @@ class NewTourListWidget extends StatelessWidget {
               backgroundColor: Colors.transparent,
               borderColor: Colors.transparent,
               padding: EdgeInsets.symmetric(horizontal: 16.w),
-              text: "Reserve",
+              text: AppLocalizations.of(context).tourReserve,
               onPressed: () => _reserve(context),
             ),
             const Spacer(),
@@ -346,7 +347,7 @@ class NewTourListWidget extends StatelessWidget {
               fontStyle: AppTextStyleSU.semiBold16(AppColors.textWhiteColor),
               padding: EdgeInsets.symmetric(horizontal: 20.w),
               borderRadius: BorderRadius.circular(16.r),
-              text: "Book Again",
+              text: AppLocalizations.of(context).tourBookAgain,
               onPressed: () {
                 NavigationService.navigateTo(
                   AppRoutes.scheduleTourView,

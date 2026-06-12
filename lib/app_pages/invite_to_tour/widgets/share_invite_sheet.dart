@@ -3,6 +3,7 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
@@ -59,7 +60,7 @@ class ShareInviteSheet extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     16.verticalSpace,
-                    _buildShareViaSection(),
+                    _buildShareViaSection(context),
                     18.verticalSpace,
                     _buildActionsSection(context),
                     12.verticalSpace,
@@ -89,12 +90,12 @@ class ShareInviteSheet extends StatelessWidget {
     );
   }
 
-  Widget _buildShareViaSection() {
+  Widget _buildShareViaSection(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'SHARE VIA',
+          AppLocalizations.of(context).inviteToTourShareVia,
           style: AppTextStyleSU.semiBold14(AppColors.subTextColor).copyWith(
             letterSpacing: 0.325,
             fontFamily: 'Inter',
@@ -129,7 +130,7 @@ class ShareInviteSheet extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'ACTIONS',
+          AppLocalizations.of(context).inviteToTourActions,
           style: AppTextStyleSU.semiBold14(AppColors.subTextColor).copyWith(
             letterSpacing: 0.325,
             fontFamily: 'Inter',
@@ -148,18 +149,18 @@ class ShareInviteSheet extends StatelessWidget {
             children: [
               _ActionItem(
                 svgIcon: _copyLinkSvg,
-                label: 'Copy Link',
+                label: AppLocalizations.of(context).inviteToTourCopyLink,
                 onTap: onCopyLink,
                 showTopRadius: true,
               ),
               _ActionItem(
                 svgIcon: _sendInAppSvg,
-                label: 'Send in App',
+                label: AppLocalizations.of(context).inviteToTourSendInApp,
                 onTap: onSendInApp,
               ),
               _ActionItem(
                 svgIcon: _generateQrSvg,
-                label: 'Generate QR Code',
+                label: AppLocalizations.of(context).inviteToTourGenerateQrCode,
                 onTap: onGenerateQRCode,
                 showBottomRadius: true,
               ),
@@ -189,7 +190,7 @@ class ShareInviteSheet extends StatelessWidget {
         ),
         child: Center(
           child: Text(
-            'Cancel',
+            AppLocalizations.of(context).inviteToTourCancel,
             style: AppTextStyleSU.semiBold16(
               const Color(0xFF2B7FFF),
             ).copyWith(fontFamily: 'Inter', fontWeight: FontWeight.w600),

@@ -41,7 +41,7 @@ class SecondaryIDInfoDialog extends StatelessWidget {
                           children: [
                             2.horizontalSpace,
                             Text(
-                              "Secondary ID",
+                              AppLocalizations.of(context).documentsSecondaryId,
                               style: AppTextStyleSU.semiBold16(AppColors.primaryText),
                             ),
 
@@ -62,7 +62,9 @@ class SecondaryIDInfoDialog extends StatelessWidget {
                     40.verticalSpace,
 
                         Text(
-                          "What Counts as Valid Secondary ID?",
+                          AppLocalizations.of(
+                            context,
+                          ).documentsValidSecondaryIdTitle,
                           style: AppTextStyleSU.semiBold16(
                             AppColors.primaryText,
                           ),
@@ -70,25 +72,25 @@ class SecondaryIDInfoDialog extends StatelessWidget {
 
                     16.verticalSpace,
                     Text(
-                      "If you are not a Canadian citizen or resident, you can upload a valid government-issued ID from your country of origin.",
+                      AppLocalizations.of(context).documentsSecondaryIdInfo,
                       style: AppTextStyleSU.regular16(
                         AppColors.primaryText,
                         textHeight: 24 / 14,
                       ),
                     ),
                     Text(
-                      "Accepted IDs include:",
+                      AppLocalizations.of(context).documentsAcceptedIdsInclude,
                       style: AppTextStyleSU.regular16(
                         AppColors.primaryText,
                         textHeight: 24 / 14,
                       ),
                     ),
                     ...[
-                      "Valid Passport",
-                      "National Identity Card",
-                      "Government-issued Driver's Licence",
-                      "Residence Permit (if applicable in your country)",
-                      "Voter ID (if it includes photo and full name)",
+                      AppLocalizations.of(context).documentsIdValidPassport,
+                      AppLocalizations.of(context).documentsIdNationalIdentity,
+                      AppLocalizations.of(context).documentsIdDriverLicence,
+                      AppLocalizations.of(context).documentsIdResidencePermit,
+                      AppLocalizations.of(context).documentsIdVoterId,
                     ].map((id) {
                       return Row(
                         mainAxisAlignment: MainAxisAlignment.start,
@@ -116,7 +118,7 @@ class SecondaryIDInfoDialog extends StatelessWidget {
                     }),
                     16.verticalSpace,
                     Text(
-                      "Make sure the document:",
+                      AppLocalizations.of(context).documentsMakeSureDocument,
                       style: AppTextStyleSU.semiBold16(
                         AppColors.primaryText,
                         textHeight: 24 / 14,
@@ -124,9 +126,9 @@ class SecondaryIDInfoDialog extends StatelessWidget {
                     ),
                     8.verticalSpace,
                     ...[
-                      "Is issued by your government",
-                      "Clearly shows your full name and photo",
-                      "Is unexpired and fully visible (no cropping or blurring)",
+                      AppLocalizations.of(context).documentsDocIssuedByGovernment,
+                      AppLocalizations.of(context).documentsDocShowsNameAndPhoto,
+                      AppLocalizations.of(context).documentsDocUnexpiredVisible,
                     ].map((id) {
                       return Row(
                         mainAxisAlignment: MainAxisAlignment.start,

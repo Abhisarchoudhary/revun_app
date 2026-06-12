@@ -7,6 +7,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:revun/app_pages/my_stays/services/utility_camera_view.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/show_app_message.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
@@ -38,28 +39,30 @@ class _UtilityDocumentUploadScreenState
   String? _documentPath;
 
   String get _title {
+    final l10n = AppLocalizations.of(context);
     switch (widget.utilityType) {
       case UtilityType.electricity:
-        return 'Electricity';
+        return l10n.utilityTitleElectricity;
       case UtilityType.water:
-        return 'Water';
+        return l10n.utilityTitleWater;
       case UtilityType.gas:
-        return 'Gas';
+        return l10n.utilityTitleGas;
       case UtilityType.hotWaterTank:
-        return 'Hot water tank';
+        return l10n.utilityTitleHotWaterTank;
     }
   }
 
   String get _docNoun {
+    final l10n = AppLocalizations.of(context);
     switch (widget.utilityType) {
       case UtilityType.electricity:
-        return 'Electricity document';
+        return l10n.utilityDocNounElectricity;
       case UtilityType.water:
-        return 'Water document';
+        return l10n.utilityDocNounWater;
       case UtilityType.gas:
-        return 'Gas document';
+        return l10n.utilityDocNounGas;
       case UtilityType.hotWaterTank:
-        return 'Hot water tank document';
+        return l10n.utilityDocNounHotWaterTank;
     }
   }
 
@@ -77,25 +80,16 @@ class _UtilityDocumentUploadScreenState
   }
 
   String get _mustIncludeText {
+    final l10n = AppLocalizations.of(context);
     switch (widget.utilityType) {
       case UtilityType.electricity:
-        return 'Account holder name, service address, billing period, '
-            'meter readings, and total amount due. Document must be issued '
-            'by your electricity provider and dated within the last 60 days.';
+        return l10n.utilityMustIncludeElectricity;
       case UtilityType.water:
-        return 'Account holder name, service address, billing period, '
-            'water consumption, and total amount due. Document must be '
-            'issued by your municipal water authority and dated within '
-            'the last 60 days.';
+        return l10n.utilityMustIncludeWater;
       case UtilityType.gas:
-        return 'Account holder name, service address, billing period, gas '
-            'consumption, and total amount due. Document must be issued '
-            'by your gas provider and dated within the last 60 days.';
+        return l10n.utilityMustIncludeGas;
       case UtilityType.hotWaterTank:
-        return 'Account holder name, service address, rental or service '
-            'period, equipment details, and total amount due. Document '
-            'must be issued by your hot water tank provider and dated '
-            'within the last 60 days.';
+        return l10n.utilityMustIncludeHotWaterTank;
     }
   }
 
@@ -131,13 +125,13 @@ class _UtilityDocumentUploadScreenState
               mainAxisSize: MainAxisSize.min,
               children: [
                 Text(
-                  'Replace This Item?',
+                  AppLocalizations.of(context).utilityReplaceDialogTitle,
                   style: AppTextStyleSU.semiBold20(AppColors.textBlackColor),
                   textAlign: TextAlign.center,
                 ),
                 24.verticalSpace,
                 Text(
-                  'Are you sure you want to replace this item?',
+                  AppLocalizations.of(context).utilityReplaceDialogMessage,
                   style: AppTextStyleSU.regular16(AppColors.textBlackColor),
                   textAlign: TextAlign.center,
                 ),
@@ -157,7 +151,7 @@ class _UtilityDocumentUploadScreenState
                           ),
                         ),
                         child: Text(
-                          'Cancel',
+                          AppLocalizations.of(context).cancel,
                           style: AppTextStyleSU.regular18(
                             AppColors.primaryText,
                           ),
@@ -196,7 +190,7 @@ class _UtilityDocumentUploadScreenState
                             ),
                             8.horizontalSpace,
                             Text(
-                              'Replace',
+                              AppLocalizations.of(context).utilityReplace,
                               style: AppTextStyleSU.semiBold18(
                                 AppColors.primaryColor,
                               ),
@@ -324,7 +318,9 @@ class _UtilityDocumentUploadScreenState
             textHeight: 24 / 16,
           ),
           children: [
-            const TextSpan(text: 'Please upload your '),
+            TextSpan(
+              text: AppLocalizations.of(context).utilityInstructionsPrefix,
+            ),
             TextSpan(
               text: _docNoun,
               style: AppTextStyleSU.semiBold16(
@@ -332,7 +328,9 @@ class _UtilityDocumentUploadScreenState
                 textHeight: 24 / 16,
               ),
             ),
-            const TextSpan(text: '.\nThis document must include: '),
+            TextSpan(
+              text: AppLocalizations.of(context).utilityInstructionsSuffix,
+            ),
             TextSpan(text: _isExpanded ? _mustIncludeText : '...'),
           ],
         ),
@@ -346,7 +344,9 @@ class _UtilityDocumentUploadScreenState
       child: Padding(
         padding: EdgeInsets.symmetric(vertical: 8.h),
         child: Text(
-          _isExpanded ? 'Read less' : 'Read more',
+          _isExpanded
+              ? AppLocalizations.of(context).utilityReadLess
+              : AppLocalizations.of(context).utilityReadMore,
           style: AppTextStyleSU.regular16(
             AppColors.primaryText,
             isUnderline: true,
@@ -374,7 +374,7 @@ class _UtilityDocumentUploadScreenState
             Align(
               alignment: Alignment.topLeft,
               child: Text(
-                'Utility Statement',
+                AppLocalizations.of(context).utilityStatement,
                 style: AppTextStyleSU.semiBold16(AppColors.primaryText),
               ),
             ),
@@ -518,7 +518,9 @@ class _UtilityDocumentUploadScreenState
         final saved = await DeviceStorage.saveDocumentToGallery(path);
         if (!mounted) return;
         ShowAppMessage.showToast(
-          saved ? 'Image saved to Photos' : 'Failed to save image',
+          saved
+              ? AppLocalizations.of(context).utilityImageSavedToPhotos
+              : AppLocalizations.of(context).utilityFailedToSaveImage,
           type: saved ? ToastType.success : ToastType.error,
         );
       } else {
@@ -527,7 +529,7 @@ class _UtilityDocumentUploadScreenState
     } catch (e) {
       if (!mounted) return;
       ShowAppMessage.showToast(
-        'Failed to download document',
+        AppLocalizations.of(context).utilityFailedToDownloadDocument,
         type: ToastType.error,
       );
     }
@@ -549,12 +551,12 @@ class _UtilityDocumentUploadScreenState
         ),
         17.verticalSpace,
         Text(
-          'Upload or scan Document',
+          AppLocalizations.of(context).utilityUploadOrScanDocument,
           style: AppTextStyleSU.semiBold16(AppColors.primaryText),
         ),
         8.verticalSpace,
         Text(
-          'PDF, JPEG or PNG only',
+          AppLocalizations.of(context).utilityFileTypesOnly,
           style: AppTextStyleSU.regular16(AppColors.primaryText),
         ),
       ],
@@ -585,7 +587,7 @@ class _UtilityDocumentUploadScreenState
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           _ActionButton(
-            label: 'Replace',
+            label: AppLocalizations.of(context).utilityReplace,
             iconPath: replaceSvg,
             color: hasDocument ? AppColors.primaryText : AppColors.lightText,
             onTap: hasDocument ? _handleReplace : null,
@@ -593,7 +595,7 @@ class _UtilityDocumentUploadScreenState
           ),
           if (hasDocument)
             _ActionButton(
-              label: 'Download',
+              label: AppLocalizations.of(context).utilityDownload,
               iconPath: downloadSvg,
               color: AppColors.primaryText,
               onTap: _handleDownload,
@@ -601,7 +603,7 @@ class _UtilityDocumentUploadScreenState
             )
           else
             _ActionButton(
-              label: 'Upload',
+              label: AppLocalizations.of(context).utilityUpload,
               iconPath: uploadSvg,
               color: AppColors.newPrimaryColor,
               onTap: _pickDocument,

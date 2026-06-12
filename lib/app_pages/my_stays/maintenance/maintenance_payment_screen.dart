@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
@@ -38,17 +39,19 @@ class _MaintenancePaymentScreenState extends State<MaintenancePaymentScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      appBar: const CommonAppbar(title: "Payment"),
+      appBar: CommonAppbar(
+        title: AppLocalizations.of(context).maintenancePaymentTitle,
+      ),
       body: SingleChildScrollView(
         padding: EdgeInsets.symmetric(horizontal: 16.w),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             24.verticalSpace,
-            _buildPriceBreakdown(),
+            _buildPriceBreakdown(context),
             32.verticalSpace,
             Text(
-              "Payment Methods",
+              AppLocalizations.of(context).maintenancePaymentMethods,
               style: AppTextStyleSU.semiBold20(AppColors.primaryText),
             ),
             16.verticalSpace,
@@ -56,11 +59,11 @@ class _MaintenancePaymentScreenState extends State<MaintenancePaymentScreen> {
           ],
         ),
       ),
-      bottomNavigationBar: _buildBottomCta(),
+      bottomNavigationBar: _buildBottomCta(context),
     );
   }
 
-  Widget _buildPriceBreakdown() {
+  Widget _buildPriceBreakdown(BuildContext context) {
     return Container(
       padding: EdgeInsets.all(16.w),
       decoration: BoxDecoration(
@@ -71,13 +74,19 @@ class _MaintenancePaymentScreenState extends State<MaintenancePaymentScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            "Price Breakdown",
+            AppLocalizations.of(context).maintenancePaymentPriceBreakdown,
             style: AppTextStyleSU.semiBold18(AppColors.primaryText),
           ),
           16.verticalSpace,
-          _buildPriceRow("Service Call", "\$150.00"),
+          _buildPriceRow(
+            AppLocalizations.of(context).maintenancePaymentServiceCall,
+            "\$150.00",
+          ),
           12.verticalSpace,
-          _buildPriceRow("Tax (13% HST)", "\$19.50"),
+          _buildPriceRow(
+            AppLocalizations.of(context).maintenancePaymentTaxHst,
+            "\$19.50",
+          ),
           16.verticalSpace,
           Divider(height: 1, color: AppColors.fieldBorderColor),
           16.verticalSpace,
@@ -85,7 +94,7 @@ class _MaintenancePaymentScreenState extends State<MaintenancePaymentScreen> {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                "Total",
+                AppLocalizations.of(context).maintenancePaymentTotal,
                 style: AppTextStyleSU.semiBold18(AppColors.primaryText),
               ),
               Text(
@@ -309,7 +318,7 @@ class _MaintenancePaymentScreenState extends State<MaintenancePaymentScreen> {
     );
   }
 
-  Widget _buildBottomCta() {
+  Widget _buildBottomCta(BuildContext context) {
     return Padding(
       padding: EdgeInsets.fromLTRB(16.w, 2.h, 16.w, 42.h),
       child: SizedBox(
@@ -326,7 +335,7 @@ class _MaintenancePaymentScreenState extends State<MaintenancePaymentScreen> {
             ),
           ),
           child: Text(
-            "Complete Payment",
+            AppLocalizations.of(context).maintenancePaymentComplete,
             style: AppTextStyleSU.semiBold18(AppColors.textWhiteColor),
           ),
         ),

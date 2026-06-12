@@ -274,7 +274,7 @@ class _EmptyTourListWidget extends StatelessWidget {
                     ),
                     12.verticalSpace,
                     Text(
-                      "No tours or events scheduled yet",
+                      AppLocalizations.of(context).tourEmptyNoToursScheduled,
                       textAlign: TextAlign.center,
                       style: AppTextStyleSU.semiBold20(
                         AppColors.activeBorderColor,
@@ -292,7 +292,7 @@ class _EmptyTourListWidget extends StatelessWidget {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Text(
-                      'You can book a meeting with a licensed real estate agent at one of our available properties.',
+                      AppLocalizations.of(context).tourEmptyBookMeetingInfo,
                       style: AppTextStyleSU.regular16(
                         AppColors.subTextColor,
                         textHeight: 22 / 16,
@@ -300,7 +300,7 @@ class _EmptyTourListWidget extends StatelessWidget {
                     ),
                     16.verticalSpace,
                     Text(
-                      'You can also schedule a service appointment to meet a specialist in person at your home or at the property for a consultation.',
+                      AppLocalizations.of(context).tourEmptyScheduleServiceInfo,
                       style: AppTextStyleSU.regular16(
                         AppColors.subTextColor,
                         textHeight: 22 / 16,
@@ -326,7 +326,7 @@ class _EmptyTourListWidget extends StatelessWidget {
                                 borderRadius: BorderRadius.circular(16.r),
                               ),
                               child: Text(
-                                'Services',
+                                AppLocalizations.of(context).tourEmptyServicesButton,
                                 style: AppTextStyleSU.semiBold18(
                                   AppColors.newPrimaryColor,
                                 ),
@@ -346,7 +346,7 @@ class _EmptyTourListWidget extends StatelessWidget {
                                 borderRadius: BorderRadius.circular(16.r),
                               ),
                               child: Text(
-                                'Properties',
+                                AppLocalizations.of(context).tourEmptyPropertiesButton,
                                 style: AppTextStyleSU.semiBold18(
                                   AppColors.textWhiteColor,
                                 ),

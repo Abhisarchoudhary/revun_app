@@ -4,6 +4,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:revun/app_pages/wallet/autopay/view/autopay_authorization_screen.dart';
 import 'package:revun/common_widget/app_common_button.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
@@ -66,7 +67,7 @@ class _SetupAutoPayScreenState extends State<SetupAutoPayScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      appBar: CommonAppbar(title: 'AutoPay'),
+      appBar: CommonAppbar(title: AppLocalizations.of(context).autopayTitle),
       body: Column(
         children: [
           Expanded(
@@ -79,14 +80,14 @@ class _SetupAutoPayScreenState extends State<SetupAutoPayScreen> {
                     TextSpan(
                       children: [
                         TextSpan(
-                          text: 'Set up',
+                          text: AppLocalizations.of(context).autopaySetUpPrefix,
                           style: AppTextStyleSU.bold(
                             AppColors.newPrimaryColor,
                             24,
                           ),
                         ),
                         TextSpan(
-                          text: ' AutoPay',
+                          text: AppLocalizations.of(context).autopaySetUpSuffix,
                           style: AppTextStyleSU.bold(AppColors.primaryText, 24),
                         ),
                       ],
@@ -96,22 +97,22 @@ class _SetupAutoPayScreenState extends State<SetupAutoPayScreen> {
                 Padding(
                   padding: EdgeInsets.symmetric(horizontal: 16.w),
                   child: Text(
-                    'AutoPay type',
+                    AppLocalizations.of(context).autopayTypeLabel,
                     style: AppTextStyleSU.bold(AppColors.primaryText, 20),
                   ),
                 ),
                 8.verticalSpace,
                 _radio(
                   selected: _type == AutoPayType.instantly,
-                  label: 'AutoPay instantly',
+                  label: AppLocalizations.of(context).autopayInstantly,
                   enabled: true,
                   showInfo: true,
                   onTap: () => setState(() => _type = AutoPayType.instantly),
                 ),
                 _radio(
                   selected: _type == AutoPayType.customDate,
-                  label: 'Custom date',
-                  trailing: '(coming soon)',
+                  label: AppLocalizations.of(context).autopayCustomDate,
+                  trailing: AppLocalizations.of(context).autopayComingSoon,
                   enabled: false,
                   showInfo: false,
                   onTap: null,
@@ -120,7 +121,7 @@ class _SetupAutoPayScreenState extends State<SetupAutoPayScreen> {
                 Padding(
                   padding: EdgeInsets.symmetric(horizontal: 16.w),
                   child: Text(
-                    'Items to pay for',
+                    AppLocalizations.of(context).autopayItemsToPayFor,
                     style: AppTextStyleSU.bold(AppColors.primaryText, 20),
                   ),
                 ),
@@ -130,7 +131,7 @@ class _SetupAutoPayScreenState extends State<SetupAutoPayScreen> {
                 Padding(
                   padding: EdgeInsets.fromLTRB(24.w, 10, 16.w, 0),
                   child: Text(
-                    '*Value of the items may vary every month.',
+                    AppLocalizations.of(context).autopayItemsValueVaryNote,
                     style: AppTextStyleSU.regular(AppColors.secondaryText, 14),
                   ),
                 ),
@@ -140,7 +141,7 @@ class _SetupAutoPayScreenState extends State<SetupAutoPayScreen> {
                   child: Row(
                     children: [
                       Text(
-                        'How AutoPay works',
+                        AppLocalizations.of(context).autopayHowItWorks,
                         style: AppTextStyleSU.semiBold16(
                           AppColors.newPrimaryColor,
                         ),
@@ -163,7 +164,7 @@ class _SetupAutoPayScreenState extends State<SetupAutoPayScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'Please note',
+                          AppLocalizations.of(context).autopayPleaseNote,
                           style: AppTextStyleSU.semiBold16(
                             AppColors.secondaryText,
                           ),
@@ -193,7 +194,7 @@ class _SetupAutoPayScreenState extends State<SetupAutoPayScreen> {
             padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 24.h),
             child: AppCommonButton(
               width: double.infinity,
-              text: 'Continue',
+              text: AppLocalizations.of(context).continueButton,
               isDisabled: !_canContinue,
               onPressed: () {
                 Navigator.push(
@@ -301,7 +302,7 @@ class _SetupAutoPayScreenState extends State<SetupAutoPayScreen> {
             _checkbox(_allSelected),
             8.horizontalSpace,
             Text(
-              'All items',
+              AppLocalizations.of(context).autopayAllItems,
               style: AppTextStyleSU.regular16(AppColors.primaryText),
             ),
           ],

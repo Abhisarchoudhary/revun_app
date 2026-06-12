@@ -6,6 +6,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:intl/intl.dart' as intl;
 import 'package:revun/common_widget/keyboard_toolbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
@@ -167,7 +168,7 @@ class _PropertyDetailCalculatorState extends State<PropertyDetailCalculator> {
             child: KeyboardToolbar(
               focusNodes: nodes,
               onDone: _dismissKeyboard,
-              doneLabel: 'Done',
+              doneLabel: AppLocalizations.of(context).done,
             ),
           ),
         );
@@ -348,7 +349,7 @@ class _PropertyDetailCalculatorState extends State<PropertyDetailCalculator> {
                     Padding(
                       padding: const EdgeInsets.all(16),
                       child: Text(
-                        'Select Mortgage Term',
+                        AppLocalizations.of(context).propertyCalculatorSelectMortgageTerm,
                         style: AppTextStyleSU.semiBold16(AppColors.primaryText),
                       ),
                     ),
@@ -407,7 +408,7 @@ class _PropertyDetailCalculatorState extends State<PropertyDetailCalculator> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            "Mortgage Calculator",
+            AppLocalizations.of(context).propertyCalculatorMortgageCalculator,
             style: AppTextStyleSU.semiBold20(AppColors.primaryText),
           ),
           24.verticalSpace,
@@ -421,7 +422,7 @@ class _PropertyDetailCalculatorState extends State<PropertyDetailCalculator> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 _buildEditableField(
-                  "Home Price",
+                  AppLocalizations.of(context).propertyCalculatorHomePrice,
                   _homePriceController,
                   prefix: '\$',
                   focusNode: _homePriceFocus,
@@ -432,7 +433,7 @@ class _PropertyDetailCalculatorState extends State<PropertyDetailCalculator> {
                   valueListenable: _termYears,
                   builder:
                       (context, term, _) => _buildTapField(
-                        "Mortgage Term",
+                        AppLocalizations.of(context).propertyCalculatorMortgageTerm,
                         "$term years",
                         _showTermPicker,
                         SvgPicture.string(
@@ -443,7 +444,7 @@ class _PropertyDetailCalculatorState extends State<PropertyDetailCalculator> {
                       ),
                 ),
                 _buildEditableField(
-                  "Interest Rate",
+                  AppLocalizations.of(context).propertyCalculatorInterestRate,
                   _interestRateController,
                   suffix: '%',
                   allowDecimal: true,
@@ -455,7 +456,7 @@ class _PropertyDetailCalculatorState extends State<PropertyDetailCalculator> {
                   children: [
                     Expanded(
                       child: _buildEditableField(
-                        "Down Payment",
+                        AppLocalizations.of(context).propertyCalculatorDownPayment,
                         _downPaymentController,
                         prefix: '\$',
                         focusNode: _downPaymentFocus,
@@ -466,7 +467,7 @@ class _PropertyDetailCalculatorState extends State<PropertyDetailCalculator> {
                     const SizedBox(width: 12),
                     Expanded(
                       child: _buildEditableField(
-                        "Percentage",
+                        AppLocalizations.of(context).propertyCalculatorPercentage,
                         _downPaymentPercentController,
                         allowDecimal: true,
                         readOnly: true,
@@ -578,7 +579,7 @@ class _PropertyDetailCalculatorState extends State<PropertyDetailCalculator> {
                           crossAxisAlignment: CrossAxisAlignment.center,
                           children: [
                             Text(
-                              "Estimated Monthly Mortgage",
+                              AppLocalizations.of(context).propertyCalculatorEstimatedMonthlyMortgage,
                               style: AppTextStyleSU.regular14(
                                 AppColors.subTextColor,
                               ),
@@ -596,7 +597,7 @@ class _PropertyDetailCalculatorState extends State<PropertyDetailCalculator> {
                 ),
                 const SizedBox(height: 16),
                 Text(
-                  "Estimates only. Taxes, fees, and insurance not included.",
+                  AppLocalizations.of(context).propertyCalculatorEstimatesDisclaimer,
                   style: AppTextStyleSU.regular16(
                     const Color(0xFF8e8e93),
                   ).copyWith(height: 1.3),
@@ -608,7 +609,7 @@ class _PropertyDetailCalculatorState extends State<PropertyDetailCalculator> {
           40.verticalSpace,
 
           Text(
-            "Cash Flow Analysis",
+            AppLocalizations.of(context).propertyCalculatorCashFlowAnalysis,
             style: AppTextStyleSU.semiBold20(AppColors.primaryText),
           ),
           const SizedBox(height: 24),
@@ -621,7 +622,7 @@ class _PropertyDetailCalculatorState extends State<PropertyDetailCalculator> {
             child: Column(
               children: [
                 _buildEditableField(
-                  "Property Tax (Monthly)",
+                  AppLocalizations.of(context).propertyCalculatorPropertyTaxMonthly,
                   _propertyTaxController,
                   prefix: '\$',
                   focusNode: _propertyTaxFocus,
@@ -629,7 +630,7 @@ class _PropertyDetailCalculatorState extends State<PropertyDetailCalculator> {
                   onSubmitted: (_) => _maintenanceFocus.requestFocus(),
                 ),
                 _buildEditableField(
-                  "Maintenance Cost",
+                  AppLocalizations.of(context).propertyCalculatorMaintenanceCost,
                   _maintenanceController,
                   prefix: '\$',
                   focusNode: _maintenanceFocus,
@@ -637,7 +638,7 @@ class _PropertyDetailCalculatorState extends State<PropertyDetailCalculator> {
                   onSubmitted: (_) => _rentalIncomeFocus.requestFocus(),
                 ),
                 _buildEditableField(
-                  "Rental Income",
+                  AppLocalizations.of(context).propertyCalculatorRentalIncome,
                   _rentalIncomeController,
                   prefix: '\$',
                   focusNode: _rentalIncomeFocus,
@@ -655,15 +656,15 @@ class _PropertyDetailCalculatorState extends State<PropertyDetailCalculator> {
                       (context, _) => Column(
                         children: [
                           _buildRow(
-                            "Mortgage Payment",
+                            AppLocalizations.of(context).propertyCalculatorMortgagePayment,
                             _formatCurrency(_mortgage.value),
                           ),
                           _buildRow(
-                            "Days on Market",
+                            AppLocalizations.of(context).propertyCalculatorDaysOnMarket,
                             widget.daysOnMarketLabel ?? '-',
                           ),
                           _buildRow(
-                            "Break-Even Down Payment",
+                            AppLocalizations.of(context).propertyCalculatorBreakEvenDownPayment,
                             "${_breakEven.value.toStringAsFixed(1)}%",
                           ),
                           const SizedBox(height: 4),
@@ -680,7 +681,7 @@ class _PropertyDetailCalculatorState extends State<PropertyDetailCalculator> {
                             child: Column(
                               children: [
                                 Text(
-                                  "Monthly Cash Flow",
+                                  AppLocalizations.of(context).propertyCalculatorMonthlyCashFlow,
                                   style: AppTextStyleSU.regular14(
                                     AppColors.subTextColor,
                                   ),
@@ -696,7 +697,7 @@ class _PropertyDetailCalculatorState extends State<PropertyDetailCalculator> {
                                 ),
                                 const SizedBox(height: 10),
                                 Text(
-                                  "Based on current inputs",
+                                  AppLocalizations.of(context).propertyCalculatorBasedOnCurrentInputs,
                                   style: AppTextStyleSU.regular14(
                                     AppColors.subTextColor,
                                   ),
@@ -744,13 +745,13 @@ class _PropertyDetailCalculatorState extends State<PropertyDetailCalculator> {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Text(
-                            "Note:",
+                            AppLocalizations.of(context).propertyCalculatorNote,
                             style: AppTextStyleSU.regular18(
                               AppColors.subTextColor,
                             ),
                           ),
                           Text(
-                            "Learn more",
+                            AppLocalizations.of(context).propertyCalculatorLearnMore,
                             style: AppTextStyleSU.semiBold16(
                               AppColors.blueSegment,
                             ),
@@ -759,7 +760,7 @@ class _PropertyDetailCalculatorState extends State<PropertyDetailCalculator> {
                       ),
                       const SizedBox(height: 8),
                       Text(
-                        "Calculations are estimates for educational purposes only and are based on publicly available formulas.",
+                        AppLocalizations.of(context).propertyCalculatorCalculationsNote,
                         style: AppTextStyleSU.regular16(
                           AppColors.subTextColor,
                           textHeight: 1.4,

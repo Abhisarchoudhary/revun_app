@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart' as screen;
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:revun/app_pages/properties/cubit/map_cubit.dart';
 import 'package:revun/common_widget/voice_search_button.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/routes/app_pages.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
@@ -90,7 +91,7 @@ class SearchWithActions extends StatelessWidget {
                             AppColors.textBlackColor,
                           ),
                           decoration: InputDecoration(
-                            hintText: 'Search',
+                            hintText: AppLocalizations.of(context).commonSearch,
                             // contentPadding: EdgeInsets.zero,
                             contentPadding: EdgeInsets.only(top: 1.5.h),
                             hintStyle: AppTextStyleSU.regular16(
@@ -147,7 +148,9 @@ class SearchWithActions extends StatelessWidget {
                               ),
                               4.horizontalSpace,
                               Text(
-                                isShowList ? 'List' : 'Map',
+                                isShowList
+                                    ? AppLocalizations.of(context).commonList
+                                    : AppLocalizations.of(context).commonMap,
                                 style: AppTextStyleSU.regular17(
                                   AppColors.primaryText,
                                   textHeight: 1.2,

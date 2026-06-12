@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/routes/app_pages.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
@@ -12,7 +13,7 @@ class RenewLeasePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CommonAppbar(title: 'FAQs'),
+      appBar: CommonAppbar(title: AppLocalizations.of(context).faqs),
       body: SingleChildScrollView(
         padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 16.0),
         child: Column(
@@ -23,11 +24,11 @@ class RenewLeasePage extends StatelessWidget {
               text: TextSpan(
                 children: [
                   TextSpan(
-                    text: "Help center > Stays & Maintenance > ",
+                    text: AppLocalizations.of(context).helpCenterStaysMaintenanceBreadcrumb,
                     style: AppTextStyleSU.regular14(AppColors.subTextColor2).copyWith(height: 1.4),
                   ),
                   TextSpan(
-                    text: "How do I renew my lease or give notice to leave?",
+                    text: AppLocalizations.of(context).renewLeaseTitle,
                     style: AppTextStyleSU.regular14(AppColors.blueSegment).copyWith(height: 1.4),
                   ),
                 ],
@@ -37,41 +38,36 @@ class RenewLeasePage extends StatelessWidget {
 
             // --- MAIN TITLE ---
             Text(
-              "How do I renew my lease or give notice to leave?",
+              AppLocalizations.of(context).renewLeaseTitle,
               style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
             ),
             20.verticalSpace,
 
             // --- INTRO PARAGRAPH ---
             Text(
-              "All lease actions are managed digitally.",
+              AppLocalizations.of(context).renewLeaseIntro,
               style: AppTextStyleSU.regular16(
                 AppColors.primaryText,
               ).copyWith(height: 1.4),
             ),
             24.verticalSpace,
 
-            _buildNumberedStep(1, const [
+            _buildNumberedStep(1, [
               TextSpan(
-                text: "To Renew",
-                style: TextStyle(fontWeight: FontWeight.w700),
+                text: AppLocalizations.of(context).renewLeaseToRenewLabel,
+                style: const TextStyle(fontWeight: FontWeight.w700),
               ),
               TextSpan(
-                text:
-                    ": You will receive a Renewal Offer notification 75 days before your lease expires. "
-                    "You can review the terms and e‑sign directly in the app.",
+                text: AppLocalizations.of(context).renewLeaseToRenewBody,
               ),
             ]),
-            _buildNumberedStep(2, const [
+            _buildNumberedStep(2, [
               TextSpan(
-                text: "To Give Notice",
-                style: TextStyle(fontWeight: FontWeight.w700),
+                text: AppLocalizations.of(context).renewLeaseToGiveNoticeLabel,
+                style: const TextStyle(fontWeight: FontWeight.w700),
               ),
               TextSpan(
-                text:
-                    ": If you intend to move out, go to Lease Details and select Provide Notice. "
-                    "Note that in Ontario, a 60‑day legal notice (N9 form) is typically required. "
-                    "Once submitted, our team will reach out to coordinate the Move‑out Inspection.",
+                text: AppLocalizations.of(context).renewLeaseToGiveNoticeBody,
               ),
             ]),
 
@@ -79,19 +75,19 @@ class RenewLeasePage extends StatelessWidget {
 
             // --- RELATED TOPICS ---
             Text(
-              "Related topics",
+              AppLocalizations.of(context).relatedTopics,
               style: AppTextStyleSU.semiBold16(
                 AppColors.subTextColor2,
               ).copyWith(fontWeight: FontWeight.w700),
             ),
             20.verticalSpace,
-            _buildRelatedLink("Understanding N9 and N11 forms"),
+            _buildRelatedLink(AppLocalizations.of(context).renewLeaseUnderstandingForms),
 
             40.verticalSpace,
 
             // --- FOOTER SUPPORT SECTION ---
             Text(
-              "Did not find your answer? Write to us",
+              AppLocalizations.of(context).helpCenterWriteToUs,
               style: AppTextStyleSU.semiBold20(AppColors.subTextColor2),
             ),
             23.verticalSpace,
@@ -103,7 +99,7 @@ class RenewLeasePage extends StatelessWidget {
             ),
             24.verticalSpace,
             Text(
-              "Could not find your answer?",
+              AppLocalizations.of(context).helpCenterCouldNotFindAnswer,
               style: AppTextStyleSU.semiBold16(AppColors.subTextColor2),
             ),
             16.verticalSpace,
@@ -126,7 +122,7 @@ class RenewLeasePage extends StatelessWidget {
                   ),
                 ),
                 child: Text(
-                  "Raise a ticket",
+                  AppLocalizations.of(context).helpCenterRaiseTicket,
                   style: AppTextStyleSU.semiBold16(
                     AppColors.primaryColor,
                   ).copyWith(fontSize: 16),

@@ -11,6 +11,7 @@ import 'package:revun/app_pages/wallet/withdraw_funds/widgets/withdraw_paid_by_w
 import 'package:revun/common_widget/app_common_button.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/keyboard_toolbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
@@ -102,8 +103,8 @@ class _WithdrawAmountScreenState extends State<WithdrawAmountScreen> {
         builder: (_) => TransactionDetails(
           status: TxnDetailStatus.paid,
           amount: amount,
-          badgeLabel: 'Top Up',
-          typeLabel: 'Withdrawal',
+          badgeLabel: AppLocalizations.of(context).withdrawAmountTopUpBadge,
+          typeLabel: AppLocalizations.of(context).withdrawAmountWithdrawalType,
           showLeaseInfo: false,
           showBreakdown: false,
           showPaymentMethod: false,
@@ -119,7 +120,9 @@ class _WithdrawAmountScreenState extends State<WithdrawAmountScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      appBar: CommonAppbar(title: 'Withdraw funds'),
+      appBar: CommonAppbar(
+        title: AppLocalizations.of(context).withdrawAmountTitle,
+      ),
       body: Column(
         children: [
           Expanded(
@@ -130,7 +133,7 @@ class _WithdrawAmountScreenState extends State<WithdrawAmountScreen> {
                   children: [
                     Expanded(
                       child: Text(
-                        'Wallet Balance',
+                        AppLocalizations.of(context).withdrawAmountWalletBalance,
                         style: AppTextStyleSU.regular(
                           AppColors.secondaryText,
                           18,
@@ -148,7 +151,7 @@ class _WithdrawAmountScreenState extends State<WithdrawAmountScreen> {
                 ),
                 39.verticalSpace,
                 Text(
-                  'Withdraw funds',
+                  AppLocalizations.of(context).withdrawAmountHeading,
                   style: AppTextStyleSU.semiBold(
                     AppColors.primaryText,
                     24,
@@ -156,7 +159,7 @@ class _WithdrawAmountScreenState extends State<WithdrawAmountScreen> {
                 ),
                 8.verticalSpace,
                 Text(
-                  'There is no charge on fund withdrawal.',
+                  AppLocalizations.of(context).withdrawAmountNoCharge,
                   style: AppTextStyleSU.regular16(
                     AppColors.secondaryText,
                   ).copyWith(height: 22.4 / 16),
@@ -252,7 +255,7 @@ class _WithdrawAmountScreenState extends State<WithdrawAmountScreen> {
             12.horizontalSpace,
             Expanded(
               child: Text(
-                'Direct deposit form',
+                AppLocalizations.of(context).withdrawAmountDirectDepositForm,
                 style: AppTextStyleSU.regular(
                   AppColors.primaryText,
                   18,
@@ -285,7 +288,7 @@ class _WithdrawAmountScreenState extends State<WithdrawAmountScreen> {
       padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 24.h),
       child: AppCommonButton(
         width: double.infinity,
-        text: 'Withdraw',
+        text: AppLocalizations.of(context).withdrawAmountWithdrawButton,
         isDisabled: !_canWithdraw,
         onPressed: _onWithdraw,
       ),

@@ -2,6 +2,7 @@ import 'dart:ui';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
@@ -48,7 +49,9 @@ class IncomeInfoVerificationDialog extends StatelessWidget {
                         ), // placeholder to balance the close icon
                         Expanded(
                           child: Text(
-                            "Income Verification Letter",
+                            AppLocalizations.of(
+                              context,
+                            ).incomeVerificationLetterTitle,
                             textAlign:
                                 TextAlign.center, // ensures text stays centered
                             style: AppTextStyleSU.semiBold16(
@@ -73,7 +76,9 @@ class IncomeInfoVerificationDialog extends StatelessWidget {
                     RichText(
                       text: TextSpan(
                         text:
-                            "This letter is issued by your employer to confirm your ",
+                            AppLocalizations.of(
+                              context,
+                            ).incomeVerificationLetterIntro,
                         style: AppTextStyleSU.regular16(
                           AppColors.primaryText,
                           textHeight: 24 / 16,
@@ -81,14 +86,19 @@ class IncomeInfoVerificationDialog extends StatelessWidget {
                         children: [
                           TextSpan(
                             text:
-                                "current employment status, income, and any government assistance programs, ",
+                                AppLocalizations.of(
+                                  context,
+                                ).incomeVerificationLetterIntroBold,
                             style: AppTextStyleSU.semiBold16(
                               AppColors.primaryText,
                               textHeight: 24 / 16,
                             ),
                           ),
                           TextSpan(
-                            text: "if applicable.",
+                            text:
+                                AppLocalizations.of(
+                                  context,
+                                ).incomeVerificationIfApplicable,
                             style: AppTextStyleSU.regular16(
                               AppColors.primaryText,
                               textHeight: 24 / 16,
@@ -99,18 +109,34 @@ class IncomeInfoVerificationDialog extends StatelessWidget {
                     ),
                     24.verticalSpace,
                     Text(
-                      "It must include: ",
+                      AppLocalizations.of(context).incomeVerificationItMustInclude,
                       style: AppTextStyleSU.regular16(
                         AppColors.primaryText,
                         textHeight: 24 / 14,
                       ),
                     ),
                     2.verticalSpace,
-                    _buildBullet("Your full name"),
-                    _buildBullet("Employer's name & company letterhead"),
-                    _buildBullet("Your monthly or annual income"),
-                    _buildBullet("Employer's signature and contact details"),
-                    _buildBullet("Date of issue"),
+                    _buildBullet(
+                      AppLocalizations.of(context).incomeVerificationFullName,
+                    ),
+                    _buildBullet(
+                      AppLocalizations.of(
+                        context,
+                      ).incomeVerificationEmployerLetterhead,
+                    ),
+                    _buildBullet(
+                      AppLocalizations.of(
+                        context,
+                      ).incomeVerificationMonthlyAnnualIncome,
+                    ),
+                    _buildBullet(
+                      AppLocalizations.of(
+                        context,
+                      ).incomeVerificationEmployerSignature,
+                    ),
+                    _buildBullet(
+                      AppLocalizations.of(context).incomeVerificationDateOfIssue,
+                    ),
                   ],
                 ),
               ),

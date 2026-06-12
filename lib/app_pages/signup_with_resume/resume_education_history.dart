@@ -7,6 +7,7 @@ import 'package:revun/common_widget/app_bar_common.dart';
 import 'package:revun/common_widget/common_dropdown.dart';
 import 'package:revun/common_widget/keyboard_toolbar.dart';
 import 'package:revun/common_widget/show_app_message.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/routes/app_pages.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
@@ -221,7 +222,8 @@ class _ResumeEducationHistoryState extends State<ResumeEducationHistory> {
 
     if (response == null || response['success'] != true) {
       ShowAppMessage.showToast(
-        (response?['message'] as String?) ?? 'Failed to save. Please try again.',
+        (response?['message'] as String?) ??
+            AppLocalizations.of(context).signupResumeFailedToSave,
         type: ToastType.error,
       );
       return;
@@ -241,7 +243,7 @@ class _ResumeEducationHistoryState extends State<ResumeEducationHistory> {
       appBar: AppBarCommon(
         assetPath: ImagePath.backThemeIcon,
         iconHeight: 40.h,
-        titleText: 'Education history',
+        titleText: AppLocalizations.of(context).signupResumeEducationHistoryTitle,
         onSkip: () => Navigator.pushNamedAndRemoveUntil(context, AppRoutes.resumeJobBoard, (route) => false),
       ),
       body: Column(
@@ -254,8 +256,8 @@ class _ResumeEducationHistoryState extends State<ResumeEducationHistory> {
                 children: [
                   20.verticalSpace,
                   _buildTextField(
-                    label: 'Degree name',
-                    hint: 'Enter degree name',
+                    label: AppLocalizations.of(context).signupResumeDegreeNameLabel,
+                    hint: AppLocalizations.of(context).signupResumeDegreeNameHint,
                     controller: _degreeNameController,
                     notifier: _degreeName,
                     focusNode: _degreeNameFocusNode,
@@ -268,8 +270,8 @@ class _ResumeEducationHistoryState extends State<ResumeEducationHistory> {
                   _buildDegreeTypeDropdown(),
                   24.verticalSpace,
                   _buildTextField(
-                    label: 'University',
-                    hint: 'Enter university name',
+                    label: AppLocalizations.of(context).signupResumeUniversityLabel,
+                    hint: AppLocalizations.of(context).signupResumeUniversityHint,
                     controller: _universityController,
                     notifier: _university,
                     focusNode: _universityFocusNode,
@@ -297,7 +299,7 @@ class _ResumeEducationHistoryState extends State<ResumeEducationHistory> {
               onDone: () {
                 FocusManager.instance.primaryFocus?.unfocus();
               },
-              doneLabel: 'Done',
+              doneLabel: AppLocalizations.of(context).signupResumeDone,
             )
           else
             _buildBottomBar(),
@@ -369,11 +371,11 @@ class _ResumeEducationHistoryState extends State<ResumeEducationHistory> {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            _buildLabel('Degree type'),
+            _buildLabel(AppLocalizations.of(context).signupResumeDegreeTypeLabel),
             CommonDropdown(
               options: _degreeTypes,
               selectedValue: value,
-              hintText: 'Select',
+              hintText: AppLocalizations.of(context).signupResumeSelect,
               onChanged: (val) => _degreeType.value = val,
               height: 50.h,
               spacer: true,
@@ -414,7 +416,9 @@ class _ResumeEducationHistoryState extends State<ResumeEducationHistory> {
                       valueListenable: controller,
                       builder: (_, value, __) {
                         return Text(
-                          value.text.isNotEmpty ? value.text : 'DD/MM/YYYY',
+                          value.text.isNotEmpty
+                              ? value.text
+                              : AppLocalizations.of(context).signupResumeDatePlaceholder,
                           style: value.text.isNotEmpty
                               ? AppTextStyleSU.regular18(AppColors.primaryText)
                               : AppTextStyleSU.regular16(AppColors.lightText),
@@ -450,13 +454,13 @@ class _ResumeEducationHistoryState extends State<ResumeEducationHistory> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         _buildDateField(
-          label: 'Start date',
+          label: AppLocalizations.of(context).signupResumeStartDateLabel,
           controller: _startDateController,
           onTap: _pickStartDate,
         ),
         16.horizontalSpace,
         _buildDateField(
-          label: 'End date',
+          label: AppLocalizations.of(context).signupResumeEndDateLabel,
           controller: _endDateController,
           onTap: _pickEndDate,
         ),
@@ -468,7 +472,7 @@ class _ResumeEducationHistoryState extends State<ResumeEducationHistory> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _buildLabel('Grade'),
+        _buildLabel(AppLocalizations.of(context).signupResumeGradeLabel),
         Container(
           height: 50.h,
           decoration: BoxDecoration(
@@ -501,7 +505,7 @@ class _ResumeEducationHistoryState extends State<ResumeEducationHistory> {
         Padding(
           padding: EdgeInsets.only(left: 4.w),
           child: Text(
-            'Grade in GPA',
+            AppLocalizations.of(context).signupResumeGradeInGpa,
             style: AppTextStyleSU.regular14(
               AppColors.secondaryText,
             ).copyWith(letterSpacing: 0.384),
@@ -537,7 +541,7 @@ class _ResumeEducationHistoryState extends State<ResumeEducationHistory> {
                             height: 50.h,
                             alignment: Alignment.center,
                             child: Text(
-                              'Skip',
+                              AppLocalizations.of(context).signupResumeSkip,
                               style: AppTextStyleSU.semiBold18(
                                 AppColors.newPrimaryColor,
                               ),
@@ -576,7 +580,7 @@ class _ResumeEducationHistoryState extends State<ResumeEducationHistory> {
                                         ),
                                       )
                                     : Text(
-                                        'Next',
+                                        AppLocalizations.of(context).signupResumeNext,
                                         style: AppTextStyleSU.semiBold18(
                                           tappable
                                               ? Colors.white

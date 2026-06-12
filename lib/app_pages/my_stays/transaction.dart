@@ -8,6 +8,7 @@ import 'package:revun/app_pages/my_stays/payment/payment_screen.dart';
 import 'package:revun/app_pages/my_stays/payment/payment_success_screen.dart';
 import 'package:revun/app_pages/my_stays/view/transaction_details.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/routes/app_pages.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
@@ -93,32 +94,32 @@ class _FinancialOverviewInfoDialog extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    "This section gives you a quick summary of your account for your stay:",
+                    AppLocalizations.of(context).transactionOverviewInfoIntro,
                     style: AppTextStyleSU.semiBold16(
                       AppColors.primaryText,
                     ).copyWith(height: 22.4 / 16),
                   ),
                   16.verticalSpace,
                   _bullet(
-                    bold: "Deposits",
+                    bold: AppLocalizations.of(context).transactionDeposits,
                     rest:
-                        " — Money held on your lease, such as last month's rent, advance rent, or a refundable key deposit. These amounts may be applied later based on your lease terms.",
+                        AppLocalizations.of(context).transactionOverviewInfoDepositsDesc,
                   ),
                   16.verticalSpace,
                   _bullet(
-                    bold: "Payments",
+                    bold: AppLocalizations.of(context).transactionPayments,
                     rest:
-                        " — Money you have already paid toward rent, utilities, or other fees.",
+                        AppLocalizations.of(context).transactionOverviewInfoPaymentsDesc,
                   ),
                   16.verticalSpace,
                   _bullet(
-                    bold: "Posted Items",
+                    bold: AppLocalizations.of(context).transactionPostedItems,
                     rest:
-                        " — Charges added to your lease, such as rent, utilities, or other fees. This includes both paid and unpaid items.",
+                        AppLocalizations.of(context).transactionOverviewInfoPostedDesc,
                   ),
                   16.verticalSpace,
                   Text(
-                    "Any unpaid items are shown below and can be paid at any time.",
+                    AppLocalizations.of(context).transactionOverviewInfoUnpaidNote,
                     style: AppTextStyleSU.semiBold16(
                       AppColors.primaryText,
                     ).copyWith(height: 22.4 / 16),
@@ -135,7 +136,7 @@ class _FinancialOverviewInfoDialog extends StatelessWidget {
                   padding: EdgeInsets.symmetric(vertical: 14.h),
                 ),
                 child: Text(
-                  "Close",
+                  AppLocalizations.of(context).close,
                   style: AppTextStyleSU.semiBold16(AppColors.newPrimaryColor),
                 ),
               ),
@@ -390,7 +391,7 @@ class _TransactionViewState extends State<TransactionView> {
       backgroundColor: Colors.white,
       appBar: CommonAppbar(
         titleWidget: Text(
-          "Transactions",
+          AppLocalizations.of(context).transactionTitle,
           style: AppTextStyleSU.semiBold16(AppColors.primaryText),
         ),
       ),
@@ -407,7 +408,7 @@ class _TransactionViewState extends State<TransactionView> {
           Row(
             children: [
               Text(
-                "Financial Overview",
+                AppLocalizations.of(context).transactionFinancialOverview,
                 style: AppTextStyleSU.semiBold20(AppColors.primaryText),
               ),
               8.horizontalSpace,
@@ -430,21 +431,21 @@ class _TransactionViewState extends State<TransactionView> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               _overviewTile(
-                label: "Deposits",
+                label: AppLocalizations.of(context).transactionDeposits,
                 amount: _money(_depositsTotal),
                 type: TransactionType.deposit,
                 activeColor: AppColors.primaryText,
               ),
               16.horizontalSpace,
               _overviewTile(
-                label: "Payments",
+                label: AppLocalizations.of(context).transactionPayments,
                 amount: _money(_paymentsTotal),
                 type: TransactionType.payment,
                 activeColor: AppColors.newPrimaryColor,
               ),
               16.horizontalSpace,
               _overviewTile(
-                label: "Posted Items",
+                label: AppLocalizations.of(context).transactionPostedItems,
                 amount: _money(_postedTotal),
                 type: TransactionType.posted,
                 activeColor: AppColors.errorTextColor,
@@ -510,7 +511,7 @@ class _TransactionViewState extends State<TransactionView> {
             children: [
               Expanded(
                 child: Text(
-                  "Unpaid Items",
+                  AppLocalizations.of(context).transactionUnpaidItems,
                   style: AppTextStyleSU.semiBold16(AppColors.primaryText),
                 ),
               ),
@@ -558,7 +559,7 @@ class _TransactionViewState extends State<TransactionView> {
                       onChanged: (value) => setState(() => _query = value),
                       style: AppTextStyleSU.regular16(AppColors.primaryText),
                       decoration: InputDecoration(
-                        hintText: "Search",
+                        hintText: AppLocalizations.of(context).search,
                         hintStyle: AppTextStyleSU.regular16(
                           AppColors.subTextColor,
                         ),
@@ -704,7 +705,7 @@ class _TransactionViewState extends State<TransactionView> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      "Amount Due",
+                      AppLocalizations.of(context).transactionAmountDue,
                       style: AppTextStyleSU.regular14(AppColors.subTextColor),
                     ),
                     6.verticalSpace,
@@ -727,7 +728,7 @@ class _TransactionViewState extends State<TransactionView> {
                   borderRadius: BorderRadius.circular(16.r),
                 ),
                 child: Text(
-                  "Pay Now",
+                  AppLocalizations.of(context).transactionPayNow,
                   style: AppTextStyleSU.semiBold18(Colors.white),
                 ),
               ),
@@ -823,8 +824,9 @@ class _TransactionViewState extends State<TransactionView> {
               paidBy: tx.title,
               paidByAvatar: tx.avatar,
               breakdown: [BreakdownItem(label: tx.subtitle, amount: tx.amount)],
-              paymentMethod:
-                  tx.type == TransactionType.deposit ? "Wallet" : "Apple Pay",
+              paymentMethod: tx.type == TransactionType.deposit
+                  ? AppLocalizations.of(context).transactionPaymentMethodWallet
+                  : AppLocalizations.of(context).transactionPaymentMethodApplePay,
             ),
       ),
     );
@@ -1013,7 +1015,7 @@ class TxFilterDialogState extends State<TxFilterDialog> {
             Padding(
               padding: EdgeInsets.symmetric(horizontal: 24.w),
               child: Text(
-                "Filter",
+                AppLocalizations.of(context).transactionFilterTitle,
                 style: AppTextStyleSU.semiBold20(AppColors.primaryText),
               ),
             ),
@@ -1024,7 +1026,7 @@ class TxFilterDialogState extends State<TxFilterDialog> {
                 children: [
                   Expanded(
                     child: _dateField(
-                      label: "Select from date",
+                      label: AppLocalizations.of(context).transactionSelectFromDate,
                       value: _formatDate(_from),
                       isEmpty: _from == null,
                       onTap: () => _pick(isFrom: true),
@@ -1033,7 +1035,7 @@ class TxFilterDialogState extends State<TxFilterDialog> {
                   15.horizontalSpace,
                   Expanded(
                     child: _dateField(
-                      label: "Select till date",
+                      label: AppLocalizations.of(context).transactionSelectTillDate,
                       value: _formatDate(_till),
                       isEmpty: _till == null,
                       onTap: () => _pick(isFrom: false),
@@ -1049,14 +1051,14 @@ class TxFilterDialogState extends State<TxFilterDialog> {
                 children: [
                   Expanded(
                     child: _amountField(
-                      label: 'Min',
+                      label: AppLocalizations.of(context).transactionMin,
                       controller: _minController,
                     ),
                   ),
                   15.horizontalSpace,
                   Expanded(
                     child: _amountField(
-                      label: 'Max',
+                      label: AppLocalizations.of(context).transactionMax,
                       controller: _maxController,
                     ),
                   ),
@@ -1069,7 +1071,7 @@ class TxFilterDialogState extends State<TxFilterDialog> {
               child: Padding(
                 padding: EdgeInsets.fromLTRB(16.w, 0, 16.w, 4.h),
                 child: Text(
-                  "Today",
+                  AppLocalizations.of(context).transactionFilterToday,
                   style: AppTextStyleSU.semiBold16(AppColors.subTextColor),
                 ),
               ),
@@ -1081,11 +1083,11 @@ class TxFilterDialogState extends State<TxFilterDialog> {
                 spacing: 16.w,
                 runSpacing: 16.h,
                 children: [
-                  _typeChip("All type", null),
-                  _typeChip("Credits", null, decoy: true),
-                  _typeChip("Deposits", TransactionType.deposit),
-                  _typeChip("Expenses", TransactionType.payment),
-                  _typeChip("Charges", TransactionType.posted),
+                  _typeChip(AppLocalizations.of(context).transactionFilterAllType, null),
+                  _typeChip(AppLocalizations.of(context).transactionFilterCredits, null, decoy: true),
+                  _typeChip(AppLocalizations.of(context).transactionDeposits, TransactionType.deposit),
+                  _typeChip(AppLocalizations.of(context).transactionFilterExpenses, TransactionType.payment),
+                  _typeChip(AppLocalizations.of(context).transactionFilterCharges, TransactionType.posted),
                 ],
               ),
             ),
@@ -1131,7 +1133,7 @@ class TxFilterDialogState extends State<TxFilterDialog> {
                       8.horizontalSpace,
                       Expanded(
                         child: Text(
-                          'Hide AutoPayments',
+                          AppLocalizations.of(context).transactionHideAutoPayments,
                           style: AppTextStyleSU.regular16(
                             AppColors.primaryText,
                           ),
@@ -1154,7 +1156,7 @@ class TxFilterDialogState extends State<TxFilterDialog> {
                         padding: EdgeInsets.symmetric(vertical: 14.h),
                       ),
                       child: Text(
-                        "Reset",
+                        AppLocalizations.of(context).transactionFilterReset,
                         style: AppTextStyleSU.regular16(
                           _hasAnyFilter
                               ? AppColors.primaryText
@@ -1170,7 +1172,7 @@ class TxFilterDialogState extends State<TxFilterDialog> {
                         padding: EdgeInsets.symmetric(vertical: 14.h),
                       ),
                       child: Text(
-                        "Show results",
+                        AppLocalizations.of(context).transactionFilterShowResults,
                         style: AppTextStyleSU.regular16(AppColors.primaryText),
                       ),
                     ),

@@ -6,6 +6,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:revun/app_pages/loan/borrow_loan_screen.dart';
 import 'package:revun/app_pages/loan/loan_models.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
@@ -71,7 +72,7 @@ class _CreditCheckScreenState extends State<CreditCheckScreen> {
       backgroundColor: Colors.white,
       appBar: CommonAppbar(
         titleWidget: Text(
-          'Flex loan',
+          AppLocalizations.of(context).loanTypeFlexLoan,
           style: AppTextStyleSU.semiBold16(AppColors.primaryText),
         ),
       ),
@@ -84,7 +85,7 @@ class _CreditCheckScreenState extends State<CreditCheckScreen> {
               SvgPicture.string(_checkCircleSvg, width: 48.w, height: 48.w),
               20.verticalSpace,
               Text(
-                'Checking your credit score',
+                AppLocalizations.of(context).loanCheckingYourCreditScore,
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontFamily: 'Helvetica',
@@ -98,7 +99,11 @@ class _CreditCheckScreenState extends State<CreditCheckScreen> {
               AnimatedSwitcher(
                 duration: const Duration(milliseconds: 250),
                 child: Text(
-                  _almostThere ? 'Almost there' : 'Give us a moment',
+                  _almostThere
+                      ? AppLocalizations.of(context).loanCreditCheckAlmostThere
+                      : AppLocalizations.of(
+                        context,
+                      ).loanCreditCheckGiveUsAMoment,
                   key: ValueKey(_almostThere),
                   textAlign: TextAlign.center,
                   style: TextStyle(

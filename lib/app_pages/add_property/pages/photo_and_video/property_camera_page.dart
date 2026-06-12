@@ -10,6 +10,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:photo_manager/photo_manager.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
@@ -357,11 +358,11 @@ class _PropertyCameraPageState extends State<PropertyCameraPage>
           else
             Container(
               color: Colors.black,
-              child: const Center(
+              child: Center(
                 child: Text(
-                  "Camera not available\n(Simulator Mode)",
+                  AppLocalizations.of(context).propertyCameraNotAvailable,
                   textAlign: TextAlign.center,
-                  style: TextStyle(color: Colors.white),
+                  style: const TextStyle(color: Colors.white),
                 ),
               ),
             ),
@@ -398,7 +399,7 @@ class _PropertyCameraPageState extends State<PropertyCameraPage>
                   ),
                 ),
                 Text(
-                  'Add Photo',
+                  AppLocalizations.of(context).propertyCameraAddPhoto,
                   style: AppTextStyleSU.semiBold16(Colors.white),
                 ),
                 GestureDetector(
@@ -436,7 +437,7 @@ class _PropertyCameraPageState extends State<PropertyCameraPage>
                       children: [
                         const Spacer(),
                         Text(
-                          "Tips For Clear Photo",
+                          AppLocalizations.of(context).propertyCameraTipsTitle,
                           style: AppTextStyleSU.semiBold16(
                             AppColors.primaryText,
                           ),
@@ -459,11 +460,11 @@ class _PropertyCameraPageState extends State<PropertyCameraPage>
                     ),
                     16.verticalSpace,
                     _buildTipItem(
-                      "Use natural lighting and avoid shadows for best results.",
+                      AppLocalizations.of(context).propertyCameraTipLighting,
                     ),
                     8.verticalSpace,
                     _buildTipItem(
-                      "Keep your camera steady and ensure the property is fully visible.",
+                      AppLocalizations.of(context).propertyCameraTipSteady,
                     ),
                   ],
                 ),
@@ -761,8 +762,18 @@ class _GalleryPickerSheetState extends State<_GalleryPickerSheet> {
                                   child: Row(
                                     mainAxisSize: MainAxisSize.min,
                                     children: [
-                                      _buildTabButton('Recent', 0),
-                                      _buildTabButton('Albums', 1),
+                                      _buildTabButton(
+                                        AppLocalizations.of(
+                                          context,
+                                        ).propertyCameraTabRecent,
+                                        0,
+                                      ),
+                                      _buildTabButton(
+                                        AppLocalizations.of(
+                                          context,
+                                        ).propertyCameraTabAlbums,
+                                        1,
+                                      ),
                                     ],
                                   ),
                                 ),
@@ -832,7 +843,9 @@ class _GalleryPickerSheetState extends State<_GalleryPickerSheet> {
                         ? _albums.isEmpty
                             ? Center(
                               child: Text(
-                                'No albums found',
+                                AppLocalizations.of(
+                                  context,
+                                ).propertyCameraNoAlbums,
                                 style: AppTextStyleSU.regular16(
                                   AppColors.lightText,
                                 ),
@@ -944,7 +957,7 @@ class _GalleryPickerSheetState extends State<_GalleryPickerSheet> {
                         : _assets.isEmpty
                         ? Center(
                           child: Text(
-                            'No photos found',
+                            AppLocalizations.of(context).propertyCameraNoPhotos,
                             style: AppTextStyleSU.regular16(
                               AppColors.lightText,
                             ),

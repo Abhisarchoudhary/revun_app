@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:revun/common_widget/app_cache_image.dart';
 import 'package:revun/config/static_function.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/models/google_place_detail_model.dart';
 import 'package:revun/models/google_review_model.dart';
 import 'package:revun/theme/app_colors.dart';
@@ -68,7 +69,7 @@ class _ReviewSheetWidgetState extends State<ReviewSheetWidget> {
                                 ? Padding(
                                   padding: const EdgeInsets.only(top: 16),
                                   child: Text(
-                                    'No reviews yet',
+                                    AppLocalizations.of(context).reviewSheetNoReviewsYet,
                                     style: AppTextStyleSU.regular16(
                                       widget.isFromDetails
                                           ? AppColors.primaryColor
@@ -310,7 +311,7 @@ class _ReviewSheetWidgetState extends State<ReviewSheetWidget> {
               Align(
                 alignment: Alignment.centerLeft,
                 child: Text(
-                  "Description",
+                  AppLocalizations.of(context).reviewSheetDescription,
                   style: AppTextStyleSU.semiBold18(
                     widget.isFromDetails
                         ? AppColors.primaryText
@@ -323,7 +324,7 @@ class _ReviewSheetWidgetState extends State<ReviewSheetWidget> {
                 Align(
                   alignment: Alignment.center,
                   child: Text(
-                    widget.reviews.editorialSummary?.overview ?? 'No Description yet',
+                    widget.reviews.editorialSummary?.overview ?? AppLocalizations.of(context).reviewSheetNoDescriptionYet,
                     style: AppTextStyleSU.regular16(
                       widget.isFromDetails
                           ? AppColors.primaryText
@@ -340,7 +341,7 @@ class _ReviewSheetWidgetState extends State<ReviewSheetWidget> {
               Align(
                 alignment: Alignment.centerLeft,
                 child: Text(
-                  "Reviews",
+                  AppLocalizations.of(context).reviewSheetReviews,
                   style: AppTextStyleSU.semiBold18(
                     widget.isFromDetails
                         ? AppColors.primaryText

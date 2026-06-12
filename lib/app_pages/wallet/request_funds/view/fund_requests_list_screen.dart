@@ -5,6 +5,7 @@ import 'package:revun/app_pages/wallet/request_funds/models/fund_request_item.da
 import 'package:revun/app_pages/wallet/request_funds/models/request_recipient.dart';
 import 'package:revun/app_pages/wallet/request_funds/view/request_funds_screen.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
@@ -99,9 +100,9 @@ class _FundRequestsListScreenState extends State<FundRequestsListScreen> {
       );
       final label =
           d == today
-              ? 'Today'
+              ? AppLocalizations.of(context).fundRequestsToday
               : d == yesterday
-              ? 'Yesterday'
+              ? AppLocalizations.of(context).fundRequestsYesterday
               : _formatDate(d);
       out.putIfAbsent(label, () => []).add(item);
     }
@@ -162,7 +163,7 @@ class _FundRequestsListScreenState extends State<FundRequestsListScreen> {
     final sections = _sectioned;
     return Scaffold(
       backgroundColor: Colors.white,
-      appBar: CommonAppbar(title: 'Fund Requests'),
+      appBar: CommonAppbar(title: AppLocalizations.of(context).fundRequestsTitle),
       body: Column(
         children: [
           _searchAndFilter(),
@@ -171,7 +172,7 @@ class _FundRequestsListScreenState extends State<FundRequestsListScreen> {
                 sections.isEmpty
                     ? Center(
                       child: Text(
-                        'No fund requests',
+                        AppLocalizations.of(context).fundRequestsEmpty,
                         style: AppTextStyleSU.regular16(
                           AppColors.secondaryText,
                         ),
@@ -219,7 +220,7 @@ class _FundRequestsListScreenState extends State<FundRequestsListScreen> {
                     focusNode: _searchFocus,
                     style: AppTextStyleSU.regular16(AppColors.primaryText),
                     decoration: InputDecoration(
-                      hintText: 'Search',
+                      hintText: AppLocalizations.of(context).search,
                       hintStyle: AppTextStyleSU.regular16(
                         AppColors.secondaryText,
                       ),
@@ -327,13 +328,13 @@ class _FundRequestsListScreenState extends State<FundRequestsListScreen> {
   String _statusLabel(FundRequestStatus s) {
     switch (s) {
       case FundRequestStatus.unfinished:
-        return 'Unfinished';
+        return AppLocalizations.of(context).fundRequestsStatusUnfinished;
       case FundRequestStatus.received:
-        return 'Received';
+        return AppLocalizations.of(context).fundRequestsStatusReceived;
       case FundRequestStatus.unpaid:
-        return 'Unpaid';
+        return AppLocalizations.of(context).fundRequestsStatusUnpaid;
       case FundRequestStatus.sent:
-        return 'Sent';
+        return AppLocalizations.of(context).fundRequestsStatusSent;
     }
   }
 

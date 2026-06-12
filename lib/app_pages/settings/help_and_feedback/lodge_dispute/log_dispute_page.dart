@@ -9,6 +9,7 @@ import 'package:revun/app_pages/settings/help_and_feedback/lodge_dispute/case_co
 import 'package:revun/common_widget/app_common_button_container.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/keyboard_toolbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
@@ -176,8 +177,10 @@ class _DisputeTimelineScreenState extends State<DisputeTimelineScreen> {
     if (fileSize > maxSizeBytes) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('File too large. Max size is 10MB.'),
+          SnackBar(
+            content: Text(
+              AppLocalizations.of(context).logDisputeFileTooLarge,
+            ),
             backgroundColor: Colors.red,
           ),
         );
@@ -235,7 +238,7 @@ class _DisputeTimelineScreenState extends State<DisputeTimelineScreen> {
 
     final hasEvidence = _incidents.any((i) => i.evidenceFiles.isNotEmpty);
     if (message == null && !hasEvidence) {
-      message = 'Please upload at least one piece of evidence.';
+      message = AppLocalizations.of(context).logDisputeUploadEvidenceRequired;
     }
 
     if (message != null && mounted) {
@@ -294,7 +297,7 @@ class _DisputeTimelineScreenState extends State<DisputeTimelineScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       resizeToAvoidBottomInset: false,
-      appBar: CommonAppbar(title: 'Dispute case'),
+      appBar: CommonAppbar(title: AppLocalizations.of(context).logDisputeAppBarTitle),
       body: Stack(
         children: [
           Column(
@@ -310,14 +313,24 @@ class _DisputeTimelineScreenState extends State<DisputeTimelineScreen> {
                     text: TextSpan(
                       style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
                       children: [
-                        const TextSpan(text: 'Lodge legal '),
                         TextSpan(
-                          text: 'dispute',
+                          text: AppLocalizations.of(
+                            context,
+                          ).logDisputeHeaderPrefix,
+                        ),
+                        TextSpan(
+                          text: AppLocalizations.of(
+                            context,
+                          ).logDisputeHeaderHighlight,
                           style: AppTextStyleSU.semiBold24(
                             AppColors.blueSegment,
                           ),
                         ),
-                        const TextSpan(text: ' case'),
+                        TextSpan(
+                          text: AppLocalizations.of(
+                            context,
+                          ).logDisputeHeaderSuffix,
+                        ),
                       ],
                     ),
                   ),
@@ -327,9 +340,13 @@ class _DisputeTimelineScreenState extends State<DisputeTimelineScreen> {
                   RichText(
                     text: TextSpan(
                       style: AppTextStyleSU.regular16(AppColors.subTextColor2),
-                      children: const [
-                        TextSpan(text: 'Incident timeline (first to last)'),
+                      children: [
                         TextSpan(
+                          text: AppLocalizations.of(
+                            context,
+                          ).logDisputeIncidentTimelineLabel,
+                        ),
+                        const TextSpan(
                           text: '*',
                           style: TextStyle(color: Colors.red),
                         ),
@@ -348,7 +365,7 @@ class _DisputeTimelineScreenState extends State<DisputeTimelineScreen> {
                     onPressed: _addIncident,
                     icon: const Icon(Icons.add, color: AppColors.blueSegment),
                     label: Text(
-                      'Add incident',
+                      AppLocalizations.of(context).logDisputeAddIncident,
                       style: AppTextStyleSU.semiBold16(AppColors.blueSegment),
                     ),
                     style: TextButton.styleFrom(
@@ -363,9 +380,13 @@ class _DisputeTimelineScreenState extends State<DisputeTimelineScreen> {
                   RichText(
                     text: TextSpan(
                       style: AppTextStyleSU.regular16(AppColors.subTextColor2),
-                      children: const [
-                        TextSpan(text: 'Attach Supporting Evidence'),
+                      children: [
                         TextSpan(
+                          text: AppLocalizations.of(
+                            context,
+                          ).logDisputeAttachEvidenceLabel,
+                        ),
+                        const TextSpan(
                           text: '*',
                           style: TextStyle(color: Colors.red),
                         ),
@@ -401,7 +422,9 @@ class _DisputeTimelineScreenState extends State<DisputeTimelineScreen> {
                                 mainAxisAlignment: MainAxisAlignment.start,
                                 children: [
                                   Text(
-                                    'Evidence',
+                                    AppLocalizations.of(
+                                      context,
+                                    ).logDisputeEvidenceTitle,
                                     // textAlign: TextAlign.left,
                                     style: AppTextStyleSU.semiBold18(
                                       AppColors.primaryColor,
@@ -418,14 +441,18 @@ class _DisputeTimelineScreenState extends State<DisputeTimelineScreen> {
                               ),
                               16.verticalSpace,
                               Text(
-                                'Upload or capture evidence',
+                                AppLocalizations.of(
+                                  context,
+                                ).logDisputeUploadCaptureEvidence,
                                 style: AppTextStyleSU.semiBold18(
                                   AppColors.primaryColor,
                                 ),
                               ),
                               8.verticalSpace,
                               Text(
-                                'Photos, Videos Or Audios only',
+                                AppLocalizations.of(
+                                  context,
+                                ).logDisputeEvidenceFileTypes,
                                 style: AppTextStyleSU.regular16(
                                   AppColors.subTextColor2,
                                 ),
@@ -527,7 +554,7 @@ class _DisputeTimelineScreenState extends State<DisputeTimelineScreen> {
           Padding(
             padding: EdgeInsets.fromLTRB(16, 12, 16, 24),
             child: AppCommonButtonContainer(
-              text: "Continue",
+              text: AppLocalizations.of(context).continueButton,
               isDisabled: !_isFormValid,
               onPressed: _onContinuePressed,
               height: 50.h,
@@ -593,7 +620,7 @@ class _DisputeTimelineScreenState extends State<DisputeTimelineScreen> {
                   },
                   onChanged: (_) => setState(() {}),
                   decoration: InputDecoration(
-                    hintText: '12:00 AM',
+                    hintText: AppLocalizations.of(context).logDisputeTimeHint,
                     hintStyle: AppTextStyleSU.regular18(
                       AppColors.subTextColor2,
                     ),
@@ -640,7 +667,7 @@ class _DisputeTimelineScreenState extends State<DisputeTimelineScreen> {
                       children: [
                         Text(
                           incident.date == null
-                              ? 'DD/MM/YYYY'
+                              ? AppLocalizations.of(context).logDisputeDatePlaceholder
                               : "${incident.date!.day}/${incident.date!.month}/${incident.date!.year}",
                           style: AppTextStyleSU.regular18(
                             incident.date == null
@@ -688,7 +715,7 @@ class _DisputeTimelineScreenState extends State<DisputeTimelineScreen> {
                     focusedBorder: InputBorder.none,
                     errorBorder: InputBorder.none,
                     disabledBorder: InputBorder.none,
-                    hintText: 'Describe the incident',
+                    hintText: AppLocalizations.of(context).logDisputeDescribeIncidentHint,
                     hintStyle: AppTextStyleSU.regular18(
                       AppColors.subTextColor2,
                     ),

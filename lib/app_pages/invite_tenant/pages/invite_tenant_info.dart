@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
@@ -29,7 +30,7 @@ class InviteTenantInfo extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  "Tenant vs. occupant:",
+                  AppLocalizations.of(context).inviteTenantVsOccupantHeading,
                   style: AppTextStyleSU.semiBold18(
                     AppColors.primaryText,
                     textHeight: 1.25,
@@ -52,15 +53,16 @@ class InviteTenantInfo extends StatelessWidget {
                     Expanded(
                       child: RichText(
                         text: TextSpan(
-                          text: "Tenants",
+                          text: AppLocalizations.of(context).inviteTenantTenantsLabel,
                           style: AppTextStyleSU.semiBold16(
                             AppColors.primaryText,
                             textHeight: 1.25,
                           ),
                           children: [
                             TextSpan(
-                              text:
-                                  " are legally responsible for paying rent, following lease terms, and maintaining the property.",
+                              text: AppLocalizations.of(
+                                context,
+                              ).inviteTenantTenantsDescription,
                               style: AppTextStyleSU.regular16(
                                 AppColors.primaryText,
                                 textHeight: 20 / 16,
@@ -89,15 +91,16 @@ class InviteTenantInfo extends StatelessWidget {
                     Expanded(
                       child: RichText(
                         text: TextSpan(
-                          text: "Occupants",
+                          text: AppLocalizations.of(context).inviteTenantOccupantsLabel,
                           style: AppTextStyleSU.semiBold16(
                             AppColors.primaryText,
                             textHeight: 1.25,
                           ),
                           children: [
                             TextSpan(
-                              text:
-                                  " live in the unit under a tenant's responsibility but have no legal or financial obligations.",
+                              text: AppLocalizations.of(
+                                context,
+                              ).inviteTenantOccupantsDescription,
                               style: AppTextStyleSU.regular16(
                                 AppColors.primaryText,
                                 textHeight: 1.25,
@@ -111,12 +114,12 @@ class InviteTenantInfo extends StatelessWidget {
                 ),
                 24.verticalSpace,
                 Text(
-                  "Add a co-tenant:",
+                  AppLocalizations.of(context).inviteTenantAddCoTenantHeading,
                   style: AppTextStyleSU.semiBold18(AppColors.primaryText),
                 ),
                 16.verticalSpace,
                 Text(
-                  "To add a tenant, do so now—they'll be responsible for:",
+                  AppLocalizations.of(context).inviteTenantAddTenantResponsibleFor,
                   style: AppTextStyleSU.regular16(
                     AppColors.primaryText,
                     textHeight: 1.25,
@@ -138,7 +141,7 @@ class InviteTenantInfo extends StatelessWidget {
                     8.horizontalSpace,
                     Expanded(
                       child: Text(
-                        "Upload required documents (Government ID, proof of income, etc.) for the owner to verify financial eligibility. they will also need to accept all lease terms and conditions.",
+                        AppLocalizations.of(context).inviteTenantUploadDocumentsNote,
                         style: AppTextStyleSU.regular16(
                           AppColors.primaryText,
                           textHeight: 1.25,
@@ -149,7 +152,7 @@ class InviteTenantInfo extends StatelessWidget {
                 ),
                 16.verticalSpace,
                 Text(
-                  "If the user is not already registered on the Revun app, They will receive an email invitation to sign up before they can proceed.",
+                  AppLocalizations.of(context).inviteTenantNotRegisteredEmailNote,
                   style: AppTextStyleSU.semiBold14(
                     AppColors.primaryText,
                     textHeight: 1.25,

@@ -6,6 +6,7 @@ import 'package:revun/app_pages/settings/privacy_and_security/cubit/login_activi
 import 'package:revun/app_pages/settings/privacy_and_security/cubit/login_activity_state.dart';
 import 'package:revun/app_pages/settings/privacy_and_security/how_people_find_you_page.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/models/settings/notification.dart';
 import 'package:revun/models/settings/privacy_security_settings.dart';
 import 'package:revun/routes/app_pages.dart';
@@ -104,7 +105,9 @@ class _PrivacySecurityScreenState extends State<PrivacySecurityScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CommonAppbar(title: 'Privacy & security'),
+      appBar: CommonAppbar(
+        title: AppLocalizations.of(context).privacySecurityTitle,
+      ),
       body: BlocConsumer<LoginActivityCubit, LoginActivityState>(
         listenWhen:
             (a, b) =>
@@ -134,10 +137,12 @@ class _PrivacySecurityScreenState extends State<PrivacySecurityScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                _buildSectionHeader('Personal info'),
+                _buildSectionHeader(
+                  AppLocalizations.of(context).privacySecurityPersonalInfo,
+                ),
                 _buildPrivacyNavItem(
                   context,
-                  title: 'Profile picture',
+                  title: AppLocalizations.of(context).privacySecurityProfilePicture,
                   currentValue: privacyVisibilityDisplayLabel(
                     privacy?.profilePictureVisibility,
                   ),
@@ -146,7 +151,7 @@ class _PrivacySecurityScreenState extends State<PrivacySecurityScreen> {
                 ),
                 _buildPrivacyNavItem(
                   context,
-                  title: 'Profile introduction',
+                  title: AppLocalizations.of(context).privacySecurityProfileIntroduction,
                   currentValue: privacyVisibilityDisplayLabel(
                     privacy?.profileIntroductionVisibility,
                   ),
@@ -155,7 +160,7 @@ class _PrivacySecurityScreenState extends State<PrivacySecurityScreen> {
                 ),
                 _buildPrivacyNavItem(
                   context,
-                  title: 'Add to group',
+                  title: AppLocalizations.of(context).privacySecurityAddToGroup,
                   currentValue: privacyVisibilityDisplayLabel(
                     privacy?.addToGroup,
                   ),
@@ -164,14 +169,14 @@ class _PrivacySecurityScreenState extends State<PrivacySecurityScreen> {
                 ),
                 _buildHowPeopleFindYouNavItem(
                   context,
-                  title: 'How people find you',
+                  title: AppLocalizations.of(context).privacySecurityHowPeopleFindYou,
                   hpfu: hpfu,
                 ),
                 16.verticalSpace,
                 _buildToggleItem(
-                  title: 'Read receipts',
+                  title: AppLocalizations.of(context).privacySecurityReadReceipts,
                   subtitle:
-                      'Turning it off will stop displaying you read receipts. You will always have read receipts in group chats.',
+                      AppLocalizations.of(context).privacySecurityReadReceiptsSubtitle,
                   value: privacy?.readReceipts ?? true,
                   onChanged: (val) async {
                     await context
@@ -182,29 +187,33 @@ class _PrivacySecurityScreenState extends State<PrivacySecurityScreen> {
                   },
                 ),
                 16.verticalSpace,
-                _buildSectionHeader('Account security'),
+                _buildSectionHeader(
+                  AppLocalizations.of(context).privacySecurityAccountSecurity,
+                ),
                 _buildNavItem2(
-                  title: 'App lock',
+                  title: AppLocalizations.of(context).privacySecurityAppLock,
                   // subtitle: (accountSecurity?.appLock == true) ? 'On' : 'Off',
                   onTap: () {
                     NavigationService.navigateTo(AppRoutes.appLockDetailPage);
                   },
                 ),
                 _buildNavItem2(
-                  title: '2-Factor Authentication',
+                  title: AppLocalizations.of(context).privacySecurityTwoFactorAuth,
                   onTap: () {
                     NavigationService.navigateTo(AppRoutes.twoFAPage);
                   },
                 ),
                 _buildNavItem2(
-                  title: 'Login activity',
+                  title: AppLocalizations.of(context).privacySecurityLoginActivity,
                   onTap: () {
                     NavigationService.navigateTo(AppRoutes.loginActivityPage);
                   },
                 ),
-                _buildNavItem2(title: 'Blocked contacts'),
                 _buildNavItem2(
-                  title: 'Export my data',
+                  title: AppLocalizations.of(context).privacySecurityBlockedContacts,
+                ),
+                _buildNavItem2(
+                  title: AppLocalizations.of(context).privacySecurityExportData,
                   onTap: () {
                     NavigationService.navigateTo(AppRoutes.exportDataPage);
                   },
@@ -224,10 +233,19 @@ class _PrivacySecurityScreenState extends State<PrivacySecurityScreen> {
     HowPeopleFindYou? hpfu,
   }) {
     final parts = <String>[];
-    if (hpfu?.phoneNumber == true) parts.add('Phone number');
-    if (hpfu?.emailAddress == true) parts.add('Email address');
-    if (hpfu?.peopleYouMayKnow == true) parts.add('People you may know');
-    final currentValue = parts.isEmpty ? 'Off' : parts.join(', ');
+    if (hpfu?.phoneNumber == true) {
+      parts.add(AppLocalizations.of(context).privacySecurityPhoneNumber);
+    }
+    if (hpfu?.emailAddress == true) {
+      parts.add(AppLocalizations.of(context).privacySecurityEmailAddress);
+    }
+    if (hpfu?.peopleYouMayKnow == true) {
+      parts.add(AppLocalizations.of(context).privacySecurityPeopleYouMayKnow);
+    }
+    final currentValue =
+        parts.isEmpty
+            ? AppLocalizations.of(context).privacySecurityOff
+            : parts.join(', ');
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 14.0),
       child: InkWell(

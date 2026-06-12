@@ -8,6 +8,7 @@ import 'package:revun/app_pages/add_property/add_property_state.dart';
 import 'package:revun/app_pages/add_property/pages/included_furniture/included_furniture_page.dart';
 import 'package:revun/common_widget/app_common_button_container.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
@@ -24,7 +25,9 @@ class _KitchenFurniturePageState extends State<KitchenFurniturePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CommonAppbar(title: 'Included Furniture'),
+      appBar: CommonAppbar(
+        title: AppLocalizations.of(context).addPropertyIncludedFurnitureTitle,
+      ),
       body: BlocBuilder<AddPropertyCubit, AddPropertyState>(
         builder: (context, state) {
           return Column(
@@ -42,9 +45,13 @@ class _KitchenFurniturePageState extends State<KitchenFurniturePage> {
                         textHeight: 32 / 24,
                       ),
                       children: [
-                        const TextSpan(text: 'Select furnishing '),
                         TextSpan(
-                          text: 'items',
+                          text: AppLocalizations.of(
+                            context,
+                          ).addPropertySelectFurnishing,
+                        ),
+                        TextSpan(
+                          text: AppLocalizations.of(context).addPropertyItems,
                           style: AppTextStyleSU.semiBold24(
                             const Color(0xFF2972F5),
                             textHeight: 32 / 24,
@@ -80,7 +87,9 @@ class _KitchenFurniturePageState extends State<KitchenFurniturePage> {
                             children: [
                               32.horizontalSpace,
                               Text(
-                                "Items Selected",
+                                AppLocalizations.of(
+                                  context,
+                                ).addPropertyItemsSelected,
                                 style: AppTextStyleSU.semiBold18(
                                   AppColors.primaryColor,
                                   textHeight: 24 / 18,
@@ -263,7 +272,9 @@ class _KitchenFurniturePageState extends State<KitchenFurniturePage> {
                                               hint: Text(
                                                 item.selectedOptions[index]
                                                         .isEmpty
-                                                    ? "Select option"
+                                                    ? AppLocalizations.of(
+                                                        context,
+                                                      ).addPropertySelectOption
                                                     : item
                                                         .selectedOptions[index],
                                                 style: AppTextStyleSU.regular14(
@@ -432,7 +443,7 @@ class _KitchenFurniturePageState extends State<KitchenFurniturePage> {
                     16.verticalSpace,
                     AppCommonButtonContainer(
                       height: 50.h,
-                      text: "Save",
+                      text: AppLocalizations.of(context).save,
                       isDisabled:
                           state.kitchenInfoState?.totalSelectedFurnitureItems ==
                               0,

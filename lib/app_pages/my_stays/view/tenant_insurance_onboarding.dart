@@ -5,6 +5,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:intl/intl.dart';
 import 'package:revun/app_pages/my_stays/view/tenant_insurance_quote.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/common_widget/app_common_button.dart';
 import 'package:revun/common_widget/app_common_text_button.dart';
 import 'package:revun/common_widget/common_appbar.dart';
@@ -32,11 +33,13 @@ class _TenantInsuranceOnboardingState extends State<TenantInsuranceOnboarding> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CommonAppbar(title: "Tenant's Insurance"),
+      appBar: CommonAppbar(
+        title: AppLocalizations.of(context).tenantInsuranceTitle,
+      ),
       bottomNavigationBar: Padding(
         padding: const EdgeInsets.fromLTRB(16, 2, 16, 42),
         child: AppCommonButton(
-          text: "Get Started",
+          text: AppLocalizations.of(context).tenantInsuranceGetStarted,
           onPressed: () {
             Navigator.push(
               context,
@@ -55,11 +58,12 @@ class _TenantInsuranceOnboardingState extends State<TenantInsuranceOnboarding> {
               padding: const EdgeInsets.symmetric(horizontal: 16.0),
               child: RichText(
                 text: TextSpan(
-                  text: "Get covered in ",
+                  text: AppLocalizations.of(context).tenantInsuranceGetCoveredIn,
                   style: AppTextStyleSU.semiBold24(AppColors.primaryText),
                   children: [
                     TextSpan(
-                      text: "minutes",
+                      text:
+                          AppLocalizations.of(context).tenantInsuranceMinutes,
                       style: AppTextStyleSU.semiBold24(AppColors.blueSegment),
                     ),
                   ],
@@ -85,9 +89,14 @@ class _TenantInsuranceOnboardingState extends State<TenantInsuranceOnboarding> {
 <path d="M15 21.9983C14.9999 21.7074 15.0633 21.42 15.1858 21.1561C15.3083 20.8922 15.4869 20.6583 15.7091 20.4705L22.7102 14.4724C23.0712 14.1674 23.5286 14 24.0014 14C24.4741 14 24.9315 14.1674 25.2926 14.4724L32.2936 20.4705C32.5159 20.6583 32.6944 20.8922 32.8169 21.1561C32.9394 21.42 33.0028 21.7074 33.0027 21.9983V30.9969C33.0027 31.5273 32.792 32.0359 32.4168 32.4109C32.0417 32.7859 31.5329 32.9966 31.0024 32.9966H17.0003C16.4698 32.9966 15.961 32.7859 15.5859 32.4109C15.2107 32.0359 15 31.5273 15 30.9969V21.9983Z" stroke="#005CE6" stroke-width="1.9997" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
 ''',
-                    title: "Protect your belongings",
+                    title:
+                        AppLocalizations.of(
+                          context,
+                        ).tenantInsuranceProtectBelongingsTitle,
                     description:
-                        "Up to \$15,000 in personal property coverage for fire, water damage, or theft.",
+                        AppLocalizations.of(
+                          context,
+                        ).tenantInsuranceProtectBelongingsDesc,
                   ),
                   32.verticalSpace,
                   _insuranceInfo(
@@ -96,9 +105,14 @@ class _TenantInsuranceOnboardingState extends State<TenantInsuranceOnboarding> {
 <path d="M32.0024 24.9988C32.0024 29.998 28.5019 32.4977 24.3413 33.9474C24.1234 34.0212 23.8867 34.0177 23.6712 33.9374C19.5005 32.4977 16 29.998 16 24.9988V17.9998C16 17.7347 16.1054 17.4804 16.2929 17.2928C16.4805 17.1053 16.7349 17 17.0002 17C19.0005 17 21.5008 15.8002 23.2411 14.2804C23.453 14.0994 23.7225 14 24.0012 14C24.2799 14 24.5494 14.0994 24.7613 14.2804C26.5116 15.8102 29.002 17 31.0023 17C31.2675 17 31.5219 17.1053 31.7095 17.2928C31.897 17.4804 32.0024 17.7347 32.0024 17.9998V24.9988Z" stroke="#005CE6" stroke-width="1.9997" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
 ''',
-                    title: "Liability protection",
+                    title:
+                        AppLocalizations.of(
+                          context,
+                        ).tenantInsuranceLiabilityTitle,
                     description:
-                        "Up to \$1,000,000 in bodily injury liability and \$100,000 for property damage.",
+                        AppLocalizations.of(
+                          context,
+                        ).tenantInsuranceLiabilityDesc,
                   ),
                   32.verticalSpace,
                   _insuranceInfo(
@@ -109,9 +123,14 @@ class _TenantInsuranceOnboardingState extends State<TenantInsuranceOnboarding> {
 <path d="M24 29H24.01" stroke="#005CE6" stroke-width="1.9997" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
 ''',
-                    title: "Additional living expenses",
+                    title:
+                        AppLocalizations.of(
+                          context,
+                        ).tenantInsuranceLivingExpensesTitle,
                     description:
-                        "Up to \$4,000 for hotel and meal costs if your rental becomes unlivable.",
+                        AppLocalizations.of(
+                          context,
+                        ).tenantInsuranceLivingExpensesDesc,
                   ),
                   32.verticalSpace,
                   _insuranceInfo(
@@ -122,9 +141,14 @@ class _TenantInsuranceOnboardingState extends State<TenantInsuranceOnboarding> {
 <path d="M21 27L23.0006 29L27.0018 25" stroke="#005CE6" stroke-width="1.9997" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
 ''',
-                    title: "No credit checks",
+                    title:
+                        AppLocalizations.of(
+                          context,
+                        ).tenantInsuranceNoCreditChecksTitle,
                     description:
-                        "Everyone gets the same fair price, instantly.",
+                        AppLocalizations.of(
+                          context,
+                        ).tenantInsuranceNoCreditChecksDesc,
                   ),
                   32.verticalSpace,
                   Container(
@@ -140,7 +164,9 @@ class _TenantInsuranceOnboardingState extends State<TenantInsuranceOnboarding> {
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
                             Text(
-                              "In partnership with",
+                              AppLocalizations.of(
+                                context,
+                              ).tenantInsuranceInPartnershipWith,
                               style: AppTextStyleSU.regular16(
                                 AppColors.subTextColor,
                                 textHeight: 20 / 16,
@@ -179,7 +205,9 @@ class _TenantInsuranceOnboardingState extends State<TenantInsuranceOnboarding> {
                         ),
                         16.verticalSpace,
                         Text(
-                          "Terms & Conditions apply",
+                          AppLocalizations.of(
+                            context,
+                          ).tenantInsuranceTermsApply,
                           style: AppTextStyleSU.regular14(
                             AppColors.primaryText,
                             textHeight: 20 / 14,
@@ -249,12 +277,12 @@ class _TenantInsuranceOnboardingState extends State<TenantInsuranceOnboarding> {
           child: Column(
             children: [
               Text(
-                "Tenant's Insurance",
+                AppLocalizations.of(context).tenantInsuranceTitle,
                 style: AppTextStyleSU.semiBold20(AppColors.primaryText),
               ),
               24.verticalSpace,
               Text(
-                "Discover unbeatable insurance deals in Canada—secure your coverage in just two minutes! Seriously!",
+                AppLocalizations.of(context).tenantInsuranceDialogSubtitle,
                 style: AppTextStyleSU.regular16(
                   AppColors.primaryText,
                   textHeight: 20 / 16,
@@ -328,7 +356,7 @@ class _TenantInsuranceOnboardingState extends State<TenantInsuranceOnboarding> {
               ),
               24.verticalSpace,
               AppCommonTextButton(
-                text: "Get covered",
+                text: AppLocalizations.of(context).tenantInsuranceGetCovered,
                 onPressed: () {
                   Navigator.pop(context);
                 },

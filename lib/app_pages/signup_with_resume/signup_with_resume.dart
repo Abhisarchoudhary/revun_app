@@ -8,6 +8,7 @@ import 'package:revun/api/api_service/auth_services.dart';
 import 'package:revun/app_pages/signup_with_resume/resume_parsed_data_store.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/show_app_message.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/routes/app_pages.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
@@ -52,7 +53,7 @@ class _SignupWithResumeState extends State<SignupWithResume> {
     final path = picked.path;
     if (path == null) {
       ShowAppMessage.showToast(
-        'Could not read the selected file.',
+        AppLocalizations.of(context).signupResumeCouldNotReadFile,
         type: ToastType.error,
       );
       return;
@@ -175,7 +176,7 @@ class _SignupWithResumeState extends State<SignupWithResume> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(
-              'Agree to our Terms and conditions to proceed',
+              AppLocalizations.of(context).signupResumeAgreeTermsToProceed,
               style: AppTextStyleSU.regular14(Colors.white),
             ),
             backgroundColor: AppColors.primaryColor.withValues(alpha: 0.3),
@@ -283,11 +284,11 @@ class _SignupWithResumeState extends State<SignupWithResume> {
           text: TextSpan(
             children: [
               TextSpan(
-                text: 'Sign up with ',
+                text: AppLocalizations.of(context).signupResumeSignUpWith,
                 style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
               ),
               TextSpan(
-                text: 'Resume',
+                text: AppLocalizations.of(context).signupResumeResumeWord,
                 style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
               ),
             ],
@@ -295,7 +296,7 @@ class _SignupWithResumeState extends State<SignupWithResume> {
         ),
         16.verticalSpace,
         Text(
-          'We will parse your resume and will create your profile automatically.',
+          AppLocalizations.of(context).signupResumeParseDescription,
           style: AppTextStyleSU.regular16(
             AppColors.secondaryText,
             textHeight: 1.4,
@@ -312,11 +313,11 @@ class _SignupWithResumeState extends State<SignupWithResume> {
         Row(
           children: [
             Text(
-              'Estimated completion time: ',
+              AppLocalizations.of(context).signupResumeEstimatedCompletionTime,
               style: AppTextStyleSU.regular14(AppColors.secondaryText),
             ),
             Text(
-              '2\u20134 minutes',
+              AppLocalizations.of(context).signupResumeTwoToFourMinutes,
               style: AppTextStyleSU.semiBold16(AppColors.primaryColor),
             ),
           ],
@@ -359,7 +360,7 @@ class _SignupWithResumeState extends State<SignupWithResume> {
         Padding(
           padding: EdgeInsets.only(left: 4.w, bottom: 16.h),
           child: Text(
-            'Auto-fill from your resume',
+            AppLocalizations.of(context).signupResumeAutoFillFromResume,
             style: AppTextStyleSU.semiBold20(AppColors.primaryColor),
           ),
         ),
@@ -384,12 +385,16 @@ class _SignupWithResumeState extends State<SignupWithResume> {
             text: TextSpan(
               style: AppTextStyleSU.regular14(AppColors.secondaryText),
               children: [
-                const TextSpan(text: 'Auto-fill can save you '),
                 TextSpan(
-                  text: 'over 50% ',
+                  text: AppLocalizations.of(context).signupResumeAutoFillCanSaveYou,
+                ),
+                TextSpan(
+                  text: AppLocalizations.of(context).signupResumeOver50Percent,
                   style: AppTextStyleSU.semiBold14(AppColors.secondaryText),
                 ),
-                const TextSpan(text: 'of the time.'),
+                TextSpan(
+                  text: AppLocalizations.of(context).signupResumeOfTheTime,
+                ),
               ],
             ),
           ),
@@ -465,7 +470,7 @@ class _SignupWithResumeState extends State<SignupWithResume> {
                       ),
                       alignment: Alignment.center,
                       child: Text(
-                        'Sign up manually',
+                        AppLocalizations.of(context).signupResumeSignUpManually,
                         style: AppTextStyleSU.semiBold18(
                           AppColors.newPrimaryColor,
                         ),
@@ -508,12 +513,12 @@ class _SignupWithResumeState extends State<SignupWithResume> {
             ),
             17.verticalSpace,
             Text(
-              'Upload your resume',
+              AppLocalizations.of(context).signupResumeUploadYourResume,
               style: AppTextStyleSU.semiBold16(AppColors.primaryColor),
             ),
             8.verticalSpace,
             Text(
-              'PDF, DOCX, DOC',
+              AppLocalizations.of(context).signupResumeSupportedFormats,
               style: AppTextStyleSU.regular16(AppColors.primaryColor),
             ),
           ],
@@ -543,7 +548,7 @@ class _SignupWithResumeState extends State<SignupWithResume> {
           ),
           17.verticalSpace,
           Text(
-            'Resume Uploaded',
+            AppLocalizations.of(context).signupResumeResumeUploaded,
             style: AppTextStyleSU.semiBold16(AppColors.primaryColor),
           ),
           8.verticalSpace,
@@ -604,7 +609,7 @@ class _SignupWithResumeState extends State<SignupWithResume> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Analyzing your resume',
+                      AppLocalizations.of(context).signupResumeAnalyzingYourResume,
                       style: AppTextStyleSU.regular24(AppColors.primaryColor),
                     ),
                     Text(
@@ -665,7 +670,7 @@ class _SignupWithResumeState extends State<SignupWithResume> {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Text(
-                  'Resume Analyzed!',
+                  AppLocalizations.of(context).signupResumeResumeAnalyzed,
                   style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
                 ),
                 Text(
@@ -739,23 +744,29 @@ class _SignupWithResumeState extends State<SignupWithResume> {
                     text: TextSpan(
                       style: AppTextStyleSU.regular14(AppColors.primaryColor),
                       children: [
-                        const TextSpan(text: 'By selecting '),
                         TextSpan(
-                          text: 'Agree and continue',
+                          text: AppLocalizations.of(context).signupResumeBySelecting,
+                        ),
+                        TextSpan(
+                          text: AppLocalizations.of(context).signupResumeAgreeAndContinue,
                           style: AppTextStyleSU.semiBold14(
                             AppColors.newPrimaryColor,
                           ),
                         ),
-                        const TextSpan(text: ', I agree to Revun\'s '),
                         TextSpan(
-                          text: 'terms of services',
+                          text: AppLocalizations.of(context).signupResumeIAgreeToRevuns,
+                        ),
+                        TextSpan(
+                          text: AppLocalizations.of(context).signupResumeTermsOfServices,
                           style: AppTextStyleSU.semiBold14(
                             AppColors.newPrimaryColor,
                           ),
                         ),
-                        const TextSpan(text: ' and '),
                         TextSpan(
-                          text: 'privacy policy',
+                          text: AppLocalizations.of(context).signupResumeAnd,
+                        ),
+                        TextSpan(
+                          text: AppLocalizations.of(context).signupResumePrivacyPolicy,
                           style: AppTextStyleSU.semiBold14(
                             AppColors.newPrimaryColor,
                           ),
@@ -794,7 +805,7 @@ class _SignupWithResumeState extends State<SignupWithResume> {
             ),
             alignment: Alignment.center,
             child: Text(
-              'Continue',
+              AppLocalizations.of(context).signupResumeContinue,
               style: AppTextStyleSU.semiBold18(
                 enabled ? Colors.white : AppColors.disableButtonTextColor,
               ),

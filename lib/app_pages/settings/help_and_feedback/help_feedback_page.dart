@@ -4,6 +4,7 @@ import 'package:revun/app_pages/settings/help_and_feedback/feature_guides_page.d
 import 'package:revun/app_pages/settings/help_and_feedback/lodge_dispute/lodge_dispute_intro_page.dart';
 import 'package:revun/app_pages/settings/help_and_feedback/raise_ticket/raise_ticket_home_page.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/routes/app_pages.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
@@ -15,13 +16,15 @@ class HelpFeedbackPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CommonAppbar(title: "Help & Feedback"),
+      appBar: CommonAppbar(
+        title: AppLocalizations.of(context).helpFeedbackPageTitle,
+      ),
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 30),
         child: Column(
           children: [
             _buildNavItem2(
-              title: 'Help center',
+              title: AppLocalizations.of(context).helpFeedbackHelpCenter,
               onTap: () {
                 Navigator.push(
                   context,
@@ -32,19 +35,19 @@ class HelpFeedbackPage extends StatelessWidget {
               },
             ),
             _buildNavItem2(
-              title: 'FAQs',
+              title: AppLocalizations.of(context).helpFeedbackFaqs,
               onTap: () {
                 NavigationService.navigateTo(AppRoutes.helpSectionHomePage);
               },
             ),
             _buildNavItem2(
-              title: 'Send feedback',
+              title: AppLocalizations.of(context).helpFeedbackSendFeedback,
               onTap: () {
                 NavigationService.navigateTo(AppRoutes.feedbackListPage);
               },
             ),
             _buildNavItem2(
-              title: 'Lodge legal dispute case',
+              title: AppLocalizations.of(context).helpFeedbackLodgeDispute,
               onTap: () {
                 Navigator.push(
                   context,
@@ -55,7 +58,7 @@ class HelpFeedbackPage extends StatelessWidget {
               },
             ),
             _buildNavItem2(
-              title: 'Support requests',
+              title: AppLocalizations.of(context).helpFeedbackSupportRequests,
               onTap: () {
                 NavigationService.navigateTo(AppRoutes.supportRequestsPage);
               },

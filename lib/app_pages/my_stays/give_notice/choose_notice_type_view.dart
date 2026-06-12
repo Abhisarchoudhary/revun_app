@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:revun/app_pages/my_stays/give_notice/notice_date_view.dart';
 import 'package:revun/common_widget/app_common_button.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
@@ -22,12 +23,14 @@ class _ChooseNoticeTypeViewState extends State<ChooseNoticeTypeView> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      appBar: CommonAppbar(title: "Give Notice"),
+      appBar: CommonAppbar(
+        title: AppLocalizations.of(context).chooseNoticeTypeTitle,
+      ),
       bottomNavigationBar: SafeArea(
         child: Padding(
           padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 0),
           child: AppCommonButton(
-            text: "Continue",
+            text: AppLocalizations.of(context).continueButton,
             backgroundColor: AppColors.newPrimaryColor,
             isDisabled: _selectedType == null,
             onPressed: () {
@@ -53,11 +56,14 @@ class _ChooseNoticeTypeViewState extends State<ChooseNoticeTypeView> {
               8.verticalSpace,
               RichText(
                 text: TextSpan(
-                  text: "Choose Notice ",
+                  text: AppLocalizations.of(context).chooseNoticeTypeHeading,
                   style: AppTextStyleSU.semiBold24(AppColors.primaryText),
                   children: [
                     TextSpan(
-                      text: "Type",
+                      text:
+                          AppLocalizations.of(
+                            context,
+                          ).chooseNoticeTypeHeadingHighlight,
                       style: AppTextStyleSU.semiBold24(
                         AppColors.newPrimaryColor,
                       ),
@@ -67,7 +73,7 @@ class _ChooseNoticeTypeViewState extends State<ChooseNoticeTypeView> {
               ),
               12.verticalSpace,
               Text(
-                "Choose how you want to end your lease. In most cases, you must give at least 60 days' notice before moving out.",
+                AppLocalizations.of(context).chooseNoticeTypeSubtitle,
                 style: AppTextStyleSU.regular16(
                   AppColors.secondaryText,
                   textHeight: 20 / 14,
@@ -76,16 +82,16 @@ class _ChooseNoticeTypeViewState extends State<ChooseNoticeTypeView> {
               24.verticalSpace,
               _buildNoticeCard(
                 type: NoticeType.n9,
-                title: "Standard Notice (Form N9)",
+                title: AppLocalizations.of(context).chooseNoticeTypeN9Title,
                 description:
-                    "Use this if you want to move out with the normal legal notice. You must usually give at least 60 days’ notice. Your move-out date will be automatically set to the earliest date allowed by law.",
+                    AppLocalizations.of(context).chooseNoticeTypeN9Description,
               ),
               16.verticalSpace,
               _buildNoticeCard(
                 type: NoticeType.n11,
-                title: "Mutual Agreement (Form N11)",
+                title: AppLocalizations.of(context).chooseNoticeTypeN11Title,
                 description:
-                    "Use this if you want to ask for a different move-out date, including an earlier date. This is only valid if your landlord agrees and signs the form too.",
+                    AppLocalizations.of(context).chooseNoticeTypeN11Description,
               ),
             ],
           ),

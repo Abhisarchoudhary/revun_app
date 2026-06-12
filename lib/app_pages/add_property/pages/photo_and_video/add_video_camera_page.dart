@@ -7,6 +7,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:photo_manager/photo_manager.dart';
 import 'package:revun/common_widget/show_app_message.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
@@ -190,11 +191,11 @@ class _AddVideoCameraPageState extends State<AddVideoCameraPage>
           else
             Container(
               color: Colors.black,
-              child: const Center(
+              child: Center(
                 child: Text(
-                  "Camera not available\n(Simulator Mode)",
+                  AppLocalizations.of(context).addPropertyCameraNotAvailable,
                   textAlign: TextAlign.center,
-                  style: TextStyle(color: Colors.white),
+                  style: const TextStyle(color: Colors.white),
                 ),
               ),
             ),
@@ -234,7 +235,7 @@ class _AddVideoCameraPageState extends State<AddVideoCameraPage>
                   ),
                 ),
                 Text(
-                  'Add Video',
+                  AppLocalizations.of(context).addPropertyAddVideo,
                   style: AppTextStyleSU.semiBold16(Colors.white),
                 ),
                 GestureDetector(
@@ -478,8 +479,18 @@ class _VideoGalleryPickerSheetState extends State<_VideoGalleryPickerSheet> {
                                 child: Row(
                                   mainAxisSize: MainAxisSize.min,
                                   children: [
-                                    _buildTabButton('Recent', 0),
-                                    _buildTabButton('Albums', 1),
+                                    _buildTabButton(
+                                      AppLocalizations.of(
+                                        context,
+                                      ).addPropertyRecent,
+                                      0,
+                                    ),
+                                    _buildTabButton(
+                                      AppLocalizations.of(
+                                        context,
+                                      ).addPropertyAlbums,
+                                      1,
+                                    ),
                                   ],
                                 ),
                               ),
@@ -537,7 +548,9 @@ class _VideoGalleryPickerSheetState extends State<_VideoGalleryPickerSheet> {
                         ? _albums.isEmpty
                             ? Center(
                                 child: Text(
-                                  'No albums found',
+                                  AppLocalizations.of(
+                                    context,
+                                  ).addPropertyNoAlbumsFound,
                                   style: AppTextStyleSU.regular16(
                                     AppColors.lightText,
                                   ),
@@ -641,7 +654,9 @@ class _VideoGalleryPickerSheetState extends State<_VideoGalleryPickerSheet> {
                         : _assets.isEmpty
                             ? Center(
                                 child: Text(
-                                  'No videos found',
+                                  AppLocalizations.of(
+                                    context,
+                                  ).addPropertyNoVideosFound,
                                   style: AppTextStyleSU.regular16(
                                     AppColors.lightText,
                                   ),

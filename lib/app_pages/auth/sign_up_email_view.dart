@@ -8,6 +8,7 @@ import 'package:revun/app_pages/auth/services/social_services.dart';
 import 'package:revun/common_widget/app_bar_common.dart';
 import 'package:revun/common_widget/app_common_dialog.dart';
 import 'package:revun/common_widget/keyboard_toolbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/utils/svg_icon.dart';
 
 import '../../common_widget/app_common_button.dart';
@@ -90,13 +91,13 @@ class _SignUpEmailViewState extends State<SignUpEmailView> {
                             text: TextSpan(
                               children: [
                                 TextSpan(
-                                  text: 'Sign up with ',
+                                  text: AppLocalizations.of(context).signUpEmailTitlePrefix,
                                   style: AppTextStyleSU.semiBold24(
                                     AppColors.primaryText,
                                   ),
                                 ),
                                 TextSpan(
-                                  text: 'Email',
+                                  text: AppLocalizations.of(context).signUpEmailTitleHighlight,
                                   style: AppTextStyleSU.semiBold24(
                                     AppColors.blueSegment,
                                   ),
@@ -106,7 +107,7 @@ class _SignUpEmailViewState extends State<SignUpEmailView> {
                           ),
                           32.verticalSpace,
                           Text(
-                            'Email',
+                            AppLocalizations.of(context).signUpEmailFieldLabel,
                             textAlign: TextAlign.left,
                             style: AppTextStyleSU.regular16(
                               AppColors.secondaryText,
@@ -139,7 +140,7 @@ class _SignUpEmailViewState extends State<SignUpEmailView> {
                           ),
                           4.verticalSpace,
                           Text(
-                            " You'll need to confirm this email later",
+                            AppLocalizations.of(context).signUpEmailConfirmLater,
                             textAlign: TextAlign.left,
                             style: AppTextStyleSU.regular14(
                               AppColors.lightText,
@@ -150,7 +151,7 @@ class _SignUpEmailViewState extends State<SignUpEmailView> {
                             width: double.infinity,
                             height: 50.h,
                             child: AppCommonButton(
-                              text: 'Verify',
+                              text: AppLocalizations.of(context).signUpEmailVerifyButton,
                               isDisabled: !isActive,
                               isLoading: state.isLoading,
                               onPressed: () {
@@ -178,7 +179,7 @@ class _SignUpEmailViewState extends State<SignUpEmailView> {
                                   horizontal: 16,
                                 ),
                                 child: Text(
-                                  "OR",
+                                  AppLocalizations.of(context).authOrDivider,
                                   style: AppTextStyleSU.regular12(
                                     AppColors.lightText,
                                   ),
@@ -299,10 +300,10 @@ class _SignUpEmailViewState extends State<SignUpEmailView> {
                                                         AppColors.primaryText,
                                                       ),
                                                   title: Text(
-                                                    "Facebook Signin",
+                                                    AppLocalizations.of(context).signUpEmailFacebookSigninTitle,
                                                   ),
                                                   content: Text(
-                                                    "This feature will work once app is live on Appstore.",
+                                                    AppLocalizations.of(context).signUpEmailFacebookSigninMessage,
                                                   ),
                                                   actions: [
                                                     TextButton(
@@ -310,7 +311,7 @@ class _SignUpEmailViewState extends State<SignUpEmailView> {
                                                           () =>
                                                               NavigationService
                                                                   .goBack,
-                                                      child: Text("OK"),
+                                                      child: Text(AppLocalizations.of(context).ok),
                                                     ),
                                                   ],
                                                 ),
@@ -389,7 +390,7 @@ class _SignUpEmailViewState extends State<SignUpEmailView> {
                                     ),
                                     8.horizontalSpace,
                                     Text(
-                                      'English',
+                                      AppLocalizations.of(context).signUpEmailLanguageEnglish,
                                       style: AppTextStyleSU.regular16(
                                         AppColors.primaryText,
                                       ),
@@ -415,7 +416,7 @@ class _SignUpEmailViewState extends State<SignUpEmailView> {
               bottom: MediaQuery.of(context).viewInsets.bottom,
               child: KeyboardToolbar(
                 focusNodes: [emailFocusNode],
-                doneLabel: "Verify",
+                doneLabel: AppLocalizations.of(context).signUpEmailVerifyButton,
                 onDone: () {
                   _verify();
                 },
@@ -433,13 +434,13 @@ class _SignUpEmailViewState extends State<SignUpEmailView> {
       barrierColor: Colors.black.withOpacity(0.4), // blur bg
       builder:
           (_) => AppCommonDialog(
-            title: "This email is already connected to an account",
+            title: AppLocalizations.of(context).signUpEmailExistsTitle,
             titleStyle: AppTextStyleSU.semiBold20(
               AppColors.primaryText,
             ).copyWith(height: 1.35),
-            description: "Do you want to login instead?",
-            primaryButtonText: "Go to login",
-            bottomText: 'Close',
+            description: AppLocalizations.of(context).signUpEmailExistsDescription,
+            primaryButtonText: AppLocalizations.of(context).signUpEmailExistsGoToLogin,
+            bottomText: AppLocalizations.of(context).close,
             bottomTextStyle: AppTextStyleSU.semiBold18(AppColors.primaryText),
             onPrimaryPressed: () {
               Navigator.of(context).pop();

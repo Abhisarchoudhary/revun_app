@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:revun/common_widget/app_common_button.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/routes/app_pages.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
@@ -21,7 +22,9 @@ class _InviteOptionPageState extends State<InviteOptionPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CommonAppbar(title: "Add Occupant"),
+      appBar: CommonAppbar(
+        title: AppLocalizations.of(context).inviteTenantAddOccupantTitle,
+      ),
       body: SingleChildScrollView(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -31,11 +34,11 @@ class _InviteOptionPageState extends State<InviteOptionPage> {
               padding: EdgeInsets.symmetric(horizontal: 16.w),
               child: RichText(
                 text: TextSpan(
-                  text: "Add An ",
+                  text: AppLocalizations.of(context).inviteTenantAddAnPrefix,
                   style: AppTextStyleSU.semiBold24(AppColors.primaryText),
                   children: [
                     TextSpan(
-                      text: "Occupant",
+                      text: AppLocalizations.of(context).inviteTenantOccupant,
                       style: AppTextStyleSU.semiBold24(
                         AppColors.newPrimaryColor,
                       ),
@@ -54,7 +57,7 @@ class _InviteOptionPageState extends State<InviteOptionPage> {
             Padding(
               padding: EdgeInsets.symmetric(horizontal: 16.w),
               child: Text(
-                "Choose an option below to add an occupant to your application.",
+                AppLocalizations.of(context).inviteTenantChooseOptionSubtitle,
                 style: AppTextStyleSU.regular16(
                   AppColors.secondaryText,
                   textHeight: 22 / 16,
@@ -74,7 +77,7 @@ class _InviteOptionPageState extends State<InviteOptionPage> {
 </svg>
 ''',
                 ),
-                label: "Invite Occupant to Revun",
+                label: AppLocalizations.of(context).inviteTenantInviteToRevun,
               ),
             ),
             16.verticalSpace,
@@ -89,7 +92,7 @@ class _InviteOptionPageState extends State<InviteOptionPage> {
 </svg>
 ''',
                 ),
-                label: "Find Existing User",
+                label: AppLocalizations.of(context).inviteTenantFindExistingUser,
               ),
             ),
             16.verticalSpace,
@@ -103,7 +106,7 @@ class _InviteOptionPageState extends State<InviteOptionPage> {
 </svg>
 ''',
                 ),
-                label: "Choose From Contacts",
+                label: AppLocalizations.of(context).inviteTenantChooseFromContacts,
               ),
             ),
           ],
@@ -113,7 +116,7 @@ class _InviteOptionPageState extends State<InviteOptionPage> {
         padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 42.h),
         child: AppCommonButton(
           isDisabled: selectedOption == null,
-          text: "Continue",
+          text: AppLocalizations.of(context).continueButton,
           onPressed: () async {
             dynamic result;
             switch (selectedOption) {

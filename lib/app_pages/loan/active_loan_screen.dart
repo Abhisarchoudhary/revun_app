@@ -6,6 +6,7 @@ import 'package:revun/app_pages/loan/loan_models.dart';
 import 'package:revun/app_pages/loan/refinance/refinance_flex_loan_screen.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/extensions/screen_dimensions.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
@@ -127,7 +128,7 @@ class _ActiveLoanScreenState extends State<ActiveLoanScreen>
       backgroundColor: Colors.white,
       appBar: CommonAppbar(
         titleWidget: Text(
-          'Loan',
+          AppLocalizations.of(context).loanTitle,
           style: AppTextStyleSU.semiBold16(AppColors.primaryText),
         ),
       ),
@@ -149,7 +150,10 @@ class _ActiveLoanScreenState extends State<ActiveLoanScreen>
   }
 
   Widget _buildTabBar() {
-    const labels = ['   Instant loan   ', '   Flex loan   '];
+    final labels = [
+      AppLocalizations.of(context).loanTabInstantLoanPadded,
+      AppLocalizations.of(context).loanTabFlexLoanPadded,
+    ];
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: 16.w),
       child: SizedBox(
@@ -211,9 +215,9 @@ class _ActiveLoanView extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           8.verticalSpace,
-          _installmentCard(),
+          _installmentCard(context),
           32.verticalSpace,
-          _sectionTitle('Repayment'),
+          _sectionTitle(AppLocalizations.of(context).loanRepaymentSectionTitle),
           24.verticalSpace,
           Padding(
             padding: EdgeInsets.symmetric(horizontal: 16.w),
@@ -253,7 +257,7 @@ class _ActiveLoanView extends StatelessWidget {
                 ),
                 16.verticalSpace,
                 Text(
-                  'Paying off loan today will save you 5% of the loan amount',
+                  AppLocalizations.of(context).loanPayOffTodaySaveFivePercent,
                   style: AppTextStyleSU.regular16(AppColors.primaryText),
                 ),
                 16.verticalSpace,
@@ -261,7 +265,7 @@ class _ActiveLoanView extends StatelessWidget {
                 8.verticalSpace,
                 Center(
                   child: Text(
-                    'No early repayment penalties',
+                    AppLocalizations.of(context).loanNoEarlyRepaymentPenalties,
                     style: AppTextStyleSU.semiBold14(AppColors.subTextColor),
                   ),
                 ),
@@ -275,13 +279,13 @@ class _ActiveLoanView extends StatelessWidget {
           32.verticalSpace,
           Padding(
             padding: EdgeInsets.symmetric(horizontal: 16.w),
-            child: _importantInfo(),
+            child: _importantInfo(context),
           ),
           32.verticalSpace,
           Padding(
             padding: EdgeInsets.symmetric(horizontal: 16.w),
             child: Text(
-              'All payments are automatically deducted on the due date. You can pay off your loan early with no penalties.',
+              AppLocalizations.of(context).loanPaymentsAutoDeductedDisclaimer,
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontFamily: 'Helvetica',
@@ -298,7 +302,7 @@ class _ActiveLoanView extends StatelessWidget {
     );
   }
 
-  Widget _installmentCard() {
+  Widget _installmentCard(BuildContext context) {
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: 16.w),
       child: Container(
@@ -379,16 +383,16 @@ class _ActiveLoanView extends StatelessWidget {
               ),
             ),
             16.verticalSpace,
-            _autopayTile(),
+            _autopayTile(context),
             16.verticalSpace,
-            _statsRow(),
+            _statsRow(context),
           ],
         ),
       ),
     );
   }
 
-  Widget _autopayTile() {
+  Widget _autopayTile(BuildContext context) {
     return Container(
       padding: EdgeInsets.all(8.w),
       decoration: BoxDecoration(
@@ -399,7 +403,7 @@ class _ActiveLoanView extends StatelessWidget {
         children: [
           Expanded(
             child: Text(
-              'Autopayments from Wallet',
+              AppLocalizations.of(context).loanAutopaymentsFromWallet,
               style: AppTextStyleSU.regular16(AppColors.primaryText),
             ),
           ),
@@ -413,7 +417,7 @@ class _ActiveLoanView extends StatelessWidget {
     );
   }
 
-  Widget _statsRow() {
+  Widget _statsRow(BuildContext context) {
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: 8.w),
       child: Row(
@@ -431,7 +435,7 @@ class _ActiveLoanView extends StatelessWidget {
                 ),
                 16.verticalSpace,
                 Text(
-                  'Installments paid',
+                  AppLocalizations.of(context).loanInstallmentsPaid,
                   style: AppTextStyleSU.regular16(AppColors.primaryText),
                 ),
               ],
@@ -455,7 +459,7 @@ class _ActiveLoanView extends StatelessWidget {
                 ),
                 8.verticalSpace,
                 Text(
-                  'Credit score',
+                  AppLocalizations.of(context).loanCreditScore,
                   style: AppTextStyleSU.regular16(AppColors.primaryText),
                 ),
               ],
@@ -519,7 +523,7 @@ class _ActiveLoanView extends StatelessWidget {
           elevation: 0,
         ),
         child: Text(
-          'Pay off early',
+          AppLocalizations.of(context).loanPayOffEarly,
           style: AppTextStyleSU.semiBold18(Colors.white),
         ),
       ),
@@ -548,7 +552,7 @@ class _ActiveLoanView extends StatelessWidget {
           borderRadius: BorderRadius.circular(16.r),
         ),
         child: Text(
-          'Refinance',
+          AppLocalizations.of(context).loanRefinance,
           style: AppTextStyleSU.semiBold18(AppColors.newPrimaryColor),
         ),
       ),
@@ -581,13 +585,14 @@ class _ActiveLoanView extends StatelessWidget {
     );
   }
 
-  Widget _importantInfo() {
-    const items = [
-      'All loans carry a 19% APR interest rate',
-      'Instant Loan requires no credit check',
-      'Flex Loan may require a quick credit verification',
-      'Flexible payment schedules available to match your pay frequency',
-      'Early repayment accepted with no penalties',
+  Widget _importantInfo(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final items = [
+      l10n.loanImportantInfoApr,
+      l10n.loanImportantInfoInstantNoCreditCheck,
+      l10n.loanImportantInfoFlexCreditVerification,
+      l10n.loanImportantInfoFlexiblePaymentSchedules,
+      l10n.loanImportantInfoEarlyRepaymentNoPenalties,
     ];
     return Container(
       padding: EdgeInsets.all(16.w),
@@ -600,7 +605,7 @@ class _ActiveLoanView extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'Important information',
+            l10n.loanImportantInformationTitle,
             style: AppTextStyleSU.semiBold20(AppColors.primaryText),
           ),
           12.verticalSpace,

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
@@ -37,7 +38,7 @@ class InviteCardWidget extends StatelessWidget {
         children: [
           _buildEventImage(),
           _buildEventDetails(),
-          _buildCancelButton(),
+          _buildCancelButton(context),
           8.verticalSpace,
         ],
       ),
@@ -119,7 +120,7 @@ class InviteCardWidget extends StatelessWidget {
     );
   }
 
-  Widget _buildCancelButton() {
+  Widget _buildCancelButton(BuildContext context) {
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 8.h),
       child: SizedBox(
@@ -134,7 +135,7 @@ class InviteCardWidget extends StatelessWidget {
             ),
           ),
           child: Text(
-            'Cancel Invite',
+            AppLocalizations.of(context).inviteToTourCancelInvite,
             style: AppTextStyleSU.bold16(AppColors.primaryColor),
           ),
         ),

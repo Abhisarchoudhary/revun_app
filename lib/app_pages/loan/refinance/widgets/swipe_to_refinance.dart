@@ -1,18 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
 class SwipeToRefinance extends StatefulWidget {
   final bool enabled;
   final VoidCallback onComplete;
-  final String label;
+  final String? label;
 
   const SwipeToRefinance({
     super.key,
     required this.enabled,
     required this.onComplete,
-    this.label = 'Swipe to refinance',
+    this.label,
   });
 
   @override
@@ -67,7 +68,8 @@ class _SwipeToRefinanceState extends State<SwipeToRefinance> {
                 child: Padding(
                   padding: EdgeInsets.only(left: _thumbSize + 8.w),
                   child: Text(
-                    widget.label,
+                    widget.label ??
+                        AppLocalizations.of(context).loanRefinanceSwipeToRefinance,
                     style: AppTextStyleSU.semiBold18(Colors.white),
                   ),
                 ),

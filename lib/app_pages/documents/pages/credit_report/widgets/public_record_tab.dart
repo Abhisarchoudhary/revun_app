@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:super_tooltip/super_tooltip.dart';
@@ -42,6 +43,7 @@ class PublicRecordTab extends StatelessWidget {
   }
 
   Widget _overviewRow(
+    BuildContext context,
     String label, {
     bool hasInfo = false,
     String? infoString,
@@ -108,7 +110,7 @@ class PublicRecordTab extends StatelessWidget {
                     ),
                     SizedBox(width: 4.w),
                     Text(
-                      'Warning',
+                      AppLocalizations.of(context).creditReportWarning,
                       style: AppTextStyleSU.semiBold14(
                         AppColors.darkYellowColor,
                       ),
@@ -217,40 +219,75 @@ class PublicRecordTab extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           // ── Public Record Overview ──────────────────────────────────────
-          _sectionHeader('Public Record Overview', showInfo: true),
+          _sectionHeader(
+            AppLocalizations.of(context).creditReportPublicRecordOverview,
+            showInfo: true,
+          ),
           SizedBox(height: 16.h),
-          _overviewRow('Public court records', isWarning: false),
-          _overviewRow('Adverse media search', isWarning: true),
-          _overviewRow('Fraud watchlist', isWarning: false),
-          _overviewRow('Known affiliations', isWarning: false),
-          _overviewRow('Global clearance check', isWarning: false),
           _overviewRow(
+            context,
+            AppLocalizations.of(context).creditReportPublicCourtRecords,
+            isWarning: false,
+          ),
+          _overviewRow(
+            context,
+            AppLocalizations.of(context).creditReportAdverseMediaSearch,
+            isWarning: true,
+          ),
+          _overviewRow(
+            context,
+            AppLocalizations.of(context).creditReportFraudWatchlist,
+            isWarning: false,
+          ),
+          _overviewRow(
+            context,
+            AppLocalizations.of(context).creditReportKnownAffiliations,
+            isWarning: false,
+          ),
+          _overviewRow(
+            context,
+            AppLocalizations.of(context).creditReportGlobalClearanceCheck,
+            isWarning: false,
+          ),
+          _overviewRow(
+            context,
             'Openroom',
             hasInfo: true,
             isWarning: true,
-            infoString:
-                "Scans the Openroom database for crowdsourced court orders, monetary judgments, or eviction records uploaded by other landlords. A warning indicates a potential match found in their records.",
+            infoString: AppLocalizations.of(context).creditReportOpenroomInfo,
           ),
           _overviewRow(
+            context,
             'CanLII',
             hasInfo: true,
             isWarning: true,
-            infoString:
-                "Checks the Canadian Legal Information Institute for publicly accessible decisions from provincial courts and administrative tribunals (like the LTB). This helps identify past legal disputes involving the applicant.",
+            infoString: AppLocalizations.of(context).creditReportCanLIIInfo,
           ),
           _overviewRow(
+            context,
             'SOQUIJ / TAL',
             hasInfo: true,
             isWarning: true,
-            infoString:
-                "Searches Quebec-specific legal databases, including the Tribunal administratif du logement (TAL). It identifies previous rental board hearings, judgments, or filings within the province of Quebec.",
+            infoString: AppLocalizations.of(context).creditReportSoquijTalInfo,
           ),
-          _overviewRow('Public safety check', isWarning: false),
-          _overviewRow('Other searches', isWarning: false, isLast: true),
+          _overviewRow(
+            context,
+            AppLocalizations.of(context).creditReportPublicSafetyCheck,
+            isWarning: false,
+          ),
+          _overviewRow(
+            context,
+            AppLocalizations.of(context).creditReportOtherSearches,
+            isWarning: false,
+            isLast: true,
+          ),
           24.verticalSpace,
 
           // ── Local Inquiries ─────────────────────────────────────────────
-          _sectionHeader('Local Inquiries', count: 4),
+          _sectionHeader(
+            AppLocalizations.of(context).creditReportLocalInquiries,
+            count: 4,
+          ),
           24.verticalSpace,
           _inquiryRow('Jun 21, 2020', 'TDCT Bank'),
           _inquiryRow('Sept 05, 2019', 'CAPONE Bank'),
@@ -264,7 +301,10 @@ class PublicRecordTab extends StatelessWidget {
           24.verticalSpace,
 
           // ── Bankruptcies ────────────────────────────────────────────────
-          _sectionHeader('Bankruptcies', count: 1),
+          _sectionHeader(
+            AppLocalizations.of(context).creditReportBankruptcies,
+            count: 1,
+          ),
           24.verticalSpace,
           Container(
             decoration: BoxDecoration(
@@ -273,15 +313,30 @@ class PublicRecordTab extends StatelessWidget {
             ),
             child: Column(
               children: [
-                _cardHeaderRow('Trustee company', 'ECKERT Associates'),
+                _cardHeaderRow(
+                  AppLocalizations.of(context).creditReportTrusteeCompany,
+                  'ECKERT Associates',
+                ),
                 14.verticalSpace,
-                _cardRow('Intent or disposition', 'Discharged'),
-                _cardRow('Liability amount', '\$\$86,000'),
-                _cardRow('Assets', '-'),
-                _cardRow('Date filed', 'Feb 02, 2018'),
-                _cardRow('Account type', 'Individual account'),
                 _cardRow(
-                  'Trustee \nname',
+                  AppLocalizations.of(context).creditReportIntentOrDisposition,
+                  'Discharged',
+                ),
+                _cardRow(
+                  AppLocalizations.of(context).creditReportLiabilityAmount,
+                  '\$\$86,000',
+                ),
+                _cardRow(AppLocalizations.of(context).creditReportAssets, '-'),
+                _cardRow(
+                  AppLocalizations.of(context).creditReportDateFiled,
+                  'Feb 02, 2018',
+                ),
+                _cardRow(
+                  AppLocalizations.of(context).creditReportAccountType,
+                  'Individual account',
+                ),
+                _cardRow(
+                  AppLocalizations.of(context).creditReportTrusteeName,
                   '*****00181 OFF SUP BKRPT',
                   isLast: true,
                 ),
@@ -292,7 +347,10 @@ class PublicRecordTab extends StatelessWidget {
           40.verticalSpace,
 
           // ── Collections ─────────────────────────────────────────────────
-          _sectionHeader('Collections', count: 1),
+          _sectionHeader(
+            AppLocalizations.of(context).creditReportCollections,
+            count: 1,
+          ),
           24.verticalSpace,
           Container(
             decoration: BoxDecoration(
@@ -301,15 +359,43 @@ class PublicRecordTab extends StatelessWidget {
             ),
             child: Column(
               children: [
-                _cardHeaderRow('Creditor name', 'Cash money'),
-                _cardRow('Balance amount', '-'),
-                _cardRow('Original amount', '-'),
-                _cardRow('Collections agency', '-'),
-                _cardRow('Narratives', '-'),
-                _cardRow('Assigned date', 'Sept 01, 2020'),
-                _cardRow('Date reported', '-'),
-                _cardRow('Date paid', 'Sept 01, 2020'),
-                _cardRow('Paid / Unpaid', 'Unpaid', isLast: true),
+                _cardHeaderRow(
+                  AppLocalizations.of(context).creditReportCreditorName,
+                  'Cash money',
+                ),
+                _cardRow(
+                  AppLocalizations.of(context).creditReportBalanceAmount,
+                  '-',
+                ),
+                _cardRow(
+                  AppLocalizations.of(context).creditReportOriginalAmount,
+                  '-',
+                ),
+                _cardRow(
+                  AppLocalizations.of(context).creditReportCollectionsAgency,
+                  '-',
+                ),
+                _cardRow(
+                  AppLocalizations.of(context).creditReportNarratives,
+                  '-',
+                ),
+                _cardRow(
+                  AppLocalizations.of(context).creditReportAssignedDate,
+                  'Sept 01, 2020',
+                ),
+                _cardRow(
+                  AppLocalizations.of(context).creditReportDateReported,
+                  '-',
+                ),
+                _cardRow(
+                  AppLocalizations.of(context).creditReportDatePaid,
+                  'Sept 01, 2020',
+                ),
+                _cardRow(
+                  AppLocalizations.of(context).creditReportPaidUnpaid,
+                  'Unpaid',
+                  isLast: true,
+                ),
               ],
             ),
           ),
@@ -317,7 +403,10 @@ class PublicRecordTab extends StatelessWidget {
           40.verticalSpace,
 
           // ── Secured Loans ────────────────────────────────────────────────
-          _sectionHeader('Secured Loans', count: 1),
+          _sectionHeader(
+            AppLocalizations.of(context).creditReportSecuredLoans,
+            count: 1,
+          ),
           24.verticalSpace,
           Container(
             decoration: BoxDecoration(
@@ -326,13 +415,35 @@ class PublicRecordTab extends StatelessWidget {
             ),
             child: Column(
               children: [
-                _cardHeaderRow('Creditor name', 'Bank of Montreal'),
-                _cardRow('Original balance', '\$23,456'),
-                _cardRow('Court entity', '-'),
-                _cardRow('Narratives', '-'),
-                _cardRow('Date filed', 'Sept 01, 2020'),
-                _cardRow('Maturity date', '-'),
-                _cardRow('Joint status', '-', isLast: true),
+                _cardHeaderRow(
+                  AppLocalizations.of(context).creditReportCreditorName,
+                  'Bank of Montreal',
+                ),
+                _cardRow(
+                  AppLocalizations.of(context).creditReportOriginalBalance,
+                  '\$23,456',
+                ),
+                _cardRow(
+                  AppLocalizations.of(context).creditReportCourtEntity,
+                  '-',
+                ),
+                _cardRow(
+                  AppLocalizations.of(context).creditReportNarratives,
+                  '-',
+                ),
+                _cardRow(
+                  AppLocalizations.of(context).creditReportDateFiled,
+                  'Sept 01, 2020',
+                ),
+                _cardRow(
+                  AppLocalizations.of(context).creditReportMaturityDate,
+                  '-',
+                ),
+                _cardRow(
+                  AppLocalizations.of(context).creditReportJointStatus,
+                  '-',
+                  isLast: true,
+                ),
               ],
             ),
           ),
@@ -344,7 +455,7 @@ class PublicRecordTab extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                'Liens',
+                AppLocalizations.of(context).creditReportLiens,
                 style: AppTextStyleSU.semiBold18(AppColors.primaryText),
               ),
               Container(
@@ -357,7 +468,7 @@ class PublicRecordTab extends StatelessWidget {
                   borderRadius: BorderRadius.circular(100),
                 ),
                 child: Text(
-                  'None found',
+                  AppLocalizations.of(context).creditReportNoneFound,
                   textAlign: TextAlign.center,
                   style: AppTextStyleSU.regular14(AppColors.textSecondary),
                 ),
@@ -368,7 +479,10 @@ class PublicRecordTab extends StatelessWidget {
           44.verticalSpace,
 
           // ── Legal Items ──────────────────────────────────────────────────
-          _sectionHeader('Legal Items', count: 1),
+          _sectionHeader(
+            AppLocalizations.of(context).creditReportLegalItems,
+            count: 1,
+          ),
           SizedBox(height: 16.h),
           Container(
             decoration: BoxDecoration(
@@ -377,13 +491,35 @@ class PublicRecordTab extends StatelessWidget {
             ),
             child: Column(
               children: [
-                _cardHeaderRow('Plaintiff', 'CIBC'),
-                _cardRow('Court entity', '057VS45033 BC REGINA'),
-                _cardRow('Case number', '12341234'),
-                _cardRow('Amount', '\$75,618'),
-                _cardRow('Date filed', 'Sept 01, 2020'),
-                _cardRow('Date satisfied', '-'),
-                _cardRow('Description', '-', isLast: true),
+                _cardHeaderRow(
+                  AppLocalizations.of(context).creditReportPlaintiff,
+                  'CIBC',
+                ),
+                _cardRow(
+                  AppLocalizations.of(context).creditReportCourtEntity,
+                  '057VS45033 BC REGINA',
+                ),
+                _cardRow(
+                  AppLocalizations.of(context).creditReportCaseNumber,
+                  '12341234',
+                ),
+                _cardRow(
+                  AppLocalizations.of(context).creditReportAmount,
+                  '\$75,618',
+                ),
+                _cardRow(
+                  AppLocalizations.of(context).creditReportDateFiled,
+                  'Sept 01, 2020',
+                ),
+                _cardRow(
+                  AppLocalizations.of(context).creditReportDateSatisfied,
+                  '-',
+                ),
+                _cardRow(
+                  AppLocalizations.of(context).creditReportDescription,
+                  '-',
+                  isLast: true,
+                ),
               ],
             ),
           ),
@@ -391,7 +527,10 @@ class PublicRecordTab extends StatelessWidget {
           44.verticalSpace,
 
           // ── Consumer Statements ──────────────────────────────────────────
-          _sectionHeader('Consumer Statements', count: 1),
+          _sectionHeader(
+            AppLocalizations.of(context).creditReportConsumerStatements,
+            count: 1,
+          ),
           24.verticalSpace,
           Text(
             'Jan 12, 2021',
@@ -409,14 +548,36 @@ class PublicRecordTab extends StatelessWidget {
           40.verticalSpace,
 
           // ── Credit File Metadata ─────────────────────────────────────────
-          _sectionHeader('Credit File Metadata', count: 1),
+          _sectionHeader(
+            AppLocalizations.of(context).creditReportCreditFileMetadata,
+            count: 1,
+          ),
           SizedBox(height: 16.h),
-          _inquiryRow('File open date', 'Sept 01, 1979'),
-          _inquiryRow('Date of last activity', 'Sept 01, 2020'),
-          _inquiryRow('Date of request', 'Sept 01, 2020'),
-          _inquiryRow('Hit result', 'HIT'),
-          _inquiryRow('Data warning messages', '-'),
-          _inquiryRow('Alert indicators', '-', isLast: true),
+          _inquiryRow(
+            AppLocalizations.of(context).creditReportFileOpenDate,
+            'Sept 01, 1979',
+          ),
+          _inquiryRow(
+            AppLocalizations.of(context).creditReportDateOfLastActivity,
+            'Sept 01, 2020',
+          ),
+          _inquiryRow(
+            AppLocalizations.of(context).creditReportDateOfRequest,
+            'Sept 01, 2020',
+          ),
+          _inquiryRow(
+            AppLocalizations.of(context).creditReportHitResult,
+            'HIT',
+          ),
+          _inquiryRow(
+            AppLocalizations.of(context).creditReportDataWarningMessages,
+            '-',
+          ),
+          _inquiryRow(
+            AppLocalizations.of(context).creditReportAlertIndicators,
+            '-',
+            isLast: true,
+          ),
 
           SizedBox(height: 32.h),
         ],

@@ -13,6 +13,7 @@ import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
 import 'package:revun/utils/svg_icon.dart';
 import 'package:revun/app_pages/add_property/pages/ownership/ownership_page.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 
 class SetMonthlyRentPage extends StatefulWidget {
   /// When true, shows "Save" button and pops back instead of continuing flow
@@ -95,7 +96,7 @@ class _SetMonthlyRentPageState extends State<SetMonthlyRentPage> {
       resizeToAvoidBottomInset: false,
       backgroundColor: Colors.white,
       appBar: CommonAppbar(
-        title: "Set Price",
+        title: AppLocalizations.of(context).addPropertySetPriceTitle,
         onBackPressed: () => Navigator.pop(context),
       ),
       body: Stack(
@@ -159,9 +160,11 @@ class _SetMonthlyRentPageState extends State<SetMonthlyRentPage> {
           textHeight: 32 / 24,
         ),
         children: [
-          const TextSpan(text: "Set your monthly "),
           TextSpan(
-            text: "rent",
+            text: AppLocalizations.of(context).addPropertySetMonthlyRentTitlePrefix,
+          ),
+          TextSpan(
+            text: AppLocalizations.of(context).addPropertySetMonthlyRentTitleHighlight,
             style: AppTextStyleSU.semiBold24(
               const Color(0xFF005CE6), // Blue
               textHeight: 32 / 24,
@@ -174,7 +177,7 @@ class _SetMonthlyRentPageState extends State<SetMonthlyRentPage> {
 
   Widget _buildSubtitle() {
     return Text(
-      "This is the rent tenants will pay each month.\nYou can change it anytime.",
+      AppLocalizations.of(context).addPropertySetMonthlyRentSubtitle,
       style: AppTextStyleSU.regular16(
         const Color(0xFF6A7282),
         textHeight: 22 / 16,
@@ -196,7 +199,7 @@ class _SetMonthlyRentPageState extends State<SetMonthlyRentPage> {
         // Text
         Expanded(
           child: Text(
-            "Utilities included in rent",
+            AppLocalizations.of(context).addPropertyUtilitiesIncludedInRent,
             style: AppTextStyleSU.regular16(
               AppColors.primaryColor,
               textHeight: 16 / 16,
@@ -348,7 +351,9 @@ class _SetMonthlyRentPageState extends State<SetMonthlyRentPage> {
             textHeight: 18 / 14,
           ).copyWith(fontStyle: FontStyle.italic),
           children: [
-            const TextSpan(text: "Recommended Rent: "),
+            TextSpan(
+              text: AppLocalizations.of(context).addPropertyRecommendedRentLabel,
+            ),
             TextSpan(
               text: "\$${NumberFormat('#,###').format(_recommendedPrice)}",
               style: AppTextStyleSU.semiBold14(
@@ -357,7 +362,7 @@ class _SetMonthlyRentPageState extends State<SetMonthlyRentPage> {
               ).copyWith(fontStyle: FontStyle.italic),
             ),
             TextSpan(
-              text: " Per Month",
+              text: AppLocalizations.of(context).addPropertyPerMonthSuffix,
               style: AppTextStyleSU.semiBold14(
                 const Color(0xFF005CE6),
                 textHeight: 18 / 14,
@@ -371,7 +376,7 @@ class _SetMonthlyRentPageState extends State<SetMonthlyRentPage> {
 
   Widget _buildSimilarListingsTitle() {
     return Text(
-      "Similar rentals in your area",
+      AppLocalizations.of(context).addPropertySimilarRentalsTitle,
       style: AppTextStyleSU.semiBold16(
         AppColors.primaryColor,
         textHeight: 19 / 16,
@@ -517,7 +522,9 @@ class _SetMonthlyRentPageState extends State<SetMonthlyRentPage> {
           12.verticalSpace,
           // Next Button
           AppCommonButtonContainer(
-            text: widget.isEditMode ? "Save" : "Next",
+            text: widget.isEditMode
+                ? AppLocalizations.of(context).save
+                : AppLocalizations.of(context).next,
             height: 50.h,
             onPressed: () async {
               if (isValid) {

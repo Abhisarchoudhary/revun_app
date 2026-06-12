@@ -9,6 +9,7 @@ import 'package:revun/common_widget/app_common_button_container.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/keyboard_toolbar.dart';
 import 'package:revun/common_widget/show_app_message.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
@@ -48,7 +49,8 @@ class _EnterEmailPageState extends State<EnterEmailPage> {
   Future<void> _handleVerify() async {
     final email = emailController.text.trim();
     if (email.isEmpty) {
-      ShowAppMessage.showToast('Please enter your email',
+      ShowAppMessage.showToast(
+          AppLocalizations.of(context).enterEmailPleaseEnterEmail,
           type: ToastType.error);
       return;
     }
@@ -72,7 +74,8 @@ class _EnterEmailPageState extends State<EnterEmailPage> {
         ),
       );
     } else if (mounted) {
-      final message = context.read<AccountDetailCubit>().state.otpMessage ?? 'Failed to send OTP';
+      final message = context.read<AccountDetailCubit>().state.otpMessage ??
+          AppLocalizations.of(context).enterEmailFailedToSendOtp;
       if (message.isNotEmpty) {
         ShowAppMessage.showToast(message, type: ToastType.error);
       }
@@ -83,7 +86,7 @@ class _EnterEmailPageState extends State<EnterEmailPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       resizeToAvoidBottomInset: false,
-      appBar: CommonAppbar(title: 'Enter Email'),
+      appBar: CommonAppbar(title: AppLocalizations.of(context).enterEmailTitle),
       body: Stack(
         children: [
           Padding(
@@ -98,7 +101,7 @@ class _EnterEmailPageState extends State<EnterEmailPage> {
                   children: [
                     16.verticalSpace,
                     Text(
-                      'New Email',
+                      AppLocalizations.of(context).enterEmailNewEmail,
                       style: AppTextStyleSU.regular14(AppColors.subTextColor2),
                     ),
                     8.verticalSpace,
@@ -133,7 +136,7 @@ class _EnterEmailPageState extends State<EnterEmailPage> {
                     Padding(
                       padding: EdgeInsets.fromLTRB(0, 12, 0, 24),
                       child: AppCommonButtonContainer(
-                        text: 'Verify',
+                        text: AppLocalizations.of(context).enterEmailVerify,
                         onPressed: _handleVerify,
                         isDisabled: state.isSendOtpLoading,
                         isLoading: state.isSendOtpLoading,

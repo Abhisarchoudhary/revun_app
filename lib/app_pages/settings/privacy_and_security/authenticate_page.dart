@@ -10,6 +10,7 @@ import 'package:revun/common_widget/app_common_button.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/keyboard_toolbar.dart';
 import 'package:revun/common_widget/show_app_message.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
@@ -83,19 +84,21 @@ class _AuthenticationScreenState extends State<AuthenticationScreen> {
         // if (!mounted) return;
         print('response----- $response');
         if (response != null && response['success'] == true) {
-          ShowAppMessage.showToast('Data export in process.');
+          ShowAppMessage.showToast(
+            AppLocalizations.of(context).authDataExportInProcess,
+          );
           Navigator.of(context).pop();
           Navigator.of(context).pop();
         } else {
           final message =
               response?['message'] as String? ??
-              'Failed to start export. Please try again.';
+              AppLocalizations.of(context).authFailedToStartExport;
           ShowAppMessage.showToast(message, type: ToastType.error);
         }
       } catch (e) {
         if (mounted) {
           ShowAppMessage.showToast(
-            'Something went wrong. Please try again.',
+            AppLocalizations.of(context).authSomethingWentWrongTryAgain,
             type: ToastType.error,
           );
         }
@@ -111,14 +114,14 @@ class _AuthenticationScreenState extends State<AuthenticationScreen> {
       final info = accountCubit.state.userData?.email;
       if (info != null && info.isNotEmpty) return info;
     } catch (_) {}
-    return 'your registered email';
+    return AppLocalizations.of(context).authYourRegisteredEmail;
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       resizeToAvoidBottomInset: false,
-      appBar: CommonAppbar(title: 'Export data'),
+      appBar: CommonAppbar(title: AppLocalizations.of(context).authExportData),
       body: Stack(
         children: [
           SafeArea(
@@ -139,7 +142,7 @@ class _AuthenticationScreenState extends State<AuthenticationScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Authentication',
+                  AppLocalizations.of(context).authAuthentication,
                   style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
                 ),
                 16.verticalSpace,
@@ -149,9 +152,8 @@ class _AuthenticationScreenState extends State<AuthenticationScreen> {
                       AppColors.subTextColor2,
                     ).copyWith(height: 1.3),
                     children: [
-                      const TextSpan(
-                        text:
-                            'For security, we need you to confirm your password. Once the archive is ready, a secure download link will be sent to:\n',
+                      TextSpan(
+                        text: AppLocalizations.of(context).authSecurityConfirmPassword,
                       ),
                       TextSpan(
                         text: _getDisplayEmail(),
@@ -168,7 +170,7 @@ class _AuthenticationScreenState extends State<AuthenticationScreen> {
                 ),
                 const SizedBox(height: 30),
                 Text(
-                  'Enter password',
+                  AppLocalizations.of(context).authEnterPassword,
                   style: AppTextStyleSU.regular16(AppColors.subTextColor2),
                 ),
                 const SizedBox(height: 8),
@@ -245,7 +247,7 @@ class _AuthenticationScreenState extends State<AuthenticationScreen> {
                       tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                     ),
                     child: Text(
-                      'Forgot password?',
+                      AppLocalizations.of(context).authForgotPassword,
                       style: AppTextStyleSU.regular14(
                         AppColors.primaryColor,
                       ).copyWith(fontWeight: FontWeight.w700),
@@ -258,7 +260,7 @@ class _AuthenticationScreenState extends State<AuthenticationScreen> {
                     return Padding(
                       padding: EdgeInsets.fromLTRB(0, 12, 0, 12),
                       child: AppCommonButton(
-                        text: 'Export',
+                        text: AppLocalizations.of(context).authExport,
                         onPressed: _handleExport,
                         isLoading: state.isPasswordLoading,
                         isDisabled: _isPasswordEmpty,

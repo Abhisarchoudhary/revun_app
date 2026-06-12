@@ -9,6 +9,7 @@ import 'package:revun/app_pages/add_property/pages/property_type/property_type_p
 import 'package:revun/app_pages/add_property/pages/room_property_type/room_property_type_page.dart';
 import 'package:revun/common_widget/app_common_button_container.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/app_toast.dart';
@@ -39,7 +40,9 @@ class _PropertyCategoryPageState extends State<PropertyCategoryPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      appBar: CommonAppbar(title: "List a property"),
+      appBar: CommonAppbar(
+        title: AppLocalizations.of(context).addPropertyCategoryListAProperty,
+      ),
       body: Column(
         children: [
           Padding(
@@ -81,15 +84,20 @@ class _PropertyCategoryPageState extends State<PropertyCategoryPage> {
             textHeight: 1.2, // 120% as per Figma
           ),
           children: [
-            const TextSpan(text: "What property are you "),
             TextSpan(
-              text: "listing",
+              text:
+                  AppLocalizations.of(context).addPropertyCategoryWhatProperty,
+            ),
+            TextSpan(
+              text: AppLocalizations.of(context).addPropertyCategoryListingWord,
               style: AppTextStyleSU.semiBold24(
                 AppColors.blueSegment,
                 textHeight: 1.2, // 120% as per Figma
               ),
             ),
-            const TextSpan(text: "?"),
+            TextSpan(
+              text: AppLocalizations.of(context).addPropertyCategoryQuestionMark,
+            ),
           ],
         ),
       ),
@@ -240,7 +248,7 @@ class _PropertyCategoryPageState extends State<PropertyCategoryPage> {
         children: [
           12.verticalSpace,
           AppCommonButtonContainer(
-            text: "Next",
+            text: AppLocalizations.of(context).next,
             height: 50.h,
             onPressed: isValid
                 ? () {
@@ -314,7 +322,9 @@ class _PropertyCategoryPageState extends State<PropertyCategoryPage> {
                   }
                 : () {
                     ToastUtil.showToast(
-                      "Please select a property category",
+                      AppLocalizations.of(
+                        context,
+                      ).addPropertyCategorySelectCategoryError,
                       type: ToastType.info,
                     );
                   },

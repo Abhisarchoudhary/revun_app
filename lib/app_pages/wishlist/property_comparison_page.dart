@@ -6,6 +6,7 @@ import 'package:revun/api/api_service/wishlist_services.dart';
 import 'package:revun/common_widget/app_cache_image.dart';
 import 'package:revun/common_widget/app_loader.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/models/compare_properties_model.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
@@ -148,6 +149,7 @@ class _PropertyComparisonPageState extends State<PropertyComparisonPage> {
 
   @override
   Widget build(BuildContext context) {
+    final loc = AppLocalizations.of(context);
     final List<FeatureCategory> _featureCategories = [
       FeatureCategory(
         name: "",
@@ -155,7 +157,7 @@ class _PropertyComparisonPageState extends State<PropertyComparisonPage> {
         features: [
           FeatureItem(
             icon: ImagePath.priceTagIcon,
-            label: "Price",
+            label: loc.propertyComparisonPrice,
             value:
                 dummyProperties
                     .map(
@@ -165,39 +167,39 @@ class _PropertyComparisonPageState extends State<PropertyComparisonPage> {
           ),
           FeatureItem(
             icon: ImagePath.unitSquareFeetIcon,
-            label: "Area",
+            label: loc.propertyComparisonArea,
             value: dummyProperties.map((e) => e.squareFeet).toList(),
           ),
           FeatureItem(
             icon: ImagePath.unitBedIcon,
-            label: "Bedroom",
+            label: loc.propertyComparisonBedroom,
             value: dummyProperties.map((e) => e.bedrooms).toList(),
           ),
           FeatureItem(
             icon: ImagePath.unitBathroomIcon,
-            label: "Bathroom",
+            label: loc.propertyComparisonBathroom,
             value: dummyProperties.map((e) => e.bathrooms).toList(),
           ),
           FeatureItem(
             icon: ImagePath.unitParkingIcon,
-            label: "Parking",
+            label: loc.propertyComparisonParking,
             value: dummyProperties.map((e) => e.parkingGarage).toList(),
           ),
           FeatureItem(
             icon: ImagePath.unitLockerIcon,
-            label: "Storage",
+            label: loc.propertyComparisonStorage,
             value: dummyProperties.map((e) => e.lockerStorage).toList(),
           ),
         ],
       ),
       FeatureCategory(
-        name: "Utilities",
+        name: loc.propertyComparisonUtilities,
         // icon: ImagePath.tempBedRoomIcon,
         scrollController: ScrollController(),
         features: [
           FeatureItem(
             icon: ImagePath.electricityIcon,
-            label: "Electricity",
+            label: loc.propertyComparisonElectricity,
             value:
                 dummyProperties
                     .map(
@@ -207,7 +209,7 @@ class _PropertyComparisonPageState extends State<PropertyComparisonPage> {
           ),
           FeatureItem(
             icon: ImagePath.unitWaterIcon,
-            label: "Water",
+            label: loc.propertyComparisonWater,
             value:
                 dummyProperties
                     .map(
@@ -217,7 +219,7 @@ class _PropertyComparisonPageState extends State<PropertyComparisonPage> {
           ),
           FeatureItem(
             icon: ImagePath.unitGasIcon,
-            label: "Gas",
+            label: loc.propertyComparisonGas,
             value:
                 dummyProperties
                     .map((e) => e.propertyDetails2?.gasIncludedPercentage)
@@ -225,7 +227,7 @@ class _PropertyComparisonPageState extends State<PropertyComparisonPage> {
           ),
           FeatureItem(
             icon: ImagePath.unitHotWaterTankIcon,
-            label: "Hot water tank",
+            label: loc.propertyComparisonHotWaterTank,
             value:
                 dummyProperties
                     .map(
@@ -235,7 +237,7 @@ class _PropertyComparisonPageState extends State<PropertyComparisonPage> {
           ),
           FeatureItem(
             icon: ImagePath.unitInternetIcon,
-            label: "Internet",
+            label: loc.propertyComparisonInternet,
             value:
                 dummyProperties
                     .map((e) => e.propertyDetails2?.internetIncludedPercentage)
@@ -243,7 +245,7 @@ class _PropertyComparisonPageState extends State<PropertyComparisonPage> {
           ),
           FeatureItem(
             icon: ImagePath.unitCableTVIcon,
-            label: "Cable TV",
+            label: loc.propertyComparisonCableTv,
             value:
                 dummyProperties
                     .map((e) => e.propertyDetails2?.cableTvIncludedPercentage)
@@ -252,7 +254,7 @@ class _PropertyComparisonPageState extends State<PropertyComparisonPage> {
         ],
       ),
       FeatureCategory(
-        name: "Living Room",
+        name: loc.propertyComparisonLivingRoom,
         icon: getShuffleImageAccordingPropertyLength(
           images: [
             ImagePath.tempLivingRoomIcon,
@@ -265,7 +267,7 @@ class _PropertyComparisonPageState extends State<PropertyComparisonPage> {
         features: [
           FeatureItem(
             icon: ImagePath.flooringIcon,
-            label: "Flooring",
+            label: loc.propertyComparisonFlooring,
             value:
                 dummyProperties
                     .map((e) => e.propertyDetails2?.floorInUnit)
@@ -273,7 +275,7 @@ class _PropertyComparisonPageState extends State<PropertyComparisonPage> {
           ),
           FeatureItem(
             icon: ImagePath.fireplaceIcon,
-            label: "Fireplace",
+            label: loc.propertyComparisonFireplace,
             value:
                 dummyProperties
                     .map((e) => e.propertyDetails2?.firePit)
@@ -281,40 +283,40 @@ class _PropertyComparisonPageState extends State<PropertyComparisonPage> {
           ),
           FeatureItem(
             icon: ImagePath.balconyIcon,
-            label: "Balcony",
+            label: loc.propertyComparisonBalcony,
             value: dummyProperties.map((e) => false).toList(),
           ),
           FeatureItem(
             icon: ImagePath.windowsIcon,
-            label: "Window",
+            label: loc.propertyComparisonWindow,
             value: dummyProperties.map((e) => false).toList(),
           ),
           FeatureItem(
             icon: ImagePath.windowCoverinIcon,
-            label: "Window Cover",
+            label: loc.propertyComparisonWindowCover,
             value: dummyProperties.map((e) => false).toList(),
           ),
         ],
       ),
       FeatureCategory(
-        name: "Furnishing - Living Room",
+        name: loc.propertyComparisonFurnishingLivingRoom,
         // icon: ImagePath.tempLivingRoomIcon,
         // icon: dummyProperties.map((e) => ImagePath.tempLivingRoomIcon).toList(),
         scrollController: ScrollController(),
         features: [
           FeatureItem(
             icon: ImagePath.unitSeatingIcon,
-            label: "Seating",
+            label: loc.propertyComparisonSeating,
             value: dummyProperties.map((e) => false).toList(),
           ),
           FeatureItem(
             icon: ImagePath.unitTableIcon,
-            label: "Table",
+            label: loc.propertyComparisonTable,
             value: dummyProperties.map((e) => false).toList(),
           ),
           FeatureItem(
             icon: ImagePath.unitLightingIcon,
-            label: "Lighting",
+            label: loc.propertyComparisonLighting,
             value:
                 dummyProperties
                     .map((e) => e.propertyDetails2?.outdoorLight)
@@ -322,7 +324,7 @@ class _PropertyComparisonPageState extends State<PropertyComparisonPage> {
           ),
           FeatureItem(
             icon: ImagePath.unitLightingIcon,
-            label: "Lighting",
+            label: loc.propertyComparisonLighting,
             value:
                 dummyProperties
                     .map((e) => e.propertyDetails2?.outdoorLight)
@@ -330,58 +332,58 @@ class _PropertyComparisonPageState extends State<PropertyComparisonPage> {
           ),
           FeatureItem(
             icon: ImagePath.unitTVIcon,
-            label: "TV",
+            label: loc.propertyComparisonTv,
             value: dummyProperties.map((e) => false).toList(),
           ),
           FeatureItem(
             icon: ImagePath.unitSoundSystemIcon,
-            label: "Sound System",
+            label: loc.propertyComparisonSoundSystem,
             value: dummyProperties.map((e) => false).toList(),
           ),
           FeatureItem(
             icon: ImagePath.airConditioningIcon,
-            label: "Air conditioning",
+            label: loc.propertyComparisonAirConditioning,
             value: dummyProperties.map((e) => false).toList(),
           ),
           FeatureItem(
             icon: ImagePath.heatingIcon,
-            label: "Heating",
+            label: loc.propertyComparisonHeating,
             value: dummyProperties.map((e) => false).toList(),
           ),
           FeatureItem(
             icon: ImagePath.unitDiningTableIcon,
-            label: "Dining Table",
+            label: loc.propertyComparisonDiningTable,
             value: dummyProperties.map((e) => false).toList(),
           ),
           FeatureItem(
             icon: ImagePath.unitFireExtinguisherIcon,
-            label: "Extinguisher",
+            label: loc.propertyComparisonExtinguisher,
             value: dummyProperties.map((e) => false).toList(),
           ),
           FeatureItem(
             icon: ImagePath.unitMiniFridgeIcon,
-            label: "Mini fridge",
+            label: loc.propertyComparisonMiniFridge,
             value: dummyProperties.map((e) => false).toList(),
           ),
           FeatureItem(
             icon: ImagePath.unitWallHangingsIcon,
-            label: "Wall Hanging",
+            label: loc.propertyComparisonWallHanging,
             value: dummyProperties.map((e) => false).toList(),
           ),
           FeatureItem(
             icon: ImagePath.unitIndoorPlansIcon,
-            label: "Indoor Plants",
+            label: loc.propertyComparisonIndoorPlants,
             value: dummyProperties.map((e) => false).toList(),
           ),
           FeatureItem(
             icon: ImagePath.unitGameHubIcon,
-            label: "Game Hub",
+            label: loc.propertyComparisonGameHub,
             value: dummyProperties.map((e) => false).toList(),
           ),
         ],
       ),
       FeatureCategory(
-        name: "Kitchen",
+        name: loc.propertyComparisonKitchen,
         icon: getShuffleImageAccordingPropertyLength(
           images: [
             ImagePath.kitchenImage,
@@ -394,167 +396,167 @@ class _PropertyComparisonPageState extends State<PropertyComparisonPage> {
         features: [
           FeatureItem(
             icon: ImagePath.flooringIcon,
-            label: "Flooring",
+            label: loc.propertyComparisonFlooring,
             value: dummyProperties.map((e) => false).toList(),
           ),
           FeatureItem(
             icon: ImagePath.countertopIcon,
-            label: "Countertop",
+            label: loc.propertyComparisonCountertop,
             value: dummyProperties.map((e) => false).toList(),
           ),
           FeatureItem(
             icon: ImagePath.unitLastRenovatedIcon,
-            label: "Renovated",
+            label: loc.propertyComparisonRenovated,
             value: dummyProperties.map((e) => false).toList(),
           ),
           FeatureItem(
             icon: ImagePath.windowsIcon,
-            label: "Window",
+            label: loc.propertyComparisonWindow,
             value: dummyProperties.map((e) => false).toList(),
           ),
           FeatureItem(
             icon: ImagePath.windowCoverinIcon,
-            label: "Window Cover",
+            label: loc.propertyComparisonWindowCover,
             value: dummyProperties.map((e) => false).toList(),
           ),
         ],
       ),
       FeatureCategory(
-        name: "Kitchen Appliances",
+        name: loc.propertyComparisonKitchenAppliances,
         // icon: ImagePath.kitchenImage,
         scrollController: ScrollController(),
         features: [
           FeatureItem(
             icon: ImagePath.refrigeratorIcon,
-            label: "Refrigerator",
+            label: loc.propertyComparisonRefrigerator,
             value: dummyProperties.map((e) => false).toList(),
           ),
           FeatureItem(
             icon: ImagePath.rangeStoveIcon,
-            label: "Range/Stove",
+            label: loc.propertyComparisonRangeStove,
             value: dummyProperties.map((e) => false).toList(),
           ),
           FeatureItem(
             icon: ImagePath.unitWallOvenIcon,
-            label: "Wall Oven",
+            label: loc.propertyComparisonWallOven,
             value: dummyProperties.map((e) => false).toList(),
           ),
           FeatureItem(
             icon: ImagePath.cooktopIcon,
-            label: "Cooktop",
+            label: loc.propertyComparisonCooktop,
             value: dummyProperties.map((e) => false).toList(),
           ),
           FeatureItem(
             icon: ImagePath.dishwasherIcon,
-            label: "Dishwasher",
+            label: loc.propertyComparisonDishwasher,
             value: dummyProperties.map((e) => false).toList(),
           ),
           FeatureItem(
             icon: ImagePath.microwaveIcon,
-            label: "Microwave",
+            label: loc.propertyComparisonMicrowave,
             value: dummyProperties.map((e) => false).toList(),
           ),
           FeatureItem(
             icon: ImagePath.unitWineFridgeIcon,
-            label: "Wine Fridge",
+            label: loc.propertyComparisonWineFridge,
             value: dummyProperties.map((e) => false).toList(),
           ),
           FeatureItem(
             icon: ImagePath.ventilationHoodIcon,
-            label: "Ventilation Hood",
+            label: loc.propertyComparisonVentilationHood,
             value: dummyProperties.map((e) => false).toList(),
           ),
           FeatureItem(
             icon: ImagePath.unitCoffeeMakerIcon,
-            label: "Coffee Maker",
+            label: loc.propertyComparisonCoffeeMaker,
             value: dummyProperties.map((e) => false).toList(),
           ),
           FeatureItem(
             icon: ImagePath.unitBlenderIcon,
-            label: "Blender",
+            label: loc.propertyComparisonBlender,
             value: dummyProperties.map((e) => false).toList(),
           ),
         ],
       ),
       FeatureCategory(
-        name: "Furnishing - Kitchen",
+        name: loc.propertyComparisonFurnishingKitchen,
         // icon: ImagePath.tempPropertyKitchenImage,
         scrollController: ScrollController(),
         features: [
           FeatureItem(
             icon: ImagePath.unitPotsAndPansIcon,
-            label: "Pots and Pans",
+            label: loc.propertyComparisonPotsAndPans,
             value: dummyProperties.map((e) => false).toList(),
           ),
           FeatureItem(
             icon: ImagePath.unitCookingUtensilIcon,
-            label: "Cooking Utensil",
+            label: loc.propertyComparisonCookingUtensil,
             value: dummyProperties.map((e) => false).toList(),
           ),
           FeatureItem(
             icon: ImagePath.unitGlasswareIcon,
-            label: "Glassware",
+            label: loc.propertyComparisonGlassware,
             value: dummyProperties.map((e) => false).toList(),
           ),
           FeatureItem(
             icon: ImagePath.unitGlasswareIcon,
-            label: "Glassware",
+            label: loc.propertyComparisonGlassware,
             value: dummyProperties.map((e) => false).toList(),
           ),
           FeatureItem(
             icon: ImagePath.unitDishesAndCutleryIcon,
-            label: "Dishes and cutlery",
+            label: loc.propertyComparisonDishesAndCutlery,
             value: dummyProperties.map((e) => false).toList(),
           ),
           FeatureItem(
             icon: ImagePath.unitCleaningProductsIcon,
-            label: "Cleaning products",
+            label: loc.propertyComparisonCleaningProducts,
             value: dummyProperties.map((e) => false).toList(),
           ),
           FeatureItem(
             icon: ImagePath.unitPlatesAndCupsIcon,
-            label: "Plates & Cups",
+            label: loc.propertyComparisonPlatesAndCups,
             value: dummyProperties.map((e) => false).toList(),
           ),
           FeatureItem(
             icon: ImagePath.unitContainersIcon,
-            label: "Containers",
+            label: loc.propertyComparisonContainers,
             value: dummyProperties.map((e) => false).toList(),
           ),
           FeatureItem(
             icon: ImagePath.unitDiningTableIcon,
-            label: "Dining Table",
+            label: loc.propertyComparisonDiningTable,
             value: dummyProperties.map((e) => false).toList(),
           ),
           FeatureItem(
             icon: ImagePath.unitFireExtinguisherIcon,
-            label: "Extinguisher",
+            label: loc.propertyComparisonExtinguisher,
             value: dummyProperties.map((e) => false).toList(),
           ),
           FeatureItem(
             icon: ImagePath.unitKettleIcon,
-            label: "Kettle",
+            label: loc.propertyComparisonKettle,
             value: dummyProperties.map((e) => false).toList(),
           ),
           FeatureItem(
             icon: ImagePath.unitTrashBinIcon,
-            label: "Trash bin",
+            label: loc.propertyComparisonTrashBin,
             value: dummyProperties.map((e) => false).toList(),
           ),
           FeatureItem(
             icon: ImagePath.unitUtensilsStorageIcon,
-            label: "Utensils storage",
+            label: loc.propertyComparisonUtensilsStorage,
             value: dummyProperties.map((e) => false).toList(),
           ),
           FeatureItem(
             icon: ImagePath.unitToasterIcon,
-            label: "Toaster",
+            label: loc.propertyComparisonToaster,
             value: dummyProperties.map((e) => false).toList(),
           ),
         ],
       ),
       FeatureCategory(
-        name: "Bedroom",
+        name: loc.propertyComparisonBedroom,
         icon: getShuffleImageAccordingPropertyLength(
           images: [
             ImagePath.bedroomImage,
@@ -567,121 +569,121 @@ class _PropertyComparisonPageState extends State<PropertyComparisonPage> {
         features: [
           FeatureItem(
             icon: ImagePath.flooringIcon,
-            label: "Flooring",
+            label: loc.propertyComparisonFlooring,
             value: dummyProperties.map((e) => false).toList(),
           ),
           FeatureItem(
             icon: ImagePath.closetsIcon,
-            label: "Closets",
+            label: loc.propertyComparisonClosets,
             value: dummyProperties.map((e) => false).toList(),
           ),
           FeatureItem(
             icon: ImagePath.fireplaceIcon,
-            label: "Fireplace",
+            label: loc.propertyComparisonFireplace,
             value: dummyProperties.map((e) => false).toList(),
           ),
           FeatureItem(
             icon: ImagePath.windowsIcon,
-            label: "Window",
+            label: loc.propertyComparisonWindow,
             value: dummyProperties.map((e) => false).toList(),
           ),
           FeatureItem(
             icon: ImagePath.windowCoverinIcon,
-            label: "Window Cover",
+            label: loc.propertyComparisonWindowCover,
             value: dummyProperties.map((e) => false).toList(),
           ),
         ],
       ),
       FeatureCategory(
-        name: "Furnishing - Bedroom",
+        name: loc.propertyComparisonFurnishingBedroom,
         // icon: ImagePath.tempBedRoomIcon,
         scrollController: ScrollController(),
         features: [
           FeatureItem(
             icon: ImagePath.unitBedIcon,
-            label: "Beds",
+            label: loc.propertyComparisonBeds,
             value: dummyProperties.map((e) => false).toList(),
           ),
           FeatureItem(
             icon: ImagePath.unitBedIcon,
-            label: "Beds",
+            label: loc.propertyComparisonBeds,
             value: dummyProperties.map((e) => false).toList(),
           ),
           FeatureItem(
             icon: ImagePath.unitBedIcon,
-            label: "Mattress",
+            label: loc.propertyComparisonMattress,
             value: dummyProperties.map((e) => false).toList(),
           ),
           FeatureItem(
             icon: ImagePath.unitLinensIcon,
-            label: "Linens",
+            label: loc.propertyComparisonLinens,
             value: dummyProperties.map((e) => false).toList(),
           ),
           FeatureItem(
             icon: ImagePath.unitAirCirculationIcon,
-            label: "Air Circulation",
+            label: loc.propertyComparisonAirCirculation,
             value: dummyProperties.map((e) => false).toList(),
           ),
           // FeatureItem(icon: ImagePath.unitTableIcon, label: "Table Lamps"),
           FeatureItem(
             icon: ImagePath.unitLightingIcon,
-            label: "Lighting",
+            label: loc.propertyComparisonLighting,
             value: dummyProperties.map((e) => false).toList(),
           ),
           FeatureItem(
             icon: ImagePath.unitLightingIcon,
-            label: "Lighting",
+            label: loc.propertyComparisonLighting,
             value: dummyProperties.map((e) => false).toList(),
           ),
           FeatureItem(
             icon: ImagePath.airConditioningIcon,
-            label: "Air conditioning",
+            label: loc.propertyComparisonAirConditioning,
             value: dummyProperties.map((e) => false).toList(),
           ),
           FeatureItem(
             icon: ImagePath.heatingIcon,
-            label: "Heating",
+            label: loc.propertyComparisonHeating,
             value: dummyProperties.map((e) => false).toList(),
           ),
           FeatureItem(
             icon: ImagePath.unitTVIcon,
-            label: "TV",
+            label: loc.propertyComparisonTv,
             value: dummyProperties.map((e) => false).toList(),
           ),
           FeatureItem(
             icon: ImagePath.indoorPlants,
-            label: "Indoor Plants",
+            label: loc.propertyComparisonIndoorPlants,
             value: dummyProperties.map((e) => false).toList(),
           ),
           FeatureItem(
             icon: ImagePath.unitPillowIcon,
-            label: "Pillows",
+            label: loc.propertyComparisonPillows,
             value: dummyProperties.map((e) => false).toList(),
           ),
           FeatureItem(
             icon: ImagePath.unitDresserIcon,
-            label: "Dresser",
+            label: loc.propertyComparisonDresser,
             value: dummyProperties.map((e) => false).toList(),
           ),
           FeatureItem(
             icon: ImagePath.unitMirrorIcon,
-            label: "Mirror",
+            label: loc.propertyComparisonMirror,
             value: dummyProperties.map((e) => false).toList(),
           ),
           FeatureItem(
             icon: ImagePath.unitWallHangingsIcon,
-            label: "Wall Hanging",
+            label: loc.propertyComparisonWallHanging,
             value: dummyProperties.map((e) => false).toList(),
           ),
           FeatureItem(
             icon: ImagePath.unitMiniFridgeIcon,
-            label: "Mini fridge",
+            label: loc.propertyComparisonMiniFridge,
             value: dummyProperties.map((e) => false).toList(),
           ),
         ],
       ),
       FeatureCategory(
-        name: "En-Suite Bathroom",
+        name: loc.propertyComparisonEnSuiteBathroom,
         icon: getShuffleImageAccordingPropertyLength(
           images: [
             ImagePath.tempBathroomImage1,
@@ -694,90 +696,90 @@ class _PropertyComparisonPageState extends State<PropertyComparisonPage> {
         features: [
           FeatureItem(
             icon: ImagePath.unitShowerIcon,
-            label: "Shower/bath",
-            value: dummyProperties.map((e) => "Walk-In Shower").toList(),
+            label: loc.propertyComparisonShowerBath,
+            value: dummyProperties.map((e) => loc.propertyComparisonWalkInShower).toList(),
           ),
           FeatureItem(
             icon: ImagePath.unitCountertopsIcon,
-            label: "Countertops",
-            value: dummyProperties.map((e) => "Granite").toList(),
+            label: loc.propertyComparisonCountertops,
+            value: dummyProperties.map((e) => loc.propertyComparisonGranite).toList(),
           ),
           FeatureItem(
             icon: ImagePath.unitLastRenovatedIcon,
-            label: "Renovated",
+            label: loc.propertyComparisonRenovated,
             value: dummyProperties.map((e) => "2025").toList(),
           ),
           FeatureItem(
             icon: ImagePath.unitWindowIcon,
-            label: "Window",
+            label: loc.propertyComparisonWindow,
             value: dummyProperties.map((e) => true).toList(),
           ),
           FeatureItem(
             icon: ImagePath.windowCoverinIcon,
-            label: "Window Cover",
-            value: dummyProperties.map((e) => "Roller Blinds").toList(),
+            label: loc.propertyComparisonWindowCover,
+            value: dummyProperties.map((e) => loc.propertyComparisonRollerBlinds).toList(),
           ),
         ],
       ),
       FeatureCategory(
-        name: "Furnishing - En-Suite Bathroom",
+        name: loc.propertyComparisonFurnishingEnSuiteBathroom,
         // icon: ImagePath.tempBedRoomIcon,
         scrollController: ScrollController(),
         features: [
           FeatureItem(
             icon: ImagePath.unitTowelsIcon,
-            label: "Towels",
+            label: loc.propertyComparisonTowels,
             value: dummyProperties.map((e) => false).toList(),
           ),
           FeatureItem(
             icon: ImagePath.unitTowelsIcon,
-            label: "Towels",
+            label: loc.propertyComparisonTowels,
             value: dummyProperties.map((e) => false).toList(),
           ),
           FeatureItem(
             icon: ImagePath.unitBathCurtainIcon,
-            label: "Bath curtain",
+            label: loc.propertyComparisonBathCurtain,
             value: dummyProperties.map((e) => false).toList(),
           ),
           FeatureItem(
             icon: ImagePath.unitIndoorPlansIcon,
-            label: "Indoor Plants",
+            label: loc.propertyComparisonIndoorPlants,
             value: dummyProperties.map((e) => false).toList(),
           ),
           FeatureItem(
             icon: ImagePath.unitShelfStorageIcon,
-            label: "Shelf/Storage",
+            label: loc.propertyComparisonShelfStorage,
             value: dummyProperties.map((e) => false).toList(),
           ),
           FeatureItem(
             icon: ImagePath.unitMirrorIcon,
-            label: "Mirror",
+            label: loc.propertyComparisonMirror,
             value: dummyProperties.map((e) => false).toList(),
           ),
           FeatureItem(
             icon: ImagePath.unitEssentialsIcon,
-            label: "Essentials",
+            label: loc.propertyComparisonEssentials,
             value: dummyProperties.map((e) => false).toList(),
           ),
           FeatureItem(
             icon: ImagePath.unitToiletPaperIcon,
-            label: "Toilet paper",
+            label: loc.propertyComparisonToiletPaper,
             value: dummyProperties.map((e) => false).toList(),
           ),
           FeatureItem(
             icon: ImagePath.unitTowelRackIcon,
-            label: "Towel Rack",
+            label: loc.propertyComparisonTowelRack,
             value: dummyProperties.map((e) => false).toList(),
           ),
           FeatureItem(
             icon: ImagePath.unitSoapDispenserIcon,
-            label: "Soap dispenser",
+            label: loc.propertyComparisonSoapDispenser,
             value: dummyProperties.map((e) => false).toList(),
           ),
         ],
       ),
       FeatureCategory(
-        name: "Bathroom",
+        name: loc.propertyComparisonBathroom,
         // icon: dummyProperties.map((e) => ImagePath.tempBathroomImage1).toList(),
         icon: getShuffleImageAccordingPropertyLength(
           images: [
@@ -791,90 +793,90 @@ class _PropertyComparisonPageState extends State<PropertyComparisonPage> {
         features: [
           FeatureItem(
             icon: ImagePath.unitShowerIcon,
-            label: "Shower/bath",
+            label: loc.propertyComparisonShowerBath,
             value: dummyProperties.map((e) => false).toList(),
           ),
           FeatureItem(
             icon: ImagePath.unitCountertopsIcon,
-            label: "Countertops",
+            label: loc.propertyComparisonCountertops,
             value: dummyProperties.map((e) => false).toList(),
           ),
           FeatureItem(
             icon: ImagePath.unitLastRenovatedIcon,
-            label: "Renovated",
+            label: loc.propertyComparisonRenovated,
             value: dummyProperties.map((e) => false).toList(),
           ),
           FeatureItem(
             icon: ImagePath.unitWindowIcon,
-            label: "Window",
+            label: loc.propertyComparisonWindow,
             value: dummyProperties.map((e) => false).toList(),
           ),
           FeatureItem(
             icon: ImagePath.windowCoverinIcon,
-            label: "Window Cover",
+            label: loc.propertyComparisonWindowCover,
             value: dummyProperties.map((e) => false).toList(),
           ),
         ],
       ),
       FeatureCategory(
-        name: "Furnishing - Bathroom",
+        name: loc.propertyComparisonFurnishingBathroom,
         // icon: ImagePath.tempBathroomImage1,
         scrollController: ScrollController(),
         features: [
           FeatureItem(
             icon: ImagePath.unitTowelsIcon,
-            label: "Towels",
+            label: loc.propertyComparisonTowels,
             value: dummyProperties.map((e) => false).toList(),
           ),
           FeatureItem(
             icon: ImagePath.unitTowelsIcon,
-            label: "Towels",
+            label: loc.propertyComparisonTowels,
             value: dummyProperties.map((e) => false).toList(),
           ),
           FeatureItem(
             icon: ImagePath.unitBathCurtainIcon,
-            label: "Bath curtain",
+            label: loc.propertyComparisonBathCurtain,
             value: dummyProperties.map((e) => false).toList(),
           ),
           FeatureItem(
             icon: ImagePath.unitIndoorPlansIcon,
-            label: "Indoor Plants",
+            label: loc.propertyComparisonIndoorPlants,
             value: dummyProperties.map((e) => false).toList(),
           ),
           FeatureItem(
             icon: ImagePath.unitShelfStorageIcon,
-            label: "Shelf/Storage",
+            label: loc.propertyComparisonShelfStorage,
             value: dummyProperties.map((e) => false).toList(),
           ),
           FeatureItem(
             icon: ImagePath.unitMirrorIcon,
-            label: "Mirror",
+            label: loc.propertyComparisonMirror,
             value: dummyProperties.map((e) => false).toList(),
           ),
           FeatureItem(
             icon: ImagePath.unitEssentialsIcon,
-            label: "Essentials",
+            label: loc.propertyComparisonEssentials,
             value: dummyProperties.map((e) => false).toList(),
           ),
           FeatureItem(
             icon: ImagePath.unitToiletPaperIcon,
-            label: "Toilet paper",
+            label: loc.propertyComparisonToiletPaper,
             value: dummyProperties.map((e) => false).toList(),
           ),
           FeatureItem(
             icon: ImagePath.unitTowelRackIcon,
-            label: "Towel Rack",
+            label: loc.propertyComparisonTowelRack,
             value: dummyProperties.map((e) => false).toList(),
           ),
           FeatureItem(
             icon: ImagePath.unitSoapDispenserIcon,
-            label: "Soap dispenser",
+            label: loc.propertyComparisonSoapDispenser,
             value: dummyProperties.map((e) => false).toList(),
           ),
         ],
       ),
       FeatureCategory(
-        name: "Laundry & HVAC",
+        name: loc.propertyComparisonLaundryHvac,
         // icon: dummyProperties.map((e) => ImagePath.laundryImage).toList(),
         icon: getShuffleImageAccordingPropertyLength(
           images: [ImagePath.laundryImage, ImagePath.tempLaundryIcon],
@@ -883,65 +885,65 @@ class _PropertyComparisonPageState extends State<PropertyComparisonPage> {
         features: [
           FeatureItem(
             icon: ImagePath.unitDryerIcon,
-            label: "Washer & Dryer",
+            label: loc.propertyComparisonWasherAndDryer,
             value: dummyProperties.map((e) => false).toList(),
           ),
           FeatureItem(
             icon: ImagePath.centralHVACIcon,
-            label: "Central HVAC",
+            label: loc.propertyComparisonCentralHvac,
             value: dummyProperties.map((e) => false).toList(),
           ),
           FeatureItem(
             icon: ImagePath.heatingACIcon,
-            label: "Heating & A/C",
+            label: loc.propertyComparisonHeatingAc,
             value: dummyProperties.map((e) => false).toList(),
           ),
           FeatureItem(
             icon: ImagePath.heatedFloorsIcon,
-            label: "Heated Floors",
+            label: loc.propertyComparisonHeatedFloors,
             value: dummyProperties.map((e) => false).toList(),
           ),
         ],
       ),
       FeatureCategory(
-        name: "Extra Appliances",
+        name: loc.propertyComparisonExtraAppliances,
         // icon: ImagePath.tempBathroomImage1,
         scrollController: ScrollController(),
         features: [
           FeatureItem(
             icon: ImagePath.washerIcon,
-            label: "Washer",
+            label: loc.propertyComparisonWasher,
             value: dummyProperties.map((e) => false).toList(),
           ),
           FeatureItem(
             icon: ImagePath.unitDryerIcon,
-            label: "Dryer",
+            label: loc.propertyComparisonDryer,
             value: dummyProperties.map((e) => false).toList(),
           ),
           FeatureItem(
             icon: ImagePath.furnaceIcon,
-            label: "Furnace/Boiler",
+            label: loc.propertyComparisonFurnaceBoiler,
             value: dummyProperties.map((e) => false).toList(),
           ),
           FeatureItem(
             icon: ImagePath.waterHeaterIcon,
-            label: "Water Heater Tank",
+            label: loc.propertyComparisonWaterHeaterTank,
             value: dummyProperties.map((e) => false).toList(),
           ),
           FeatureItem(
             icon: ImagePath.airConditioningIcon,
-            label: "Air Conditioning",
+            label: loc.propertyComparisonAirConditioning,
             value: dummyProperties.map((e) => false).toList(),
           ),
           FeatureItem(
             icon: ImagePath.unitVacuumCleanerIcon,
-            label: "Vacuum cleaner",
+            label: loc.propertyComparisonVacuumCleaner,
             value: dummyProperties.map((e) => false).toList(),
           ),
         ],
       ),
       FeatureCategory(
-        name: "Parking & transportation",
+        name: loc.propertyComparisonParkingTransportation,
         // icon: dummyProperties.map((e) => ImagePath.tempBathroomImage1).toList(),
         icon: getShuffleImageAccordingPropertyLength(
           images: [
@@ -954,58 +956,58 @@ class _PropertyComparisonPageState extends State<PropertyComparisonPage> {
         features: [
           FeatureItem(
             icon: ImagePath.wheelchairAccessIcon,
-            label: "Wheelchair Access",
+            label: loc.propertyComparisonWheelchairAccess,
             value: dummyProperties.map((e) => false).toList(),
           ),
           FeatureItem(
             icon: ImagePath.buildingRemoteGarageIcon,
-            label: "Remote garage",
+            label: loc.propertyComparisonRemoteGarage,
             value: dummyProperties.map((e) => false).toList(),
           ),
           FeatureItem(
             icon: ImagePath.buildingVisitorsParkingIcon,
-            label: "Visitors parking",
+            label: loc.propertyComparisonVisitorsParking,
             value: dummyProperties.map((e) => false).toList(),
           ),
           FeatureItem(
             icon: ImagePath.buildingParkingGarageIcon,
-            label: "Parking garage",
+            label: loc.propertyComparisonParkingGarage,
             value: dummyProperties.map((e) => false).toList(),
           ),
           FeatureItem(
             icon: ImagePath.buildingBikeStorageIcon,
-            label: "Bike storage",
+            label: loc.propertyComparisonBikeStorage,
             value: dummyProperties.map((e) => false).toList(),
           ),
           FeatureItem(
             icon: ImagePath.buildingBusTransitIcon,
-            label: "Bus transit",
+            label: loc.propertyComparisonBusTransit,
             value: dummyProperties.map((e) => false).toList(),
           ),
           FeatureItem(
             icon: ImagePath.buildingSubwayAccessIcon,
-            label: "Subway access",
+            label: loc.propertyComparisonSubwayAccess,
             value: dummyProperties.map((e) => false).toList(),
           ),
           FeatureItem(
             icon: ImagePath.buildingEVChargingPointIcon,
-            label: "EV charging",
+            label: loc.propertyComparisonEvCharging,
             value: dummyProperties.map((e) => false).toList(),
           ),
           FeatureItem(
             icon: ImagePath.buildingCarWashIcon,
-            label: "Car wash",
+            label: loc.propertyComparisonCarWash,
             value: dummyProperties.map((e) => false).toList(),
           ),
           FeatureItem(
             icon: ImagePath.buildingParkingSecurityIcon,
-            label: "Parking security",
+            label: loc.propertyComparisonParkingSecurity,
             value: dummyProperties.map((e) => false).toList(),
           ),
         ],
       ),
       FeatureCategory(
-        name: "Outdoor Amenities",
+        name: loc.propertyComparisonOutdoorAmenities,
         // icon: dummyProperties.map((e) => ImagePath.tempBathroomImage1).toList(),
         icon: getShuffleImageAccordingPropertyLength(
           images: [
@@ -1017,73 +1019,73 @@ class _PropertyComparisonPageState extends State<PropertyComparisonPage> {
         features: [
           FeatureItem(
             icon: ImagePath.barbecueAreaIcon,
-            label: "Barbecue area",
+            label: loc.propertyComparisonBarbecueArea,
             value: dummyProperties.map((e) => false).toList(),
           ),
           FeatureItem(
             icon: ImagePath.rooftopPatioIcon,
-            label: "Rooftop Patio",
+            label: loc.propertyComparisonRooftopPatio,
             value: dummyProperties.map((e) => false).toList(),
           ),
           FeatureItem(
             icon: ImagePath.outdoorPoolIcon,
-            label: "Outdoor Pool",
+            label: loc.propertyComparisonOutdoorPool,
             value: dummyProperties.map((e) => false).toList(),
           ),
           FeatureItem(
             icon: ImagePath.buildingJacuzziIcon,
-            label: "Jacuzzi",
+            label: loc.propertyComparisonJacuzzi,
             value: dummyProperties.map((e) => false).toList(),
           ),
           FeatureItem(
             icon: ImagePath.cabanasIcon,
-            label: "Cabanas",
+            label: loc.propertyComparisonCabanas,
             value: dummyProperties.map((e) => false).toList(),
           ),
           FeatureItem(
             icon: ImagePath.patioIcon,
-            label: "Patio",
+            label: loc.propertyComparisonPatio,
             value: dummyProperties.map((e) => false).toList(),
           ),
           FeatureItem(
             icon: ImagePath.childPlayAreaAmenitiesIcon,
-            label: "Child Play Area",
+            label: loc.propertyComparisonChildPlayArea,
             value: dummyProperties.map((e) => false).toList(),
           ),
           FeatureItem(
             icon: ImagePath.outdoorGames,
-            label: "Outdoor Games",
+            label: loc.propertyComparisonOutdoorGames,
             value: dummyProperties.map((e) => false).toList(),
           ),
           FeatureItem(
             icon: ImagePath.buildingFirePitIcon,
-            label: "Fire pit",
+            label: loc.propertyComparisonFirePit,
             value: dummyProperties.map((e) => false).toList(),
           ),
           FeatureItem(
             icon: ImagePath.buildingGardenIcon,
-            label: "Garden/Lawn",
+            label: loc.propertyComparisonGardenLawn,
             value: dummyProperties.map((e) => false).toList(),
           ),
           FeatureItem(
             icon: ImagePath.buildingSportsFacilitiesIcon,
-            label: "Sports Facilities",
+            label: loc.propertyComparisonSportsFacilities,
             value: dummyProperties.map((e) => false).toList(),
           ),
           FeatureItem(
             icon: ImagePath.buildingOutdoorLightIcon,
-            label: "Outdoor light",
+            label: loc.propertyComparisonOutdoorLight,
             value: dummyProperties.map((e) => false).toList(),
           ),
           FeatureItem(
             icon: ImagePath.buildingFencingIcon,
-            label: "Fencing",
+            label: loc.propertyComparisonFencing,
             value: dummyProperties.map((e) => false).toList(),
           ),
         ],
       ),
       FeatureCategory(
-        name: "Recreational Amenities",
+        name: loc.propertyComparisonRecreationalAmenities,
         icon: getShuffleImageAccordingPropertyLength(
           images: [
             ImagePath.recreationalAmenitiesImage,
@@ -1094,109 +1096,109 @@ class _PropertyComparisonPageState extends State<PropertyComparisonPage> {
         features: [
           FeatureItem(
             icon: ImagePath.gymIcon,
-            label: "Gym",
+            label: loc.propertyComparisonGym,
             value: dummyProperties.map((e) => false).toList(),
           ),
           FeatureItem(
             icon: ImagePath.yogaRoomIcon,
-            label: "Yoga/Pilates Room",
+            label: loc.propertyComparisonYogaPilatesRoom,
             value: dummyProperties.map((e) => false).toList(),
           ),
           FeatureItem(
             icon: ImagePath.billiardsRoomIcon,
-            label: "Billiards room",
+            label: loc.propertyComparisonBilliardsRoom,
             value: dummyProperties.map((e) => false).toList(),
           ),
           FeatureItem(
             icon: ImagePath.gamesRoomIcon,
-            label: "Games room",
+            label: loc.propertyComparisonGamesRoom,
             value: dummyProperties.map((e) => false).toList(),
           ),
           FeatureItem(
             icon: ImagePath.partyRoomIcon,
-            label: "Party room",
+            label: loc.propertyComparisonPartyRoom,
             value: dummyProperties.map((e) => false).toList(),
           ),
           FeatureItem(
             icon: ImagePath.recRoomIcon,
-            label: "Rec Room",
+            label: loc.propertyComparisonRecRoom,
             value: dummyProperties.map((e) => false).toList(),
           ),
           FeatureItem(
             icon: ImagePath.meetingRoomIcon,
-            label: "Meeting room",
+            label: loc.propertyComparisonMeetingRoom,
             value: dummyProperties.map((e) => false).toList(),
           ),
           FeatureItem(
             icon: ImagePath.libraryIcon,
-            label: "Library",
+            label: loc.propertyComparisonLibrary,
             value: dummyProperties.map((e) => false).toList(),
           ),
           FeatureItem(
             icon: ImagePath.movieRoomIcon,
-            label: "Movie room",
+            label: loc.propertyComparisonMovieRoom,
             value: dummyProperties.map((e) => false).toList(),
           ),
           FeatureItem(
             icon: ImagePath.indoorPoolIcon,
-            label: "Indoor pool",
+            label: loc.propertyComparisonIndoorPool,
             value: dummyProperties.map((e) => false).toList(),
           ),
           FeatureItem(
             icon: ImagePath.whirlpoolIcon,
-            label: "Whirlpool",
+            label: loc.propertyComparisonWhirlpool,
             value: dummyProperties.map((e) => false).toList(),
           ),
           FeatureItem(
             icon: ImagePath.saunaIcon,
-            label: "Sauna",
+            label: loc.propertyComparisonSauna,
             value: dummyProperties.map((e) => false).toList(),
           ),
           FeatureItem(
             icon: ImagePath.steamRoomIcon,
-            label: "Steam room",
+            label: loc.propertyComparisonSteamRoom,
             value: dummyProperties.map((e) => false).toList(),
           ),
           FeatureItem(
             icon: ImagePath.childPlayAreaAmenitiesIcon,
-            label: "Child play area",
+            label: loc.propertyComparisonChildPlayArea,
             value: dummyProperties.map((e) => false).toList(),
           ),
           FeatureItem(
             icon: ImagePath.basketballIcon,
-            label: "Basketball",
+            label: loc.propertyComparisonBasketball,
             value: dummyProperties.map((e) => false).toList(),
           ),
           FeatureItem(
             icon: ImagePath.tennisCourtIcon,
-            label: "Tennis",
+            label: loc.propertyComparisonTennis,
             value: dummyProperties.map((e) => false).toList(),
           ),
           FeatureItem(
             icon: ImagePath.golfRangeIcon,
-            label: "Golf Range",
+            label: loc.propertyComparisonGolfRange,
             value: dummyProperties.map((e) => false).toList(),
           ),
           FeatureItem(
             icon: ImagePath.bowlingAlleyIcon,
-            label: "Bowling alley",
+            label: loc.propertyComparisonBowlingAlley,
             value: dummyProperties.map((e) => false).toList(),
           ),
           FeatureItem(
             icon: ImagePath.pianoLoungeIcon,
-            label: "Piano lounge",
+            label: loc.propertyComparisonPianoLounge,
             value: dummyProperties.map((e) => false).toList(),
           ),
           FeatureItem(
             icon: ImagePath.buildingMiniBarIcon,
-            label: "Mini Bar",
+            label: loc.propertyComparisonMiniBar,
             value: dummyProperties.map((e) => false).toList(),
           ),
         ],
       ),
     ];
     return Scaffold(
-      appBar: CommonAppbar(title: "Comparison"),
+      appBar: CommonAppbar(title: AppLocalizations.of(context).propertyComparisonTitle),
       body:
           dummyProperties.isEmpty
               ? const AppLoader()
@@ -1334,8 +1336,8 @@ class _PropertyComparisonPageState extends State<PropertyComparisonPage> {
                                                           if (prop is bool) {
                                                             textValue =
                                                                 prop
-                                                                    ? "Included"
-                                                                    : "Not Included";
+                                                                    ? loc.propertyComparisonIncluded
+                                                                    : loc.propertyComparisonNotIncluded;
                                                           } else if (prop
                                                               is String) {
                                                             textValue = prop;
@@ -1641,8 +1643,9 @@ class PropertyHeaderCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final addressParts = (property.address ?? "Unknown Address, Unknown City")
-        .split(',');
+    final addressParts =
+        (property.address ?? AppLocalizations.of(context).propertyComparisonUnknownAddress)
+            .split(',');
     final mainAddress = addressParts.first.trim();
     final cityState =
         addressParts.length > 1 ? addressParts.sublist(1).join(',').trim() : "";

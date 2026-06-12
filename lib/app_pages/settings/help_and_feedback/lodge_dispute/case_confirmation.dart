@@ -6,6 +6,7 @@ import 'package:revun/app_pages/settings/help_and_feedback/lodge_dispute/create_
 import 'package:revun/app_pages/settings/help_and_feedback/lodge_dispute/logged_case_details.dart';
 import 'package:revun/common_widget/app_common_button.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
@@ -65,7 +66,9 @@ class _SubmitDisputeScreenState extends State<SubmitDisputeScreen> {
       builder: (context, state) {
         final isSubmitting = state.isSubmitting;
         return Scaffold(
-          appBar: CommonAppbar(title: "Dispute case"),
+          appBar: CommonAppbar(
+            title: AppLocalizations.of(context).lodgeDisputeCaseTitle,
+          ),
           body: Column(
             children: [
               Expanded(
@@ -83,14 +86,27 @@ class _SubmitDisputeScreenState extends State<SubmitDisputeScreen> {
                             AppColors.primaryColor,
                           ),
                           children: [
-                            const TextSpan(text: 'Lodge legal '),
                             TextSpan(
-                              text: 'dispute',
+                              text:
+                                  AppLocalizations.of(
+                                    context,
+                                  ).lodgeDisputeHeadingPart1,
+                            ),
+                            TextSpan(
+                              text:
+                                  AppLocalizations.of(
+                                    context,
+                                  ).lodgeDisputeHeadingHighlight,
                               style: AppTextStyleSU.bold24(
                                 AppColors.blueSegment,
                               ),
                             ),
-                            const TextSpan(text: ' case'),
+                            TextSpan(
+                              text:
+                                  AppLocalizations.of(
+                                    context,
+                                  ).lodgeDisputeHeadingPart2,
+                            ),
                           ],
                         ),
                       ),
@@ -139,7 +155,9 @@ class _SubmitDisputeScreenState extends State<SubmitDisputeScreen> {
                                         });
                                       },
                               child: Text(
-                                'I hereby declare that the facts and evidence submitted in this case are true and accurate to the best of my knowledge and belief. I understand that this submission initiates a formal, recorded dispute process mediated by Royal York Property Management, and that submitted evidence may be shared with the opposing party.',
+                                AppLocalizations.of(
+                                  context,
+                                ).lodgeDisputeDeclaration,
                                 style: AppTextStyleSU.regular16(
                                   AppColors.primaryColor,
                                 ).copyWith(height: 1.5),
@@ -155,7 +173,10 @@ class _SubmitDisputeScreenState extends State<SubmitDisputeScreen> {
               Padding(
                 padding: EdgeInsets.fromLTRB(16, 12, 16, 30),
                 child: AppCommonButton(
-                  text: isSubmitting ? "Submitting..." : "Submit case",
+                  text:
+                      isSubmitting
+                          ? AppLocalizations.of(context).lodgeDisputeSubmitting
+                          : AppLocalizations.of(context).lodgeDisputeSubmitCase,
                   onPressed:
                       _isDeclarationChecked && !isSubmitting
                           ? _submitCase

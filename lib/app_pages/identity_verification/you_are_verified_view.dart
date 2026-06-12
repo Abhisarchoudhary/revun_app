@@ -8,6 +8,7 @@ import 'package:revun/app_pages/identity_verification/widgets/tour_confirm_dialo
 import 'package:revun/app_pages/your_tour/cubit/your_tour_cubit.dart';
 import 'package:revun/common_widget/app_common_button.dart';
 import 'package:revun/config/preferences_manager.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/constants.dart';
@@ -32,11 +33,11 @@ class YouAreVerifiedView extends StatelessWidget {
             48.verticalSpace,
             RichText(
               text: TextSpan(
-                text: "You're ",
+                text: AppLocalizations.of(context).identityVerificationYourePrefix,
                 style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
                 children: [
                   TextSpan(
-                    text: "Verified",
+                    text: AppLocalizations.of(context).identityVerificationVerified,
                     style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
                   ),
                 ],
@@ -80,7 +81,7 @@ class YouAreVerifiedView extends StatelessWidget {
             ),
             32.verticalSpace,
             Text(
-              "Your identity has been successfully verified. You're all set for your upcoming tour and next steps.",
+              AppLocalizations.of(context).identityVerificationVerifiedMessage,
               style: AppTextStyleSU.regular16(
                 AppColors.textBlackColor,
                 textHeight: 1.55,
@@ -90,7 +91,7 @@ class YouAreVerifiedView extends StatelessWidget {
             Spacer(),
             AppCommonButton(
               fontStyle: AppTextStyleSU.semiBold18(AppColors.textWhiteColor),
-              text: "Done",
+              text: AppLocalizations.of(context).identityVerificationDone,
               backgroundColor: AppColors.newPrimaryColor,
               borderColor: Colors.transparent,
               onPressed: () async {

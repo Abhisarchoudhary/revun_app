@@ -8,6 +8,7 @@ import 'package:revun/common_widget/app_bar_common.dart';
 import 'package:revun/common_widget/common_dropdown.dart';
 import 'package:revun/common_widget/keyboard_toolbar.dart';
 import 'package:revun/common_widget/show_app_message.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/routes/app_pages.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
@@ -134,7 +135,8 @@ class _ResumeReferencesState extends State<ResumeReferences> {
 
     if (response == null || response['success'] != true) {
       ShowAppMessage.showToast(
-        (response?['message'] as String?) ?? 'Failed to save. Please try again.',
+        (response?['message'] as String?) ??
+            AppLocalizations.of(context).signupResumeFailedToSave,
         type: ToastType.error,
       );
       return;
@@ -154,7 +156,7 @@ class _ResumeReferencesState extends State<ResumeReferences> {
       appBar: AppBarCommon(
         assetPath: ImagePath.backThemeIcon,
         iconHeight: 40.h,
-        titleText: 'References',
+        titleText: AppLocalizations.of(context).referencesTitle,
         onSkip: () => Navigator.pushNamedAndRemoveUntil(context, AppRoutes.resumeJobBoard, (route) => false),
       ),
       body: Column(
@@ -167,8 +169,8 @@ class _ResumeReferencesState extends State<ResumeReferences> {
                 children: [
                   20.verticalSpace,
                   _buildTextField(
-                    label: 'First name',
-                    hint: 'Enter first name',
+                    label: AppLocalizations.of(context).referencesFirstName,
+                    hint: AppLocalizations.of(context).referencesEnterFirstName,
                     controller: _firstNameController,
                     notifier: _firstName,
                     focusNode: _firstNameFocusNode,
@@ -180,8 +182,8 @@ class _ResumeReferencesState extends State<ResumeReferences> {
                   ),
                   16.verticalSpace,
                   _buildTextField(
-                    label: 'Last name',
-                    hint: 'Enter last name',
+                    label: AppLocalizations.of(context).referencesLastName,
+                    hint: AppLocalizations.of(context).referencesEnterLastName,
                     controller: _lastNameController,
                     notifier: _lastName,
                     focusNode: _lastNameFocusNode,
@@ -192,8 +194,8 @@ class _ResumeReferencesState extends State<ResumeReferences> {
                   ),
                   24.verticalSpace,
                   _buildTextField(
-                    label: 'Email',
-                    hint: 'Enter email',
+                    label: AppLocalizations.of(context).referencesEmail,
+                    hint: AppLocalizations.of(context).referencesEnterEmail,
                     controller: _emailController,
                     notifier: _email,
                     keyboardType: TextInputType.emailAddress,
@@ -207,15 +209,15 @@ class _ResumeReferencesState extends State<ResumeReferences> {
                   _buildPhoneField(),
                   24.verticalSpace,
                   _buildDropdownField(
-                    label: 'Relationship',
-                    hint: 'Select',
+                    label: AppLocalizations.of(context).referencesRelationship,
+                    hint: AppLocalizations.of(context).referencesSelect,
                     notifier: _relationship,
                     options: _relationships,
                   ),
                   24.verticalSpace,
                   _buildDropdownField(
-                    label: 'Time known',
-                    hint: 'Select',
+                    label: AppLocalizations.of(context).referencesTimeKnown,
+                    hint: AppLocalizations.of(context).referencesSelect,
                     notifier: _timeKnown,
                     options: _timeKnownOptions,
                   ),
@@ -235,7 +237,7 @@ class _ResumeReferencesState extends State<ResumeReferences> {
               onDone: () {
                 FocusManager.instance.primaryFocus?.unfocus();
               },
-              doneLabel: 'Done',
+              doneLabel: AppLocalizations.of(context).referencesDone,
             )
           else
             _buildBottomBar(),
@@ -304,7 +306,7 @@ class _ResumeReferencesState extends State<ResumeReferences> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _buildLabel('Phone number'),
+        _buildLabel(AppLocalizations.of(context).referencesPhoneNumber),
         IntlPhoneField(
           controller: _phoneController,
           focusNode: _phoneFocusNode,
@@ -328,7 +330,7 @@ class _ResumeReferencesState extends State<ResumeReferences> {
               border: OutlineInputBorder(
                 borderSide: BorderSide(color: AppColors.fieldBorderColor),
               ),
-              hintText: 'Search',
+              hintText: AppLocalizations.of(context).referencesSearch,
               hintStyle: AppTextStyleSU.regular18(
                 AppColors.primaryText.withValues(alpha: 0.3),
               ),
@@ -449,7 +451,7 @@ class _ResumeReferencesState extends State<ResumeReferences> {
                         height: 50.h,
                         alignment: Alignment.center,
                         child: Text(
-                          'Skip',
+                          AppLocalizations.of(context).referencesSkip,
                           style: AppTextStyleSU.semiBold18(
                             AppColors.newPrimaryColor,
                           ),
@@ -487,7 +489,7 @@ class _ResumeReferencesState extends State<ResumeReferences> {
                                     ),
                                   )
                                 : Text(
-                                    'Next',
+                                    AppLocalizations.of(context).referencesNext,
                                     style: AppTextStyleSU.semiBold18(
                                       tappable
                                           ? Colors.white

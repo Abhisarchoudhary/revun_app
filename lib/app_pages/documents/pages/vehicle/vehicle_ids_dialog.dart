@@ -6,6 +6,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:revun/app_pages/documents/cubit/documents_cubit.dart';
 import 'package:revun/app_pages/documents/cubit/documents_state.dart';
 import 'package:revun/common_widget/delete_dialog.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
@@ -48,7 +49,11 @@ class VehicleSingleDialog extends StatelessWidget {
                 builder: (context, state) {
                   final vehicle = state.vehicleDocsList?[vehicleIndex];
                   if (vehicle == null) {
-                    return Center(child: Text('No document found'));
+                    return Center(
+                      child: Text(
+                        AppLocalizations.of(context).documentsNoDocumentFound,
+                      ),
+                    );
                   }
                   final String? documentUrl = vehicle.vehicleDoc;
                   final bool hasDocument =
@@ -94,7 +99,9 @@ class VehicleSingleDialog extends StatelessWidget {
                               ScaffoldMessenger.of(context).showSnackBar(
                                 SnackBar(
                                   content: Text(
-                                    'This feature is under development.',
+                                    AppLocalizations.of(
+                                      context,
+                                    ).documentsFeatureUnderDevelopment,
                                   ),
                                   backgroundColor: AppColors.primaryColor,
                                   duration: Duration(seconds: 2),
@@ -154,7 +161,7 @@ class VehicleDocCard extends StatelessWidget {
                   child: AppCommonButtonContainer(
                     height: 50.h,
                     onPressed: onReplace,
-                    text: "Replace",
+                    text: AppLocalizations.of(context).documentsReplace,
                     borderRadius: BorderRadius.circular(16.r),
                     backgroundColor: Colors.transparent,
                     textColor:
@@ -182,7 +189,7 @@ class VehicleDocCard extends StatelessWidget {
                   child: AppCommonButtonContainer(
                     height: 50.h,
                     onPressed: onDownload,
-                    text: "Download",
+                    text: AppLocalizations.of(context).documentsDownload,
                     borderRadius: BorderRadius.circular(16.r),
                     backgroundColor:
                         hasDocument
@@ -258,12 +265,12 @@ class VehicleDocCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      "Upload Vehicle Ownership",
+                      AppLocalizations.of(context).documentsUploadVehicleOwnership,
                       style: AppTextStyleSU.semiBold14(AppColors.primaryText),
                     ),
                     8.verticalSpace,
                     Text(
-                      "PDF, JPEG or PNG only",
+                      AppLocalizations.of(context).documentsPdfJpegPngOnly,
                       style: AppTextStyleSU.regular14(AppColors.primaryText),
                     ),
                   ],
@@ -345,10 +352,9 @@ class VehicleDocCard extends StatelessWidget {
       builder: (dialogContext) {
         return DeleteDialog(
           showCloseButton: true,
-          title: "Are you sure you want\nto delete this item?",
-          subtitle:
-              "If deleted, it will be permanently removed from the system. You can choose to replace it instead.",
-          btn2Text: "Replace",
+          title: AppLocalizations.of(context).documentsDeleteItemTitle,
+          subtitle: AppLocalizations.of(context).documentsDeleteItemSubtitle,
+          btn2Text: AppLocalizations.of(context).documentsReplace,
           btn2Click: () {
             Navigator.pop(dialogContext); // Close delete dialog
             Navigator.pop(context); // Close the vehicle dialog
@@ -357,7 +363,7 @@ class VehicleDocCard extends StatelessWidget {
               vehicle,
             );
           },
-          btn1Text: "Delete",
+          btn1Text: AppLocalizations.of(context).documentsDelete,
           btn1Click: () {
             Navigator.pop(dialogContext); // Close delete dialog
             context.read<DocumentsCubit>().deleteVehicleDocs(context, vehicle);

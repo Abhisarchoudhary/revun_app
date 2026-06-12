@@ -2,6 +2,7 @@ import 'dart:ui';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
@@ -64,13 +65,13 @@ class _QuitFundRequestDialogState extends State<QuitFundRequestDialog> {
                 children: [
                   Center(
                     child: Text(
-                      'Quit Fund Request?',
+                      AppLocalizations.of(context).quitFundRequestTitle,
                       style: AppTextStyleSU.semiBold20(AppColors.primaryText),
                     ),
                   ),
                   12.verticalSpace,
                   Text(
-                    'You can initiate fund request again after quitting.',
+                    AppLocalizations.of(context).quitFundRequestMessage,
                     textAlign: TextAlign.center,
                     style: AppTextStyleSU.regular16(
                       AppColors.primaryText,
@@ -115,7 +116,7 @@ class _QuitFundRequestDialogState extends State<QuitFundRequestDialog> {
                           ),
                           12.horizontalSpace,
                           Text(
-                            'Save this fund request',
+                            AppLocalizations.of(context).quitFundRequestSaveDraft,
                             style: AppTextStyleSU.regular16(
                               AppColors.primaryText,
                             ),
@@ -137,7 +138,7 @@ class _QuitFundRequestDialogState extends State<QuitFundRequestDialog> {
                               ),
                             ),
                         child: Text(
-                          'Cancel',
+                          AppLocalizations.of(context).cancel,
                           style: AppTextStyleSU.regular16(
                             AppColors.primaryText,
                           ),
@@ -153,7 +154,7 @@ class _QuitFundRequestDialogState extends State<QuitFundRequestDialog> {
                               ),
                             ),
                         child: Text(
-                          'Quit',
+                          AppLocalizations.of(context).quitFundRequestQuit,
                           style: AppTextStyleSU.semiBold16(
                             AppColors.errorTextColor,
                           ),

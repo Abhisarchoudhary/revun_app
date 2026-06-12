@@ -5,6 +5,7 @@ import 'package:revun/app_pages/wallet/autopay/view/autopay_verification_screen.
 import 'package:revun/app_pages/wallet/autopay/widgets/disable_autopay_dialog.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/config/preferences_manager.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
@@ -54,13 +55,13 @@ class AutoPayActiveScreen extends StatelessWidget {
     if (verified != true || !context.mounted) return;
     await PreferencesManager.setBool(PreferencesKeys.autoPayEnabled, false);
     if (!context.mounted) return;
+    final l10n = AppLocalizations.of(context);
     await Navigator.of(context).pushReplacement(
       MaterialPageRoute(
         builder:
-            (_) => const AutoPaySuccessScreen(
-              message: 'AutoPay Disabled',
-              submessage:
-                  'Feel free to enable AutoPay anytime you feel the need.',
+            (_) => AutoPaySuccessScreen(
+              message: l10n.autoPayDisabledTitle,
+              submessage: l10n.autoPayDisabledSubmessage,
             ),
       ),
     );
@@ -72,12 +73,12 @@ class AutoPayActiveScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      appBar: CommonAppbar(title: 'AutoPay'),
+      appBar: CommonAppbar(title: AppLocalizations.of(context).autoPayTitle),
       body: ListView(
         padding: EdgeInsets.fromLTRB(16.w, 16.h, 16.w, 24.h),
         children: [
           Text(
-            'AutoPay is Active!',
+            AppLocalizations.of(context).autoPayIsActive,
             style: AppTextStyleSU.bold(AppColors.primaryText, 24),
           ),
           24.verticalSpace,
@@ -85,7 +86,7 @@ class AutoPayActiveScreen extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                'Next AutoPay in 6 days',
+                AppLocalizations.of(context).autoPayNextInDays,
                 style: AppTextStyleSU.regular16(AppColors.primaryText),
               ),
               Text(
@@ -99,7 +100,7 @@ class AutoPayActiveScreen extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                'Payable charges',
+                AppLocalizations.of(context).autoPayPayableCharges,
                 style: AppTextStyleSU.bold(AppColors.primaryText, 18),
               ),
               Text(
@@ -116,14 +117,14 @@ class AutoPayActiveScreen extends StatelessWidget {
             child: Padding(
               padding: EdgeInsets.symmetric(vertical: 8.h),
               child: Text(
-                'Disable AutoPay',
+                AppLocalizations.of(context).autoPayDisable,
                 style: AppTextStyleSU.semiBold16(AppColors.primaryText),
               ),
             ),
           ),
           36.verticalSpace,
           Text(
-            'AutoPay history',
+            AppLocalizations.of(context).autoPayHistory,
             style: AppTextStyleSU.bold(AppColors.primaryText, 18),
           ),
           12.verticalSpace,

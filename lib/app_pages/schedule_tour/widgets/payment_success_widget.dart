@@ -4,6 +4,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:revun/api/api_service/singlekey_service.dart';
 import 'package:revun/app_pages/schedule_tour/widgets/credit_report_widget.dart';
 import 'package:revun/app_pages/schedule_tour/widgets/screening_webview_page.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/routes/app_pages.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
@@ -92,13 +93,13 @@ class _PaymentSuccessWidgetState extends State<PaymentSuccessWidget> {
 '''),
             20.verticalSpace,
             Text(
-              "The payment is complete",
+              AppLocalizations.of(context).scheduleTourPaymentComplete,
               style: AppTextStyleSU.semiBold20(Color(0xFF5EA500)),
               textAlign: TextAlign.center,
             ),
             12.verticalSpace,
             Text(
-              "No further action is required from you.",
+              AppLocalizations.of(context).scheduleTourPaymentNoFurtherAction,
               style: AppTextStyleSU.regular16(Color(0xFF5EA500)),
               textAlign: TextAlign.center,
             ),

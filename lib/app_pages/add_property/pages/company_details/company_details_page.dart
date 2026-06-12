@@ -8,6 +8,7 @@ import 'package:revun/app_pages/add_property/pages/company_details/company_locat
 import 'package:revun/common_widget/app_common_button_container.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/keyboard_toolbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
@@ -110,7 +111,7 @@ class _CompanyDetailsPageState extends State<CompanyDetailsPage> {
       resizeToAvoidBottomInset: false,
       backgroundColor: Colors.white,
       appBar: CommonAppbar(
-        title: "Company detail",
+        title: AppLocalizations.of(context).addPropertyCompanyDetail,
         onBackPressed: () => Navigator.pop(context),
       ),
       body: Stack(
@@ -124,7 +125,9 @@ class _CompanyDetailsPageState extends State<CompanyDetailsPage> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                   24.verticalSpace,
-                  _buildLabel("Company Name"),
+                  _buildLabel(
+                    AppLocalizations.of(context).addPropertyCompanyName,
+                  ),
                   8.verticalSpace,
                   _buildTextField(
                     controller: _companyNameController,
@@ -137,7 +140,9 @@ class _CompanyDetailsPageState extends State<CompanyDetailsPage> {
                     onChanged: (_) => setState(() => _updateState()),
                   ),
                   16.verticalSpace,
-                  _buildLabel("Corporation Number"),
+                  _buildLabel(
+                    AppLocalizations.of(context).addPropertyCorporationNumber,
+                  ),
                   8.verticalSpace,
                   _buildTextField(
                     controller: _corporationNumberController,
@@ -150,7 +155,7 @@ class _CompanyDetailsPageState extends State<CompanyDetailsPage> {
                     onChanged: (_) => setState(() => _updateState()),
                   ),
                   16.verticalSpace,
-                  _buildLabel("Tax ID"),
+                  _buildLabel(AppLocalizations.of(context).addPropertyTaxId),
                   8.verticalSpace,
                   _buildTextField(
                     controller: _taxIdController,
@@ -163,17 +168,19 @@ class _CompanyDetailsPageState extends State<CompanyDetailsPage> {
                     onChanged: (_) => setState(() => _updateState()),
                   ),
                   16.verticalSpace,
-                  _buildLabel("Company phone number"),
+                  _buildLabel(
+                    AppLocalizations.of(context).addPropertyCompanyPhoneNumber,
+                  ),
                   8.verticalSpace,
                   _buildPhoneField(),
                   16.verticalSpace,
-                  _buildLabel("Website"),
+                  _buildLabel(AppLocalizations.of(context).addPropertyWebsite),
                   8.verticalSpace,
                   _buildTextField(
                     controller: _websiteController,
                     focusNode: _websiteFocusNode,
                     textInputAction: TextInputAction.done,
-                    hintText: "Enter link",
+                    hintText: AppLocalizations.of(context).addPropertyEnterLink,
                     suffixIcon: Icon(
                       Icons.link,
                       color: Color(0xFF6A7282),
@@ -331,7 +338,7 @@ class _CompanyDetailsPageState extends State<CompanyDetailsPage> {
           12.verticalSpace,
           // Next Button
           AppCommonButtonContainer(
-            text: "Next",
+            text: AppLocalizations.of(context).next,
             height: 50.h,
             onPressed: () {
               if (_isValid) {

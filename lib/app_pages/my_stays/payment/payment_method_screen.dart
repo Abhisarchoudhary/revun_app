@@ -11,6 +11,7 @@ import 'package:revun/app_pages/my_stays/payment/payment_method_svgs.dart';
 import 'package:revun/app_pages/my_stays/payment/payment_success_screen.dart';
 import 'package:revun/app_pages/my_stays/view/transaction_details.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
@@ -44,7 +45,7 @@ class _PaymentMethodScreenState extends State<PaymentMethodScreen> {
       backgroundColor: Colors.white,
       appBar: CommonAppbar(
         titleWidget: Text(
-          "Payment",
+          AppLocalizations.of(context).paymentTitle,
           style: AppTextStyleSU.semiBold16(AppColors.primaryText),
         ),
       ),
@@ -62,7 +63,7 @@ class _PaymentMethodScreenState extends State<PaymentMethodScreen> {
                       children: [
                         Expanded(
                           child: Text(
-                            "Payable amount",
+                            AppLocalizations.of(context).paymentPayableAmount,
                             style: AppTextStyleSU.semiBold18(
                               AppColors.subTextColor,
                             ),
@@ -81,7 +82,7 @@ class _PaymentMethodScreenState extends State<PaymentMethodScreen> {
                   Padding(
                     padding: EdgeInsets.symmetric(horizontal: 16.w),
                     child: Text(
-                      "Select a Payment Method",
+                      AppLocalizations.of(context).paymentSelectMethod,
                       style: AppTextStyleSU.semiBold24(AppColors.primaryText),
                     ),
                   ),
@@ -219,7 +220,7 @@ class _PaymentMethodScreenState extends State<PaymentMethodScreen> {
               borderRadius: BorderRadius.circular(16.r),
             ),
             child: Text(
-              "Pay Now",
+              AppLocalizations.of(context).paymentPayNow,
               style: AppTextStyleSU.semiBold18(Colors.white),
             ),
           ),

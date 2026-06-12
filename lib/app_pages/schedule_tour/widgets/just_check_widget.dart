@@ -75,8 +75,8 @@ class JustCheckWidget extends StatelessWidget {
                       8.horizontalSpace,
                       Text(
                         state.selectedTourType == TourType.inPerson
-                            ? "In-Person Tour"
-                            : "Virtual Tour",
+                            ? AppLocalizations.of(context).scheduleTourInPersonTour
+                            : AppLocalizations.of(context).scheduleTourVirtualTour,
                         style: AppTextStyleSU.regular18(AppColors.primaryText),
                       ),
                     ],
@@ -159,7 +159,7 @@ class JustCheckWidget extends StatelessWidget {
                                           ),
                                           children: [
                                             TextSpan(
-                                              text: "/month",
+                                              text: AppLocalizations.of(context).scheduleTourPerMonth,
                                               style: AppTextStyleSU.regular16(
                                                 AppColors.textWhiteColor,
                                               ),
@@ -209,7 +209,7 @@ class JustCheckWidget extends StatelessWidget {
                   ),
                   24.verticalSpace,
                   Text(
-                    "Location Details:",
+                    AppLocalizations.of(context).scheduleTourLocationDetailsLabel,
                     style: AppTextStyleSU.semiBold18(AppColors.primaryText),
                   ),
                   12.verticalSpace,
@@ -241,7 +241,7 @@ class JustCheckWidget extends StatelessWidget {
                   ),
                   24.verticalSpace,
                   Text(
-                    "Meeting With:",
+                    AppLocalizations.of(context).scheduleTourMeetingWithLabel,
                     style: AppTextStyleSU.semiBold18(AppColors.primaryText),
                   ),
                   12.verticalSpace,
@@ -288,7 +288,7 @@ class JustCheckWidget extends StatelessWidget {
                           4.verticalSpace,
                           Text(
                             // data?.propertyDetails2?.owner?.type ??
-                            'Agent',
+                            AppLocalizations.of(context).scheduleTourAgentRole,
                             style: AppTextStyleSU.regular14(
                               AppColors.subTextColor,
                             ),
@@ -315,7 +315,7 @@ class JustCheckWidget extends StatelessWidget {
                   tourId: tourId,
                 );
               },
-              text: "Confirm Tour",
+              text: AppLocalizations.of(context).scheduleTourConfirmTourButton,
               backgroundColor: AppColors.newPrimaryColor,
               fontStyle: AppTextStyleSU.semiBold18(AppColors.textWhiteColor),
               borderRadius: BorderRadius.circular(16.r),
@@ -366,14 +366,14 @@ class _Dialog extends StatelessWidget {
                 children: [
                   RichText(
                     text: TextSpan(
-                      text: "Tour Scheduled ",
+                      text: AppLocalizations.of(context).scheduleTourScheduledPrefix,
                       style: AppTextStyleSU.semiBold20(
                         AppColors.primaryText,
                         textHeight: 20 / 16,
                       ),
                       children: [
                         TextSpan(
-                          text: "Successfully!",
+                          text: AppLocalizations.of(context).scheduleTourScheduledSuccessfully,
                           style: AppTextStyleSU.semiBold20(
                             AppColors.newPrimaryColor,
                             textHeight: 20 / 16,
@@ -398,7 +398,7 @@ class _Dialog extends StatelessWidget {
                   24.verticalSpace,
                   RichText(
                     text: TextSpan(
-                      text: "Confirm your tour within 24 hours",
+                      text: AppLocalizations.of(context).scheduleTourConfirmWithin24Hours,
                       style: AppTextStyleSU.semiBold16(
                         AppColors.primaryText,
                         textHeight: 20 / 16,
@@ -406,14 +406,14 @@ class _Dialog extends StatelessWidget {
                       children: [
                         TextSpan(
                           text:
-                              " of the scheduled time to avoid cancellation.\n\n",
+                              AppLocalizations.of(context).scheduleTourAvoidCancellationSuffix,
                           style: AppTextStyleSU.regular16(
                             AppColors.primaryText,
                             textHeight: 20 / 16,
                           ),
                         ),
                         TextSpan(
-                          text: "Starting ",
+                          text: AppLocalizations.of(context).scheduleTourStartingPrefix,
                           style: AppTextStyleSU.regular16(
                             AppColors.subTextColor,
                             textHeight: 20 / 16,
@@ -430,7 +430,7 @@ class _Dialog extends StatelessWidget {
                         ),
                         TextSpan(
                           text:
-                              " you'll receive a push notification and text reminder based on your app settings.",
+                              AppLocalizations.of(context).scheduleTourReminderNotificationSuffix,
                           style: AppTextStyleSU.regular16(
                             AppColors.subTextColor,
                             textHeight: 20 / 16,
@@ -469,7 +469,7 @@ class _Dialog extends StatelessWidget {
                               );
                             },
                             height: 50.h,
-                            text: "Tour Details",
+                            text: AppLocalizations.of(context).scheduleTourTourDetailsButton,
                             fontStyle: AppTextStyleSU.semiBold16(
                               AppColors.primaryColor,
                             ),
@@ -485,7 +485,7 @@ class _Dialog extends StatelessWidget {
                                   .closeJustCheckLoading();
                             },
                             height: 50.h,
-                            text: "Done",
+                            text: AppLocalizations.of(context).scheduleTourDoneButton,
                             fontStyle: AppTextStyleSU.semiBold16(
                               AppColors.newPrimaryColor,
                             ),

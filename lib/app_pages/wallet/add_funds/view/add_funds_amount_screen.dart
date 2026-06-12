@@ -8,6 +8,7 @@ import 'package:revun/app_pages/wallet/request_funds/view/select_payment_method_
 import 'package:revun/common_widget/app_common_button.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/keyboard_toolbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
@@ -79,13 +80,14 @@ class _AddFundsAmountScreenState extends State<AddFundsAmountScreen> {
   Future<void> _onContinue() async {
     _focusNode.unfocus();
     final amount = _rawAmount().toDouble();
+    final l10n = AppLocalizations.of(context);
     final method = await Navigator.of(context).push<String>(
       MaterialPageRoute(
         settings: const RouteSettings(name: 'add_funds_flow'),
-        builder: (_) => const SelectPaymentMethodScreen(
-          appBarTitle: 'Add funds',
-          heading: 'Payment Method',
-          ctaText: 'Add',
+        builder: (_) => SelectPaymentMethodScreen(
+          appBarTitle: l10n.walletAddFunds,
+          heading: l10n.walletPaymentMethod,
+          ctaText: l10n.walletAdd,
         ),
       ),
     );
@@ -103,8 +105,8 @@ class _AddFundsAmountScreenState extends State<AddFundsAmountScreen> {
         builder: (_) => TransactionDetails(
           status: TxnDetailStatus.paid,
           amount: amount,
-          badgeLabel: 'Top Up',
-          typeLabel: 'Wallet Top Up',
+          badgeLabel: l10n.walletTopUp,
+          typeLabel: l10n.walletWalletTopUp,
           paymentMethod: method,
           showLeaseInfo: false,
           showBreakdown: false,
@@ -120,7 +122,7 @@ class _AddFundsAmountScreenState extends State<AddFundsAmountScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      appBar: CommonAppbar(title: 'Add funds'),
+      appBar: CommonAppbar(title: AppLocalizations.of(context).walletAddFunds),
       body: Column(
         children: [
           Expanded(
@@ -128,7 +130,7 @@ class _AddFundsAmountScreenState extends State<AddFundsAmountScreen> {
               padding: EdgeInsets.fromLTRB(16.w, 20.h, 16.w, 16.h),
               children: [
                 Text(
-                  'Add funds',
+                  AppLocalizations.of(context).walletAddFunds,
                   style: AppTextStyleSU.semiBold(
                     AppColors.primaryText,
                     24,
@@ -136,7 +138,7 @@ class _AddFundsAmountScreenState extends State<AddFundsAmountScreen> {
                 ),
                 8.verticalSpace,
                 Text(
-                  'Feel free to add funds in any quantity.',
+                  AppLocalizations.of(context).walletAddFundsSubtitle,
                   style: AppTextStyleSU.regular16(
                     AppColors.secondaryText,
                   ).copyWith(height: 22.4 / 16),
@@ -253,7 +255,7 @@ class _AddFundsAmountScreenState extends State<AddFundsAmountScreen> {
       padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 24.h),
       child: AppCommonButton(
         width: double.infinity,
-        text: 'Continue',
+        text: AppLocalizations.of(context).continueButton,
         isDisabled: !_canContinue,
         onPressed: _onContinue,
       ),

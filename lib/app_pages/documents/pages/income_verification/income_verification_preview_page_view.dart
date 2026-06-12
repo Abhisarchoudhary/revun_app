@@ -12,6 +12,7 @@ import 'package:revun/app_pages/documents/pages/document_capture/document_captur
 import 'package:revun/common_widget/app_common_button_container.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/delete_dialog.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
@@ -35,10 +36,9 @@ class _IncomeVerificationPreviewPageViewState
       builder: (context) {
         return DeleteDialog(
           showCloseButton: true,
-          title: "Are you sure you want to delete this item?",
-          subtitle:
-              "If deleted, it will be permanently removed from the system. You can choose to replace it instead.",
-          btn2Text: "Replace",
+          title: AppLocalizations.of(context).documentsDeleteItemTitle,
+          subtitle: AppLocalizations.of(context).documentsDeleteItemSubtitle,
+          btn2Text: AppLocalizations.of(context).documentsReplace,
           btn2Click: () {
             Navigator.pop(context); // Close the dialog first
             context
@@ -57,7 +57,7 @@ class _IncomeVerificationPreviewPageViewState
               ),
             );
           },
-          btn1Text: "Delete",
+          btn1Text: AppLocalizations.of(context).documentsDelete,
           btn1Click: () {
             context.read<DocumentsCubit>().deleteIncomeVerification(
               context,
@@ -74,7 +74,7 @@ class _IncomeVerificationPreviewPageViewState
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: CommonAppbar(
-        title: "Income verification ",
+        title: AppLocalizations.of(context).documentsIncomeVerification,
         leading: InkWell(
           onTap: () {
             context
@@ -179,7 +179,13 @@ class _IncomeVerificationPreviewPageViewState
                           },
                           onDownload: () {
                             ScaffoldMessenger.of(context).showSnackBar(
-                              SnackBar(content: Text('Under development')),
+                              SnackBar(
+                                content: Text(
+                                  AppLocalizations.of(
+                                    context,
+                                  ).documentsUnderDevelopment,
+                                ),
+                              ),
                             );
                             // Handle download action
                           },
@@ -201,7 +207,7 @@ class _IncomeVerificationPreviewPageViewState
                             .read<DocumentsCubit>()
                             .onOkayClickOfIncomeVerificationDocPreview(context);
                       },
-                      text: "Done",
+                      text: AppLocalizations.of(context).done,
                       fontStyle: AppTextStyleSU.semiBold18(
                         AppColors.textWhiteColor,
                       ),

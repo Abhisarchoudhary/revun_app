@@ -5,6 +5,7 @@ import 'package:intl_phone_field/country_picker_dialog.dart';
 import 'package:intl_phone_field/intl_phone_field.dart';
 import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/common_widget/keyboard_toolbar.dart';
 import 'package:revun/routes/app_pages.dart';
 import 'package:revun/theme/app_colors.dart';
@@ -151,7 +152,7 @@ class _ManualPersonalDetailsState extends State<ManualPersonalDetails> {
                   _buildTitle(),
                   32.verticalSpace,
                   _buildTextField(
-                    label: 'First name (as per ID)',
+                    label: AppLocalizations.of(context).personalInformationFirstNameAsPerId,
                     hint: '',
                     controller: _firstNameController,
                     notifier: _firstName,
@@ -163,7 +164,7 @@ class _ManualPersonalDetailsState extends State<ManualPersonalDetails> {
                   ),
                   24.verticalSpace,
                   _buildTextField(
-                    label: 'Last name (as per ID)',
+                    label: AppLocalizations.of(context).personalInformationLastNameAsPerId,
                     hint: '',
                     controller: _lastNameController,
                     notifier: _lastName,
@@ -175,7 +176,7 @@ class _ManualPersonalDetailsState extends State<ManualPersonalDetails> {
                   ),
                   4.verticalSpace,
                   Text(
-                    'Make sure it matches with your government ID name',
+                    AppLocalizations.of(context).personalInformationMatchGovernmentIdName,
                     style: AppTextStyleSU.regular14(AppColors.secondaryText),
                   ),
                   24.verticalSpace,
@@ -198,7 +199,7 @@ class _ManualPersonalDetailsState extends State<ManualPersonalDetails> {
               onDone: () {
                 FocusManager.instance.primaryFocus?.unfocus();
               },
-              doneLabel: 'Done',
+              doneLabel: AppLocalizations.of(context).personalInformationDone,
             )
           else
             _buildBottomSection(),
@@ -212,15 +213,15 @@ class _ManualPersonalDetailsState extends State<ManualPersonalDetails> {
       text: TextSpan(
         children: [
           TextSpan(
-            text: 'Help Us Get To ',
+            text: AppLocalizations.of(context).personalInformationHelpUsGetToTitlePart1,
             style: AppTextStyleSU.semiBold24(AppColors.primaryText),
           ),
           TextSpan(
-            text: 'Know',
+            text: AppLocalizations.of(context).personalInformationHelpUsGetToTitleKnow,
             style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
           ),
           TextSpan(
-            text: ' You.',
+            text: AppLocalizations.of(context).personalInformationHelpUsGetToTitleYou,
             style: AppTextStyleSU.semiBold24(AppColors.primaryText),
           ),
         ],
@@ -294,7 +295,7 @@ class _ManualPersonalDetailsState extends State<ManualPersonalDetails> {
                 return Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    _buildLabel('Mobile number'),
+                    _buildLabel(AppLocalizations.of(context).personalInformationMobileNumber),
                     IntlPhoneField(
                       readOnly: verified,
                       controller: _phoneController,
@@ -328,7 +329,7 @@ class _ManualPersonalDetailsState extends State<ManualPersonalDetails> {
                               color: AppColors.fieldBorderColor,
                             ),
                           ),
-                          hintText: 'Search',
+                          hintText: AppLocalizations.of(context).personalInformationSearch,
                           hintStyle: AppTextStyleSU.regular18(
                             AppColors.primaryText.withValues(alpha: 0.3),
                           ),
@@ -421,7 +422,7 @@ class _ManualPersonalDetailsState extends State<ManualPersonalDetails> {
                       Padding(
                         padding: EdgeInsets.only(left: 4.w, top: 4.h),
                         child: Text(
-                          'Get your phone number verified',
+                          AppLocalizations.of(context).personalInformationGetPhoneVerified,
                           style: AppTextStyleSU.regular14(
                             AppColors.secondaryText,
                           ),
@@ -445,7 +446,7 @@ class _ManualPersonalDetailsState extends State<ManualPersonalDetails> {
           mainAxisSize: MainAxisSize.min,
           children: [
             Text(
-              'Verified',
+              AppLocalizations.of(context).personalInformationVerified,
               style: AppTextStyleSU.semiBold16(const Color(0xFF5EA500)),
             ),
             4.horizontalSpace,
@@ -464,7 +465,7 @@ class _ManualPersonalDetailsState extends State<ManualPersonalDetails> {
       return Padding(
         padding: EdgeInsets.only(right: 12.w),
         child: Text(
-          'Sent!',
+          AppLocalizations.of(context).personalInformationOtpSent,
           style: AppTextStyleSU.semiBold16(AppColors.newPrimaryColor),
         ),
       );
@@ -475,7 +476,7 @@ class _ManualPersonalDetailsState extends State<ManualPersonalDetails> {
         child: Padding(
           padding: EdgeInsets.only(right: 12.w),
           child: Text(
-            'Re-send',
+            AppLocalizations.of(context).personalInformationResend,
             style: AppTextStyleSU.semiBold16(AppColors.newPrimaryColor),
           ),
         ),
@@ -487,7 +488,7 @@ class _ManualPersonalDetailsState extends State<ManualPersonalDetails> {
       child: Padding(
         padding: EdgeInsets.only(right: 12.w),
         child: Text(
-          'Send OTP',
+          AppLocalizations.of(context).personalInformationSendOtp,
           style: AppTextStyleSU.semiBold16(
             phoneFilled
                 ? AppColors.newPrimaryColor
@@ -513,7 +514,7 @@ class _ManualPersonalDetailsState extends State<ManualPersonalDetails> {
                 return Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    _buildLabel('Enter OTP'),
+                    _buildLabel(AppLocalizations.of(context).personalInformationEnterOtp),
                     Container(
                       height: 50.h,
                       decoration: BoxDecoration(
@@ -552,7 +553,7 @@ class _ManualPersonalDetailsState extends State<ManualPersonalDetails> {
                                     child: Padding(
                                       padding: EdgeInsets.only(right: 12.w),
                                       child: Text(
-                                        'Verify',
+                                        AppLocalizations.of(context).personalInformationVerify,
                                         style: AppTextStyleSU.semiBold16(
                                           AppColors.newPrimaryColor,
                                         ),
@@ -616,7 +617,7 @@ class _ManualPersonalDetailsState extends State<ManualPersonalDetails> {
                               ),
                               alignment: Alignment.center,
                               child: Text(
-                                'Agree And Continue',
+                                AppLocalizations.of(context).personalInformationAgreeAndContinue,
                                 style: AppTextStyleSU.semiBold18(
                                   isEnabled
                                       ? Colors.white
@@ -669,23 +670,23 @@ class _ManualPersonalDetailsState extends State<ManualPersonalDetails> {
                       AppColors.secondaryText,
                     ).copyWith(height: 1.3, letterSpacing: 0.38),
                     children: [
-                      const TextSpan(text: 'By selecting '),
+                      TextSpan(text: AppLocalizations.of(context).personalInformationAgreementBySelecting),
                       TextSpan(
-                        text: 'Agree and continue',
+                        text: AppLocalizations.of(context).personalInformationAgreementAgreeAndContinue,
                         style: AppTextStyleSU.semiBold14(
                           AppColors.newPrimaryColor,
                         ).copyWith(height: 1.3, letterSpacing: 0.38),
                       ),
-                      const TextSpan(text: ', I agree to Revun\'s '),
+                      TextSpan(text: AppLocalizations.of(context).personalInformationAgreementAgreeToRevun),
                       TextSpan(
-                        text: 'terms of services',
+                        text: AppLocalizations.of(context).personalInformationAgreementTermsOfServices,
                         style: AppTextStyleSU.semiBold14(
                           AppColors.newPrimaryColor,
                         ).copyWith(height: 1.3, letterSpacing: 0.38),
                       ),
-                      const TextSpan(text: ' and '),
+                      TextSpan(text: AppLocalizations.of(context).personalInformationAgreementAnd),
                       TextSpan(
-                        text: 'privacy policy',
+                        text: AppLocalizations.of(context).personalInformationAgreementPrivacyPolicy,
                         style: AppTextStyleSU.semiBold14(
                           AppColors.newPrimaryColor,
                         ).copyWith(height: 1.3, letterSpacing: 0.38),

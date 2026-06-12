@@ -4,6 +4,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:revun/app_pages/my_investments/multi_status_request_indicator.dart';
 import 'package:revun/app_pages/my_stays/maintenance/maintenance_issue_details_screen.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/models/maintenance_request_model.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
@@ -95,7 +96,7 @@ class _MaintenanceCurrentStayScreenState
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      appBar: CommonAppbar(title: "Maintenance"),
+      appBar: CommonAppbar(title: AppLocalizations.of(context).maintenanceTitle),
       body: SingleChildScrollView(
         padding: EdgeInsets.symmetric(horizontal: 16.w),
         child: Column(
@@ -147,7 +148,7 @@ class _MaintenanceCurrentStayScreenState
           "0",
           style: AppTextStyleSU.semiBold28(AppColors.primaryText),
         ),
-        label: "Requests",
+        label: AppLocalizations.of(context).maintenanceRequests,
       ),
     );
   }
@@ -156,19 +157,19 @@ class _MaintenanceCurrentStayScreenState
     return Column(
       children: [
         _statusChip(
-          label: "Completed",
+          label: AppLocalizations.of(context).maintenanceCompleted,
           count: 0,
           badgeColor: const Color(0xFF0C3A7B),
         ),
         12.verticalSpace,
         _statusChip(
-          label: "Pending",
+          label: AppLocalizations.of(context).maintenancePending,
           count: 0,
           badgeColor: AppColors.activeBorderColor,
         ),
         12.verticalSpace,
         _statusChip(
-          label: "Canceled",
+          label: AppLocalizations.of(context).maintenanceCanceled,
           count: 0,
           badgeColor: const Color(0xFFFB2C36),
         ),
@@ -231,7 +232,7 @@ class _MaintenanceCurrentStayScreenState
                 child: Row(
                   children: [
                     Text(
-                      "Priority level",
+                      AppLocalizations.of(context).maintenancePriorityLevel,
                       style: AppTextStyleSU.regular16(AppColors.primaryText),
                     ),
                     4.horizontalSpace,
@@ -282,7 +283,7 @@ class _MaintenanceCurrentStayScreenState
           ),
         ),
         child: Text(
-          "Create Request",
+          AppLocalizations.of(context).maintenanceCreateRequest,
           style: AppTextStyleSU.semiBold16(const Color(0xFF176FEB)),
         ),
       ),
@@ -689,12 +690,12 @@ class _MaintenanceCurrentStayScreenState
         ),
         24.verticalSpace,
         Text(
-          "No Requests Yet",
+          AppLocalizations.of(context).maintenanceNoRequestsYet,
           style: AppTextStyleSU.semiBold18(AppColors.primaryColor),
         ),
         8.verticalSpace,
         Text(
-          "Maintenance made easy. Track your repairs and service history all in one place.\nStart your first request.",
+          AppLocalizations.of(context).maintenanceEmptyStateMessage,
           style: AppTextStyleSU.regular16(
             AppColors.subTextColor,
             textHeight: 24 / 16,
@@ -722,7 +723,7 @@ class _MaintenanceCurrentStayScreenState
               elevation: 0,
             ),
             child: Text(
-              "Create Request",
+              AppLocalizations.of(context).maintenanceCreateRequest,
               style: AppTextStyleSU.semiBold16(AppColors.textWhiteColor),
             ),
           ),
