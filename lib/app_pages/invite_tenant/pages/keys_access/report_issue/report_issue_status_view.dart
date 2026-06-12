@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:revun/app_pages/invite_tenant/pages/keys_access/report_issue/report_issue_view.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
 
@@ -97,7 +98,7 @@ class _ReportIssueStatusViewState extends State<ReportIssueStatusView> {
       backgroundColor: Colors.white,
       appBar: CommonAppbar(
         titleWidget: Text(
-          "Report an Issue",
+          AppLocalizations.of(context).reportIssueTitle,
           style: AppTextStyleSU.semiBold16(ReportIssueStatusView._primary),
         ),
       ),
@@ -139,11 +140,23 @@ class _ReportIssueStatusViewState extends State<ReportIssueStatusView> {
   }
 
   Widget _timeline() {
-    final steps = const [
-      _Step("Submitted", ReportIssueStatusView._submittedIcon),
-      _Step("Inspect", ReportIssueStatusView._inspectIcon),
-      _Step("In Progress", ReportIssueStatusView._toolIcon),
-      _Step("Complete", ReportIssueStatusView._checkIcon),
+    final steps = [
+      _Step(
+        AppLocalizations.of(context).reportIssueStageSubmitted,
+        ReportIssueStatusView._submittedIcon,
+      ),
+      _Step(
+        AppLocalizations.of(context).reportIssueStageInspect,
+        ReportIssueStatusView._inspectIcon,
+      ),
+      _Step(
+        AppLocalizations.of(context).reportIssueStageInProgress,
+        ReportIssueStatusView._toolIcon,
+      ),
+      _Step(
+        AppLocalizations.of(context).reportIssueStageComplete,
+        ReportIssueStatusView._checkIcon,
+      ),
     ];
     return SizedBox(
       height: 54.h,
@@ -232,7 +245,7 @@ class _ReportIssueStatusViewState extends State<ReportIssueStatusView> {
                 borderRadius: BorderRadius.circular(999),
               ),
               child: Text(
-                "Active",
+                AppLocalizations.of(context).reportIssueStatusActive,
                 style: TextStyle(
                   fontFamily: 'Helvetica',
                   fontWeight: FontWeight.w700,
@@ -284,7 +297,7 @@ class _ReportIssueStatusViewState extends State<ReportIssueStatusView> {
                 ),
                 4.verticalSpace,
                 Text(
-                  "Handy Worker",
+                  AppLocalizations.of(context).reportIssueStatusHandyWorker,
                   style: TextStyle(
                     fontFamily: 'Helvetica',
                     fontWeight: FontWeight.w400,
@@ -385,7 +398,7 @@ class _ReportIssueStatusViewState extends State<ReportIssueStatusView> {
             ),
             Expanded(
               child: Text(
-                "Have another Issue?",
+                AppLocalizations.of(context).reportIssueStatusHaveAnotherIssue,
                 style: AppTextStyleSU.regular16(
                   ReportIssueStatusView._primary,
                 ).copyWith(height: 22 / 16),

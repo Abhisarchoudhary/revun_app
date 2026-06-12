@@ -8,6 +8,7 @@ import 'package:revun/common_widget/app_bar_common.dart';
 import 'package:revun/common_widget/common_dropdown.dart';
 import 'package:revun/common_widget/keyboard_toolbar.dart';
 import 'package:revun/common_widget/show_app_message.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/routes/app_pages.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
@@ -198,7 +199,8 @@ class _ResumeEmploymentHistoryState extends State<ResumeEmploymentHistory> {
 
     if (response == null || response['success'] != true) {
       ShowAppMessage.showToast(
-        (response?['message'] as String?) ?? 'Failed to save. Please try again.',
+        (response?['message'] as String?) ??
+            AppLocalizations.of(context).signupResumeFailedToSave,
         type: ToastType.error,
       );
       return;
@@ -218,7 +220,7 @@ class _ResumeEmploymentHistoryState extends State<ResumeEmploymentHistory> {
       appBar: AppBarCommon(
         assetPath: ImagePath.backThemeIcon,
         iconHeight: 40.h,
-        titleText: 'Employment history',
+        titleText: AppLocalizations.of(context).resumeEmploymentHistoryTitle,
         onSkip: () => Navigator.pushNamedAndRemoveUntil(context, AppRoutes.resumeJobBoard, (route) => false),
       ),
       body: Column(
@@ -250,7 +252,7 @@ class _ResumeEmploymentHistoryState extends State<ResumeEmploymentHistory> {
               onDone: () {
                 FocusManager.instance.primaryFocus?.unfocus();
               },
-              doneLabel: 'Done',
+              doneLabel: AppLocalizations.of(context).commonDone,
             )
           else
             _buildBottomBar(),
@@ -301,8 +303,8 @@ class _ResumeEmploymentHistoryState extends State<ResumeEmploymentHistory> {
 
   Widget _buildEmploymentStatusDropdown() {
     return _buildDropdownField(
-      label: 'Employment status',
-      hint: 'Select employment status',
+      label: AppLocalizations.of(context).resumeEmploymentStatusLabel,
+      hint: AppLocalizations.of(context).resumeEmploymentStatusHint,
       notifier: _employmentStatus,
       options: _statusOptions,
     );
@@ -310,8 +312,8 @@ class _ResumeEmploymentHistoryState extends State<ResumeEmploymentHistory> {
 
   Widget _buildOccupationDropdown() {
     return _buildDropdownField(
-      label: 'Occupation',
-      hint: 'Select occupation',
+      label: AppLocalizations.of(context).resumeOccupationLabel,
+      hint: AppLocalizations.of(context).resumeOccupationHint,
       notifier: _occupation,
       options: _occupationOptions,
     );
@@ -321,7 +323,7 @@ class _ResumeEmploymentHistoryState extends State<ResumeEmploymentHistory> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _buildLabel('Position/ Title'),
+        _buildLabel(AppLocalizations.of(context).resumePositionTitleLabel),
         Container(
           height: 50.h,
           decoration: BoxDecoration(
@@ -338,7 +340,7 @@ class _ResumeEmploymentHistoryState extends State<ResumeEmploymentHistory> {
             onChanged: (val) => _position.value = val,
             style: AppTextStyleSU.regular18(AppColors.primaryText),
             decoration: InputDecoration(
-              hintText: 'Enter your position or title',
+              hintText: AppLocalizations.of(context).resumePositionTitleHint,
               hintStyle: AppTextStyleSU.regular16(AppColors.lightText),
               contentPadding: EdgeInsets.symmetric(horizontal: 16.w),
               border: InputBorder.none,
@@ -379,7 +381,9 @@ class _ResumeEmploymentHistoryState extends State<ResumeEmploymentHistory> {
                       valueListenable: controller,
                       builder: (_, value, __) {
                         return Text(
-                          value.text.isNotEmpty ? value.text : 'DD/MM/YYYY',
+                          value.text.isNotEmpty
+                              ? value.text
+                              : AppLocalizations.of(context).commonDateFormatHint,
                           style:
                               value.text.isNotEmpty
                                   ? AppTextStyleSU.regular18(
@@ -423,13 +427,13 @@ class _ResumeEmploymentHistoryState extends State<ResumeEmploymentHistory> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         _buildDateField(
-          label: 'Start date',
+          label: AppLocalizations.of(context).resumeStartDateLabel,
           controller: _startDateController,
           onTap: _pickStartDate,
         ),
         16.horizontalSpace,
         _buildDateField(
-          label: 'End date',
+          label: AppLocalizations.of(context).resumeEndDateLabel,
           controller: _endDateController,
           onTap: _pickEndDate,
         ),
@@ -441,7 +445,7 @@ class _ResumeEmploymentHistoryState extends State<ResumeEmploymentHistory> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _buildLabel('Monthly income'),
+        _buildLabel(AppLocalizations.of(context).resumeMonthlyIncomeLabel),
         Container(
           height: 50.h,
           decoration: BoxDecoration(
@@ -460,7 +464,7 @@ class _ResumeEmploymentHistoryState extends State<ResumeEmploymentHistory> {
             onChanged: (val) => _income.value = val,
             style: AppTextStyleSU.regular18(AppColors.primaryText),
             decoration: InputDecoration(
-              hintText: '\$0',
+              hintText: AppLocalizations.of(context).resumeIncomeHint,
               hintStyle: AppTextStyleSU.regular16(AppColors.lightText),
               prefixText: '\$',
               prefixStyle: AppTextStyleSU.regular18(AppColors.primaryText),
@@ -473,7 +477,7 @@ class _ResumeEmploymentHistoryState extends State<ResumeEmploymentHistory> {
         Padding(
           padding: EdgeInsets.only(left: 4.w),
           child: Text(
-            'Gross income (before tax) CAD',
+            AppLocalizations.of(context).resumeGrossIncomeNote,
             style: AppTextStyleSU.regular14(
               AppColors.secondaryText,
             ).copyWith(letterSpacing: 0.384),
@@ -507,7 +511,7 @@ class _ResumeEmploymentHistoryState extends State<ResumeEmploymentHistory> {
                             height: 50.h,
                             alignment: Alignment.center,
                             child: Text(
-                              'Skip',
+                              AppLocalizations.of(context).commonSkip,
                               style: AppTextStyleSU.semiBold18(
                                 AppColors.newPrimaryColor,
                               ),
@@ -546,7 +550,7 @@ class _ResumeEmploymentHistoryState extends State<ResumeEmploymentHistory> {
                                         ),
                                       )
                                     : Text(
-                                        'Next',
+                                        AppLocalizations.of(context).commonNext,
                                         style: AppTextStyleSU.semiBold18(
                                           tappable
                                               ? Colors.white

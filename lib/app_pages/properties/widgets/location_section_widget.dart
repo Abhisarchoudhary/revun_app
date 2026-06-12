@@ -9,6 +9,7 @@ import 'package:revun/app_pages/properties/cubit/map_state.dart';
 import 'package:revun/app_pages/properties/cubit/rental_preferences_cubit.dart';
 import 'package:revun/app_pages/properties/cubit/rental_preferences_state.dart';
 import 'package:revun/common_widget/app_textfield.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/debouncer.dart';
@@ -221,7 +222,7 @@ class LocationSectionWidgetState extends State<LocationSectionWidget> {
                   return AppTextField(
                     controller: cityController,
                     focusNode: cityFocusNode,
-                    hintText: "Search City",
+                    hintText: AppLocalizations.of(context).propertiesSearchCity,
                     borderRadius: 8.r,
                     borderColor: AppColors.fieldBorderColor,
                     focusedColor: AppColors.fieldBorderColor,

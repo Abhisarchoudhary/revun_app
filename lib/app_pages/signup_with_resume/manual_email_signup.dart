@@ -10,6 +10,7 @@ import 'package:revun/app_pages/auth/model/request_models/signup_model.dart';
 import 'package:revun/app_pages/auth/services/social_services.dart';
 import 'package:revun/common_widget/app_common_dialog.dart';
 import 'package:revun/common_widget/keyboard_toolbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/routes/app_pages.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
@@ -93,13 +94,13 @@ class _ManualEmailSignupState extends State<ManualEmailSignup> {
       barrierDismissible: false,
       barrierColor: Colors.black.withValues(alpha: 0.4),
       builder: (_) => AppCommonDialog(
-        title: "This email is already connected to an account",
+        title: AppLocalizations.of(context).signupResumeEmailAlreadyConnected,
         titleStyle: AppTextStyleSU.semiBold20(
           AppColors.primaryText,
         ).copyWith(height: 1.35),
-        description: "Do you want to login instead?",
-        primaryButtonText: "Go to login",
-        bottomText: 'Close',
+        description: AppLocalizations.of(context).signupResumeWantToLoginInstead,
+        primaryButtonText: AppLocalizations.of(context).signupResumeGoToLogin,
+        bottomText: AppLocalizations.of(context).signupResumeClose,
         bottomTextStyle: AppTextStyleSU.semiBold18(AppColors.primaryText),
         onPrimaryPressed: () {
           Navigator.of(context).pop();
@@ -126,14 +127,14 @@ class _ManualEmailSignupState extends State<ManualEmailSignup> {
         context: context,
         builder: (_) => AlertDialog(
           contentTextStyle: AppTextStyleSU.regular14(AppColors.primaryText),
-          title: const Text("Facebook Signin"),
-          content: const Text(
-            "This feature will work once app is live on Appstore.",
+          title: Text(AppLocalizations.of(context).signupResumeFacebookSignin),
+          content: Text(
+            AppLocalizations.of(context).signupResumeFacebookFeatureLive,
           ),
           actions: [
             TextButton(
               onPressed: () => Navigator.of(context).pop(),
-              child: const Text("OK"),
+              child: Text(AppLocalizations.of(context).signupResumeOk),
             ),
           ],
         ),
@@ -262,7 +263,7 @@ class _ManualEmailSignupState extends State<ManualEmailSignup> {
                     onDone: () {
                       FocusManager.instance.primaryFocus?.unfocus();
                     },
-                    doneLabel: 'Done',
+                    doneLabel: AppLocalizations.of(context).signupResumeDone,
                   )
                 else
                   Padding(
@@ -288,11 +289,11 @@ class _ManualEmailSignupState extends State<ManualEmailSignup> {
       text: TextSpan(
         children: [
           TextSpan(
-            text: 'Sign up with ',
+            text: AppLocalizations.of(context).signupResumeSignUpWith,
             style: AppTextStyleSU.semiBold24(AppColors.primaryText),
           ),
           TextSpan(
-            text: 'Email',
+            text: AppLocalizations.of(context).signupResumeEmail,
             style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
           ),
         ],
@@ -307,7 +308,7 @@ class _ManualEmailSignupState extends State<ManualEmailSignup> {
         Padding(
           padding: EdgeInsets.only(left: 4.w, bottom: 4.h),
           child: Text(
-            'Email',
+            AppLocalizations.of(context).signupResumeEmail,
             style: AppTextStyleSU.regular16(
               AppColors.secondaryText,
             ).copyWith(letterSpacing: 0.32),
@@ -330,7 +331,7 @@ class _ManualEmailSignupState extends State<ManualEmailSignup> {
             },
             style: AppTextStyleSU.regular16(AppColors.primaryText),
             decoration: InputDecoration(
-              hintText: 'Enter your email',
+              hintText: AppLocalizations.of(context).signupResumeEnterYourEmail,
               hintStyle: AppTextStyleSU.regular16(AppColors.lightText),
               contentPadding: EdgeInsets.symmetric(horizontal: 16.w),
               border: InputBorder.none,
@@ -343,7 +344,7 @@ class _ManualEmailSignupState extends State<ManualEmailSignup> {
         Padding(
           padding: EdgeInsets.only(left: 4.w),
           child: Text(
-            "We'll send you a code to verify your email.",
+            AppLocalizations.of(context).signupResumeSendCodeToVerifyEmail,
             style: AppTextStyleSU.regular14(AppColors.secondaryText),
           ),
         ),
@@ -382,7 +383,7 @@ class _ManualEmailSignupState extends State<ManualEmailSignup> {
                         ),
                       )
                     : Text(
-                        'Verify',
+                        AppLocalizations.of(context).signupResumeVerify,
                         style: AppTextStyleSU.semiBold18(
                           enabled
                               ? Colors.white
@@ -406,7 +407,7 @@ class _ManualEmailSignupState extends State<ManualEmailSignup> {
         Padding(
           padding: EdgeInsets.symmetric(horizontal: 16.w),
           child: Text(
-            'OR',
+            AppLocalizations.of(context).signupResumeOr,
             style: AppTextStyleSU.regular14(AppColors.secondaryText),
           ),
         ),
@@ -494,7 +495,7 @@ class _ManualEmailSignupState extends State<ManualEmailSignup> {
             Image.asset(ImagePath.englishLanguageIcon, width: 24, height: 24),
             8.horizontalSpace,
             Text(
-              'English',
+              AppLocalizations.of(context).signupResumeEnglish,
               style: AppTextStyleSU.regular16(AppColors.primaryText),
             ),
           ],
@@ -528,13 +529,13 @@ class _ManualEmailSignupState extends State<ManualEmailSignup> {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Text(
-                      'This email is already connected to an account',
+                      AppLocalizations.of(context).signupResumeEmailAlreadyConnected,
                       style: AppTextStyleSU.semiBold20(AppColors.primaryText),
                       textAlign: TextAlign.center,
                     ),
                     24.verticalSpace,
                     Text(
-                      'Do you want to sign in instead?',
+                      AppLocalizations.of(context).signupResumeWantToSignInInstead,
                       style: AppTextStyleSU.regular16(AppColors.primaryText),
                       textAlign: TextAlign.center,
                     ),
@@ -550,7 +551,7 @@ class _ManualEmailSignupState extends State<ManualEmailSignup> {
                         ),
                         alignment: Alignment.center,
                         child: Text(
-                          'Sign In',
+                          AppLocalizations.of(context).signupResumeSignIn,
                           style: AppTextStyleSU.semiBold18(Colors.white),
                         ),
                       ),
@@ -559,7 +560,7 @@ class _ManualEmailSignupState extends State<ManualEmailSignup> {
                     GestureDetector(
                       onTap: () => _showDialog.value = false,
                       child: Text(
-                        'Close',
+                        AppLocalizations.of(context).signupResumeClose,
                         style: AppTextStyleSU.semiBold16(AppColors.primaryText),
                       ),
                     ),

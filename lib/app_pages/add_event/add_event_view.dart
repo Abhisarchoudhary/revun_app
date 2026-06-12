@@ -10,6 +10,7 @@ import 'package:revun/app_pages/add_event/cubit/add_event_state.dart';
 import 'package:revun/common_widget/app_common_button_container.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/common_dropdown.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
@@ -41,7 +42,7 @@ class _AddEventViewState extends State<AddEventView> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: CommonAppbar(
-        title: "Add Event",
+        title: AppLocalizations.of(context).addEventTitle,
         leading: InkWell(
           onTap: () {
             NavigationService.goBack;
@@ -72,7 +73,7 @@ class _AddEventViewState extends State<AddEventView> {
                   EventTypeSelector(),
                   24.verticalSpace,
                   Text(
-                    "Event",
+                    AppLocalizations.of(context).addEventEventLabel,
                     style: AppTextStyleSU.semiBold16(AppColors.primaryText),
                   ),
                   16.verticalSpace,
@@ -84,11 +85,11 @@ class _AddEventViewState extends State<AddEventView> {
                         context.watch<AddEventCubit>().state.eventList ?? [],
                     selectedValue:
                         context.watch<AddEventCubit>().state.selectedEvent,
-                    hintText: "Select Event",
+                    hintText: AppLocalizations.of(context).addEventSelectEvent,
                   ),
                   20.verticalSpace,
                   Text(
-                    "Location",
+                    AppLocalizations.of(context).addEventLocationLabel,
                     style: AppTextStyleSU.semiBold16(AppColors.primaryText),
                   ),
                   16.verticalSpace,
@@ -100,23 +101,23 @@ class _AddEventViewState extends State<AddEventView> {
                         context.watch<AddEventCubit>().state.locationList ?? [],
                     selectedValue:
                         context.watch<AddEventCubit>().state.selectedLocation,
-                    hintText: "Select Location",
+                    hintText: AppLocalizations.of(context).addEventSelectLocation,
                   ),
                   16.verticalSpace,
                   Text(
-                    "Date",
+                    AppLocalizations.of(context).addEventDateLabel,
                     style: AppTextStyleSU.semiBold16(AppColors.primaryText),
                   ),
                   24.verticalSpace,
                   Text(
-                    "May 2025",
+                    AppLocalizations.of(context).addEventMonthYear,
                     style: AppTextStyleSU.semiBold16(AppColors.primaryText),
                   ),
                   16.verticalSpace,
                   DateSelector(),
                   16.verticalSpace,
                   Text(
-                    "Time",
+                    AppLocalizations.of(context).addEventTimeLabel,
                     style: AppTextStyleSU.semiBold16(AppColors.primaryText),
                   ),
                   16.verticalSpace,
@@ -205,7 +206,7 @@ class _AddEventViewState extends State<AddEventView> {
                       state.selectedTimeSlot == null ||
                       state.selectedEvent == null ||
                       state.selectedLocation == null,
-                  text: "Continue",
+                  text: AppLocalizations.of(context).addEventContinue,
                   borderRadius: BorderRadius.circular(16.r),
                 ),
               );
@@ -260,13 +261,13 @@ class _ChangeOfPlanDialog extends StatelessWidget {
                     ),
                   ),
                   Text(
-                    "Change of plans?",
+                    AppLocalizations.of(context).addEventChangeOfPlansTitle,
                     textAlign: TextAlign.center,
                     style: AppTextStyleSU.semiBold18(AppColors.primaryText),
                   ),
                   20.verticalSpace,
                   Text(
-                    "We get it! Would you like to reschedule instead of canceling?",
+                    AppLocalizations.of(context).addEventChangeOfPlansMessage,
                     textAlign: TextAlign.center,
                     style: AppTextStyleSU.regular16(AppColors.primaryText),
                   ),
@@ -292,7 +293,7 @@ class _ChangeOfPlanDialog extends StatelessWidget {
                               ),
                               child: Center(
                                 child: Text(
-                                  "Cancel anyway",
+                                  AppLocalizations.of(context).addEventCancelAnyway,
                                   style: AppTextStyleSU.semiBold16(
                                     AppColors.primaryText,
                                   ),
@@ -321,7 +322,7 @@ class _ChangeOfPlanDialog extends StatelessWidget {
                               child: Center(
                                 child: FittedBox(
                                   child: Text(
-                                    "Reschedule Event",
+                                    AppLocalizations.of(context).addEventRescheduleEvent,
                                     style: AppTextStyleSU.semiBold16(
                                       AppColors.textWhiteColor,
                                     ),

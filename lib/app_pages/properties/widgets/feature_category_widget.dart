@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
@@ -112,7 +113,9 @@ class FeatureCategoryWidget extends StatelessWidget {
                 alignment: Alignment.center,
                 color: Colors.transparent,
                 child: Text(
-                  showAll ? "Show Less" : "Show More",
+                  showAll
+                      ? AppLocalizations.of(context).propertyFeaturesShowLess
+                      : AppLocalizations.of(context).propertyFeaturesShowMore,
                   style: AppTextStyleSU.semiBold16(AppColors.primaryColor),
                 ),
               ),

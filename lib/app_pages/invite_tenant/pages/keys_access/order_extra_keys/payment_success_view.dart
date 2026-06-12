@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
 class PaymentSuccessView extends StatefulWidget {
@@ -39,12 +40,12 @@ class _PaymentSuccessViewState extends State<PaymentSuccessView> {
             ),
             16.verticalSpace,
             Text(
-              "The payment is complete",
+              AppLocalizations.of(context).paymentSuccessPaymentComplete,
               style: AppTextStyleSU.semiBold20(_green),
             ),
             8.verticalSpace,
             Text(
-              "No further action is required from you.",
+              AppLocalizations.of(context).paymentSuccessNoFurtherAction,
               style: AppTextStyleSU.regular16(_green),
             ),
           ],

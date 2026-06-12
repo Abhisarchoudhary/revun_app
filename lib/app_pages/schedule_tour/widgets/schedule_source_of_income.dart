@@ -15,6 +15,7 @@ import 'package:revun/common_widget/app_textfield.dart';
 import 'package:revun/common_widget/keyboard_toolbar.dart';
 import 'package:revun/common_widget/step_indicator.dart';
 import 'package:revun/extensions/screen_dimensions.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/constants.dart';
@@ -130,7 +131,7 @@ class _ScheduleSourceOfIncomeState extends State<ScheduleSourceOfIncome> {
                   onPressed: () => Navigator.of(context).pop(),
                 ),
                 title: Text(
-                  "Schedule",
+                  AppLocalizations.of(context).scheduleTourScheduleTitle,
                   style: AppTextStyleSU.semiBold16(AppColors.primaryText),
                 ),
                 centerTitle: true,
@@ -157,7 +158,7 @@ class _ScheduleSourceOfIncomeState extends State<ScheduleSourceOfIncome> {
               )
               : AppBarCommon(
                 assetPath: ImagePath.backThemeIcon,
-                titleText: "Schedule",
+                titleText: AppLocalizations.of(context).scheduleTourScheduleTitle,
                 iconHeight: 40,
                 onBack: () {
                   Navigator.of(context).pop();
@@ -186,13 +187,16 @@ class _ScheduleSourceOfIncomeState extends State<ScheduleSourceOfIncome> {
                     20.verticalSpace,
                     RichText(
                       text: TextSpan(
-                        text: "Income",
+                        text: AppLocalizations.of(context).scheduleTourIncome,
                         style: AppTextStyleSU.semiBold24(
                           AppColors.newPrimaryColor,
                         ),
                         children: [
                           TextSpan(
-                            text: " Details",
+                            text:
+                                AppLocalizations.of(
+                                  context,
+                                ).scheduleTourDetailsSuffix,
                             style: AppTextStyleSU.semiBold24(
                               AppColors.primaryText,
                             ),
@@ -200,6 +204,7 @@ class _ScheduleSourceOfIncomeState extends State<ScheduleSourceOfIncome> {
                         ],
                       ),
                     ),
+
                     32.verticalSpace,
 
                     if (isShowingSummary || _isDeleteMode) ...[
@@ -310,7 +315,9 @@ class _ScheduleSourceOfIncomeState extends State<ScheduleSourceOfIncome> {
                       }),
                     ] else ...[
                       // Show the form
-                      _buildSectionTitle('Source of income'),
+                      _buildSectionTitle(
+                        AppLocalizations.of(context).scheduleTourSourceOfIncome,
+                      ),
                       4.verticalSpace,
                       DropdownButtonFormField2<String>(
                         value: state.selectedSourceOfIncome,
@@ -356,7 +363,7 @@ class _ScheduleSourceOfIncomeState extends State<ScheduleSourceOfIncome> {
                           ),
                         ),
                         hint: Text(
-                          'Select',
+                          AppLocalizations.of(context).scheduleTourSelect,
                           style: AppTextStyleSU.regular16(AppColors.lightText),
                         ),
                         items:
@@ -423,7 +430,7 @@ class _ScheduleSourceOfIncomeState extends State<ScheduleSourceOfIncome> {
                             child: AppCommonButtonContainer(
                               onPressed: () => _showDeleteConfirmation(context),
                               borderRadius: BorderRadius.circular(16.r),
-                              text: 'Delete Income',
+                              text: AppLocalizations.of(context).scheduleTourDeleteIncome,
                               width: 152.w,
                               height: 48.h,
                               borderWidth: 1.5,
@@ -478,7 +485,7 @@ class _ScheduleSourceOfIncomeState extends State<ScheduleSourceOfIncome> {
                                 }
                               },
                               borderRadius: BorderRadius.circular(16.r),
-                              text: 'Additional Income',
+                              text: AppLocalizations.of(context).scheduleTourAdditionalIncome,
                               width: 211.w,
                               height: 40.h,
                               borderWidth: 1.5,
@@ -501,7 +508,7 @@ class _ScheduleSourceOfIncomeState extends State<ScheduleSourceOfIncome> {
                         AppCommonButton(
                           height: 50.h,
                           width: getScreenWidth() - 32,
-                          text: "Continue",
+                          text: AppLocalizations.of(context).scheduleTourContinue,
                           borderColor: Colors.transparent,
                           backgroundColor: AppColors.newPrimaryColor,
                           onPressed: () {
@@ -515,7 +522,7 @@ class _ScheduleSourceOfIncomeState extends State<ScheduleSourceOfIncome> {
                               flex: 3,
                               child: AppCommonButton(
                                 height: 50.h,
-                                text: 'Skip',
+                                text: AppLocalizations.of(context).scheduleTourSkip,
                                 onPressed: () {
                                   if (hasIncomes) {
                                     // Go back to summary without saving current form
@@ -552,7 +559,7 @@ class _ScheduleSourceOfIncomeState extends State<ScheduleSourceOfIncome> {
                               child: AppCommonButton(
                                 height: 50.h,
                                 isDisabled: !validateOption,
-                                text: 'Continue',
+                                text: AppLocalizations.of(context).scheduleTourContinue,
                                 borderColor: Colors.transparent,
                                 backgroundColor: AppColors.newPrimaryColor,
                                 onPressed: () {
@@ -616,12 +623,14 @@ class _ScheduleSourceOfIncomeState extends State<ScheduleSourceOfIncome> {
               borderRadius: BorderRadius.circular(16),
             ),
             title: Text(
-              'Delete Selected Income?',
+              AppLocalizations.of(context).scheduleTourDeleteSelectedIncome,
               style: AppTextStyleSU.semiBold20(AppColors.primaryText),
               textAlign: TextAlign.center,
             ),
             content: Text(
-              'Are you sure you want to delete this income source?',
+              AppLocalizations.of(
+                context,
+              ).scheduleTourDeleteIncomeConfirmation,
               style: AppTextStyleSU.regular16(AppColors.primaryColor),
               textAlign: TextAlign.center,
             ),
@@ -633,7 +642,7 @@ class _ScheduleSourceOfIncomeState extends State<ScheduleSourceOfIncome> {
               TextButton(
                 onPressed: () => Navigator.of(context).pop(),
                 child: Text(
-                  'Cancel',
+                  AppLocalizations.of(context).scheduleTourCancel,
                   style: AppTextStyleSU.regular16(AppColors.primaryText),
                 ),
               ),
@@ -654,7 +663,7 @@ class _ScheduleSourceOfIncomeState extends State<ScheduleSourceOfIncome> {
                   });
                 },
                 child: Text(
-                  'Delete',
+                  AppLocalizations.of(context).scheduleTourDelete,
                   style: AppTextStyleSU.semiBold16(AppColors.errorColor),
                 ),
               ),
@@ -758,22 +767,28 @@ class _ScheduleSourceOfIncomeState extends State<ScheduleSourceOfIncome> {
       builder:
           (_) => AppCommonBulletDialog(
             addition: true,
-            title: "Have you included all your tax and government benefits?",
+            title:
+                AppLocalizations.of(
+                  context,
+                ).scheduleTourTaxAndBenefitsDialogTitle,
             description:
-                "To ensure accurate review of your application, include any additional income you regularly receive.",
+                AppLocalizations.of(
+                  context,
+                ).scheduleTourTaxAndBenefitsDialogDescription,
             bulletPoints: [
-              "Provincial or Territorial Benefits",
-              "Canada Child Benefit",
-              "Canada Workers Benefit",
-              "Climate Action Incentive Payment",
-              "Disability Tax Credit",
-              "Employment Insurance",
-              "GST / HST Credit",
-              "Old Age Security",
-              "Guaranteed Income Supplement",
+              AppLocalizations.of(context).scheduleTourProvincialOrTerritorialBenefits,
+              AppLocalizations.of(context).scheduleTourCanadaChildBenefit,
+              AppLocalizations.of(context).scheduleTourCanadaWorkersBenefit,
+              AppLocalizations.of(context).scheduleTourClimateActionIncentivePayment,
+              AppLocalizations.of(context).scheduleTourDisabilityTaxCredit,
+              AppLocalizations.of(context).scheduleTourEmploymentInsurance,
+              AppLocalizations.of(context).scheduleTourGstHstCredit,
+              AppLocalizations.of(context).scheduleTourOldAgeSecurity,
+              AppLocalizations.of(context).scheduleTourGuaranteedIncomeSupplement,
             ],
-            primaryButtonText: "Additional income",
-            secondaryButtonText: "Skip",
+            primaryButtonText:
+                AppLocalizations.of(context).scheduleTourAdditionalIncomeButton,
+            secondaryButtonText: AppLocalizations.of(context).scheduleTourSkip,
             onPrimaryPressed: () {
               Navigator.of(context).pop();
               _editingIndex = null;
@@ -875,7 +890,9 @@ class _ScheduleSourceOfIncomeState extends State<ScheduleSourceOfIncome> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _buildSectionTitle('Service Provided'),
+        _buildSectionTitle(
+          AppLocalizations.of(context).scheduleTourServiceProvided,
+        ),
         4.verticalSpace,
         DropdownButtonFormField2<String>(
           value: state.selectedServiceProvided,
@@ -922,7 +939,7 @@ class _ScheduleSourceOfIncomeState extends State<ScheduleSourceOfIncome> {
             ),
           ),
           hint: Text(
-            'Select',
+            AppLocalizations.of(context).scheduleTourSelect,
             style: AppTextStyleSU.regular16(AppColors.lightText),
           ),
           items:
@@ -986,7 +1003,9 @@ class _ScheduleSourceOfIncomeState extends State<ScheduleSourceOfIncome> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _buildSectionTitle('Government Assistant programs'),
+        _buildSectionTitle(
+          AppLocalizations.of(context).scheduleTourGovernmentAssistantPrograms,
+        ),
         4.verticalSpace,
         DropdownButtonFormField2<String>(
           value: state.selectedGovernmentProgram,
@@ -1033,7 +1052,7 @@ class _ScheduleSourceOfIncomeState extends State<ScheduleSourceOfIncome> {
             ),
           ),
           hint: Text(
-            'Select',
+            AppLocalizations.of(context).scheduleTourSelect,
             style: AppTextStyleSU.regular16(AppColors.lightText),
           ),
           items:
@@ -1103,12 +1122,14 @@ class _ScheduleSourceOfIncomeState extends State<ScheduleSourceOfIncome> {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            _buildSectionTitle('School Name'),
+            _buildSectionTitle(
+              AppLocalizations.of(context).scheduleTourSchoolName,
+            ),
             4.verticalSpace,
             AppTextField(
               controller: _schoolNameController,
               focusNode: _schoolNameFocusNode,
-              hintText: 'Enter school name',
+              hintText: AppLocalizations.of(context).scheduleTourEnterSchoolName,
               borderColor: AppColors.fieldBorderColor,
               focusedColor: AppColors.fieldBorderColor,
               onChanged: (value) {
@@ -1125,7 +1146,7 @@ class _ScheduleSourceOfIncomeState extends State<ScheduleSourceOfIncome> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _buildSectionTitle('Occupation'),
+        _buildSectionTitle(AppLocalizations.of(context).scheduleTourOccupation),
         4.verticalSpace,
         // _buildSectionHint('Job title or type of work'),
         DropdownButtonFormField2<String>(
@@ -1152,7 +1173,7 @@ class _ScheduleSourceOfIncomeState extends State<ScheduleSourceOfIncome> {
                     horizontal: 10,
                     vertical: 8,
                   ),
-                  hintText: 'Search occupation...',
+                  hintText: AppLocalizations.of(context).scheduleTourSearchOccupation,
                   hintStyle: AppTextStyleSU.regular14(AppColors.lightText),
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(8),
@@ -1231,7 +1252,7 @@ class _ScheduleSourceOfIncomeState extends State<ScheduleSourceOfIncome> {
             ),
           ),
           hint: Text(
-            'Select',
+            AppLocalizations.of(context).scheduleTourSelect,
             style: AppTextStyleSU.regular16(AppColors.lightText),
           ),
           items:
@@ -1285,7 +1306,9 @@ class _ScheduleSourceOfIncomeState extends State<ScheduleSourceOfIncome> {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            _buildSectionTitle('Monthly income'),
+            _buildSectionTitle(
+              AppLocalizations.of(context).scheduleTourMonthlyIncome,
+            ),
             4.verticalSpace,
 
             MyAccountTextField(
@@ -1297,7 +1320,7 @@ class _ScheduleSourceOfIncomeState extends State<ScheduleSourceOfIncome> {
                 FilteringTextInputFormatter.digitsOnly,
                 DollarThousandFormatter(),
               ],
-              hintText: "\$0",
+              hintText: AppLocalizations.of(context).scheduleTourMonthlyIncomeHint,
               onChanged: (value) {
                 context.read<ScheduleTourCubit>().updateMonthlyIncome(
                   _monthlyIncomeController.text,
@@ -1305,7 +1328,9 @@ class _ScheduleSourceOfIncomeState extends State<ScheduleSourceOfIncome> {
               },
             ),
             4.verticalSpace,
-            _buildSectionHint('Gross income (before tax) CAD'),
+            _buildSectionHint(
+              AppLocalizations.of(context).scheduleTourGrossIncomeBeforeTaxCad,
+            ),
           ],
         );
       },

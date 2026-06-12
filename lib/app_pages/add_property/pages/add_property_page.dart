@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:revun/app_pages/add_property/add_property_cubit.dart';
 import 'package:revun/common_widget/app_common_button_container.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
@@ -19,7 +20,9 @@ class _AddPropertyPageState extends State<AddPropertyPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CommonAppbar(title: "Add Property"),
+      appBar: CommonAppbar(
+        title: AppLocalizations.of(context).addPropertyTitle,
+      ),
       body: Column(
         children: [
           Expanded(
@@ -28,7 +31,7 @@ class _AddPropertyPageState extends State<AddPropertyPage> {
               children: [
                 8.verticalSpace,
                 Text(
-                  "List your Property fast.\nGet noticed even faster.",
+                  AppLocalizations.of(context).addPropertyListFastHeadline,
                   style: AppTextStyleSU.semiBold24(
                     AppColors.primaryColor,
                     textHeight: 32 / 24,
@@ -50,7 +53,7 @@ class _AddPropertyPageState extends State<AddPropertyPage> {
                           child: Column(
                             children: [
                               Text(
-                                "Start with the basics",
+                                AppLocalizations.of(context).addPropertyStartWithBasicsTitle,
                                 style: AppTextStyleSU.semiBold18(
                                   AppColors.primaryColor,
                                   textHeight: 20 / 18,
@@ -58,7 +61,7 @@ class _AddPropertyPageState extends State<AddPropertyPage> {
                               ),
                               Spacer(),
                               Text(
-                                "Start with the basics: type, size, rooms, and location.",
+                                AppLocalizations.of(context).addPropertyStartWithBasicsDescription,
                                 style: AppTextStyleSU.regular14(
                                   AppColors.lightText,
                                   textHeight: 16 / 14,
@@ -147,7 +150,7 @@ class _AddPropertyPageState extends State<AddPropertyPage> {
                           child: Column(
                             children: [
                               Text(
-                                "Schedule Tours your way",
+                                AppLocalizations.of(context).addPropertyScheduleToursTitle,
                                 style: AppTextStyleSU.semiBold18(
                                   AppColors.primaryColor,
                                   textHeight: 20 / 18,
@@ -155,7 +158,7 @@ class _AddPropertyPageState extends State<AddPropertyPage> {
                               ),
                               Spacer(),
                               Text(
-                                "Choose slots and manage your property tours.",
+                                AppLocalizations.of(context).addPropertyScheduleToursDescription,
                                 style: AppTextStyleSU.regular14(
                                   AppColors.lightText,
                                   textHeight: 16 / 14,
@@ -184,7 +187,7 @@ class _AddPropertyPageState extends State<AddPropertyPage> {
                           child: Column(
                             children: [
                               Text(
-                                "Make a great first impression",
+                                AppLocalizations.of(context).addPropertyFirstImpressionTitle,
                                 style: AppTextStyleSU.semiBold18(
                                   AppColors.primaryColor,
                                   textHeight: 20 / 18,
@@ -192,7 +195,7 @@ class _AddPropertyPageState extends State<AddPropertyPage> {
                               ),
                               Spacer(),
                               Text(
-                                "Show your property at its best with photos and video.",
+                                AppLocalizations.of(context).addPropertyFirstImpressionDescription,
                                 style: AppTextStyleSU.regular14(
                                   AppColors.lightText,
                                   textHeight: 16 / 14,
@@ -282,7 +285,7 @@ class _AddPropertyPageState extends State<AddPropertyPage> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                "Go Live\n& Rent!",
+                                AppLocalizations.of(context).addPropertyGoLiveTitle,
                                 style: AppTextStyleSU.semiBold18(
                                   AppColors.primaryColor,
                                   textHeight: 20 / 18,
@@ -290,7 +293,7 @@ class _AddPropertyPageState extends State<AddPropertyPage> {
                               ),
                               Spacer(),
                               Text(
-                                "Set the price, hit publish, and showcase your property.",
+                                AppLocalizations.of(context).addPropertyGoLiveDescription,
                                 style: AppTextStyleSU.regular14(
                                   AppColors.lightText,
                                   textHeight: 16 / 14,
@@ -309,7 +312,7 @@ class _AddPropertyPageState extends State<AddPropertyPage> {
           Padding(
             padding: EdgeInsets.fromLTRB(16, 12, 16, 24),
             child: AppCommonButtonContainer(
-              text: "Get started",
+              text: AppLocalizations.of(context).addPropertyGetStarted,
               onPressed: () {
                 context
                     .read<AddPropertyCubit>()

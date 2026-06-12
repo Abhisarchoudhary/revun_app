@@ -13,6 +13,7 @@ import 'package:revun/app_pages/my_stays/view/tenant_profile_view.dart';
 import 'package:revun/app_pages/profile_view/profile_screen.dart';
 import 'package:revun/common_widget/app_cache_image.dart';
 import 'package:revun/extensions/screen_dimensions.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/models/offer/offer.dart';
 import 'package:revun/routes/app_pages.dart';
 import 'package:revun/theme/app_colors.dart';
@@ -265,7 +266,9 @@ class _CurrentStayViewState extends State<CurrentStayView> {
                                       ),
                                       8.verticalSpace,
                                       Text(
-                                        "Lease Info",
+                                        AppLocalizations.of(
+                                          context,
+                                        ).currentStayLeaseInfo,
                                         style: AppTextStyleSU.regular14(
                                           AppColors.primaryText,
                                         ),
@@ -305,7 +308,9 @@ class _CurrentStayViewState extends State<CurrentStayView> {
                                       ),
                                       8.verticalSpace,
                                       Text(
-                                        "Transactions",
+                                        AppLocalizations.of(
+                                          context,
+                                        ).currentStayTransactions,
                                         style: AppTextStyleSU.regular14(
                                           AppColors.primaryText,
                                         ),
@@ -346,7 +351,9 @@ class _CurrentStayViewState extends State<CurrentStayView> {
                                       ),
                                       8.verticalSpace,
                                       Text(
-                                        "Maintenance",
+                                        AppLocalizations.of(
+                                          context,
+                                        ).currentStayMaintenance,
                                         style: AppTextStyleSU.regular13(
                                           AppColors.primaryText,
                                         ),
@@ -367,13 +374,19 @@ class _CurrentStayViewState extends State<CurrentStayView> {
                               text: TextSpan(
                                 children: [
                                   TextSpan(
-                                    text: "Tenants ",
+                                    text:
+                                        AppLocalizations.of(
+                                          context,
+                                        ).currentStayTenantsLabel,
                                     style: AppTextStyleSU.semiBold18(
                                       AppColors.primaryText,
                                     ),
                                   ),
                                   TextSpan(
-                                    text: "2 Tenants",
+                                    text:
+                                        AppLocalizations.of(
+                                          context,
+                                        ).currentStayTenantsCount,
                                     style: AppTextStyleSU.regular16(
                                       AppColors.subTextColor,
                                     ).copyWith(fontStyle: FontStyle.italic),
@@ -387,7 +400,9 @@ class _CurrentStayViewState extends State<CurrentStayView> {
                                 ScaffoldMessenger.of(context).showSnackBar(
                                   SnackBar(
                                     content: Text(
-                                      "This will be working after Api Integration",
+                                      AppLocalizations.of(
+                                        context,
+                                      ).currentStayApiIntegrationPending,
                                     ),
                                   ),
                                 );
@@ -478,7 +493,10 @@ class _CurrentStayViewState extends State<CurrentStayView> {
                           text: TextSpan(
                             children: [
                               TextSpan(
-                                text: "Property Manager",
+                                text:
+                                    AppLocalizations.of(
+                                      context,
+                                    ).currentStayPropertyManager,
                                 style: AppTextStyleSU.semiBold18(
                                   AppColors.primaryText,
                                 ),
@@ -596,7 +614,7 @@ class _CurrentStayViewState extends State<CurrentStayView> {
                   borderRadius: BorderRadius.circular(16.r),
                 ),
                 child: Text(
-                  "View Notice",
+                  AppLocalizations.of(context).currentStayViewNotice,
                   style: AppTextStyleSU.semiBold18(AppColors.textWhiteColor),
                 ),
               ),
@@ -621,12 +639,19 @@ class _CurrentStayViewState extends State<CurrentStayView> {
               text: TextSpan(
                 style: AppTextStyleSU.regular14(AppColors.primaryText),
                 children: [
-                  TextSpan(text: "Click "),
                   TextSpan(
-                    text: "Send Reminder",
+                    text: AppLocalizations.of(context).currentStayClickPrefix,
+                  ),
+                  TextSpan(
+                    text: AppLocalizations.of(context).currentStaySendReminder,
                     style: AppTextStyleSU.semiBold14(AppColors.primaryText),
                   ),
-                  TextSpan(text: " to remind all parties to sign."),
+                  TextSpan(
+                    text:
+                        AppLocalizations.of(
+                          context,
+                        ).currentStayRemindAllPartiesSuffix,
+                  ),
                 ],
               ),
             ),
@@ -655,7 +680,7 @@ class _CurrentStayViewState extends State<CurrentStayView> {
                     ),
                     12.horizontalSpace,
                     Text(
-                      "Send reminder",
+                      AppLocalizations.of(context).currentStaySendReminderButton,
                       style: AppTextStyleSU.semiBold18(
                         AppColors.newPrimaryColor,
                       ),
@@ -676,7 +701,10 @@ class _CurrentStayViewState extends State<CurrentStayView> {
     final borderColor =
         isNoticeGiven ? const Color(0xFFF59E0B) : const Color(0xFF176FEB);
     final textColor = Colors.white;
-    final label = isNoticeGiven ? "Notice Given" : "Active";
+    final label =
+        isNoticeGiven
+            ? AppLocalizations.of(context).currentStayStatusNoticeGiven
+            : AppLocalizations.of(context).currentStayStatusActive;
 
     return ConstrainedBox(
       constraints: BoxConstraints(minWidth: 80),
@@ -721,7 +749,7 @@ class _CurrentStayViewState extends State<CurrentStayView> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    "Notice Signing Progress",
+                    AppLocalizations.of(context).currentStayNoticeSigningProgress,
                     style: AppTextStyleSU.semiBold18(AppColors.primaryText),
                   ),
                   12.verticalSpace,
@@ -762,14 +790,16 @@ class _CurrentStayViewState extends State<CurrentStayView> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              "Signatures Pending",
+                              AppLocalizations.of(
+                                context,
+                              ).currentStaySignaturesPending,
                               style: AppTextStyleSU.regular16(
                                 AppColors.subTextColor,
                               ),
                             ),
                             10.verticalSpace,
                             Text(
-                              "N9 Form",
+                              AppLocalizations.of(context).currentStayN9Form,
                               style: AppTextStyleSU.regular14(
                                 AppColors.newPrimaryColor,
                               ),
@@ -808,7 +838,7 @@ class _CurrentStayViewState extends State<CurrentStayView> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    "Counter-Notice Received",
+                    AppLocalizations.of(context).currentStayCounterNoticeReceived,
                     style: AppTextStyleSU.semiBold18(AppColors.primaryText),
                   ),
                   12.verticalSpace,
@@ -820,7 +850,9 @@ class _CurrentStayViewState extends State<CurrentStayView> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              "New Termination date by owner:",
+                              AppLocalizations.of(
+                                context,
+                              ).currentStayNewTerminationDateByOwner,
                               style: AppTextStyleSU.regular16(
                                 AppColors.subTextColor,
                               ),
@@ -858,7 +890,7 @@ class _CurrentStayViewState extends State<CurrentStayView> {
 
   void _showMenu(BuildContext context) {
     showGeneralDialog(
-      barrierLabel: "Menu",
+      barrierLabel: AppLocalizations.of(context).currentStayMenuBarrierLabel,
       barrierDismissible: true,
       barrierColor: Colors.black.withValues(alpha: 0.2),
       transitionDuration: Duration(milliseconds: 200),
@@ -882,7 +914,7 @@ class _CurrentStayViewState extends State<CurrentStayView> {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     _menuItem(
-                      title: "Services",
+                      title: AppLocalizations.of(context).currentStayMenuServices,
                       icon:
                           '''<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
 <g clip-path="url(#clip0_30654_138337)">
@@ -904,7 +936,8 @@ class _CurrentStayViewState extends State<CurrentStayView> {
                       },
                     ),
                     _menuItem(
-                      title: "Keys Access",
+                      title:
+                          AppLocalizations.of(context).currentStayMenuKeysAccess,
                       icon:
                           '''<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M5.83297 1.66675C4.91551 1.66647 4.02361 1.96901 3.29566 2.52742C2.56772 3.08583 2.04443 3.86889 1.80699 4.7551C1.56956 5.6413 1.63125 6.58109 1.98251 7.42865C2.33376 8.2762 2.95493 8.98413 3.74963 9.44258V14.8692C3.74963 15.5509 3.74963 15.8909 3.8763 16.1976C4.00297 16.5034 4.24463 16.7442 4.7263 17.2267L5.83297 18.3334L7.58963 16.5767C7.67047 16.4959 7.7113 16.4551 7.74463 16.4109C7.83293 16.2955 7.88952 16.1591 7.9088 16.0151C7.9163 15.9601 7.9163 15.9026 7.9163 15.7884C7.9163 15.6959 7.9163 15.6492 7.9113 15.6042C7.89832 15.4862 7.86025 15.3722 7.79963 15.2701C7.76687 15.2182 7.73126 15.1681 7.69297 15.1201L6.6663 13.7501L7.24963 12.9726C7.57963 12.5317 7.74547 12.3117 7.83047 12.0551C7.9163 11.7984 7.9163 11.5234 7.9163 10.9717V9.44258C8.711 8.98413 9.33218 8.2762 9.68343 7.42865C10.0347 6.58109 10.0964 5.6413 9.85894 4.7551C9.62151 3.86889 9.09822 3.08583 8.37027 2.52742C7.64233 1.96901 6.75043 1.66647 5.83297 1.66675Z" stroke="#001D3D" stroke-width="1.25" stroke-linejoin="round"/>
@@ -923,7 +956,8 @@ class _CurrentStayViewState extends State<CurrentStayView> {
                       },
                     ),
                     _menuItem(
-                      title: "Legal Notice",
+                      title:
+                          AppLocalizations.of(context).currentStayMenuLegalNotice,
                       icon:
                           '''<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M2.5 11.6667V8.33342C2.5 5.19091 2.5 3.61925 3.47667 2.64341C4.45333 1.66758 6.02417 1.66675 9.16667 1.66675H10.8333C13.9758 1.66675 15.5475 1.66675 16.5233 2.64341C17.4992 3.62008 17.5 5.19091 17.5 8.33342V11.6667C17.5 14.8092 17.5 16.3809 16.5233 17.3567C15.5467 18.3326 13.9758 18.3334 10.8333 18.3334H9.16667C6.02417 18.3334 4.4525 18.3334 3.47667 17.3567C2.50083 16.3801 2.5 14.8092 2.5 11.6667Z" stroke="#001D3D" stroke-width="1.25"/>
@@ -936,7 +970,8 @@ class _CurrentStayViewState extends State<CurrentStayView> {
                       },
                     ),
                     _menuItem(
-                      title: "Give Notice",
+                      title:
+                          AppLocalizations.of(context).currentStayMenuGiveNotice,
                       icon:
                           '''<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M7.5 17.5016V12.5016C7.5 12.0596 7.6756 11.6357 7.98816 11.3231C8.30072 11.0106 8.72464 10.835 9.16667 10.835H10.8333C11.2754 10.835 11.6993 11.0106 12.0118 11.3231C12.3244 11.6357 12.5 12.0596 12.5 12.5016" stroke="#001D3D" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
@@ -955,7 +990,10 @@ class _CurrentStayViewState extends State<CurrentStayView> {
                     ),
                     _menuDivider(),
                     _menuItem(
-                      title: "Help & Feedback",
+                      title:
+                          AppLocalizations.of(
+                            context,
+                          ).currentStayMenuHelpFeedback,
                       icon:
                           '''<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M3.33366 9.58333L2.92949 9.68417C2.56893 9.77429 2.24883 9.98235 2.02008 10.2753C1.79133 10.5682 1.66705 10.9292 1.66699 11.3008V12.865C1.66705 13.2367 1.79133 13.5976 2.02008 13.8906C2.24883 14.1835 2.56893 14.3915 2.92949 14.4817L4.37949 14.8442C4.45317 14.8625 4.53006 14.8638 4.60433 14.848C4.6786 14.8323 4.7483 14.7998 4.80814 14.753C4.86797 14.7063 4.91638 14.6465 4.94968 14.5783C4.98298 14.51 5.0003 14.4351 5.00033 14.3592V9.80667C5.00033 9.73065 4.983 9.65562 4.94965 9.58731C4.9163 9.51899 4.86782 9.45918 4.80788 9.41242C4.74794 9.36566 4.67813 9.33318 4.60375 9.31745C4.52938 9.30173 4.45239 9.30317 4.37866 9.32167L3.33366 9.58333ZM3.33366 9.58333V9.16667C3.33366 7.39856 4.03604 5.70286 5.28628 4.45262C6.53652 3.20238 8.23222 2.5 10.0003 2.5C11.7684 2.5 13.4641 3.20238 14.7144 4.45262C15.9646 5.70286 16.667 7.39856 16.667 9.16667V9.58333M16.667 9.58333L17.0712 9.68417C17.4317 9.77429 17.7518 9.98235 17.9806 10.2753C18.2093 10.5682 18.3336 10.9292 18.3337 11.3008V12.865C18.3336 13.2367 18.2093 13.5976 17.9806 13.8906C17.7518 14.1835 17.4317 14.3915 17.0712 14.4817L16.667 14.5833M16.667 9.58333L15.6212 9.32167C15.5475 9.30332 15.4706 9.30199 15.3963 9.31778C15.322 9.33358 15.2523 9.36608 15.1925 9.41283C15.1327 9.45957 15.0843 9.51933 15.051 9.58757C15.0177 9.65581 15.0004 9.73074 15.0003 9.80667V14.3592C15.0004 14.4351 15.0177 14.51 15.051 14.5783C15.0843 14.6465 15.1327 14.7063 15.1925 14.753C15.2523 14.7998 15.322 14.8323 15.3963 14.848C15.4706 14.8638 15.5475 14.8625 15.6212 14.8442L16.667 14.5833M16.667 14.5833V15.4167C16.667 15.8587 16.4914 16.2826 16.1788 16.5952C15.8663 16.9077 15.4424 17.0833 15.0003 17.0833H12.5003M12.5003 17.0833C12.5003 16.7518 12.3686 16.4339 12.1342 16.1995C11.8998 15.965 11.5818 15.8333 11.2503 15.8333H8.75033C8.4188 15.8333 8.10086 15.965 7.86644 16.1995C7.63202 16.4339 7.50033 16.7518 7.50033 17.0833C7.50033 17.4149 7.63202 17.7328 7.86644 17.9672C8.10086 18.2016 8.4188 18.3333 8.75033 18.3333H11.2503C11.5818 18.3333 11.8998 18.2016 12.1342 17.9672C12.3686 17.7328 12.5003 17.4149 12.5003 17.0833Z" stroke="#001D3D" stroke-width="1.25"/>

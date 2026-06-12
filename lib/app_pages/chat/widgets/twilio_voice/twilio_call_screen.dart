@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:revun/app_pages/chat/cubit/twilio_voice/twilio_voice_cubit.dart';
 import 'package:revun/app_pages/chat/cubit/twilio_voice/twilio_voice_state.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
@@ -26,7 +27,7 @@ class TwilioCallScreen extends StatelessWidget {
             child: Column(
               children: [
                 SizedBox(height: 60.h),
-                _buildCallerInfo(state),
+                _buildCallerInfo(context, state),
                 const Spacer(),
                 if (state.hasIncomingCall &&
                     state.callStatus == TwilioCallStatus.idle)
@@ -42,13 +43,15 @@ class TwilioCallScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildCallerInfo(TwilioVoiceState state) {
+  Widget _buildCallerInfo(BuildContext context, TwilioVoiceState state) {
     final number =
         state.hasIncomingCall
             ? state.incomingCallerNumber
             : state.callingNumber;
     final statusText =
-        state.hasIncomingCall ? 'Incoming Call' : state.statusLabel;
+        state.hasIncomingCall
+            ? AppLocalizations.of(context).twilioCallIncomingCall
+            : state.statusLabel;
 
     return Column(
       children: [
@@ -71,7 +74,9 @@ class TwilioCallScreen extends StatelessWidget {
         Padding(
           padding: EdgeInsets.symmetric(horizontal: 32.w),
           child: Text(
-            number.isNotEmpty ? number : 'Unknown',
+            number.isNotEmpty
+                ? number
+                : AppLocalizations.of(context).twilioCallUnknown,
             style: AppTextStyleSU.semiBold24(Colors.white),
             textAlign: TextAlign.center,
             maxLines: 1,
@@ -106,13 +111,16 @@ class TwilioCallScreen extends StatelessWidget {
               children: [
                 _buildControlButton(
                   icon: state.isMuted ? Icons.mic_off : Icons.mic,
-                  label: state.isMuted ? 'Unmute' : 'Mute',
+                  label:
+                      state.isMuted
+                          ? AppLocalizations.of(context).twilioCallUnmute
+                          : AppLocalizations.of(context).twilioCallMute,
                   isActive: state.isMuted,
                   onTap: cubit.toggleMute,
                 ),
                 _buildControlButton(
                   icon: state.isSpeakerOn ? Icons.volume_up : Icons.volume_down,
-                  label: 'Speaker',
+                  label: AppLocalizations.of(context).twilioCallSpeaker,
                   isActive: state.isSpeakerOn,
                   onTap: cubit.toggleSpeaker,
                 ),
@@ -135,7 +143,7 @@ class TwilioCallScreen extends StatelessWidget {
         ),
         SizedBox(height: 12.h),
         Text(
-          'End Call',
+          AppLocalizations.of(context).twilioCallEndCall,
           style: AppTextStyleSU.regular14(Colors.white.withValues(alpha: 0.7)),
         ),
       ],
@@ -170,7 +178,7 @@ class TwilioCallScreen extends StatelessWidget {
               ),
               SizedBox(height: 12.h),
               Text(
-                'Decline',
+                AppLocalizations.of(context).twilioCallDecline,
                 style: AppTextStyleSU.regular14(
                   Colors.white.withValues(alpha: 0.7),
                 ),
@@ -194,7 +202,7 @@ class TwilioCallScreen extends StatelessWidget {
               ),
               SizedBox(height: 12.h),
               Text(
-                'Accept',
+                AppLocalizations.of(context).twilioCallAccept,
                 style: AppTextStyleSU.regular14(
                   Colors.white.withValues(alpha: 0.7),
                 ),

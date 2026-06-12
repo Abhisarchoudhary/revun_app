@@ -9,6 +9,7 @@ import 'package:revun/app_pages/wishlist/cubit/wishlist_state.dart';
 import 'package:revun/common_widget/app_cache_image.dart';
 import 'package:revun/common_widget/app_common_text_button.dart';
 import 'package:revun/common_widget/create_wishlist_pop_widget.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/routes/app_pages.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
@@ -68,7 +69,9 @@ class _MoveWishlistDialogState extends State<MoveWishlistDialog> {
                   children: [
                     Expanded(
                       child: Text(
-                        widget.isFromAdd ? "Add to your wishlist" : "Move to",
+                        widget.isFromAdd
+                            ? AppLocalizations.of(context).wishlistAddToYourWishlist
+                            : AppLocalizations.of(context).wishlistMoveTo,
                         style: AppTextStyleSU.semiBold20(
                           AppColors.textBlackColor,
                         ),
@@ -114,7 +117,7 @@ class _MoveWishlistDialogState extends State<MoveWishlistDialog> {
                             ),
                             4.horizontalSpace,
                             Text(
-                              "New",
+                              AppLocalizations.of(context).wishlistNew,
                               style: AppTextStyleSU.semiBold18(
                                 AppColors.newPrimaryColor,
                               ),
@@ -341,7 +344,7 @@ class _MoveWishlistDialogState extends State<MoveWishlistDialog> {
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
                       Text(
-                        "Remove From This Wishlist? ",
+                        AppLocalizations.of(context).wishlistRemoveFromThisWishlist,
                         style: AppTextStyleSU.semiBold20(
                           AppColors.textBlackColor,
                         ),
@@ -352,8 +355,9 @@ class _MoveWishlistDialogState extends State<MoveWishlistDialog> {
                         text: TextSpan(
                           children: [
                             TextSpan(
-                              text:
-                                  "This will remove the selected properties from your current wishlist and transfer them to your",
+                              text: AppLocalizations.of(
+                                context,
+                              ).wishlistRemoveTransferDescription,
                               style: AppTextStyleSU.regular16(
                                 AppColors.textBlackColor,
                                 textHeight: 1.25,
@@ -367,7 +371,8 @@ class _MoveWishlistDialogState extends State<MoveWishlistDialog> {
                               ),
                             ),
                             TextSpan(
-                              text: " wishlist.",
+                              text:
+                                  " ${AppLocalizations.of(context).wishlistWishlistSuffix}",
                               style: AppTextStyleSU.regular16(
                                 AppColors.textBlackColor,
                                 textHeight: 1.25,
@@ -382,7 +387,7 @@ class _MoveWishlistDialogState extends State<MoveWishlistDialog> {
                         children: [
                           Expanded(
                             child: AppCommonTextButton(
-                              text: "Cancel",
+                              text: AppLocalizations.of(context).cancel,
                               onPressed: () => NavigationService.goBack,
                               borderRadius: BorderRadius.circular(16.r),
                               fontStyle: AppTextStyleSU.regular18(
@@ -393,7 +398,7 @@ class _MoveWishlistDialogState extends State<MoveWishlistDialog> {
                           15.horizontalSpace,
                           Expanded(
                             child: AppCommonTextButton(
-                              text: "Move",
+                              text: AppLocalizations.of(context).wishlistMove,
                               onPressed: () {
                                 NavigationService.goBack;
                                 NavigationService.goBack;

@@ -447,6 +447,7 @@ import 'package:revun/app_pages/auth/cubit/auth_cubit.dart';
 import 'package:revun/app_pages/offer_to_lease/cubit/reserve_cubit.dart';
 import 'package:revun/common_widget/app_common_button.dart';
 import 'package:revun/common_widget/app_dialog_loader.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/common_widget/app_loader.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/loading_indicator.dart';
@@ -550,7 +551,7 @@ class _InviteTenantViewState extends State<OccupantsDetailsPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: CommonAppbar(
-        title: "Occupants details",
+        title: AppLocalizations.of(context).occupantsDetailsTitle,
         actions: [
           IconButton(
             onPressed: _fetchOccupants,
@@ -616,12 +617,12 @@ class _InviteTenantViewState extends State<OccupantsDetailsPage> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          "Number of occupants",
+          AppLocalizations.of(context).occupantsDetailsNumberOfOccupants,
           style: AppTextStyleSU.semiBold18(AppColors.primaryText),
         ),
         16.verticalSpace,
         Text(
-          "Please enter how many people, including yourself, will be living with you as family",
+          AppLocalizations.of(context).occupantsDetailsNumberHint,
           style: AppTextStyleSU.regular16(
             AppColors.primaryText,
             textHeight: 20 / 16,
@@ -723,7 +724,7 @@ class _InviteTenantViewState extends State<OccupantsDetailsPage> {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Text(
-              "Occupants",
+              AppLocalizations.of(context).occupantsDetailsOccupants,
               style: AppTextStyleSU.semiBold18(AppColors.primaryText),
             ),
             _buildOccupantCounter(),
@@ -748,7 +749,7 @@ class _InviteTenantViewState extends State<OccupantsDetailsPage> {
                 16.verticalSpace,
                 ElevatedButton(
                   onPressed: _fetchOccupants,
-                  child: const Text('Retry'),
+                  child: Text(AppLocalizations.of(context).retry),
                 ),
               ],
             ),
@@ -1001,7 +1002,7 @@ class _InviteTenantViewState extends State<OccupantsDetailsPage> {
             height: 50.h,
             width: double.infinity,
             isDisabled: apiOccupants.length <= 1,
-            text: "Save & Next",
+            text: AppLocalizations.of(context).occupantsDetailsSaveAndNext,
             onPressed: () async {
               // Submit the accumulated offer to /my-stays/reserve.
               AppDialogLoader.show();

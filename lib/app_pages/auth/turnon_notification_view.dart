@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:revun/common_widget/app_common_button.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 
 import '../../routes/app_pages.dart';
 import '../../theme/app_colors.dart';
@@ -29,13 +30,13 @@ class TurnOnNotificationView extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Text(
-                    'Turn on notifications',
+                    AppLocalizations.of(context).notificationsTurnOnTitle,
                     textAlign: TextAlign.center,
                     style: AppTextStyleSU.semiBold24(AppColors.primaryText),
                   ),
                   14.verticalSpace,
                   Text(
-                    'Get updates about new properties and offers and much more.',
+                    AppLocalizations.of(context).notificationsTurnOnSubtitle,
                     textAlign: TextAlign.center,
                     style: AppTextStyleSU.regular16(AppColors.primaryText,textHeight: 1.25),
                   ),
@@ -47,7 +48,7 @@ class TurnOnNotificationView extends StatelessWidget {
                         height: 50.h,
                         child: AppCommonButton(
                           padding: EdgeInsets.symmetric(horizontal: 40.w),
-                          text: 'Turn on notifications',
+                          text: AppLocalizations.of(context).notificationsTurnOnButton,
                           fontStyle: AppTextStyleSU.semiBold18(
                             AppColors.textWhiteColor,
                           ),
@@ -80,7 +81,7 @@ class TurnOnNotificationView extends StatelessWidget {
                       }
                     },
                     child: Text(
-                      "Not now",
+                      AppLocalizations.of(context).notificationsNotNow,
                       style: AppTextStyleSU.semiBold18(AppColors.primaryText),
                     ),
                   ),
@@ -91,7 +92,7 @@ class TurnOnNotificationView extends StatelessWidget {
               Padding(
                 padding: EdgeInsets.only(bottom: 16.h),
                 child: Text(
-                  "Manage your notification categories in settings at any time",
+                  AppLocalizations.of(context).notificationsManageCategories,
                   textAlign: TextAlign.center,
                   style: AppTextStyleSU.regular12(AppColors.lightText),
                 ),

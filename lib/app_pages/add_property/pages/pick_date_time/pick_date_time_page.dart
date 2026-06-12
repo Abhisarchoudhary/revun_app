@@ -13,6 +13,7 @@ import 'dart:developer';
 import 'package:revun/models/tour_and_task/tour_slots.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 
 /// Enum to represent the type of assessment selected
 enum AssessmentType {
@@ -69,8 +70,6 @@ class _PickDateTimePageState extends State<PickDateTimePage> {
     }
   }
 
-  String get _appBarTitle => 'Schedule';
-
   String get _monthYear {
     if (_tourSlotsData?.availableDatesList != null && _tourSlotsData!.availableDatesList!.isNotEmpty) {
       final firstDate = _tourSlotsData!.availableDatesList!.first.availableDate;
@@ -90,7 +89,7 @@ class _PickDateTimePageState extends State<PickDateTimePage> {
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: CommonAppbar(
-        title: _appBarTitle,
+        title: AppLocalizations.of(context).pickDateTimeScheduleTitle,
         onBackPressed: () => Navigator.pop(context),
       ),
       body: Column(
@@ -124,7 +123,7 @@ class _PickDateTimePageState extends State<PickDateTimePage> {
                 if (_isLoading)
                   const Center(child: CircularProgressIndicator())
                 else if (_tourSlotsData?.availableDatesList == null || _tourSlotsData!.availableDatesList!.isEmpty)
-                  const Center(child: Text("No available dates Found"))
+                  Center(child: Text(AppLocalizations.of(context).pickDateTimeNoAvailableDates))
                 else
                   _buildDateSelector(),
               ],
@@ -182,9 +181,9 @@ class _PickDateTimePageState extends State<PickDateTimePage> {
           textHeight: 1.0,
         ),
         children: [
-          const TextSpan(text: "Ready? Pick a "),
+          TextSpan(text: AppLocalizations.of(context).pickDateTimeReadyPickA),
           TextSpan(
-            text: "date!",
+            text: AppLocalizations.of(context).pickDateTimeDateHighlight,
             style: AppTextStyleSU.semiBold24(
               const Color(0xFF2972F5), // Blue color
               textHeight: 1.0,
@@ -205,11 +204,11 @@ class _PickDateTimePageState extends State<PickDateTimePage> {
           textHeight: 22 / 16,
         ),
         children: [
-          const TextSpan(
-            text: 'Choose a date and time for your call with our specialist. ',
+          TextSpan(
+            text: AppLocalizations.of(context).pickDateTimeSubtitleChoose,
           ),
           TextSpan(
-            text: 'All times shown are in your local \ntime zone.',
+            text: AppLocalizations.of(context).pickDateTimeSubtitleLocalTimeZone,
             style: AppTextStyleSU.semiBold16(
               const Color(0xFF6A7282),
               textHeight: 22 / 16,
@@ -300,15 +299,15 @@ class _PickDateTimePageState extends State<PickDateTimePage> {
           textHeight: 1.0,
         ),
         children: [
-          const TextSpan(text: "Pick a "),
+          TextSpan(text: AppLocalizations.of(context).pickDateTimePickA),
           TextSpan(
-            text: "time",
+            text: AppLocalizations.of(context).pickDateTimeTimeHighlight,
             style: AppTextStyleSU.semiBold24(
               const Color(0xFF2972F5), // Blue color
               textHeight: 1.0,
             ),
           ),
-          const TextSpan(text: " for your event."),
+          TextSpan(text: AppLocalizations.of(context).pickDateTimeForYourEvent),
         ],
       ),
     );
@@ -362,7 +361,7 @@ class _PickDateTimePageState extends State<PickDateTimePage> {
         children: [
           12.verticalSpace,
           AppCommonButtonContainer(
-            text: "Next",
+            text: AppLocalizations.of(context).next,
             height: 50.h,
             onPressed: () async {
               if (_isFormValid) {
@@ -394,7 +393,7 @@ class _PickDateTimePageState extends State<PickDateTimePage> {
                   log("Error creating tour on next: $e");
                   if (context.mounted) {
                     ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(content: Text("Failed to schedule tour slot.")),
+                      SnackBar(content: Text(AppLocalizations.of(context).pickDateTimeFailedToSchedule)),
                     );
                   }
                 } finally {

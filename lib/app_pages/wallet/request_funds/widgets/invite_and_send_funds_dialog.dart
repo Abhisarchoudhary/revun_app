@@ -3,6 +3,7 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
@@ -24,7 +25,7 @@ class InviteAndSendFundsDialog extends StatefulWidget {
     return showGeneralDialog<InviteAndSendFundsResult>(
       context: context,
       barrierDismissible: true,
-      barrierLabel: 'Invite contact',
+      barrierLabel: AppLocalizations.of(context).inviteAndSendFundsBarrierLabel,
       barrierColor: AppColors.primaryColor.withOpacity(0.5),
       pageBuilder:
           (_, __, ___) => InviteAndSendFundsDialog(contactName: contactName),
@@ -95,7 +96,9 @@ class _InviteAndSendFundsDialogState extends State<InviteAndSendFundsDialog> {
                       8.horizontalSpace,
                       Expanded(
                         child: Text(
-                          'Send funds as soon as they sign up',
+                          AppLocalizations.of(
+                            context,
+                          ).inviteAndSendFundsSendOnSignup,
                           style: AppTextStyleSU.regular16(
                             AppColors.primaryText,
                           ),
@@ -117,7 +120,7 @@ class _InviteAndSendFundsDialogState extends State<InviteAndSendFundsDialog> {
                       child: Padding(
                         padding: EdgeInsets.symmetric(vertical: 14.h),
                         child: Text(
-                          'Cancel',
+                          AppLocalizations.of(context).cancel,
                           textAlign: TextAlign.center,
                           style: AppTextStyleSU.regular16(
                             AppColors.primaryText,
@@ -135,7 +138,7 @@ class _InviteAndSendFundsDialogState extends State<InviteAndSendFundsDialog> {
                       child: Padding(
                         padding: EdgeInsets.symmetric(vertical: 14.h),
                         child: Text(
-                          'Proceed',
+                          AppLocalizations.of(context).inviteAndSendFundsProceed,
                           textAlign: TextAlign.center,
                           style: AppTextStyleSU.semiBold16(
                             AppColors.primaryText,

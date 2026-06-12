@@ -6,6 +6,7 @@ import 'package:intl_phone_field/intl_phone_field.dart';
 import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
 import 'package:revun/app_pages/invite_tenant/cubit/addtetant_sourceIcome_cubit.dart';
 import 'package:revun/app_pages/invite_tenant/cubit/addtetants_sourceincome_state.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../../common_widget/app_common_button_container.dart';
@@ -172,7 +173,13 @@ class _AddTetantsStep3SourceOfIncomeViewState
                       FocusScope.of(context).unfocus();
                       if (isAdditionalFormDisabled(state)) {
                         ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(content: Text("Fill all required fields")),
+                          SnackBar(
+                            content: Text(
+                              AppLocalizations.of(
+                                context,
+                              ).inviteTenantFillAllRequiredFields,
+                            ),
+                          ),
                         );
                         return;
                       }
@@ -209,7 +216,7 @@ class _AddTetantsStep3SourceOfIncomeViewState
                       }
                     },
                     isDisabled: isAdditionalFormDisabled(state),
-                    text: "Save & Next",
+                    text: AppLocalizations.of(context).inviteTenantSaveAndNext,
                     borderRadius: BorderRadius.circular(16.r),
                   ),
                 ),
@@ -228,7 +235,7 @@ class _AddTetantsStep3SourceOfIncomeViewState
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          "Employer",
+          AppLocalizations.of(context).inviteTenantEmployer,
           style: AppTextStyleSU.semiBold18(AppColors.primaryText),
         ),
         12.verticalSpace,
@@ -242,11 +249,13 @@ class _AddTetantsStep3SourceOfIncomeViewState
           labelTextSize: 14.sp,
           labelWidget: RichText(
             text: TextSpan(
-              text: "Who you work for?",
+              text: AppLocalizations.of(context).inviteTenantWhoYouWorkFor,
               style: AppTextStyleSU.regular14(AppColors.lightText),
               children: [
                 TextSpan(
-                  text: " (e.g. abc company, self-employed, freelance)",
+                  text: AppLocalizations.of(
+                    context,
+                  ).inviteTenantEmployerExample,
                   style: AppTextStyleSU.regular14(AppColors.lightText)
                       .copyWith(fontStyle: FontStyle.italic)
                       .copyWith(height: 16 / 14),
@@ -262,7 +271,7 @@ class _AddTetantsStep3SourceOfIncomeViewState
         ),
         24.verticalSpace,
         Text(
-          "Manager's name",
+          AppLocalizations.of(context).inviteTenantManagersName,
           style: AppTextStyleSU.semiBold18(AppColors.primaryText),
         ),
         12.verticalSpace,
@@ -273,7 +282,7 @@ class _AddTetantsStep3SourceOfIncomeViewState
           onSubmitted: (value) {
             _phoneFocusNode.requestFocus();
           },
-          labelText: "Full name of your manager",
+          labelText: AppLocalizations.of(context).inviteTenantManagerFullName,
           labelTextSize: 14.sp,
           onChanged: (value) {
             context.read<AddTetantSourceOfIncomeCubit>().onNameChanged(value);
@@ -281,7 +290,7 @@ class _AddTetantsStep3SourceOfIncomeViewState
         ),
         24.verticalSpace,
         Text(
-          "Manager's phone number",
+          AppLocalizations.of(context).inviteTenantManagersPhoneNumber,
           style: AppTextStyleSU.semiBold18(AppColors.primaryText),
         ),
         12.verticalSpace,
@@ -290,11 +299,11 @@ class _AddTetantsStep3SourceOfIncomeViewState
             style: AppTextStyleSU.regular14(AppColors.lightText),
             children: [
               TextSpan(
-                text: 'Registered mobile number ',
+                text: AppLocalizations.of(context).inviteTenantRegisteredMobile,
                 style: AppTextStyleSU.regular14(AppColors.lightText),
               ),
               TextSpan(
-                text: '(e.g.+1 (416) 123-4567)',
+                text: AppLocalizations.of(context).inviteTenantPhoneExample,
                 style: AppTextStyleSU.regular14(
                   AppColors.lightText,
                 ).copyWith(fontStyle: FontStyle.italic),
@@ -335,7 +344,9 @@ class _AddTetantsStep3SourceOfIncomeViewState
                   showError:
                       isTenDigits
                           ? null
-                          : "Phone number must be exactly 10 digits",
+                          : AppLocalizations.of(
+                            context,
+                          ).inviteTenantPhoneExactlyTenDigits,
                   countryCode: phone.countryCode,
                 );
               },
@@ -381,7 +392,7 @@ class _AddTetantsStep3SourceOfIncomeViewState
         ),
         24.verticalSpace,
         Text(
-          "Managers email ID",
+          AppLocalizations.of(context).inviteTenantManagersEmailId,
           style: AppTextStyleSU.semiBold18(AppColors.primaryText),
         ),
         12.verticalSpace,
@@ -397,11 +408,11 @@ class _AddTetantsStep3SourceOfIncomeViewState
           hasError: _getEmailHasError(state),
           labelWidget: RichText(
             text: TextSpan(
-              text: "Valid email ID ",
+              text: AppLocalizations.of(context).inviteTenantValidEmailId,
               style: AppTextStyleSU.regular14(AppColors.lightText),
               children: [
                 TextSpan(
-                  text: "(e.g.example@email.com)",
+                  text: AppLocalizations.of(context).inviteTenantEmailExample,
                   style: AppTextStyleSU.regular14(
                     AppColors.lightText,
                   ).copyWith(fontStyle: FontStyle.italic),
@@ -422,23 +433,23 @@ class _AddTetantsStep3SourceOfIncomeViewState
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          "Business Information",
+          AppLocalizations.of(context).inviteTenantBusinessInformation,
           style: AppTextStyleSU.semiBold16(AppColors.primaryText),
         ),
         16.verticalSpace,
         Text(
-          "Additional details about your business",
+          AppLocalizations.of(context).inviteTenantBusinessDetails,
           style: AppTextStyleSU.regular12(AppColors.lightText),
         ),
         16.verticalSpace,
         // Add business-specific fields here
         Text(
-          "Business registration number (if applicable)",
+          AppLocalizations.of(context).inviteTenantBusinessRegNumberLabel,
           style: AppTextStyleSU.semiBold16(AppColors.primaryText),
         ),
         16.verticalSpace,
         MyAccountTextField(
-          labelText: "Business registration number",
+          labelText: AppLocalizations.of(context).inviteTenantBusinessRegNumber,
           onChanged: (value) {
             // Handle business registration number
           },
@@ -454,22 +465,22 @@ class _AddTetantsStep3SourceOfIncomeViewState
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          "Program Details",
+          AppLocalizations.of(context).inviteTenantProgramDetails,
           style: AppTextStyleSU.semiBold16(AppColors.primaryText),
         ),
         16.verticalSpace,
         Text(
-          "Additional information about your assistance program",
+          AppLocalizations.of(context).inviteTenantProgramInfo,
           style: AppTextStyleSU.regular12(AppColors.lightText),
         ),
         16.verticalSpace,
         Text(
-          "Program reference number",
+          AppLocalizations.of(context).inviteTenantProgramRefNumberLabel,
           style: AppTextStyleSU.semiBold16(AppColors.primaryText),
         ),
         16.verticalSpace,
         MyAccountTextField(
-          labelText: "Enter your program reference number",
+          labelText: AppLocalizations.of(context).inviteTenantProgramRefNumber,
           onChanged: (value) {
             // Handle program reference number
           },
@@ -483,22 +494,22 @@ class _AddTetantsStep3SourceOfIncomeViewState
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          "Student Information",
+          AppLocalizations.of(context).inviteTenantStudentInformation,
           style: AppTextStyleSU.semiBold16(AppColors.primaryText),
         ),
         16.verticalSpace,
         Text(
-          "Additional details about your student status",
+          AppLocalizations.of(context).inviteTenantStudentDetails,
           style: AppTextStyleSU.regular12(AppColors.lightText),
         ),
         16.verticalSpace,
         Text(
-          "Student ID number",
+          AppLocalizations.of(context).inviteTenantStudentIdNumberLabel,
           style: AppTextStyleSU.semiBold16(AppColors.primaryText),
         ),
         16.verticalSpace,
         MyAccountTextField(
-          labelText: "Enter your student ID number",
+          labelText: AppLocalizations.of(context).inviteTenantStudentIdNumber,
           onChanged: (value) {
             // Handle student ID number
           },

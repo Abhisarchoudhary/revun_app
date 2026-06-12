@@ -14,6 +14,7 @@ import 'package:revun/app_pages/event_scheduling/screens/almost_done/almost_done
 import 'package:revun/common_widget/app_common_button_container.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/config/static_function.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/routes/app_pages.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
@@ -89,7 +90,9 @@ class _PropertyAssessmentJustCheckPageState
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CommonAppbar(title: "Property Assessment"),
+      appBar: CommonAppbar(
+        title: AppLocalizations.of(context).addPropertyPropertyAssessment,
+      ),
       body: Padding(
         padding: EdgeInsets.symmetric(horizontal: 16.w),
         child: BlocBuilder<AddPropertyCubit, AddPropertyState>(
@@ -102,7 +105,7 @@ class _PropertyAssessmentJustCheckPageState
                     children: [
                       8.verticalSpace,
                       Text(
-                        "Schedule Event",
+                        AppLocalizations.of(context).addPropertyScheduleEvent,
                         style: AppTextStyleSU.semiBold16(
                           AppColors.lightText,
                           textHeight: 18 / 16,
@@ -111,13 +114,19 @@ class _PropertyAssessmentJustCheckPageState
                       8.verticalSpace,
                       RichText(
                         text: TextSpan(
-                          text: "Almost done—just",
+                          text:
+                              AppLocalizations.of(
+                                context,
+                              ).addPropertyAlmostDoneJust,
                           style: AppTextStyleSU.semiBold24(
                             AppColors.primaryText,
                           ),
                           children: [
                             TextSpan(
-                              text: " check!",
+                              text:
+                                  AppLocalizations.of(
+                                    context,
+                                  ).addPropertyAlmostDoneCheck,
                               style: AppTextStyleSU.semiBold24(
                                 AppColors.blueSegment2,
                               ),
@@ -128,7 +137,10 @@ class _PropertyAssessmentJustCheckPageState
                       20.verticalSpace,
                       InfoRow(
                         iconPath: ImagePath.personIcon,
-                        text: "In person consultation",
+                        text:
+                            AppLocalizations.of(
+                              context,
+                            ).addPropertyInPersonConsultation,
                       ),
                       10.verticalSpace,
                       InfoRow(
@@ -187,7 +199,9 @@ class _PropertyAssessmentJustCheckPageState
                                   ),
                                   8.horizontalSpace,
                                   Text(
-                                    "Property Assessment",
+                                    AppLocalizations.of(
+                                      context,
+                                    ).addPropertyPropertyAssessment,
                                     style: AppTextStyleSU.semiBold16(
                                       AppColors.textWhiteColor,
                                     ),
@@ -200,7 +214,7 @@ class _PropertyAssessmentJustCheckPageState
                       ),
                       24.verticalSpace,
                       Text(
-                        "Location details:",
+                        AppLocalizations.of(context).addPropertyLocationDetails,
                         style: AppTextStyleSU.semiBold16(AppColors.primaryText),
                       ),
                       16.verticalSpace,
@@ -272,8 +286,11 @@ class _PropertyAssessmentJustCheckPageState
                                                     0.5,
                                                     1.0,
                                                   ),
-                                                  infoWindow: const InfoWindow(
-                                                    title: "Selected Location",
+                                                  infoWindow: InfoWindow(
+                                                    title:
+                                                        AppLocalizations.of(
+                                                          context,
+                                                        ).addPropertySelectedLocation,
                                                   ),
                                                 ),
                                               },
@@ -298,7 +315,10 @@ class _PropertyAssessmentJustCheckPageState
                                 children: [
                                   Builder(
                                     builder: (context) {
-                                      String location = 'Your Location';
+                                      String location =
+                                          AppLocalizations.of(
+                                            context,
+                                          ).addPropertyYourLocation;
                                       return Text(
                                         location,
                                         style: AppTextStyleSU.semiBold16(
@@ -424,7 +444,7 @@ class _PropertyAssessmentJustCheckPageState
                 BlocBuilder<AddPropertyCubit, AddPropertyState>(
                   builder: (context, state) {
                     return AppCommonButtonContainer(
-                      text: "Pay & Schedule",
+                      text: AppLocalizations.of(context).addPropertyPayAndSchedule,
                       onPressed: () {
                         context
                             .read<AddPropertyCubit>()

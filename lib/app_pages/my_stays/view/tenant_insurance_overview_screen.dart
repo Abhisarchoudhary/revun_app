@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
@@ -11,7 +12,9 @@ class TenantInsuranceOverviewScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CommonAppbar(title: "Tenant Insurance"),
+      appBar: CommonAppbar(
+        title: AppLocalizations.of(context).tenantInsuranceOverviewTitle,
+      ),
       body: SingleChildScrollView(
         padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 32.h),
         child: Column(
@@ -19,46 +22,73 @@ class TenantInsuranceOverviewScreen extends StatelessWidget {
           children: [
             // Insurance Overview
             Text(
-              "Insurance overview",
+              AppLocalizations.of(context).tenantInsuranceOverviewHeading,
               style: AppTextStyleSU.semiBold20(
                 AppColors.primaryText,
                 textHeight: 24 / 20,
               ),
             ),
             16.verticalSpace,
-            _detailRow("Coverage Amounts", "\$10k"),
+            _detailRow(
+              AppLocalizations.of(context).tenantInsuranceCoverageAmounts,
+              "\$10k",
+            ),
             24.verticalSpace,
-            _detailRow("Personal Liability", "\$1M"),
+            _detailRow(
+              AppLocalizations.of(context).tenantInsurancePersonalLiability,
+              "\$1M",
+            ),
             24.verticalSpace,
-            _detailRow("Sewer backup coverage", "\$10k"),
+            _detailRow(
+              AppLocalizations.of(context).tenantInsuranceSewerBackupCoverage,
+              "\$10k",
+            ),
             24.verticalSpace,
-            _detailRow("Deductible", "\$500"),
+            _detailRow(
+              AppLocalizations.of(context).tenantInsuranceDeductible,
+              "\$500",
+            ),
             24.verticalSpace,
-            _detailRow("Effective", "Mar 3, 2025"),
+            _detailRow(
+              AppLocalizations.of(context).tenantInsuranceEffective,
+              "Mar 3, 2025",
+            ),
             24.verticalSpace,
-            _detailRow("Renewal", "Mar 1, 2026"),
+            _detailRow(
+              AppLocalizations.of(context).tenantInsuranceRenewal,
+              "Mar 1, 2026",
+            ),
             32.verticalSpace,
 
             // Monthly Price Breakdown
             Text(
-              "Monthly Price Breakdown",
+              AppLocalizations.of(context).tenantInsuranceMonthlyBreakdown,
               style: AppTextStyleSU.semiBold18(
                 AppColors.primaryText,
                 textHeight: 40 / 18,
               ),
             ),
             16.verticalSpace,
-            _detailRow("Base coverage", "\$21.00"),
+            _detailRow(
+              AppLocalizations.of(context).tenantInsuranceBaseCoverage,
+              "\$21.00",
+            ),
             24.verticalSpace,
-            _detailRow("Sewer backup coverage", "\$7.99"),
+            _detailRow(
+              AppLocalizations.of(context).tenantInsuranceSewerBackupCoverage,
+              "\$7.99",
+            ),
             24.verticalSpace,
-            _detailRow("Tax (13% HST) ", "\$1.99"),
+            _detailRow(
+              AppLocalizations.of(context).tenantInsuranceTaxHst,
+              "\$1.99",
+            ),
             24.verticalSpace,
             Row(
               children: [
                 Expanded(
                   child: Text(
-                    "Total",
+                    AppLocalizations.of(context).tenantInsuranceTotal,
                     style: AppTextStyleSU.regular18(
                       AppColors.primaryText,
                       textHeight: 20 / 18,
@@ -78,16 +108,25 @@ class TenantInsuranceOverviewScreen extends StatelessWidget {
 
             // Documents
             Text(
-              "Documents",
+              AppLocalizations.of(context).tenantInsuranceDocuments,
               style: AppTextStyleSU.semiBold20(
                 AppColors.primaryText,
                 textHeight: 24 / 20,
               ),
             ),
             16.verticalSpace,
-            _documentRow(title: "Insurance policy", onTap: () {}),
+            _documentRow(
+              title: AppLocalizations.of(context).tenantInsuranceInsurancePolicy,
+              onTap: () {},
+            ),
             16.verticalSpace,
-            _documentRow(title: "Insurance Certificate", onTap: () {}),
+            _documentRow(
+              title:
+                  AppLocalizations.of(
+                    context,
+                  ).tenantInsuranceInsuranceCertificate,
+              onTap: () {},
+            ),
           ],
         ),
       ),

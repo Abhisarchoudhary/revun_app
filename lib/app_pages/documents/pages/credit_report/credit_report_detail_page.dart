@@ -6,6 +6,7 @@ import 'package:path_provider/path_provider.dart';
 import 'package:revun/common_widget/show_app_message.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
@@ -89,7 +90,10 @@ class _CreditReportDetailPageState extends State<CreditReportDetailPage> {
   Future<void> _downloadReport() async {
     final url = widget.reportUrl;
     if (url == null || url.isEmpty) {
-      ShowAppMessage.showToast('Report not available', type: ToastType.error);
+      ShowAppMessage.showToast(
+        AppLocalizations.of(context).creditReportNotAvailable,
+        type: ToastType.error,
+      );
       return;
     }
     if (_isDownloading) return;
@@ -108,7 +112,10 @@ class _CreditReportDetailPageState extends State<CreditReportDetailPage> {
         throw Exception('Downloaded file not found');
       }
 
-      await Share.shareXFiles([XFile(filePath)], text: 'Credit Report');
+      await Share.shareXFiles(
+        [XFile(filePath)],
+        text: AppLocalizations.of(context).creditReportTitle,
+      );
     } on DioException catch (e) {
       ShowAppMessage.showToast(
         'Failed to download report: ${e.message ?? 'Network error'}',
@@ -116,7 +123,7 @@ class _CreditReportDetailPageState extends State<CreditReportDetailPage> {
       );
     } catch (e) {
       ShowAppMessage.showToast(
-        'Report download failed',
+        AppLocalizations.of(context).creditReportDownloadFailed,
         type: ToastType.error,
       );
     } finally {
@@ -141,7 +148,7 @@ class _CreditReportDetailPageState extends State<CreditReportDetailPage> {
           onPressed: () => Navigator.pop(context),
         ),
         title: Text(
-          'Credit Report',
+          AppLocalizations.of(context).creditReportTitle,
           style: AppTextStyleSU.semiBold18(AppColors.primaryText),
         ),
         centerTitle: true,
@@ -171,7 +178,7 @@ class _CreditReportDetailPageState extends State<CreditReportDetailPage> {
                   value: 'download',
                   enabled: _canDownload,
                   child: Text(
-                    'Download Report',
+                    AppLocalizations.of(context).creditReportDownloadReport,
                     style: AppTextStyleSU.regular16(AppColors.primaryText),
                   ),
                 ),
@@ -187,7 +194,7 @@ class _CreditReportDetailPageState extends State<CreditReportDetailPage> {
     if (!_showReport) {
       return Center(
         child: Text(
-          'Report not available',
+          AppLocalizations.of(context).creditReportNotAvailable,
           style: AppTextStyleSU.regular16(AppColors.textSecondary),
         ),
       );

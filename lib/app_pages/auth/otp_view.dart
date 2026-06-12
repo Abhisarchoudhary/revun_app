@@ -6,6 +6,7 @@ import 'package:revun/app_pages/auth/model/auth_data_response_model.dart';
 import 'package:revun/app_pages/onboarding/choose_user_type.dart';
 import 'package:revun/common_widget/app_bar_common.dart';
 import 'package:revun/config/preferences_manager.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/utils/svg_icon.dart';
 
 import '../../common_widget/app_common_button.dart';
@@ -65,7 +66,7 @@ class _OTPViewState extends State<OTPView> {
       appBar: AppBarCommon(
         assetPath: ImagePath.backThemeIcon,
         iconHeight: 40,
-        titleText: "Enter code",
+        titleText: AppLocalizations.of(context).otpEnterCode,
       ),
       resizeToAvoidBottomInset: true,
       body: Padding(
@@ -163,7 +164,7 @@ class _OTPViewState extends State<OTPView> {
                           width: double.infinity,
                           height: 50.h,
                           child: AppCommonButton(
-                            text: 'Verify',
+                            text: AppLocalizations.of(context).otpVerify,
                             isLoading: state.isLoadingVerify,
                             onPressed: () async {
                               _verifyOtp(isActive, state);
@@ -201,7 +202,7 @@ class _OTPViewState extends State<OTPView> {
                             child: Row(
                               children: [
                                 AppUnderlinedText(
-                                  text: 'Resend code',
+                                  text: AppLocalizations.of(context).otpResendCode,
                                   style: AppTextStyleSU.semiBold14(
                                     AppColors.lightText,
                                     isUnderline: true,
@@ -239,7 +240,7 @@ class _OTPViewState extends State<OTPView> {
                             child: Row(
                               children: [
                                 AppUnderlinedText(
-                                  text: 'Resend code',
+                                  text: AppLocalizations.of(context).otpResendCode,
                                   style: AppTextStyleSU.semiBold14(
                                     AppColors.primaryText,
                                     isUnderline: true,
@@ -278,7 +279,7 @@ class _OTPViewState extends State<OTPView> {
                               ),
                               8.horizontalSpace,
                               Text(
-                                "Edit phone number",
+                                AppLocalizations.of(context).otpEditPhoneNumber,
                                 style: AppTextStyleSU.regular14(
                                   AppColors.primaryText,
                                 ),

@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:dropdown_button2/dropdown_button2.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/app_pages/personal_information/personal_information_view.dart';
 import 'package:revun/common_widget/app_bar_common.dart';
 import 'package:revun/common_widget/app_common_bullet_dialog.dart';
@@ -192,7 +193,10 @@ class _RoommateSourceOfIncomePageState
       appBar: AppBarCommon(
         assetPath: ImagePath.backThemeIcon,
         iconHeight: 40,
-        titleText: widget.isEdit ? "Edit Profile" : "Roommate profile",
+        titleText:
+            widget.isEdit
+                ? AppLocalizations.of(context).roommateEditProfile
+                : AppLocalizations.of(context).roommateProfile,
         onBack: () {
           Navigator.pop(context, false);
         },
@@ -212,9 +216,13 @@ class _RoommateSourceOfIncomePageState
               children: [
                 24.verticalSpace,
                 // Source of Income Section
-                _buildSectionTitle('Source of income'),
+                _buildSectionTitle(
+                  AppLocalizations.of(context).roommateSourceOfIncome,
+                ),
                 SizedBox(height: 8.h),
-                _buildSectionHint('Tell us about your financial source'),
+                _buildSectionHint(
+                  AppLocalizations.of(context).roommateFinancialSourceHint,
+                ),
                 SizedBox(height: 4.h),
                 DropdownButtonFormField2<String>(
                   value: state.sourceOfIncome,
@@ -273,7 +281,7 @@ class _RoommateSourceOfIncomePageState
                     ),
                   ),
                   hint: Text(
-                    'Select',
+                    AppLocalizations.of(context).roommateSelect,
                     style: AppTextStyleSU.regular16(AppColors.lightText),
                   ),
                   items:
@@ -368,14 +376,19 @@ class _RoommateSourceOfIncomePageState
                                 ScaffoldMessenger.of(context).showSnackBar(
                                   SnackBar(
                                     content: Text(
-                                      "This will be work after Api integration",
+                                      AppLocalizations.of(
+                                        context,
+                                      ).roommateApiIntegrationPending,
                                       textAlign: TextAlign.center,
                                     ),
                                   ),
                                 );
                               },
                               borderRadius: BorderRadius.circular(50.r),
-                              text: 'Add Additional Income',
+                              text:
+                                  AppLocalizations.of(
+                                    context,
+                                  ).roommateAddAdditionalIncome,
                               width: 211.w,
                               height: 32.h,
                               borderWidth: 1.5,
@@ -401,7 +414,7 @@ class _RoommateSourceOfIncomePageState
                                 flex: 3,
                                 child: AppCommonButton(
                                   height: 50.h,
-                                  text: 'Skip',
+                                  text: AppLocalizations.of(context).skip,
                                   onPressed: () {
                                     // Handle skip logic or navigate directly
                                     Navigator.of(context).pushNamed(
@@ -421,7 +434,10 @@ class _RoommateSourceOfIncomePageState
                                 flex: 7,
                                 child: AppCommonButton(
                                   height: 50.h,
-                                  text: 'Save & Next',
+                                  text:
+                                      AppLocalizations.of(
+                                        context,
+                                      ).roommateSaveAndNext,
                                   onPressed:
                                       isValid
                                           ? () {
@@ -463,27 +479,31 @@ class _RoommateSourceOfIncomePageState
       context: context,
       builder:
           (_) => AppCommonBulletDialog(
-            title: "Have you included all your tax and government benefits?",
+            title:
+                AppLocalizations.of(context).roommateTaxBenefitsDialogTitle,
             description:
-                "To ensure an accurate assessment, please check that you've added the following if applicable:",
+                AppLocalizations.of(
+                  context,
+                ).roommateTaxBenefitsDialogDescription,
             bulletPoints: [
-              "Any Provincial or Territorial Benefits (e.g., Ontario Trillium Benefit)",
-              "Canada Child Benefit (CCB)",
-              "Canada Workers Benefit (CWB)",
-              "Climate Action Incentive Payment (CAIP)",
-              "Disability Tax Credit (DTC)",
-              "Employment Insurance (EI) benefits",
-              "GST/HST Credit",
-              "Old Age Security (OAS) / Guaranteed Income Supplement (GIS)",
+              AppLocalizations.of(context).roommateBenefitProvincialTerritorial,
+              AppLocalizations.of(context).roommateBenefitCanadaChild,
+              AppLocalizations.of(context).roommateBenefitCanadaWorkers,
+              AppLocalizations.of(context).roommateBenefitClimateAction,
+              AppLocalizations.of(context).roommateBenefitDisabilityTaxCredit,
+              AppLocalizations.of(context).roommateBenefitEmploymentInsurance,
+              AppLocalizations.of(context).roommateBenefitGstHstCredit,
+              AppLocalizations.of(context).roommateBenefitOasGis,
             ],
-            primaryButtonText: "Add additional income",
-            secondaryButtonText: "Skip",
+            primaryButtonText:
+                AppLocalizations.of(context).roommateAddAdditionalIncome,
+            secondaryButtonText: AppLocalizations.of(context).skip,
             onPrimaryPressed: () {
               Navigator.pop(context);
               ScaffoldMessenger.of(context).showSnackBar(
                 SnackBar(
                   content: Text(
-                    "This will be work after Api integration",
+                    AppLocalizations.of(context).roommateApiIntegrationPending,
                     textAlign: TextAlign.center,
                   ),
                 ),

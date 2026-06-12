@@ -5,6 +5,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:revun/app_pages/my_investments/offers/offers_view.dart';
 import 'package:revun/app_pages/my_investments/services/services_view.dart';
 import 'package:revun/app_pages/my_investments/tours/tours_view.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
@@ -60,7 +61,7 @@ class PinnedHeaderDelegate extends SliverPersistentHeaderDelegate {
 <path d="M36 22.5V34.5C36 35.2956 35.6839 36.0587 35.1213 36.6213C34.5587 37.1839 33.7956 37.5 33 37.5H15C14.2044 37.5 13.4413 37.1839 12.8787 36.6213C12.3161 36.0587 12 35.2956 12 34.5V22.5" stroke="#001D3D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
 ''',
-              title: "Offers",
+              title: AppLocalizations.of(context).myInvestmentsOffers,
               badge: null,
               onTap: () {
                 Navigator.of(context).push(OffersView.route());
@@ -77,7 +78,7 @@ class PinnedHeaderDelegate extends SliverPersistentHeaderDelegate {
 <path d="M15.0312 23.8477V22.5C16.3008 22.3763 17.1862 22.1712 17.6875 21.8848C18.1888 21.5918 18.5632 20.9049 18.8105 19.8242H20.1973V33.75H18.3223V23.8477H15.0312ZM26.7207 30.1855C26.8379 31.1882 27.3034 31.8815 28.1172 32.2656C28.5339 32.4609 29.0156 32.5586 29.5625 32.5586C30.6042 32.5586 31.3757 32.2266 31.877 31.5625C32.3783 30.8984 32.6289 30.1628 32.6289 29.3555C32.6289 28.3789 32.3294 27.6237 31.7305 27.0898C31.138 26.556 30.4251 26.2891 29.5918 26.2891C28.9863 26.2891 28.4655 26.4062 28.0293 26.6406C27.5996 26.875 27.2318 27.2005 26.9258 27.6172L25.4023 27.5293L26.4668 20H33.7324V21.6992H27.7852L27.1895 25.5859C27.515 25.3385 27.8242 25.153 28.1172 25.0293C28.638 24.8145 29.2402 24.707 29.9238 24.707C31.2064 24.707 32.2936 25.1204 33.1855 25.9473C34.0775 26.7741 34.5234 27.8223 34.5234 29.0918C34.5234 30.4134 34.1133 31.5788 33.293 32.5879C32.4792 33.597 31.1771 34.1016 29.3867 34.1016C28.2474 34.1016 27.2383 33.7826 26.3594 33.1445C25.487 32.5 24.9987 31.5137 24.8945 30.1855H26.7207Z" fill="#001D3D"/>
 </svg>
 ''',
-              title: "Tours",
+              title: AppLocalizations.of(context).myInvestmentsTours,
               badge: "01",
               onTap: () {
                 Navigator.of(context).push(ToursView.route());
@@ -96,7 +97,7 @@ class PinnedHeaderDelegate extends SliverPersistentHeaderDelegate {
 <path d="M17.0814 24.848L13.4375 13.4844H37.1249C37.2751 13.4842 37.4231 13.5197 37.5568 13.588C37.6905 13.6563 37.806 13.7553 37.8939 13.8771C37.9818 13.9988 38.0395 14.1397 38.0622 14.2881C38.0849 14.4365 38.072 14.5881 38.0245 14.7306L34.8674 24.2003C34.8046 24.3887 34.6841 24.5527 34.523 24.669C34.3619 24.7852 34.1683 24.8478 33.9696 24.848H17.0814Z" stroke="#001D3D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
 ''',
-              title: "Services",
+              title: AppLocalizations.of(context).myInvestmentsServices,
               badge: null,
               onTap: () {
                 Navigator.of(context).push(ServicesView.route());

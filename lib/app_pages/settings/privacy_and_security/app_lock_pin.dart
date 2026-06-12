@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
@@ -37,7 +38,9 @@ class _CreatePinScreenState extends State<CreatePinScreen> {
 
   String get _screenTitle {
     if (widget.title != null) return widget.title!;
-    return widget.mode == AppLockPinMode.changePin ? 'Change PIN' : 'Create a PIN';
+    return widget.mode == AppLockPinMode.changePin
+        ? AppLocalizations.of(context).appLockChangePin
+        : AppLocalizations.of(context).appLockCreatePin;
   }
 
   void _onKeyPressed(String val) {
@@ -66,8 +69,8 @@ class _CreatePinScreenState extends State<CreatePinScreen> {
         widget.onPinCreated(_currentPin);
       } else {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('PINs do not match. Try again.'),
+          SnackBar(
+            content: Text(AppLocalizations.of(context).appLockPinsDoNotMatch),
             backgroundColor: AppColors.errorColor,
           ),
         );
@@ -89,7 +92,9 @@ class _CreatePinScreenState extends State<CreatePinScreen> {
           ),
           const SizedBox(height: 16),
           Text(
-            _isConfirming ? 'Confirm PIN' : 'Set a 4-digit PIN',
+            _isConfirming
+                ? AppLocalizations.of(context).appLockConfirmPin
+                : AppLocalizations.of(context).appLockSetFourDigitPin,
             style: AppTextStyleSU.regular16(AppColors.subTextColor2),
           ),
           Padding(
@@ -154,7 +159,7 @@ class _CreatePinScreenState extends State<CreatePinScreen> {
                   }),
                 ),
                 child: Text(
-                  _isConfirming ? 'Confirm PIN' : 'Confirm PIN',
+                  AppLocalizations.of(context).appLockConfirmPinButton,
                   style: AppTextStyleSU.semiBold16(AppColors.textWhiteColor).copyWith(
                     color: _currentPin.length == _pinLength
                         ? AppColors.primaryColor

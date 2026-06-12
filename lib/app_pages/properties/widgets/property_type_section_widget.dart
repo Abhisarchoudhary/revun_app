@@ -5,6 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:revun/app_pages/properties/cubit/rental_preferences_cubit.dart';
 import 'package:revun/app_pages/properties/cubit/rental_preferences_state.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
@@ -18,7 +19,7 @@ class PropertyTypeSectionWidget extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          "Property Type",
+          AppLocalizations.of(context).propertyTypeSectionTitle,
           style: AppTextStyleSU.regular18(AppColors.primaryText),
         ),
         22.verticalSpace,

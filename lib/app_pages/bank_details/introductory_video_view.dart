@@ -9,6 +9,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:permission_handler/permission_handler.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/app_pages/bank_details/cubit/introductory_video_cubit.dart';
 import 'package:revun/app_pages/bank_details/cubit/introductory_video_state.dart';
 import 'package:revun/app_pages/bank_details/widgets/video_record_widget.dart';
@@ -53,7 +54,7 @@ class _IntroductoryVideoViewState extends State<IntroductoryVideoView> {
 
         return Scaffold(
           appBar: CommonAppbar(
-            title: "Introductory Video",
+            title: AppLocalizations.of(context).bankDetailsIntroductoryVideoTitle,
             // actions: [
             //   TextButton(
             //     onPressed: () {
@@ -109,7 +110,9 @@ class _IntroductoryVideoViewState extends State<IntroductoryVideoView> {
                                 ),
                                 color: Color(0x4D001D3D), // #001D3D4D
                                 child: Text(
-                                  "Sample introduction video",
+                                  AppLocalizations.of(
+                                    context,
+                                  ).bankDetailsSampleIntroductionVideo,
                                   style: AppTextStyleSU.regular16(
                                     AppColors.textWhiteColor,
                                   ),
@@ -126,7 +129,9 @@ class _IntroductoryVideoViewState extends State<IntroductoryVideoView> {
                     text: TextSpan(
                       children: [
                         TextSpan(
-                          text: "Upload a short video ",
+                          text: AppLocalizations.of(
+                            context,
+                          ).bankDetailsUploadShortVideoPrefix,
                           style: AppTextStyleSU.semiBold16(
                             AppColors.subTextColor,
                             textHeight: 22 / 16,
@@ -141,8 +146,9 @@ class _IntroductoryVideoViewState extends State<IntroductoryVideoView> {
                           // ),
                         ),
                         TextSpan(
-                          text:
-                              "that people can watch\nwhen they click on your profile so they can know \nwho you are and get to know you better.\nKeep it under 1 minute.",
+                          text: AppLocalizations.of(
+                            context,
+                          ).bankDetailsUploadShortVideoDescription,
                           style: AppTextStyleSU.regular16(
                             AppColors.subTextColor,
                             textHeight: 22 / 16,
@@ -246,7 +252,9 @@ class _IntroductoryVideoViewState extends State<IntroductoryVideoView> {
                             ),
                             10.verticalSpace,
                             Text(
-                              "Upload your video",
+                              AppLocalizations.of(
+                                context,
+                              ).bankDetailsUploadYourVideo,
                               textAlign: TextAlign.center,
                               style: AppTextStyleSU.semiBold16(
                                 AppColors.primaryColor,
@@ -255,7 +263,7 @@ class _IntroductoryVideoViewState extends State<IntroductoryVideoView> {
                             ),
                             5.verticalSpace,
                             Text(
-                              "In .mp4 only",
+                              AppLocalizations.of(context).bankDetailsInMp4Only,
                               textAlign: TextAlign.center,
                               style: AppTextStyleSU.regular16(
                                 AppColors.primaryColor,
@@ -292,7 +300,7 @@ class _IntroductoryVideoViewState extends State<IntroductoryVideoView> {
                                 ),
                                 8.horizontalSpace,
                                 Text(
-                                  "Replace",
+                                  AppLocalizations.of(context).bankDetailsReplace,
                                   style: AppTextStyleSU.regular18(
                                     replaceTextColor,
                                   ),
@@ -336,7 +344,7 @@ class _IntroductoryVideoViewState extends State<IntroductoryVideoView> {
                                   ),
                                   8.horizontalSpace,
                                   Text(
-                                    "Upload",
+                                    AppLocalizations.of(context).bankDetailsUpload,
                                     style: AppTextStyleSU.semiBold18(
                                       AppColors.textWhiteColor,
                                     ),
@@ -451,7 +459,7 @@ class _IntroductoryVideoViewState extends State<IntroductoryVideoView> {
                                 ),
                                 8.horizontalSpace,
                                 Text(
-                                  "Replace",
+                                  AppLocalizations.of(context).bankDetailsReplace,
                                   style: AppTextStyleSU.regular18(
                                     replaceTextColor,
                                   ),
@@ -729,19 +737,22 @@ class _DownloadIntroVideoButtonState extends State<DownloadIntroVideoButton> {
       if (saved) {
         log('✅ Video saved successfully');
         ShowAppMessage.showToast(
-          "Video saved to Photos",
+          AppLocalizations.of(context).bankDetailsVideoSavedToPhotos,
           type: ToastType.success,
         );
       } else {
         log('❌ Failed to save video (returned false)');
         ShowAppMessage.showToast(
-          "Unable to save the video",
+          AppLocalizations.of(context).bankDetailsUnableToSaveVideo,
           type: ToastType.error,
         );
       }
     } catch (e) {
       print("error: $e");
-      ShowAppMessage.showToast("Video download failed", type: ToastType.error);
+      ShowAppMessage.showToast(
+        AppLocalizations.of(context).bankDetailsVideoDownloadFailed,
+        type: ToastType.error,
+      );
     } finally {
       if (deleteTempFile && videoPath != null) {
         log('🧹 Cleaning up temporary file: $videoPath');
@@ -839,7 +850,7 @@ class _DownloadIntroVideoButtonState extends State<DownloadIntroVideoButton> {
           SvgPicture.asset(ImagePath.downloadIcon, height: 20.h, width: 20.w),
           8.horizontalSpace,
           Text(
-            "Download",
+            AppLocalizations.of(context).bankDetailsDownload,
             style: AppTextStyleSU.semiBold18(AppColors.primaryColor),
           ),
         ],

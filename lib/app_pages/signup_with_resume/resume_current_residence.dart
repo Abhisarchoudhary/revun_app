@@ -11,6 +11,7 @@ import 'package:revun/common_widget/app_bar_common.dart';
 import 'package:revun/common_widget/keyboard_toolbar.dart';
 import 'package:revun/common_widget/show_app_message.dart';
 import 'package:revun/extensions/screen_dimensions.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/routes/app_pages.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
@@ -232,7 +233,8 @@ class _ResumeCurrentResidenceState extends State<ResumeCurrentResidence> {
 
     if (response == null || response['success'] != true) {
       ShowAppMessage.showToast(
-        (response?['message'] as String?) ?? 'Failed to save. Please try again.',
+        (response?['message'] as String?) ??
+            AppLocalizations.of(context).currentResidenceSaveFailed,
         type: ToastType.error,
       );
       return;
@@ -271,7 +273,7 @@ class _ResumeCurrentResidenceState extends State<ResumeCurrentResidence> {
       appBar: AppBarCommon(
         assetPath: ImagePath.backThemeIcon,
         iconHeight: 40.h,
-        titleText: 'Current Residence',
+        titleText: AppLocalizations.of(context).currentResidenceTitle,
         onSkip:
             () => Navigator.pushNamedAndRemoveUntil(
               context,
@@ -289,7 +291,7 @@ class _ResumeCurrentResidenceState extends State<ResumeCurrentResidence> {
               children: [
                 20.verticalSpace,
                 Text(
-                  'Your location',
+                  AppLocalizations.of(context).currentResidenceYourLocation,
                   style: AppTextStyleSU.regular16(AppColors.subTextColor),
                 ),
                 8.verticalSpace,
@@ -305,7 +307,7 @@ class _ResumeCurrentResidenceState extends State<ResumeCurrentResidence> {
                   googleAPIKey: googleApiKey,
                   textStyle: AppTextStyleSU.regular18(AppColors.primaryText),
                   inputDecoration: InputDecoration(
-                    hintText: 'Search for your address',
+                    hintText: AppLocalizations.of(context).currentResidenceSearchAddress,
                     hintStyle: AppTextStyleSU.regular16(AppColors.lightText),
                     filled: true,
                     fillColor: Colors.white,
@@ -418,7 +420,7 @@ class _ResumeCurrentResidenceState extends State<ResumeCurrentResidence> {
               onDone: () {
                 FocusManager.instance.primaryFocus?.unfocus();
               },
-              doneLabel: 'Done',
+              doneLabel: AppLocalizations.of(context).currentResidenceDone,
             )
           else ...[
             Padding(
@@ -443,7 +445,7 @@ class _ResumeCurrentResidenceState extends State<ResumeCurrentResidence> {
             width: 167,
             alignment: Alignment.center,
             child: Text(
-              'Skip',
+              AppLocalizations.of(context).currentResidenceSkip,
               style: AppTextStyleSU.semiBold16(AppColors.newPrimaryColor),
             ),
           ),
@@ -477,7 +479,7 @@ class _ResumeCurrentResidenceState extends State<ResumeCurrentResidence> {
                           ),
                         )
                       : Text(
-                          'Next',
+                          AppLocalizations.of(context).currentResidenceNext,
                           style: AppTextStyleSU.semiBold18(
                             tappable
                                 ? Colors.white

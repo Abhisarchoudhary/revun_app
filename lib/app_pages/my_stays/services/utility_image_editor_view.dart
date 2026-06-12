@@ -11,6 +11,7 @@ import 'package:revun/common_widget/app_common_button_container.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/delete_dialog.dart';
 import 'package:revun/common_widget/loading_indicator.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
@@ -70,14 +71,14 @@ class _UtilityImageEditorViewState extends State<UtilityImageEditorView> {
       showDialog(
         context: context,
         builder: (_) => AlertDialog(
-          title: const Text('Error'),
-          content: const Text(
-            'An error occurred while processing the image. Please try again.',
+          title: Text(AppLocalizations.of(context).utilityImageEditorErrorTitle),
+          content: Text(
+            AppLocalizations.of(context).utilityImageEditorErrorMessage,
           ),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context),
-              child: const Text('OK'),
+              child: Text(AppLocalizations.of(context).ok),
             ),
           ],
         ),
@@ -151,11 +152,11 @@ class _UtilityImageEditorViewState extends State<UtilityImageEditorView> {
                     showDialog(
                       context: context,
                       builder: (_) => DeleteDialog(
-                        title: 'Delete This Photo?',
+                        title: AppLocalizations.of(context).utilityImageEditorDeletePhotoTitle,
                         subtitle:
-                            'Are you sure you want to Delete This Photo?',
-                        btn2Text: 'Delete',
-                        btn1Text: 'Cancel',
+                            AppLocalizations.of(context).utilityImageEditorDeletePhotoSubtitle,
+                        btn2Text: AppLocalizations.of(context).utilityImageEditorDelete,
+                        btn1Text: AppLocalizations.of(context).cancel,
                         btn2Click: () {
                           Navigator.of(context).pop();
                           Navigator.of(context).pop();
@@ -169,7 +170,7 @@ class _UtilityImageEditorViewState extends State<UtilityImageEditorView> {
             ),
             16.verticalSpace,
             Text(
-              'Please adjust the corners to ensure the document fits perfectly within the lines for an accurate capture.',
+              AppLocalizations.of(context).utilityImageEditorAdjustCorners,
               textAlign: TextAlign.center,
               style: AppTextStyleSU.regular14(
                 AppColors.textgroundGrey,
@@ -185,7 +186,7 @@ class _UtilityImageEditorViewState extends State<UtilityImageEditorView> {
               child: _isLoading
                   ? const LoadingIndicator()
                   : Text(
-                      'Upload',
+                      AppLocalizations.of(context).utilityImageEditorUpload,
                       style: AppTextStyleSU.semiBold16(Colors.white),
                     ),
             ),

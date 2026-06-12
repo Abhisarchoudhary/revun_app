@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:fluttertoast/fluttertoast.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:stream_chat_flutter/stream_chat_flutter.dart';
@@ -48,7 +49,9 @@ class _VoiceRecorderWidgetState extends State<VoiceRecorderWidget> {
     // If still idle after start, permission was denied
     if (_controller.value is RecordStateIdle) {
       if (mounted) {
-        Fluttertoast.showToast(msg: 'Microphone permission is required');
+        Fluttertoast.showToast(
+          msg: AppLocalizations.of(context).chatMicrophonePermissionRequired,
+        );
         widget.onCancel();
       }
     }

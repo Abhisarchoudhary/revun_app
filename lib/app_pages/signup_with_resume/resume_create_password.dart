@@ -6,6 +6,7 @@ import 'package:revun/app_pages/auth/model/request_models/create_password_model.
 import 'package:revun/common_widget/app_bar_common.dart';
 import 'package:revun/common_widget/app_textfield.dart';
 import 'package:revun/common_widget/keyboard_toolbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/routes/app_pages.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
@@ -157,7 +158,7 @@ class _ResumeCreatePasswordState extends State<ResumeCreatePassword> {
             KeyboardToolbar(
               focusNodes: [_passwordFocusNode, _confirmPasswordFocusNode],
               onDone: _handleFormSubmit,
-              doneLabel: 'Done',
+              doneLabel: AppLocalizations.of(context).accountDetailsDone,
             )
           else
             _buildNextButton(),
@@ -171,11 +172,11 @@ class _ResumeCreatePasswordState extends State<ResumeCreatePassword> {
       text: TextSpan(
         children: [
           TextSpan(
-            text: 'Create New ',
+            text: AppLocalizations.of(context).accountDetailsCreateNewTitlePart1,
             style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
           ),
           TextSpan(
-            text: 'Password',
+            text: AppLocalizations.of(context).accountDetailsCreateNewTitlePassword,
             style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
           ),
         ],
@@ -188,7 +189,7 @@ class _ResumeCreatePasswordState extends State<ResumeCreatePassword> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'New password',
+          AppLocalizations.of(context).accountDetailsNewPassword,
           style: AppTextStyleSU.regular16(AppColors.secondaryText),
         ),
         8.verticalSpace,
@@ -200,7 +201,7 @@ class _ResumeCreatePasswordState extends State<ResumeCreatePassword> {
             FocusScope.of(context).requestFocus(_confirmPasswordFocusNode);
           },
           isPassword: true,
-          hintText: 'Enter new password',
+          hintText: AppLocalizations.of(context).accountDetailsEnterNewPassword,
           borderColor: AppColors.fieldBorderColor,
           focusedColor: AppColors.fieldBorderColor,
           borderRadius: 8.r,
@@ -215,18 +216,30 @@ class _ResumeCreatePasswordState extends State<ResumeCreatePassword> {
       valueListenable: _password,
       builder: (_, pw, __) {
         final rules = <_PasswordRule>[
-          _PasswordRule(label: '8-25 Characters only', passed: _hasLength(pw)),
-          _PasswordRule(label: '1 Number', passed: _hasNumber(pw)),
-          _PasswordRule(label: '1 Uppercase', passed: _hasUppercase(pw)),
           _PasswordRule(
-            label: 'Special character',
+            label: AppLocalizations.of(context).accountDetailsPasswordRuleCharacters,
+            passed: _hasLength(pw),
+          ),
+          _PasswordRule(
+            label: AppLocalizations.of(context).accountDetailsPasswordRuleOneNumber,
+            passed: _hasNumber(pw),
+          ),
+          _PasswordRule(
+            label: AppLocalizations.of(context).accountDetailsPasswordRuleOneUppercase,
+            passed: _hasUppercase(pw),
+          ),
+          _PasswordRule(
+            label: AppLocalizations.of(context).accountDetailsPasswordRuleSpecialCharacter,
             passed: _hasSpecialChar(pw),
           ),
           _PasswordRule(
-            label: 'No space',
+            label: AppLocalizations.of(context).accountDetailsPasswordRuleNoSpace,
             passed: _hasNoSpace(pw) && pw.isNotEmpty,
           ),
-          _PasswordRule(label: '1 Lowercase', passed: _hasLowercase(pw)),
+          _PasswordRule(
+            label: AppLocalizations.of(context).accountDetailsPasswordRuleOneLowercase,
+            passed: _hasLowercase(pw),
+          ),
         ];
 
         return Wrap(
@@ -264,7 +277,7 @@ class _ResumeCreatePasswordState extends State<ResumeCreatePassword> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'Confirm password',
+          AppLocalizations.of(context).accountDetailsConfirmPassword,
           style: AppTextStyleSU.regular16(AppColors.secondaryText),
         ),
         8.verticalSpace,
@@ -274,7 +287,7 @@ class _ResumeCreatePasswordState extends State<ResumeCreatePassword> {
           textInputAction: TextInputAction.done,
           onSubmitted: (_) => _handleFormSubmit(),
           isPassword: true,
-          hintText: 'Confirm your password',
+          hintText: AppLocalizations.of(context).accountDetailsConfirmYourPassword,
           borderColor: AppColors.fieldBorderColor,
           focusedColor: AppColors.fieldBorderColor,
           borderRadius: 8.r,
@@ -324,7 +337,7 @@ class _ResumeCreatePasswordState extends State<ResumeCreatePassword> {
                               ),
                             )
                           : Text(
-                              'Next',
+                              AppLocalizations.of(context).accountDetailsNext,
                               style: AppTextStyleSU.semiBold18(
                                 enabled
                                     ? Colors.white

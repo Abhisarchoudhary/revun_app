@@ -11,6 +11,7 @@ import 'package:revun/app_pages/invite_tenant/cubit/occupants_cubit.dart';
 import 'package:revun/app_pages/personal_information/cubit/personal_information_cubit.dart';
 import 'package:revun/app_pages/personal_information/cubit/personal_information_state.dart';
 import 'package:revun/common_widget/app_common_button_container.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/keyboard_toolbar.dart';
 import 'package:revun/common_widget/loading_indicator.dart';
@@ -63,7 +64,9 @@ class _PersonalInformationViewState extends State<PersonalInformationView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CommonAppbar(title: "Personal Information"),
+      appBar: CommonAppbar(
+        title: AppLocalizations.of(context).personalInformationTitle,
+      ),
       // appBar: CommonAppbar(
       //   titleWidget: Text(
       //     "Personal Information",
@@ -110,7 +113,9 @@ class _PersonalInformationView2State extends State<PersonalInformationView2> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CommonAppbar(title: "Personal Information"),
+      appBar: CommonAppbar(
+        title: AppLocalizations.of(context).personalInformationTitle,
+      ),
       // appBar: CommonAppbar(
       //   titleWidget: Text(
       //     "Personal Information",

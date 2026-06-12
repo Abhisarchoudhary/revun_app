@@ -2,6 +2,7 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:revun/app_pages/add_property/pages/add_property/pin_your_property_page.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/common_widget/app_common_button_container.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/theme/app_colors.dart';
@@ -29,7 +30,9 @@ class _PropertyTypePageState extends State<PropertyTypePage> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      appBar: CommonAppbar(title: "List a property"),
+      appBar: CommonAppbar(
+        title: AppLocalizations.of(context).addPropertyListAProperty,
+      ),
       body: Column(
         children: [
           Padding(
@@ -71,9 +74,11 @@ class _PropertyTypePageState extends State<PropertyTypePage> {
             textHeight: 1.2, // 120% as per Figma
           ),
           children: [
-            const TextSpan(text: "Property "),
             TextSpan(
-              text: "type",
+              text: AppLocalizations.of(context).addPropertyTypeTitlePrefix,
+            ),
+            TextSpan(
+              text: AppLocalizations.of(context).addPropertyTypeTitleHighlight,
               style: AppTextStyleSU.semiBold24(
                 AppColors.blueSegment,
                 textHeight: 1.2, // 120% as per Figma
@@ -99,6 +104,7 @@ class _PropertyTypePageState extends State<PropertyTypePage> {
   Widget _buildPropertyCard(int index) {
     final propertyType = _propertyTypes[index];
     final isSelected = _selectedIndex == index;
+    final localizedName = _localizedPropertyTypeName(propertyType.name);
 
     return GestureDetector(
       onTap: () {
@@ -150,7 +156,7 @@ class _PropertyTypePageState extends State<PropertyTypePage> {
                       alignment: Alignment.centerLeft,
                       padding: EdgeInsets.symmetric(horizontal: 24.w),
                       child: Text(
-                        propertyType.name,
+                        localizedName,
                         style: isSelected
                             ? AppTextStyleSU.bold18(
                                 Colors.white,
@@ -171,6 +177,20 @@ class _PropertyTypePageState extends State<PropertyTypePage> {
         ),
       ),
     );
+  }
+
+  String _localizedPropertyTypeName(String name) {
+    final l10n = AppLocalizations.of(context);
+    switch (name) {
+      case 'Full House':
+        return l10n.addPropertyTypeFullHouse;
+      case 'Above Ground':
+        return l10n.addPropertyTypeAboveGround;
+      case 'Basement':
+        return l10n.addPropertyTypeBasement;
+      default:
+        return name;
+    }
   }
 
   Widget _buildRadioButton(bool isSelected) {
@@ -229,7 +249,7 @@ class _PropertyTypePageState extends State<PropertyTypePage> {
         children: [
           12.verticalSpace,
           AppCommonButtonContainer(
-            text: "Next",
+            text: AppLocalizations.of(context).next,
             height: 50.h,
             onPressed: isValid
                 ? () {
@@ -243,7 +263,7 @@ class _PropertyTypePageState extends State<PropertyTypePage> {
                   }
                 : () {
                     ToastUtil.showToast(
-                      "Please select a property type",
+                      AppLocalizations.of(context).addPropertyTypeSelectPrompt,
                       type: ToastType.info,
                     );
                   },

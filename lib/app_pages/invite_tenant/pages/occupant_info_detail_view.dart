@@ -3,6 +3,7 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
@@ -25,14 +26,17 @@ class OccupantInfoDetailView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final infoRows = <Map<String, String>>[
-      {"label": "Name", "value": name},
-      if (gender.isNotEmpty) {"label": "Gender", "value": gender},
+      {"label": l10n.inviteTenantOccupantName, "value": name},
+      if (gender.isNotEmpty)
+        {"label": l10n.inviteTenantOccupantGender, "value": gender},
       if (maritalStatus.isNotEmpty)
-        {"label": "Marital Status", "value": maritalStatus},
-      if (age.isNotEmpty) {"label": "Age", "value": age},
+        {"label": l10n.inviteTenantOccupantMaritalStatus, "value": maritalStatus},
+      if (age.isNotEmpty)
+        {"label": l10n.inviteTenantOccupantAge, "value": age},
       if (relationship.isNotEmpty)
-        {"label": "Relationship", "value": relationship},
+        {"label": l10n.inviteTenantOccupantRelationship, "value": relationship},
     ];
 
     return Scaffold(
@@ -66,7 +70,7 @@ class OccupantInfoDetailView extends StatelessWidget {
           children: [
             32.verticalSpace,
             Text(
-              "Occupants Info",
+              AppLocalizations.of(context).inviteTenantOccupantsInfo,
               style: AppTextStyleSU.semiBold20(AppColors.primaryText),
             ),
             24.verticalSpace,
@@ -111,7 +115,7 @@ class OccupantInfoDetailView extends StatelessWidget {
     showGeneralDialog(
       context: context,
       barrierDismissible: true,
-      barrierLabel: "Remove Occupant",
+      barrierLabel: AppLocalizations.of(context).inviteTenantRemoveOccupant,
       barrierColor: AppColors.primaryColor.withValues(alpha: 0.3),
       transitionDuration: const Duration(milliseconds: 200),
       pageBuilder: (context, anim1, anim2) {
@@ -131,7 +135,7 @@ class OccupantInfoDetailView extends StatelessWidget {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Text(
-                      "Remove Occupant",
+                      AppLocalizations.of(context).inviteTenantRemoveOccupant,
                       style: AppTextStyleSU.semiBold24(AppColors.primaryText),
                       textAlign: TextAlign.center,
                     ),
@@ -145,10 +149,15 @@ class OccupantInfoDetailView extends StatelessWidget {
                         children: [
                           TextSpan(
                             text:
-                                "If you continue, this person will be removed from this ",
+                                AppLocalizations.of(
+                                  context,
+                                ).inviteTenantRemoveOccupantPrefix,
                           ),
                           TextSpan(
-                            text: "Offer to Lease",
+                            text:
+                                AppLocalizations.of(
+                                  context,
+                                ).inviteTenantOfferToLeaseTitle,
                             style: AppTextStyleSU.semiBold16(
                               AppColors.primaryText,
                             ).copyWith(height: 20 / 16),
@@ -159,7 +168,9 @@ class OccupantInfoDetailView extends StatelessWidget {
                     ),
                     16.verticalSpace,
                     Text(
-                      "The owner will no longer see their name or information on the offer/lease.",
+                      AppLocalizations.of(
+                        context,
+                      ).inviteTenantRemoveOccupantOwnerNote,
                       style: AppTextStyleSU.regular16(
                         AppColors.subTextColor,
                       ).copyWith(height: 20 / 16),
@@ -175,7 +186,7 @@ class OccupantInfoDetailView extends StatelessWidget {
                               height: 50.h,
                               child: Center(
                                 child: Text(
-                                  "Cancel",
+                                  AppLocalizations.of(context).cancel,
                                   style: AppTextStyleSU.regular18(
                                     AppColors.primaryText,
                                   ),
@@ -195,7 +206,7 @@ class OccupantInfoDetailView extends StatelessWidget {
                               height: 50.h,
                               child: Center(
                                 child: Text(
-                                  "Remove",
+                                  AppLocalizations.of(context).inviteTenantRemove,
                                   style: AppTextStyleSU.semiBold18(
                                     AppColors.errorTextColor,
                                   ),

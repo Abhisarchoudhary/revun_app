@@ -2,6 +2,7 @@ import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/app_pages/invite_tenant/pages/add_tenants/personal_information_adults.dart';
 import 'package:revun/app_pages/personal_information/personal_information_view.dart';
 import 'package:revun/common_widget/common_appbar.dart';
@@ -24,7 +25,9 @@ class AddOccupantsView extends StatelessWidget {
     return BlocProvider(
       create: (_) => OccupantsInformationCubit(),
       child: Scaffold(
-        appBar: CommonAppbar(title: "Personal information"),
+        appBar: CommonAppbar(
+          title: AppLocalizations.of(context).inviteTenantPersonalInformation,
+        ),
         body: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16.0),
           child: TenantsOccupants(
@@ -162,7 +165,10 @@ class _TenantsOccupantsState extends State<TenantsOccupants> {
                           onSubmitted: (value) {
                             _middleNameFocusNode.requestFocus();
                           },
-                          labelText: "First name (as per ID)",
+                          labelText:
+                              AppLocalizations.of(
+                                context,
+                              ).inviteTenantFirstNameAsPerId,
                           labelTextSize: 16.sp,
                           hasError: state.firstNameError != null,
                           onChanged: (value) {
@@ -181,7 +187,10 @@ class _TenantsOccupantsState extends State<TenantsOccupants> {
                           onSubmitted: (value) {
                             _surnameFocusNode.requestFocus();
                           },
-                          labelText: "Middle name on ID",
+                          labelText:
+                              AppLocalizations.of(
+                                context,
+                              ).inviteTenantMiddleNameOnId,
                           labelTextSize: 16.sp,
                           hasError: false,
                           onChanged: (value) {
@@ -201,7 +210,10 @@ class _TenantsOccupantsState extends State<TenantsOccupants> {
                     onSubmitted: (value) {
                       FocusScope.of(context).unfocus();
                     },
-                    labelText: "Last name (as per ID)",
+                    labelText:
+                        AppLocalizations.of(
+                          context,
+                        ).inviteTenantLastNameAsPerId,
                     labelTextSize: 16.sp,
                     hasError: state.surnameError != null,
                     onChanged: (value) {
@@ -212,7 +224,9 @@ class _TenantsOccupantsState extends State<TenantsOccupants> {
                   ),
                   4.verticalSpace,
                   Text(
-                    "Make sure it matches with your government ID name",
+                    AppLocalizations.of(
+                      context,
+                    ).inviteTenantMatchGovernmentIdName,
                     style: AppTextStyleSU.regular14(
                       AppColors.lightText,
                       textHeight: 16 / 14,
@@ -227,7 +241,7 @@ class _TenantsOccupantsState extends State<TenantsOccupants> {
                   // ),
                   // 8.verticalSpace,
                   Text(
-                    "Relationship",
+                    AppLocalizations.of(context).inviteTenantRelationship,
                     style: AppTextStyleSU.regular16(AppColors.lightText),
                   ),
                   4.verticalSpace,
@@ -262,7 +276,7 @@ class _TenantsOccupantsState extends State<TenantsOccupants> {
                           ),
                         ),
                         hint: Text(
-                          'Select',
+                          AppLocalizations.of(context).inviteTenantSelect,
                           style: AppTextStyleSU.regular16(AppColors.lightText),
                         ),
                         items:
@@ -282,7 +296,9 @@ class _TenantsOccupantsState extends State<TenantsOccupants> {
                         validator:
                             (value) =>
                                 value == null
-                                    ? 'Please select relationship'
+                                    ? AppLocalizations.of(
+                                      context,
+                                    ).inviteTenantPleaseSelectRelationship
                                     : null,
                         iconStyleData: const IconStyleData(
                           icon: Icon(
@@ -317,7 +333,7 @@ class _TenantsOccupantsState extends State<TenantsOccupants> {
                   // ),
                   // 8.verticalSpace,
                   Text(
-                    "Date of birth.",
+                    AppLocalizations.of(context).inviteTenantDateOfBirth,
                     style: AppTextStyleSU.regular14(AppColors.lightText),
                   ),
                   4.verticalSpace,
@@ -335,7 +351,9 @@ class _TenantsOccupantsState extends State<TenantsOccupants> {
                     // ),
                     // 8.verticalSpace,
                     Text(
-                      "Does this occupant have a source of income?",
+                      AppLocalizations.of(
+                        context,
+                      ).inviteTenantOccupantSourceOfIncome,
                       style: AppTextStyleSU.regular16(AppColors.lightText),
                     ),
                     4.verticalSpace,
@@ -370,7 +388,7 @@ class _TenantsOccupantsState extends State<TenantsOccupants> {
                             ),
                           ),
                           hint: Text(
-                            'Select',
+                            AppLocalizations.of(context).inviteTenantSelect,
                             style: AppTextStyleSU.regular16(
                               AppColors.lightText,
                             ),
@@ -392,7 +410,9 @@ class _TenantsOccupantsState extends State<TenantsOccupants> {
                           validator:
                               (value) =>
                                   value == null
-                                      ? 'Please select income source'
+                                      ? AppLocalizations.of(
+                                        context,
+                                      ).inviteTenantPleaseSelectIncomeSource
                                       : null,
                           iconStyleData: const IconStyleData(
                             icon: Icon(
@@ -420,7 +440,9 @@ class _TenantsOccupantsState extends State<TenantsOccupants> {
                     ),
                     8.verticalSpace,
                     Text(
-                      "This includes government assistance, tax benefits, or any funds that are regularly deposited into their bank account.",
+                      AppLocalizations.of(
+                        context,
+                      ).inviteTenantIncomeSourceHelp,
                       style: AppTextStyleSU.regular16(
                         AppColors.lightText,
                       ).copyWith(height: 20 / 14),
@@ -482,7 +504,7 @@ class _TenantsOccupantsState extends State<TenantsOccupants> {
                       : () {},
               backgroundColor:
                   state.isFormValid ? AppColors.primaryColor : Colors.grey[300],
-              text: 'Save & Next',
+              text: AppLocalizations.of(context).inviteTenantSaveAndNext,
               borderRadius: BorderRadius.circular(16.r),
               isDisabled: !state.isFormValid,
               isLoading: state.isLoading,
@@ -579,7 +601,7 @@ class _TenantsOccupantsState extends State<TenantsOccupants> {
                 child: Text(
                   state.dateOfBirth != null
                       ? '${state.dateOfBirth!.day.toString().padLeft(2, '0')}/${state.dateOfBirth!.month.toString().padLeft(2, '0')}/${state.dateOfBirth!.year}'
-                      : 'Choose date',
+                      : AppLocalizations.of(context).inviteTenantChooseDate,
                   style: AppTextStyleSU.regular14(
                     state.dateOfBirth != null
                         ? AppColors.primaryText

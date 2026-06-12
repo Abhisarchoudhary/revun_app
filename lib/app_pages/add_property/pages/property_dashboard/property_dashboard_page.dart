@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
 import 'package:revun/utils/svg_icon.dart';
@@ -133,7 +134,7 @@ class _PropertyDashboardPageState extends State<PropertyDashboardPage> {
                       Icon(Icons.edit, color: Colors.white, size: 16.sp),
                       8.horizontalSpace,
                       Text(
-                        "Edit",
+                        AppLocalizations.of(context).addPropertyEdit,
                         style: AppTextStyleSU.regular16(Colors.white),
                       ),
                     ],
@@ -167,7 +168,9 @@ class _PropertyDashboardPageState extends State<PropertyDashboardPage> {
                       10.horizontalSpace,
                       Expanded(
                         child: Text(
-                          "422 Cherry Street, Toronto, ON\n M5A 4T3, Canada",
+                          AppLocalizations.of(
+                            context,
+                          ).propertyDashboardSampleAddress,
                           style: AppTextStyleSU.regular16(
                             Colors.white,
                           ).copyWith(fontSize: 16.sp, height: 1.2),
@@ -258,7 +261,7 @@ class _PropertyDashboardPageState extends State<PropertyDashboardPage> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    "Edit your property details",
+                    AppLocalizations.of(context).propertyDashboardEditDetailsTitle,
                     style: AppTextStyleSU.regular18(
                       const Color(0xFF001D3D),
                       textHeight: 1.1,
@@ -266,7 +269,9 @@ class _PropertyDashboardPageState extends State<PropertyDashboardPage> {
                   ),
                   3.verticalSpace,
                   Text(
-                    "Add photos, features & more.",
+                    AppLocalizations.of(
+                      context,
+                    ).propertyDashboardEditDetailsSubtitle,
                     style: AppTextStyleSU.regular14(
                       const Color(0xFF6A7282),
                       textHeight: 1.1,
@@ -293,9 +298,18 @@ class _PropertyDashboardPageState extends State<PropertyDashboardPage> {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceAround,
         children: [
-          _buildQuickActionItem("Maintenance", ImagePath.maintenanceToolIcon),
-          _buildQuickActionItem("Tours", ImagePath.ownerCalenderIcon),
-          _buildQuickActionItem("Services", ImagePath.serviceCartIcon),
+          _buildQuickActionItem(
+            AppLocalizations.of(context).propertyDashboardMaintenance,
+            ImagePath.maintenanceToolIcon,
+          ),
+          _buildQuickActionItem(
+            AppLocalizations.of(context).propertyDashboardTours,
+            ImagePath.ownerCalenderIcon,
+          ),
+          _buildQuickActionItem(
+            AppLocalizations.of(context).propertyDashboardServices,
+            ImagePath.serviceCartIcon,
+          ),
         ],
       ),
     );
@@ -347,7 +361,7 @@ class _PropertyDashboardPageState extends State<PropertyDashboardPage> {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                "Stays",
+                AppLocalizations.of(context).propertyDashboardStays,
                 style: AppTextStyleSU.bold20(
                   const Color(0xFF001D3D),
                 ).copyWith(fontWeight: FontWeight.w700),
@@ -363,16 +377,19 @@ class _PropertyDashboardPageState extends State<PropertyDashboardPage> {
           // Tabs
           Row(
             children: [
-              _buildTab("Offers", 0),
-              _buildTab("Active", 1),
-              _buildTab("Moved-out", 2),
+              _buildTab(AppLocalizations.of(context).propertyDashboardOffers, 0),
+              _buildTab(AppLocalizations.of(context).propertyDashboardActive, 1),
+              _buildTab(
+                AppLocalizations.of(context).propertyDashboardMovedOut,
+                2,
+              ),
             ],
           ),
           30.verticalSpace,
           // Content
           Center(
             child: Text(
-              "No offers yet",
+              AppLocalizations.of(context).propertyDashboardNoOffersYet,
               style: AppTextStyleSU.regular18(const Color(0xFF6A7282)),
             ),
           ),
@@ -434,7 +451,7 @@ class _PropertyDashboardPageState extends State<PropertyDashboardPage> {
                   ),
                   24.horizontalSpace,
                   Text(
-                    "Property Transactions",
+                    AppLocalizations.of(context).propertyDashboardTransactions,
                     style: AppTextStyleSU.regular20(const Color(0xFF001D3D)),
                   ),
                 ],
@@ -448,7 +465,7 @@ class _PropertyDashboardPageState extends State<PropertyDashboardPage> {
           ),
           16.verticalSpace,
           Text(
-            "Transactions will appear once rent or expenses are processed.",
+            AppLocalizations.of(context).propertyDashboardTransactionsEmpty,
             style: AppTextStyleSU.regular16(const Color(0xFF6A7282)),
           ),
           4.verticalSpace,
@@ -471,7 +488,7 @@ class _PropertyDashboardPageState extends State<PropertyDashboardPage> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          "Net income",
+                          AppLocalizations.of(context).propertyDashboardNetIncome,
                           style: AppTextStyleSU.regular14(
                             const Color(0xFF727B8C),
                           ),
@@ -496,7 +513,7 @@ class _PropertyDashboardPageState extends State<PropertyDashboardPage> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            "Income",
+                            AppLocalizations.of(context).propertyDashboardIncome,
                             style: AppTextStyleSU.regular14(
                               const Color(0xFF727B8C),
                             ),
@@ -516,7 +533,9 @@ class _PropertyDashboardPageState extends State<PropertyDashboardPage> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            "Expenses",
+                            AppLocalizations.of(
+                              context,
+                            ).propertyDashboardExpenses,
                             style: AppTextStyleSU.regular14(
                               const Color(0xFF727B8C),
                             ),
@@ -571,25 +590,26 @@ class _PropertyDashboardPageState extends State<PropertyDashboardPage> {
                                 fontWeight: FontWeight.w400,
                                 fontSize: 12,
                               );
+                              final l10n = AppLocalizations.of(context);
                               String text;
                               switch (value.toInt()) {
                                 case 0:
-                                  text = 'Mar';
+                                  text = l10n.propertyDashboardMonthMar;
                                   break;
                                 case 1:
-                                  text = 'Apr';
+                                  text = l10n.propertyDashboardMonthApr;
                                   break;
                                 case 2:
-                                  text = 'May';
+                                  text = l10n.propertyDashboardMonthMay;
                                   break;
                                 case 3:
-                                  text = 'Jun';
+                                  text = l10n.propertyDashboardMonthJun;
                                   break;
                                 case 4:
-                                  text = 'Jul';
+                                  text = l10n.propertyDashboardMonthJul;
                                   break;
                                 case 5:
-                                  text = 'Aug';
+                                  text = l10n.propertyDashboardMonthAug;
                                   break;
                                 default:
                                   return Container();
@@ -679,17 +699,33 @@ class _PropertyDashboardPageState extends State<PropertyDashboardPage> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      "Hire a Manager today!",
+                      AppLocalizations.of(context).propertyDashboardHireManagerTitle,
                       style: AppTextStyleSU.semiBold18(const Color(0xFF001D3D)),
                     ),
                     12.verticalSpace,
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        _buildBulletText("End-to-end correspondence"),
-                        _buildBulletText("On-time rent collection"),
-                        _buildBulletText("Regular checks and maintenance"),
-                        _buildBulletText("Legal support & rental guarantee"),
+                        _buildBulletText(
+                          AppLocalizations.of(
+                            context,
+                          ).propertyDashboardHireManagerBullet1,
+                        ),
+                        _buildBulletText(
+                          AppLocalizations.of(
+                            context,
+                          ).propertyDashboardHireManagerBullet2,
+                        ),
+                        _buildBulletText(
+                          AppLocalizations.of(
+                            context,
+                          ).propertyDashboardHireManagerBullet3,
+                        ),
+                        _buildBulletText(
+                          AppLocalizations.of(
+                            context,
+                          ).propertyDashboardHireManagerBullet4,
+                        ),
                       ],
                     ),
                   ],
@@ -711,7 +747,7 @@ class _PropertyDashboardPageState extends State<PropertyDashboardPage> {
           Row(
             children: [
               Text(
-                "Learn more",
+                AppLocalizations.of(context).propertyDashboardLearnMore,
                 style: AppTextStyleSU.semiBold16(const Color(0xFF005CE6)),
               ),
               Spacer(),
@@ -726,7 +762,7 @@ class _PropertyDashboardPageState extends State<PropertyDashboardPage> {
                   ),
                 ),
                 child: Text(
-                  "Hire Us!",
+                  AppLocalizations.of(context).propertyDashboardHireUs,
                   style: AppTextStyleSU.semiBold16(const Color(0xFF001D3D)),
                 ),
               ),

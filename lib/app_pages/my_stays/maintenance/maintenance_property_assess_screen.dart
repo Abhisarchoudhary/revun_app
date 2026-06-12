@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/keyboard_toolbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
@@ -63,14 +64,16 @@ class _MaintenancePropertyAssessScreenState
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      appBar: const CommonAppbar(title: "Property Assess"),
+      appBar: CommonAppbar(
+        title: AppLocalizations.of(context).maintenanceAssessTitle,
+      ),
       body: SingleChildScrollView(
         padding: EdgeInsets.symmetric(horizontal: 16.w),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             24.verticalSpace,
-            _buildTitle(),
+            _buildTitle(context),
             24.verticalSpace,
             _buildPresenceDropdown(),
             _buildKeyLocationSection(),
@@ -84,18 +87,18 @@ class _MaintenancePropertyAssessScreenState
     );
   }
 
-  Widget _buildTitle() {
+  Widget _buildTitle(BuildContext context) {
     return RichText(
       text: TextSpan(
-        text: "Will you be present at the ",
+        text: AppLocalizations.of(context).maintenanceAssessQuestionPrefix,
         style: AppTextStyleSU.semiBold24(AppColors.primaryText),
         children: [
           TextSpan(
-            text: "property",
+            text: AppLocalizations.of(context).maintenanceAssessQuestionHighlight,
             style: AppTextStyleSU.semiBold24(const Color(0xFF176FEB)),
           ),
           TextSpan(
-            text: "?",
+            text: AppLocalizations.of(context).maintenanceAssessQuestionSuffix,
             style: AppTextStyleSU.semiBold24(AppColors.primaryText),
           ),
         ],
@@ -118,7 +121,7 @@ class _MaintenancePropertyAssessScreenState
             child: DropdownButton<String>(
               value: value,
               hint: Text(
-                "Select",
+                AppLocalizations.of(context).maintenanceAssessSelect,
                 style: AppTextStyleSU.regular16(AppColors.buttonDisabledColor),
               ),
               isExpanded: true,
@@ -127,9 +130,15 @@ class _MaintenancePropertyAssessScreenState
                 color: AppColors.subTextColor,
                 size: 24.w,
               ),
-              items: const [
-                DropdownMenuItem(value: "Yes", child: Text("Yes")),
-                DropdownMenuItem(value: "No", child: Text("No")),
+              items: [
+                DropdownMenuItem(
+                  value: "Yes",
+                  child: Text(AppLocalizations.of(context).yes),
+                ),
+                DropdownMenuItem(
+                  value: "No",
+                  child: Text(AppLocalizations.of(context).no),
+                ),
               ],
               onChanged: (newValue) {
                 _presence.value = newValue;
@@ -154,7 +163,7 @@ class _MaintenancePropertyAssessScreenState
               children: [
                 24.verticalSpace,
                 Text(
-                  "Property Key Location",
+                  AppLocalizations.of(context).maintenanceAssessKeyLocationTitle,
                   style: AppTextStyleSU.semiBold18(AppColors.primaryText),
                 ),
                 16.verticalSpace,
@@ -170,7 +179,9 @@ class _MaintenancePropertyAssessScreenState
                     12.horizontalSpace,
                     Expanded(
                       child: Text(
-                        "Key location",
+                        AppLocalizations.of(
+                          context,
+                        ).maintenanceAssessKeyLocationLabel,
                         style: AppTextStyleSU.regular16(AppColors.primaryText),
                       ),
                     ),
@@ -190,7 +201,7 @@ class _MaintenancePropertyAssessScreenState
                           child: DropdownButton<String>(
                             value: keyLocValue,
                             hint: Text(
-                              "Select",
+                              AppLocalizations.of(context).maintenanceAssessSelect,
                               style: AppTextStyleSU.regular14(
                                 AppColors.subTextColor,
                               ),
@@ -201,18 +212,30 @@ class _MaintenancePropertyAssessScreenState
                               color: AppColors.subTextColor,
                               size: 20.w,
                             ),
-                            items: const [
+                            items: [
                               DropdownMenuItem(
                                 value: "Lockbox",
-                                child: Text("Lockbox"),
+                                child: Text(
+                                  AppLocalizations.of(
+                                    context,
+                                  ).maintenanceAssessKeyLockbox,
+                                ),
                               ),
                               DropdownMenuItem(
                                 value: "Door Code",
-                                child: Text("Door Code"),
+                                child: Text(
+                                  AppLocalizations.of(
+                                    context,
+                                  ).maintenanceAssessKeyDoorCode,
+                                ),
                               ),
                               DropdownMenuItem(
                                 value: "Front desk",
-                                child: Text("Front desk"),
+                                child: Text(
+                                  AppLocalizations.of(
+                                    context,
+                                  ).maintenanceAssessKeyFrontDesk,
+                                ),
                               ),
                             ],
                             onChanged: (newValue) {
@@ -242,8 +265,12 @@ class _MaintenancePropertyAssessScreenState
                           builder: (context, value, child) {
                             return Text(
                               _keyLocation.value == "Lockbox"
-                                  ? "Lockbox code"
-                                  : "Door code",
+                                  ? AppLocalizations.of(
+                                    context,
+                                  ).maintenanceAssessLockboxCode
+                                  : AppLocalizations.of(
+                                    context,
+                                  ).maintenanceAssessDoorCode,
                               style: AppTextStyleSU.regular16(
                                 AppColors.primaryText,
                               ),
@@ -258,7 +285,10 @@ class _MaintenancePropertyAssessScreenState
                           controller: _codeController,
                           focusNode: _codeFocusNode,
                           decoration: InputDecoration(
-                            hintText: "Enter code",
+                            hintText:
+                                AppLocalizations.of(
+                                  context,
+                                ).maintenanceAssessEnterCode,
                             hintStyle: AppTextStyleSU.regular14(
                               AppColors.subTextColor,
                             ),
@@ -329,7 +359,7 @@ class _MaintenancePropertyAssessScreenState
                 disabledBackgroundColor: AppColors.disableButtonColor,
               ),
               child: Text(
-                "Next",
+                AppLocalizations.of(context).next,
                 style: AppTextStyleSU.semiBold18(
                   isEnabled
                       ? AppColors.textWhiteColor

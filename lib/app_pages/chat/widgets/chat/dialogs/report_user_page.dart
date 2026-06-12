@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
@@ -80,7 +81,7 @@ class _ReportUserPageState extends State<ReportUserPage> {
         ),
         centerTitle: true,
         title: Text(
-          'Report',
+          AppLocalizations.of(context).chatReportTitle,
           style: AppTextStyleSU.semiBold18(AppColors.primaryText),
         ),
       ),
@@ -99,7 +100,7 @@ class _ReportUserPageState extends State<ReportUserPage> {
                   ),
                   SizedBox(height: 8.h),
                   Text(
-                    'Your report is confidential. It takes us approximately 7-10 days to inspect and resolve a report.',
+                    AppLocalizations.of(context).chatReportConfidentialNotice,
                     style: AppTextStyleSU.regular16(AppColors.secondaryText),
                   ),
                   SizedBox(height: 24.h),
@@ -146,7 +147,7 @@ class _ReportUserPageState extends State<ReportUserPage> {
                           ),
                           SizedBox(width: 12.w),
                           Text(
-                            'Block the user',
+                            AppLocalizations.of(context).chatReportBlockTheUser,
                             style: AppTextStyleSU.regular14(
                               AppColors.primaryText,
                             ),
@@ -173,7 +174,7 @@ class _ReportUserPageState extends State<ReportUserPage> {
                         elevation: 0,
                       ),
                       child: Text(
-                        'Submit report',
+                        AppLocalizations.of(context).chatSubmitReport,
                         style: AppTextStyleSU.semiBold16(
                           hasSelection
                               ? Colors.white
@@ -244,7 +245,7 @@ class _ReportUserPageState extends State<ReportUserPage> {
               minLines: 3,
               style: AppTextStyleSU.regular14(AppColors.primaryText),
               decoration: InputDecoration(
-                hintText: 'Add more details',
+                hintText: AppLocalizations.of(context).chatReportAddMoreDetails,
                 hintStyle: AppTextStyleSU.regular14(AppColors.secondaryText),
                 filled: true,
                 fillColor: Colors.white,

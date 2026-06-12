@@ -9,6 +9,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:photo_view/photo_view.dart';
 import 'package:syncfusion_flutter_core/theme.dart';
@@ -39,7 +40,9 @@ class _DirectDepositFormPageState extends State<DirectDepositFormPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CommonAppbar(title: "Direct Deposit Form"),
+      appBar: CommonAppbar(
+        title: AppLocalizations.of(context).documentsDirectDepositForm,
+      ),
       body: BlocBuilder<DocumentsCubit, DocumentsState>(
         builder: (context, state) {
           final directDepositForm =
@@ -72,22 +75,37 @@ class _DirectDepositFormPageState extends State<DirectDepositFormPage> {
                               textHeight: 24 / 16,
                             ),
                             children: [
-                              TextSpan(text: "Please upload your "),
                               TextSpan(
-                                text: "Direct Deposit Form.\n",
+                                text:
+                                    AppLocalizations.of(
+                                      context,
+                                    ).documentsDirectDepositPleaseUpload,
+                              ),
+                              TextSpan(
+                                text:
+                                    AppLocalizations.of(
+                                      context,
+                                    ).documentsDirectDepositFormLabel,
                                 style: AppTextStyleSU.semiBold16(
                                   AppColors.primaryText,
                                   textHeight: 24 / 16,
                                 ),
                               ),
-                              TextSpan(text: "This document must include: "),
+                              TextSpan(
+                                text:
+                                    AppLocalizations.of(
+                                      context,
+                                    ).documentsDirectDepositMustInclude,
+                              ),
                               if (!_isExpanded) TextSpan(text: "...."),
                             ],
                           ),
                         ),
                         if (_isExpanded) ...[
                           Text(
-                            "Your name, your bank's name, and your account details (institution number, transit number, and account number).We accept a direct deposit authorization form from your bank, a pre-authorized debit form showing your account information.Make sure the details are clear and match the bank account you want to use.",
+                            AppLocalizations.of(
+                              context,
+                            ).documentsDirectDepositInstructions,
                             style: AppTextStyleSU.regular16(
                               AppColors.primaryText,
                               textHeight: 24 / 16,
@@ -103,7 +121,9 @@ class _DirectDepositFormPageState extends State<DirectDepositFormPage> {
                               });
                             },
                             child: Text(
-                              _isExpanded ? "Read less" : "Read more",
+                              _isExpanded
+                                  ? AppLocalizations.of(context).documentsReadLess
+                                  : AppLocalizations.of(context).documentsReadMore,
                               style: AppTextStyleSU.regular16(
                                 AppColors.primaryColor,
                               ).copyWith(decoration: TextDecoration.underline),
@@ -132,10 +152,16 @@ class _DirectDepositFormPageState extends State<DirectDepositFormPage> {
                         context: context,
                         builder:
                             (context) => CustomConfirmDialog(
-                              title: "Replace This Item?",
+                              title:
+                                  AppLocalizations.of(
+                                    context,
+                                  ).documentsReplaceItemTitle,
                               description:
-                                  "Are you sure you want to replace this item?",
-                              confirmText: "Replace",
+                                  AppLocalizations.of(
+                                    context,
+                                  ).documentsReplaceItemDescription,
+                              confirmText:
+                                  AppLocalizations.of(context).documentsReplace,
                               onConfirm: () {
                                 Navigator.pop(context);
                                 context
@@ -145,7 +171,7 @@ class _DirectDepositFormPageState extends State<DirectDepositFormPage> {
                                       directDepositForm,
                                     );
                               },
-                              cancelText: "Cancel",
+                              cancelText: AppLocalizations.of(context).cancel,
                               onCancel: () => Navigator.pop(context),
                             ),
                       );
@@ -321,7 +347,7 @@ class _DirectDepositFormSection extends StatelessWidget {
             Align(
               alignment: Alignment.centerLeft,
               child: Text(
-                "Direct Deposit Form",
+                AppLocalizations.of(context).documentsDirectDepositForm,
                 style: AppTextStyleSU.semiBold16(AppColors.primaryText),
                 textAlign: TextAlign.center,
               ),
@@ -335,13 +361,13 @@ class _DirectDepositFormSection extends StatelessWidget {
             ),
             24.verticalSpace,
             Text(
-              "Upload or scan Document",
+              AppLocalizations.of(context).documentsUploadOrScan,
               style: AppTextStyleSU.semiBold16(AppColors.primaryText),
               textAlign: TextAlign.center,
             ),
             12.verticalSpace,
             Text(
-              "PDF, JPEG or PNG only",
+              AppLocalizations.of(context).documentsPdfJpegPngOnly,
               style: AppTextStyleSU.regular16(AppColors.primaryText),
               textAlign: TextAlign.center,
             ),
@@ -507,7 +533,11 @@ class _DirectDepositFormSection extends StatelessWidget {
                           child: Text(
                             // Show the PDF file name for PDFs, the
                             // document title otherwise.
-                            _isPdf ? _pdfFileName : "Direct Deposit Form",
+                            _isPdf
+                                ? _pdfFileName
+                                : AppLocalizations.of(
+                                  context,
+                                ).documentsDirectDepositForm,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: AppTextStyleSU.semiBold16(
@@ -571,15 +601,24 @@ class _DirectDepositFormSection extends StatelessWidget {
                             context: context,
                             builder:
                                 (context) => CustomConfirmDialog(
-                                  title: "Replace This Item?",
+                                  title:
+                                      AppLocalizations.of(
+                                        context,
+                                      ).documentsReplaceItemTitle,
                                   description:
-                                      "Are you sure you want to replace this item?",
-                                  confirmText: "Replace",
+                                      AppLocalizations.of(
+                                        context,
+                                      ).documentsReplaceItemDescription,
+                                  confirmText:
+                                      AppLocalizations.of(
+                                        context,
+                                      ).documentsReplace,
                                   onConfirm: () {
                                     Navigator.pop(context);
                                     onReplace();
                                   },
-                                  cancelText: "Cancel",
+                                  cancelText:
+                                      AppLocalizations.of(context).cancel,
                                   onCancel: () => Navigator.pop(context),
                                 ),
                           );
@@ -597,7 +636,7 @@ class _DirectDepositFormSection extends StatelessWidget {
                       ),
                       8.horizontalSpace,
                       Text(
-                        "Replace",
+                        AppLocalizations.of(context).documentsReplace,
                         style: AppTextStyleSU.regular18(textColor),
                       ),
                     ],
@@ -621,7 +660,7 @@ class _DirectDepositFormSection extends StatelessWidget {
                       ),
                       8.horizontalSpace,
                       Text(
-                        "Upload",
+                        AppLocalizations.of(context).documentsUpload,
                         style: AppTextStyleSU.semiBold18(
                           AppColors.newPrimaryColor,
                         ),
@@ -710,13 +749,13 @@ class _DownloadDirectDepositFormButtonState
       if (saved) {
         log('✅ Document saved successfully');
         ShowAppMessage.showToast(
-          "Document saved to Photos",
+          AppLocalizations.of(context).documentsSavedToPhotos,
           type: ToastType.success,
         );
       } else {
         log('❌ Failed to save document (returned false)');
         ShowAppMessage.showToast(
-          "Unable to save the document",
+          AppLocalizations.of(context).documentsUnableToSave,
           type: ToastType.error,
         );
       }
@@ -733,12 +772,13 @@ class _DownloadDirectDepositFormButtonState
           exception.message?.contains('No implementation found') == true) {
         log('⚠️ Plugin not registered - app needs to be rebuilt');
         ShowAppMessage.showToast(
-          "Please rebuild the app to enable document saving",
+          AppLocalizations.of(context).documentsRebuildToSave,
           type: ToastType.error,
         );
       } else {
         ShowAppMessage.showToast(
-          exception.message ?? "Document download failed",
+          exception.message ??
+              AppLocalizations.of(context).documentsDownloadFailed,
           type: ToastType.error,
         );
       }
@@ -750,7 +790,7 @@ class _DownloadDirectDepositFormButtonState
           errorString.contains('No implementation found')) {
         log('⚠️ Plugin not registered - app needs to be rebuilt');
         ShowAppMessage.showToast(
-          "Please rebuild the app to enable document saving",
+          AppLocalizations.of(context).documentsRebuildToSave,
           type: ToastType.error,
         );
       } else {
@@ -848,7 +888,7 @@ class _DownloadDirectDepositFormButtonState
           ),
           8.horizontalSpace,
           Text(
-            "Download",
+            AppLocalizations.of(context).documentsDownload,
             style: AppTextStyleSU.semiBold18(AppColors.primaryColor),
           ),
         ],

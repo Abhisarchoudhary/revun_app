@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:revun/extensions/screen_dimensions.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/models/tour_and_task/tour_and_task.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
@@ -36,11 +37,11 @@ class SimilarListingsNearbyBanner extends StatelessWidget {
           children: [
             RichText(
               text: TextSpan(
-                text: "Schedule More",
+                text: AppLocalizations.of(context).scheduledToursBannerScheduleMore,
                 style: AppTextStyleSU.semiBold20(AppColors.primaryText),
                 children: [
                   TextSpan(
-                    text: " Tours",
+                    text: AppLocalizations.of(context).scheduledToursBannerToursSuffix,
                     style: AppTextStyleSU.semiBold20(AppColors.newPrimaryColor),
                   ),
                 ],
@@ -48,7 +49,7 @@ class SimilarListingsNearbyBanner extends StatelessWidget {
             ),
             4.verticalSpace,
             Text(
-              "Similar 2-bedroom listings nearby",
+              AppLocalizations.of(context).scheduledToursBannerSimilarListings,
               style: AppTextStyleSU.regular16(AppColors.subTextColor),
             ),
             10.verticalSpace,
@@ -61,11 +62,17 @@ class SimilarListingsNearbyBanner extends StatelessWidget {
                       scrollDirection: Axis.horizontal,
                       padding: EdgeInsets.symmetric(horizontal: 2.w),
                       children: [
-                        _FilterChip(label: "Nearby"),
+                        _FilterChip(
+                          label: AppLocalizations.of(context).scheduledToursBannerNearby,
+                        ),
                         8.horizontalSpace,
-                        _FilterChip(label: "2 Bed"),
+                        _FilterChip(
+                          label: AppLocalizations.of(context).scheduledToursBannerTwoBed,
+                        ),
                         8.horizontalSpace,
-                        _FilterChip(label: "2 Bath"),
+                        _FilterChip(
+                          label: AppLocalizations.of(context).scheduledToursBannerTwoBath,
+                        ),
                       ],
                     ),
                   ),
@@ -89,7 +96,7 @@ class SimilarListingsNearbyBanner extends StatelessWidget {
                       ),
                     ),
                     child: Text(
-                      "Clear All",
+                      AppLocalizations.of(context).scheduledToursBannerClearAll,
                       style: AppTextStyleSU.regular16(AppColors.primaryText),
                     ),
                   ),

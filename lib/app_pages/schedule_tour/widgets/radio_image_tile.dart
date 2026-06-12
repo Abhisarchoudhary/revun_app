@@ -74,8 +74,8 @@ class RadioImageTile extends StatelessWidget {
                         child: Center(
                           child: Text(
                             tourType == TourType.inPerson
-                                ? "In-Person Tour"
-                                : "Virtual Tour",
+                                ? AppLocalizations.of(context).scheduleTourInPersonTour
+                                : AppLocalizations.of(context).scheduleTourVirtualTour,
                             style: AppTextStyleSU.bold16(
                               AppColors.textWhiteColor,
                             ),

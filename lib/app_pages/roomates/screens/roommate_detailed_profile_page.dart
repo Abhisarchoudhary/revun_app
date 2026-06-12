@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/step_indicator.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
@@ -67,7 +68,7 @@ class _RoommateDetailedProfilePageState
             children: [
               24.verticalSpace,
               Text(
-                "Profile Info",
+                AppLocalizations.of(context).roommateProfileInfo,
                 style: AppTextStyleSU.semiBold20(AppColors.primaryText),
               ),
               20.verticalSpace,
@@ -108,7 +109,7 @@ class _RoommateDetailedProfilePageState
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Text(
-                          "Location",
+                          AppLocalizations.of(context).roommateLocation,
                           style: AppTextStyleSU.regular18(
                             AppColors.primaryText,
                           ),
@@ -166,7 +167,7 @@ class _RoommateDetailedProfilePageState
               ),
               30.verticalSpace,
               Text(
-                "Property Preference",
+                AppLocalizations.of(context).roommatePropertyPreference,
                 style: AppTextStyleSU.semiBold20(AppColors.primaryText),
               ),
               30.verticalSpace,
@@ -191,7 +192,7 @@ class _RoommateDetailedProfilePageState
                     Padding(
                       padding: EdgeInsets.symmetric(horizontal: 16.w),
                       child: Text(
-                        "Property type",
+                        AppLocalizations.of(context).roommatePropertyType,
                         style: AppTextStyleSU.regular18(AppColors.primaryText),
                       ),
                     ),
@@ -216,7 +217,7 @@ class _RoommateDetailedProfilePageState
                     Padding(
                       padding: EdgeInsets.symmetric(horizontal: 16.w),
                       child: Text(
-                        "Apartment Building",
+                        AppLocalizations.of(context).roommateApartmentBuilding,
                         style: AppTextStyleSU.semiBold18(AppColors.primaryText),
                       ),
                     ),
@@ -227,13 +228,13 @@ class _RoommateDetailedProfilePageState
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Text(
-                            "Furnishing",
+                            AppLocalizations.of(context).roommateFurnishing,
                             style: AppTextStyleSU.regular18(
                               AppColors.primaryText,
                             ),
                           ),
                           Text(
-                            "Semi-Furnished",
+                            AppLocalizations.of(context).roommateSemiFurnished,
                             style: AppTextStyleSU.semiBold16(
                               AppColors.primaryText,
                             ),
@@ -256,7 +257,7 @@ class _RoommateDetailedProfilePageState
                             width: double.infinity,
                             padding: EdgeInsets.symmetric(vertical: 12.h),
                             child: Text(
-                              "Show more",
+                              AppLocalizations.of(context).roommateShowMore,
                               textAlign: TextAlign.center,
                               style: AppTextStyleSU.semiBold14(
                                 AppColors.primaryColor,
@@ -285,7 +286,7 @@ class _RoommateDetailedProfilePageState
                             width: double.infinity,
                             padding: EdgeInsets.symmetric(vertical: 12.h),
                             child: Text(
-                              "Show less",
+                              AppLocalizations.of(context).roommateShowLess,
                               textAlign: TextAlign.center,
                               style: AppTextStyleSU.semiBold14(
                                 AppColors.primaryColor,
@@ -301,7 +302,7 @@ class _RoommateDetailedProfilePageState
               ),
               30.verticalSpace,
               Text(
-                "Roommate preferences",
+                AppLocalizations.of(context).roommatePreferences,
                 style: AppTextStyleSU.semiBold20(AppColors.primaryText),
               ),
               30.verticalSpace,
@@ -317,7 +318,7 @@ class _RoommateDetailedProfilePageState
                   children: [
                     20.verticalSpace,
                     _buildRoommatePreferenceSection(
-                      "What best describes your work/study setup?",
+                      AppLocalizations.of(context).roommateQuestionWorkStudySetup,
                       [
                         "Office worker",
                         "Freelancer",
@@ -339,7 +340,7 @@ class _RoommateDetailedProfilePageState
                             width: double.infinity,
                             padding: EdgeInsets.symmetric(vertical: 12.h),
                             child: Text(
-                              "Show more",
+                              AppLocalizations.of(context).roommateShowMore,
                               textAlign: TextAlign.center,
                               style: AppTextStyleSU.semiBold14(
                                 AppColors.primaryColor,
@@ -388,7 +389,7 @@ class _RoommateDetailedProfilePageState
                             width: double.infinity,
                             padding: EdgeInsets.symmetric(vertical: 12.h),
                             child: Text(
-                              "Show less",
+                              AppLocalizations.of(context).roommateShowLess,
                               textAlign: TextAlign.center,
                               style: AppTextStyleSU.semiBold14(
                                 AppColors.primaryColor,
@@ -437,7 +438,7 @@ class _RoommateDetailedProfilePageState
                             width: double.infinity,
                             padding: EdgeInsets.symmetric(vertical: 12.h),
                             child: Text(
-                              "Show more",
+                              AppLocalizations.of(context).roommateShowMore,
                               textAlign: TextAlign.center,
                               style: AppTextStyleSU.semiBold14(
                                 AppColors.primaryColor,
@@ -476,7 +477,7 @@ class _RoommateDetailedProfilePageState
                             width: double.infinity,
                             padding: EdgeInsets.symmetric(vertical: 12.h),
                             child: Text(
-                              "Show less",
+                              AppLocalizations.of(context).roommateShowLess,
                               textAlign: TextAlign.center,
                               style: AppTextStyleSU.semiBold14(
                                 AppColors.primaryColor,
@@ -525,7 +526,7 @@ class _RoommateDetailedProfilePageState
                             width: double.infinity,
                             padding: EdgeInsets.symmetric(vertical: 12.h),
                             child: Text(
-                              "Show more",
+                              AppLocalizations.of(context).roommateShowMore,
                               textAlign: TextAlign.center,
                               style: AppTextStyleSU.semiBold14(
                                 AppColors.primaryColor,
@@ -569,7 +570,7 @@ class _RoommateDetailedProfilePageState
                             width: double.infinity,
                             padding: EdgeInsets.symmetric(vertical: 12.h),
                             child: Text(
-                              "Show less",
+                              AppLocalizations.of(context).roommateShowLess,
                               textAlign: TextAlign.center,
                               style: AppTextStyleSU.semiBold14(
                                 AppColors.primaryColor,
@@ -618,7 +619,7 @@ class _RoommateDetailedProfilePageState
                             width: double.infinity,
                             padding: EdgeInsets.symmetric(vertical: 12.h),
                             child: Text(
-                              "Show more",
+                              AppLocalizations.of(context).roommateShowMore,
                               textAlign: TextAlign.center,
                               style: AppTextStyleSU.semiBold14(
                                 AppColors.primaryColor,
@@ -668,7 +669,7 @@ class _RoommateDetailedProfilePageState
                             width: double.infinity,
                             padding: EdgeInsets.symmetric(vertical: 12.h),
                             child: Text(
-                              "Show less",
+                              AppLocalizations.of(context).roommateShowLess,
                               textAlign: TextAlign.center,
                               style: AppTextStyleSU.semiBold14(
                                 AppColors.primaryColor,
@@ -717,7 +718,7 @@ class _RoommateDetailedProfilePageState
                             width: double.infinity,
                             padding: EdgeInsets.symmetric(vertical: 12.h),
                             child: Text(
-                              "Show more",
+                              AppLocalizations.of(context).roommateShowMore,
                               textAlign: TextAlign.center,
                               style: AppTextStyleSU.semiBold14(
                                 AppColors.primaryColor,
@@ -751,7 +752,7 @@ class _RoommateDetailedProfilePageState
                             width: double.infinity,
                             padding: EdgeInsets.symmetric(vertical: 12.h),
                             child: Text(
-                              "Show less",
+                              AppLocalizations.of(context).roommateShowLess,
                               textAlign: TextAlign.center,
                               style: AppTextStyleSU.semiBold14(
                                 AppColors.primaryColor,

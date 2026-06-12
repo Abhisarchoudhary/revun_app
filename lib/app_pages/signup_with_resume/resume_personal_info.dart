@@ -4,6 +4,7 @@ import 'package:revun/api/api_service/account_details.dart';
 import 'package:revun/common_widget/app_bar_common.dart';
 import 'package:revun/common_widget/common_dropdown.dart';
 import 'package:revun/common_widget/show_app_message.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/routes/app_pages.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
@@ -104,7 +105,8 @@ class _ResumePersonalInfoState extends State<ResumePersonalInfo> {
 
     if (response == null || response['success'] != true) {
       ShowAppMessage.showToast(
-        (response?['message'] as String?) ?? 'Failed to save. Please try again.',
+        (response?['message'] as String?) ??
+            AppLocalizations.of(context).resumePersonalInfoSaveFailed,
         type: ToastType.error,
       );
       return;
@@ -124,7 +126,7 @@ class _ResumePersonalInfoState extends State<ResumePersonalInfo> {
       appBar: AppBarCommon(
         assetPath: ImagePath.backThemeIcon,
         iconHeight: 40.h,
-        titleText: 'Personal Information',
+        titleText: AppLocalizations.of(context).resumePersonalInformationTitle,
         onSkip: () => Navigator.pushNamedAndRemoveUntil(context, AppRoutes.resumeJobBoard, (route) => false),
       ),
       body: Column(
@@ -190,8 +192,8 @@ class _ResumePersonalInfoState extends State<ResumePersonalInfo> {
 
   Widget _buildGenderDropdown() {
     return _buildDropdownField(
-      label: 'Gender',
-      hint: 'Select gender',
+      label: AppLocalizations.of(context).resumePersonalInfoGenderLabel,
+      hint: AppLocalizations.of(context).resumePersonalInfoGenderHint,
       notifier: _gender,
       options: _genderOptions,
     );
@@ -199,8 +201,8 @@ class _ResumePersonalInfoState extends State<ResumePersonalInfo> {
 
   Widget _buildMaritalStatusDropdown() {
     return _buildDropdownField(
-      label: 'Marital status',
-      hint: 'Select marital status',
+      label: AppLocalizations.of(context).resumePersonalInfoMaritalStatusLabel,
+      hint: AppLocalizations.of(context).resumePersonalInfoMaritalStatusHint,
       notifier: _maritalStatus,
       options: _maritalOptions,
     );
@@ -218,7 +220,7 @@ class _ResumePersonalInfoState extends State<ResumePersonalInfo> {
             Padding(
               padding: EdgeInsets.only(left: 4.w, bottom: 4.h),
               child: Text(
-                'Date of birth',
+                AppLocalizations.of(context).resumePersonalInfoDateOfBirthLabel,
                 style: AppTextStyleSU.regular16(
                   AppColors.secondaryText,
                 ).copyWith(letterSpacing: 0.32),
@@ -242,7 +244,7 @@ class _ResumePersonalInfoState extends State<ResumePersonalInfo> {
                       child: Text(
                         selectedDate != null
                             ? _formatDate(selectedDate)
-                            : 'DD/MM/YYYY',
+                            : AppLocalizations.of(context).resumePersonalInfoDateOfBirthHint,
                         style:
                             selectedDate != null
                                 ? AppTextStyleSU.regular18(
@@ -270,7 +272,7 @@ class _ResumePersonalInfoState extends State<ResumePersonalInfo> {
                                 ),
                               ),
                               TextSpan(
-                                text: 'yrs.',
+                                text: AppLocalizations.of(context).resumePersonalInfoYearsSuffix,
                                 style: AppTextStyleSU.regular12(
                                   AppColors.primaryText,
                                 ),
@@ -313,7 +315,7 @@ class _ResumePersonalInfoState extends State<ResumePersonalInfo> {
                           width: 167,
                           alignment: Alignment.center,
                           child: Text(
-                            'Skip',
+                            AppLocalizations.of(context).resumePersonalInfoSkipButton,
                             style: AppTextStyleSU.semiBold16(
                               AppColors.newPrimaryColor,
                             ),
@@ -350,7 +352,7 @@ class _ResumePersonalInfoState extends State<ResumePersonalInfo> {
                                       ),
                                     )
                                   : Text(
-                                      'Next',
+                                      AppLocalizations.of(context).resumePersonalInfoNextButton,
                                       style: AppTextStyleSU.semiBold18(
                                         tappable
                                             ? Colors.white

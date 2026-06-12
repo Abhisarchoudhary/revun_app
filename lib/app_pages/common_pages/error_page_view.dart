@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:revun/common_widget/app_common_button.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/routes/app_pages.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
@@ -29,7 +30,7 @@ class ErrorPageView extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Text(
-              "This page have some issue please try after some time.",
+              AppLocalizations.of(context).errorPageGenericMessage,
               style: AppTextStyleSU.bold18(AppColors.primaryText),
               textAlign: TextAlign.center,
             ),
@@ -42,7 +43,7 @@ class ErrorPageView extends StatelessWidget {
             ),
             16.verticalSpace,
             AppCommonButton(
-              text: "Home",
+              text: AppLocalizations.of(context).errorPageHomeButton,
               onPressed:
                   () => NavigationService.navigateToAndRemoveAll(
                     AppRoutes.bottomNavigationBarView,

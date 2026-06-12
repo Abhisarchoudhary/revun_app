@@ -12,6 +12,7 @@ import 'package:revun/app_pages/signup_with_resume/resume_parsed_data_store.dart
 import 'package:revun/common_widget/app_bar_common.dart';
 import 'package:revun/common_widget/app_textfield.dart';
 import 'package:revun/common_widget/show_app_message.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/routes/app_pages.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
@@ -112,7 +113,7 @@ class _ResumePersonalDetailsState extends State<ResumePersonalDetails> {
 
     if (firstName.isEmpty || lastName.isEmpty) {
       ShowAppMessage.showToast(
-        'Please enter your first and last name',
+        AppLocalizations.of(context).resumePersonalEnterFirstAndLastName,
         type: ToastType.error,
       );
       return;
@@ -158,7 +159,7 @@ class _ResumePersonalDetailsState extends State<ResumePersonalDetails> {
       appBar: AppBarCommon(
         assetPath: ImagePath.backThemeIcon,
         iconHeight: 40,
-        titleText: 'Personal Information',
+        titleText: AppLocalizations.of(context).resumePersonalInformationTitle,
         onSkip:
             () => Navigator.pushNamedAndRemoveUntil(
               context,
@@ -215,7 +216,7 @@ class _ResumePersonalDetailsState extends State<ResumePersonalDetails> {
         ),
         8.horizontalSpace,
         Text(
-          'Edit Personal Details',
+          AppLocalizations.of(context).resumePersonalEditPersonalDetails,
           style: AppTextStyleSU.semiBold16(AppColors.primaryColor),
         ),
       ],
@@ -230,13 +231,13 @@ class _ResumePersonalDetailsState extends State<ResumePersonalDetails> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'First name (as per ID)',
+                AppLocalizations.of(context).resumePersonalFirstNameLabel,
                 style: AppTextStyleSU.regular16(AppColors.secondaryText),
               ),
               8.verticalSpace,
               AppTextField(
                 controller: _firstNameController,
-                hintText: 'John',
+                hintText: AppLocalizations.of(context).resumePersonalFirstNameHint,
                 borderColor: AppColors.fieldBorderColor,
                 focusedColor: AppColors.fieldBorderColor,
                 borderRadius: 8.r,
@@ -253,13 +254,13 @@ class _ResumePersonalDetailsState extends State<ResumePersonalDetails> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'Last name (as per ID)',
+                AppLocalizations.of(context).resumePersonalLastNameLabel,
                 style: AppTextStyleSU.regular16(AppColors.secondaryText),
               ),
               8.verticalSpace,
               AppTextField(
                 controller: _lastNameController,
-                hintText: 'Doe',
+                hintText: AppLocalizations.of(context).resumePersonalLastNameHint,
                 borderColor: AppColors.fieldBorderColor,
                 focusedColor: AppColors.fieldBorderColor,
                 borderRadius: 8.r,
@@ -276,7 +277,7 @@ class _ResumePersonalDetailsState extends State<ResumePersonalDetails> {
 
   Widget _buildNameHint() {
     return Text(
-      'Make sure your name matches your government ID.',
+      AppLocalizations.of(context).resumePersonalNameMatchIdHint,
       style: AppTextStyleSU.regular14(AppColors.secondaryText),
     );
   }
@@ -285,12 +286,12 @@ class _ResumePersonalDetailsState extends State<ResumePersonalDetails> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('Email', style: AppTextStyleSU.regular16(AppColors.secondaryText)),
+        Text(AppLocalizations.of(context).resumePersonalEmailLabel, style: AppTextStyleSU.regular16(AppColors.secondaryText)),
         8.verticalSpace,
         AppTextField(
           controller: _emailController,
           readOnly: true,
-          hintText: 'johnd@gmail.com',
+          hintText: AppLocalizations.of(context).resumePersonalEmailHint,
           borderColor: AppColors.fieldBorderColor,
           focusedColor: AppColors.fieldBorderColor,
           borderRadius: 8.r,
@@ -305,7 +306,7 @@ class _ResumePersonalDetailsState extends State<ResumePersonalDetails> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'Mobile number',
+          AppLocalizations.of(context).resumePersonalMobileNumberLabel,
           style: AppTextStyleSU.regular16(AppColors.secondaryText),
         ),
         8.verticalSpace,
@@ -323,7 +324,7 @@ class _ResumePersonalDetailsState extends State<ResumePersonalDetails> {
               border: OutlineInputBorder(
                 borderSide: BorderSide(color: AppColors.fieldBorderColor),
               ),
-              hintText: 'Search',
+              hintText: AppLocalizations.of(context).resumePersonalCountrySearchHint,
               hintStyle: AppTextStyleSU.regular18(
                 AppColors.primaryText.withValues(alpha: 0.3),
               ),
@@ -369,7 +370,7 @@ class _ResumePersonalDetailsState extends State<ResumePersonalDetails> {
                 width: 1.5,
               ),
             ),
-            hintText: '(416) 123 - 4567',
+            hintText: AppLocalizations.of(context).resumePersonalPhoneHint,
             hintStyle: AppTextStyleSU.regular16(AppColors.lightText),
             contentPadding: EdgeInsets.symmetric(horizontal: 0, vertical: 0),
             border: OutlineInputBorder(
@@ -411,12 +412,12 @@ class _ResumePersonalDetailsState extends State<ResumePersonalDetails> {
           textHeight: 1.4,
         ),
         children: [
-          const TextSpan(
+          TextSpan(
             text:
-                'For security reasons, email and phone number updates can only be done in ',
+                AppLocalizations.of(context).resumePersonalSecurityNotePrefix,
           ),
           TextSpan(
-            text: 'Account Settings',
+            text: AppLocalizations.of(context).resumePersonalAccountSettings,
             style: AppTextStyleSU.regular16(AppColors.newPrimaryColor),
           ),
           const TextSpan(text: '.'),
@@ -462,7 +463,7 @@ class _ResumePersonalDetailsState extends State<ResumePersonalDetails> {
                           ),
                         )
                       : Text(
-                          'Next',
+                          AppLocalizations.of(context).resumePersonalNextButton,
                           style: AppTextStyleSU.semiBold18(Colors.white),
                         ),
                 ),

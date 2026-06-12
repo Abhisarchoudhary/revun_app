@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:revun/common_widget/app_cache_image.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/models/tour_details_model.dart';
 import 'package:revun/routes/app_pages.dart';
 import 'package:revun/theme/app_colors.dart';
@@ -94,7 +95,7 @@ class _InterestedInPropertyViewState extends State<InterestedInPropertyView> {
       padding: EdgeInsets.symmetric(vertical: 16.h),
       child: Center(
         child: Text(
-          'Interested In This Property?',
+          AppLocalizations.of(context).scheduleTourInterestedInThisProperty,
           style: AppTextStyleSU.bold16(AppColors.primaryText),
         ),
       ),
@@ -142,7 +143,7 @@ class _InterestedInPropertyViewState extends State<InterestedInPropertyView> {
                     borderRadius: BorderRadius.circular(16.r),
                   ),
                   child: Text(
-                    'Tour Completed',
+                    AppLocalizations.of(context).scheduleTourTourCompleted,
                     style: AppTextStyleSU.bold16(Colors.white),
                   ),
                 ),
@@ -173,7 +174,7 @@ class _InterestedInPropertyViewState extends State<InterestedInPropertyView> {
                           children: [
                             const TextSpan(text: '\$1,650'),
                             TextSpan(
-                              text: '/month',
+                              text: AppLocalizations.of(context).scheduleTourPerMonthSuffix,
                               style: AppTextStyleSU.regular14(Colors.white),
                             ),
                           ],
@@ -192,7 +193,7 @@ class _InterestedInPropertyViewState extends State<InterestedInPropertyView> {
                             child: Text(
                               _address.isNotEmpty
                                   ? _address
-                                  : 'Portland St. Mississauga, ON',
+                                  : AppLocalizations.of(context).scheduleTourDefaultAddress,
                               style: AppTextStyleSU.regular16(Colors.white),
                               overflow: TextOverflow.ellipsis,
                               maxLines: 1,
@@ -219,9 +220,9 @@ class _InterestedInPropertyViewState extends State<InterestedInPropertyView> {
           text: TextSpan(
             style: AppTextStyleSU.bold20(AppColors.primaryText),
             children: [
-              const TextSpan(text: 'Reserve This '),
+              TextSpan(text: AppLocalizations.of(context).scheduleTourReserveThisPrefix),
               TextSpan(
-                text: 'Property',
+                text: AppLocalizations.of(context).scheduleTourPropertyWord,
                 style: AppTextStyleSU.bold20(AppColors.newPrimaryColor),
               ),
             ],
@@ -229,7 +230,7 @@ class _InterestedInPropertyViewState extends State<InterestedInPropertyView> {
         ),
         8.verticalSpace,
         Text(
-          'Start your application before the unit is taken.',
+          AppLocalizations.of(context).scheduleTourStartApplicationBeforeTaken,
           style: AppTextStyleSU.regular14(AppColors.subTextColor),
         ),
       ],
@@ -292,7 +293,7 @@ class _InterestedInPropertyViewState extends State<InterestedInPropertyView> {
                     ),
                     alignment: Alignment.center,
                     child: Text(
-                      'Not Interested',
+                      AppLocalizations.of(context).scheduleTourNotInterested,
                       style: AppTextStyleSU.regular18(
                         AppColors.newPrimaryColor,
                       ),
@@ -317,7 +318,7 @@ class _InterestedInPropertyViewState extends State<InterestedInPropertyView> {
                     ),
                     alignment: Alignment.center,
                     child: Text(
-                      'Reserve',
+                      AppLocalizations.of(context).scheduleTourReserve,
                       style: AppTextStyleSU.bold18(Colors.white),
                     ),
                   ),
@@ -331,9 +332,9 @@ class _InterestedInPropertyViewState extends State<InterestedInPropertyView> {
               text: TextSpan(
                 style: AppTextStyleSU.regular14(AppColors.subTextColor),
                 children: [
-                  const TextSpan(text: 'No commitment until your offer is '),
+                  TextSpan(text: AppLocalizations.of(context).scheduleTourNoCommitmentUntilOfferPrefix),
                   TextSpan(
-                    text: 'accepted',
+                    text: AppLocalizations.of(context).scheduleTourAccepted,
                     style: AppTextStyleSU.regular14(AppColors.newPrimaryColor),
                   ),
                   const TextSpan(text: '.'),
@@ -376,11 +377,11 @@ class _InterestedInPropertyViewState extends State<InterestedInPropertyView> {
                                 AppColors.primaryText,
                               ).copyWith(height: 1.2),
                               children: [
-                                const TextSpan(
-                                  text: 'Thanks for sharing\nyour ',
+                                TextSpan(
+                                  text: AppLocalizations.of(context).scheduleTourThanksForSharingYourPrefix,
                                 ),
                                 TextSpan(
-                                  text: 'feedback!',
+                                  text: AppLocalizations.of(context).scheduleTourFeedbackExclaim,
                                   style: AppTextStyleSU.bold20(
                                     AppColors.newPrimaryColor,
                                   ).copyWith(height: 1.2),
@@ -401,7 +402,7 @@ class _InterestedInPropertyViewState extends State<InterestedInPropertyView> {
                     ),
                     16.verticalSpace,
                     Text(
-                      'Your ratings help us connect tenants with better hosts and properties.',
+                      AppLocalizations.of(context).scheduleTourRatingsHelpConnectTenants,
                       style: AppTextStyleSU.regular16(
                         AppColors.primaryText,
                       ).copyWith(height: 1.4),

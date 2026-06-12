@@ -6,6 +6,7 @@ import 'package:revun/app_pages/add_property/add_property_cubit.dart';
 import 'package:revun/app_pages/add_property/add_property_state.dart';
 import 'package:revun/common_widget/app_common_button_container.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
@@ -25,7 +26,9 @@ class _LaundryExtraAppliancesPageState
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      appBar: CommonAppbar(title: 'Appliance Details'),
+      appBar: CommonAppbar(
+        title: AppLocalizations.of(context).addPropertyApplianceDetails,
+      ),
       body: BlocBuilder<AddPropertyCubit, AddPropertyState>(
         builder: (context, state) {
           return Column(
@@ -39,14 +42,18 @@ class _LaundryExtraAppliancesPageState
                       padding: EdgeInsets.symmetric(horizontal: 16.w),
                       child: RichText(
                         text: TextSpan(
-                          text: 'Select ',
+                          text: AppLocalizations.of(
+                            context,
+                          ).addPropertySelectPrefix,
                           style: AppTextStyleSU.semiBold24(
                             AppColors.primaryColor,
                             textHeight: 32 / 24,
                           ),
                           children: [
                             TextSpan(
-                              text: 'kitchen appliance',
+                              text: AppLocalizations.of(
+                                context,
+                              ).addPropertyKitchenAppliance,
                               style: AppTextStyleSU.semiBold24(
                                 AppColors.blueSegment, // #2972F5
                                 textHeight: 32 / 24,
@@ -72,7 +79,9 @@ class _LaundryExtraAppliancesPageState
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Text(
-                            "Extra appliances",
+                            AppLocalizations.of(
+                              context,
+                            ).addPropertyExtraAppliances,
                             style: AppTextStyleSU.bold18(
                               AppColors.primaryColor,
                               textHeight: 24 / 18,
@@ -209,7 +218,9 @@ class _LaundryExtraAppliancesPageState
                                                 ),
                                                 hint: Text(
                                                   item.selectedBrand ??
-                                                      "Select",
+                                                      AppLocalizations.of(
+                                                        context,
+                                                      ).addPropertySelect,
                                                   style:
                                                       AppTextStyleSU.regular14(
                                                     AppColors.lightText,
@@ -301,7 +312,9 @@ class _LaundryExtraAppliancesPageState
                                                 ),
                                                 hint: Text(
                                                   item.selectedBrand ??
-                                                      "Select",
+                                                      AppLocalizations.of(
+                                                        context,
+                                                      ).addPropertySelect,
                                                   style:
                                                       AppTextStyleSU.regular14(
                                                     AppColors.lightText,
@@ -375,7 +388,7 @@ class _LaundryExtraAppliancesPageState
                 ),
                 child: AppCommonButtonContainer(
                   height: 50.h,
-                  text: "Save",
+                  text: AppLocalizations.of(context).save,
                   isDisabled:
                       state.laundryInfoState?.totalSelectedItems == 0,
                   onPressed: () {

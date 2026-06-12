@@ -16,6 +16,7 @@ import 'package:revun/common_widget/feature_onboarding_overlay.dart';
 import 'package:revun/common_widget/show_app_message.dart';
 import 'package:revun/config/preferences_manager.dart';
 import 'package:revun/extensions/screen_dimensions.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/models/all_wishlist_model.dart';
 import 'package:revun/routes/app_pages.dart';
 import 'package:revun/theme/app_colors.dart';
@@ -87,7 +88,10 @@ class _WishlistViewState extends State<WishlistView> {
                     ],
                   )
                   : CommonAppbar(
-                    title: (token == null) ? "" : "Saved",
+                    title:
+                        (token == null)
+                            ? ""
+                            : AppLocalizations.of(context).wishlistSavedTitle,
                     actions:
                         (token == null)
                             ? []
@@ -130,7 +134,7 @@ class _WishlistViewState extends State<WishlistView> {
                   ? FeatureOnboardingOverlay(
                     preferencesKey: PreferencesKeys.wishlistOnboardingSeen,
                     pages: _wishlistOnboardingPages(),
-                    ctaText: 'Sign In',
+                    ctaText: AppLocalizations.of(context).wishlistSignIn,
                     onCtaPressed: _goToLogin,
                     allowDismiss: false,
                     child: const SizedBox.shrink(),
@@ -422,7 +426,9 @@ class _WishlistViewState extends State<WishlistView> {
                                                                   ),
                                                             ),
                                                         child: Text(
-                                                          'Create Wishlist',
+                                                          AppLocalizations.of(
+                                                            context,
+                                                          ).wishlistCreateWishlist,
                                                           style: AppTextStyleSU.semiBold18(
                                                             AppColors
                                                                 .textWhiteColor,
@@ -480,7 +486,9 @@ class _WishlistViewState extends State<WishlistView> {
                                         horizontal: 16.0,
                                       ),
                                       child: Text(
-                                        "Wishlists",
+                                        AppLocalizations.of(
+                                          context,
+                                        ).wishlistWishlists,
                                         style: AppTextStyleSU.semiBold18(
                                           AppColors.primaryText,
                                         ),
@@ -499,9 +507,9 @@ class _WishlistViewState extends State<WishlistView> {
                                             visible:
                                                 fullWishList.first.count == 0,
                                             child: Text(
-                                              "You need to save properties before you can create\n"
-                                              "a wishlist. Once you've saved some, you can\n"
-                                              "organize them into wishlists.",
+                                              AppLocalizations.of(
+                                                context,
+                                              ).wishlistEmptyCreateHint,
                                               style: AppTextStyleSU.regular16(
                                                 AppColors.subTextColor,
                                               ).copyWith(height: 1.3),
@@ -533,7 +541,9 @@ class _WishlistViewState extends State<WishlistView> {
                                                     BorderRadius.circular(16),
                                               ),
                                               child: Text(
-                                                "Browse Properties",
+                                                AppLocalizations.of(
+                                                  context,
+                                                ).wishlistBrowseProperties,
                                                 style:
                                                     AppTextStyleSU.semiBold18(
                                                       AppColors.textWhiteColor,
@@ -559,7 +569,9 @@ class _WishlistViewState extends State<WishlistView> {
                                         .selectedWishlistItemsList
                                         .isEmpty) {
                                       ShowAppMessage.showToast(
-                                        "Please select at least one wishlist to delete",
+                                        AppLocalizations.of(
+                                          context,
+                                        ).wishlistSelectAtLeastOneToDelete,
                                         type: ToastType.error,
                                       );
                                       return;
@@ -569,7 +581,9 @@ class _WishlistViewState extends State<WishlistView> {
                                       builder:
                                           (context) => DeleteFromWishlistDialog(
                                             titleText:
-                                                "Delete Selected Wishlist",
+                                                AppLocalizations.of(
+                                                  context,
+                                                ).wishlistDeleteSelectedTitle,
                                             onDeletePressed: () {
                                               context
                                                   .read<WishListCubit>()
@@ -626,7 +640,9 @@ class _WishlistViewState extends State<WishlistView> {
                                             ),
                                             10.horizontalSpace,
                                             Text(
-                                              'Delete',
+                                              AppLocalizations.of(
+                                                context,
+                                              ).wishlistDelete,
                                               style: AppTextStyleSU.semiBold16(
                                                 AppColors.textWhiteColor,
                                                 textHeight: 1.3,

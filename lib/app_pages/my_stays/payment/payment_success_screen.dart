@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:revun/app_pages/my_stays/view/transaction_details.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
 typedef PaymentSuccessCallback = void Function({
@@ -83,7 +84,7 @@ class _PaymentSuccessScreenState extends State<PaymentSuccessScreen> {
                 ),
                 20.verticalSpace,
                 Text(
-                  "The payment is complete",
+                  AppLocalizations.of(context).paymentSuccessComplete,
                   textAlign: TextAlign.center,
                   style: AppTextStyleSU.semiBold20(
                     PaymentSuccessScreen._success,
@@ -91,7 +92,7 @@ class _PaymentSuccessScreenState extends State<PaymentSuccessScreen> {
                 ),
                 12.verticalSpace,
                 Text(
-                  "No further action is required from you.",
+                  AppLocalizations.of(context).paymentSuccessNoActionRequired,
                   textAlign: TextAlign.center,
                   style: AppTextStyleSU.regular16(
                     PaymentSuccessScreen._success,

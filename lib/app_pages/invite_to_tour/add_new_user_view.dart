@@ -13,6 +13,7 @@ import 'package:revun/common_widget/app_textfield.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/keyboard_toolbar.dart';
 import 'package:revun/common_widget/show_app_message.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
@@ -104,7 +105,7 @@ class _AddNewUserViewState extends State<AddNewUserView> {
     return Scaffold(
       resizeToAvoidBottomInset: false,
       backgroundColor: Colors.white,
-      appBar: CommonAppbar(title: 'Add New User'),
+      appBar: CommonAppbar(title: AppLocalizations.of(context).inviteToTourAddNewUser),
       body: Stack(
         children: [
           SafeArea(
@@ -120,7 +121,7 @@ class _AddNewUserViewState extends State<AddNewUserView> {
                         children: [
                           24.verticalSpace,
                           _buildLabeledField(
-                            label: 'First name',
+                            label: AppLocalizations.of(context).inviteToTourFirstName,
                             child: AppTextField(
                               controller: _firstNameController,
                               focusNode: _firstNameFocusNode,
@@ -135,7 +136,7 @@ class _AddNewUserViewState extends State<AddNewUserView> {
                           ),
                           16.verticalSpace,
                           _buildLabeledField(
-                            label: 'Last name',
+                            label: AppLocalizations.of(context).inviteToTourLastName,
                             child: AppTextField(
                               controller: _lastNameController,
                               focusNode: _lastNameFocusNode,
@@ -150,12 +151,12 @@ class _AddNewUserViewState extends State<AddNewUserView> {
                           ),
                           40.verticalSpace,
                           _buildLabeledField(
-                            label: 'Phone number',
+                            label: AppLocalizations.of(context).inviteToTourPhoneNumber,
                             child: _buildPhoneField(),
                           ),
                           16.verticalSpace,
                           _buildLabeledField(
-                            label: 'Email Address',
+                            label: AppLocalizations.of(context).inviteToTourEmailAddress,
                             child: AppTextField(
                               controller: _emailController,
                               focusNode: _emailFocusNode,
@@ -226,7 +227,7 @@ class _AddNewUserViewState extends State<AddNewUserView> {
           border: OutlineInputBorder(
             borderSide: BorderSide(color: AppColors.fieldBorderColor),
           ),
-          hintText: 'Search',
+          hintText: AppLocalizations.of(context).inviteToTourSearch,
           hintStyle: AppTextStyleSU.regular18(
             AppColors.primaryText.withValues(alpha: 0.3),
           ),
@@ -302,7 +303,9 @@ class _AddNewUserViewState extends State<AddNewUserView> {
       child: Padding(
         padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
         child: AppCommonButton(
-          text: _isSubmitting ? 'Adding...' : 'Add & Invite',
+          text: _isSubmitting
+              ? AppLocalizations.of(context).inviteToTourAdding
+              : AppLocalizations.of(context).inviteToTourAddAndInvite,
           isDisabled: !_isFormValid || _isSubmitting,
           backgroundColor: AppColors.newPrimaryColor,
           borderColor: AppColors.newPrimaryColor,
@@ -321,7 +324,7 @@ class _AddNewUserViewState extends State<AddNewUserView> {
     final tourId = widget.tourId;
     if (tourId == null || tourId.isEmpty) {
       ShowAppMessage.showToast(
-        'Missing tour reference. Please go back and retry.',
+        AppLocalizations.of(context).inviteToTourMissingTourReference,
         type: ToastType.error,
       );
       return;
@@ -351,7 +354,7 @@ class _AddNewUserViewState extends State<AddNewUserView> {
       final guestId = createResponse?.data?.tenant?.id;
       if (guestId == null || guestId.isEmpty) {
         ShowAppMessage.showToast(
-          'User created but ID missing in response.',
+          AppLocalizations.of(context).inviteToTourUserIdMissing,
           type: ToastType.error,
         );
         return;
@@ -365,7 +368,7 @@ class _AddNewUserViewState extends State<AddNewUserView> {
 
       if (!mounted) return;
       ShowAppMessage.showToast(
-        'Guest added and invited to tour.',
+        AppLocalizations.of(context).inviteToTourGuestAddedAndInvited,
         type: ToastType.success,
       );
       Navigator.pop(context, true);

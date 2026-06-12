@@ -10,6 +10,7 @@ import 'package:revun/app_pages/invite_tenant/cubit/add_occupant_state.dart';
 import 'package:revun/app_pages/personal_information/personal_information_view.dart';
 import 'package:revun/common_widget/app_dialog_loader.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/models/tenant_search/tenant_search_response.dart';
 import 'package:revun/routes/app_pages.dart';
 import 'package:revun/theme/app_colors.dart';
@@ -76,7 +77,9 @@ class _AddExistingBodyState extends State<_AddExistingBody> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CommonAppbar(title: "Add Occupant"),
+      appBar: CommonAppbar(
+        title: AppLocalizations.of(context).inviteTenantAddOccupant,
+      ),
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 16.0),
         child: Column(
@@ -85,11 +88,11 @@ class _AddExistingBodyState extends State<_AddExistingBody> {
             32.verticalSpace,
             RichText(
               text: TextSpan(
-                text: "Search for an Existing ",
+                text: AppLocalizations.of(context).inviteTenantSearchForExisting,
                 style: AppTextStyleSU.semiBold24(AppColors.primaryText),
                 children: [
                   TextSpan(
-                    text: "User",
+                    text: AppLocalizations.of(context).inviteTenantUser,
                     style: AppTextStyleSU.semiBold24(AppColors.blueSegment),
                   ),
                 ],
@@ -97,13 +100,13 @@ class _AddExistingBodyState extends State<_AddExistingBody> {
             ),
             24.verticalSpace,
             Text(
-              "Find an existing occupant by their email or phone number.",
+              AppLocalizations.of(context).inviteTenantFindExistingOccupant,
               style: AppTextStyleSU.regular16(AppColors.secondaryText),
             ),
             24.verticalSpace,
             MyAccountTextField(
               controller: emailController,
-              labelText: "Email or phone number",
+              labelText: AppLocalizations.of(context).inviteTenantEmailOrPhone,
               textCapitalization: TextCapitalization.words,
               labelTextSize: 16.sp,
               textInputAction: TextInputAction.search,
@@ -123,7 +126,7 @@ class _AddExistingBodyState extends State<_AddExistingBody> {
 '''),
                   12.horizontalSpace,
                   Text(
-                    "Add via QR code",
+                    AppLocalizations.of(context).inviteTenantAddViaQrCode,
                     style: AppTextStyleSU.regular16(AppColors.primaryColor),
                   ),
                 ],
@@ -133,7 +136,7 @@ class _AddExistingBodyState extends State<_AddExistingBody> {
             Align(
               alignment: Alignment.centerLeft,
               child: Text(
-                "Search result",
+                AppLocalizations.of(context).inviteTenantSearchResult,
                 style: AppTextStyleSU.regular16(AppColors.subTextColor),
               ),
             ),
@@ -150,8 +153,10 @@ class _AddExistingBodyState extends State<_AddExistingBody> {
                       alignment: Alignment.topLeft,
                       child: Text(
                         emailController.text.trim().length < 3
-                            ? "Type at least 3 characters of an email or phone number."
-                            : "No users found.",
+                            ? AppLocalizations.of(
+                              context,
+                            ).inviteTenantTypeAtLeast3Chars
+                            : AppLocalizations.of(context).inviteTenantNoUsersFound,
                         style: AppTextStyleSU.regular14(AppColors.subTextColor),
                       ),
                     );
@@ -205,7 +210,7 @@ class _UserResultRow extends StatelessWidget {
         GestureDetector(
           onTap: onAdd,
           child: Text(
-            "+ Invite to lease",
+            AppLocalizations.of(context).inviteTenantInviteToLease,
             style: AppTextStyleSU.semiBold16(AppColors.blueSegment),
           ),
         ),

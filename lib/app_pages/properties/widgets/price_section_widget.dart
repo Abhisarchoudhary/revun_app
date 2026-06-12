@@ -8,6 +8,7 @@ import 'package:intl/intl.dart';
 import 'package:revun/app_pages/properties/cubit/rental_preferences_cubit.dart';
 import 'package:revun/app_pages/properties/cubit/rental_preferences_state.dart';
 import 'package:revun/app_pages/properties/widgets/custom_range_slider_thumb.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/text_field_storage.dart';
@@ -153,7 +154,7 @@ class _PriceSectionWidgetState extends State<PriceSectionWidget> {
             Row(
               children: [
                 Text(
-                  "Price",
+                  AppLocalizations.of(context).propertyFilterPrice,
                   style: AppTextStyleSU.regular18(AppColors.primaryText),
                 ),
                 Spacer(),
@@ -174,7 +175,8 @@ class _PriceSectionWidgetState extends State<PriceSectionWidget> {
                             text: TextSpan(
                               children: [
                                 TextSpan(
-                                  text: "Min   ",
+                                  text:
+                                      "${AppLocalizations.of(context).propertyFilterMin}   ",
                                   style: AppTextStyleSU.regular14(
                                     AppColors.lightText,
                                   ),
@@ -221,7 +223,7 @@ class _PriceSectionWidgetState extends State<PriceSectionWidget> {
                     ),
                     12.horizontalSpace,
                     Text(
-                      "to",
+                      AppLocalizations.of(context).propertyFilterPriceTo,
                       style: AppTextStyleSU.regular14(AppColors.primaryText),
                     ),
                     12.horizontalSpace,
@@ -240,7 +242,8 @@ class _PriceSectionWidgetState extends State<PriceSectionWidget> {
                             text: TextSpan(
                               children: [
                                 TextSpan(
-                                  text: "Max   ",
+                                  text:
+                                      "${AppLocalizations.of(context).propertyFilterMax}   ",
                                   style: AppTextStyleSU.regular14(
                                     AppColors.lightText,
                                   ),

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
@@ -37,7 +38,7 @@ class SearchResultItem extends StatelessWidget {
               style: AppTextStyleSU.bold16(AppColors.primaryText),
             ),
           ),
-          _buildInviteButton(),
+          _buildInviteButton(context),
         ],
       ),
     );
@@ -84,7 +85,7 @@ class SearchResultItem extends StatelessWidget {
     );
   }
 
-  Widget _buildInviteButton() {
+  Widget _buildInviteButton(BuildContext context) {
     return GestureDetector(
       onTap: onInviteTap,
       child: Padding(
@@ -95,7 +96,7 @@ class SearchResultItem extends StatelessWidget {
             SvgPicture.string(_plusIconSvg, height: 16.h, width: 16.w),
             4.horizontalSpace,
             Text(
-              'Invite',
+              AppLocalizations.of(context).inviteToTourInvite,
               style: AppTextStyleSU.bold16(AppColors.newPrimaryColor),
             ),
           ],

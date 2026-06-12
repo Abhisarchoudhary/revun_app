@@ -9,6 +9,7 @@ import 'package:revun/app_pages/chat/cubit/contact_list/contact_list_cubit.dart'
 import 'package:revun/app_pages/chat/cubit/contact_list/contact_list_state.dart';
 import 'package:revun/app_pages/chat/model/contact_model.dart';
 import 'package:revun/app_pages/chat/widgets/chat/channel_page.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/routes/app_pages.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
@@ -52,7 +53,9 @@ class _ContactListScreenBodyState extends State<_ContactListScreenBody> {
     try {
       final chatState = context.read<ChatCubit>().state;
       if (!chatState.isConnected || chatState.client == null) {
-        Fluttertoast.showToast(msg: 'Chat is not connected');
+        Fluttertoast.showToast(
+          msg: AppLocalizations.of(context).chatNotConnected,
+        );
         return;
       }
 
@@ -63,7 +66,9 @@ class _ContactListScreenBodyState extends State<_ContactListScreenBody> {
       );
 
       if (response == null || response.data == null) {
-        Fluttertoast.showToast(msg: 'Failed to create channel');
+        Fluttertoast.showToast(
+          msg: AppLocalizations.of(context).chatFailedToCreateChannel,
+        );
         return;
       }
 
@@ -94,7 +99,11 @@ class _ContactListScreenBodyState extends State<_ContactListScreenBody> {
       );
     } catch (e) {
       debugPrint('Failed to open chat: $e');
-      Fluttertoast.showToast(msg: 'Failed to open chat');
+      if (mounted) {
+        Fluttertoast.showToast(
+          msg: AppLocalizations.of(context).chatFailedToOpenChat,
+        );
+      }
     } finally {
       if (mounted) {
         setState(() => _isCreatingChannel = false);
@@ -123,7 +132,7 @@ class _ContactListScreenBodyState extends State<_ContactListScreenBody> {
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           Text(
-                            'Failed to load contacts',
+                            AppLocalizations.of(context).chatFailedToLoadContacts,
                             style: AppTextStyleSU.medium14(
                               AppColors.secondaryText,
                             ),
@@ -133,7 +142,7 @@ class _ContactListScreenBodyState extends State<_ContactListScreenBody> {
                             onPressed: () {
                               context.read<ContactListCubit>().loadContacts();
                             },
-                            child: const Text('Retry'),
+                            child: Text(AppLocalizations.of(context).retry),
                           ),
                         ],
                       ),
@@ -178,7 +187,7 @@ class _ContactListScreenBodyState extends State<_ContactListScreenBody> {
                 },
                 style: AppTextStyleSU.regular14(AppColors.primaryText),
                 decoration: InputDecoration(
-                  hintText: 'Search',
+                  hintText: AppLocalizations.of(context).search,
                   hintStyle: AppTextStyleSU.regular14(AppColors.secondaryText),
                   prefixIcon: Icon(
                     Icons.search,
@@ -203,7 +212,7 @@ class _ContactListScreenBodyState extends State<_ContactListScreenBody> {
         children: [
           _buildActionItems(),
           if (state.favorites.isNotEmpty) ...[
-            _buildSectionHeader('Favorites'),
+            _buildSectionHeader(AppLocalizations.of(context).chatFavorites),
             ...state.favorites.map((contact) => _buildContactTile(contact)),
           ],
           ...state.groupedContacts.entries.map((entry) {
@@ -225,7 +234,7 @@ class _ContactListScreenBodyState extends State<_ContactListScreenBody> {
       children: [
         _buildActionTile(
           icon: Icons.person_add_outlined,
-          title: 'New contact',
+          title: AppLocalizations.of(context).chatNewContact,
           onTap: () {
             // TODO: Navigate to new contact screen
             NavigationService.navigateTo(AppRoutes.createContactScreen);
@@ -233,21 +242,21 @@ class _ContactListScreenBodyState extends State<_ContactListScreenBody> {
         ),
         _buildActionTile(
           icon: Icons.group_add_outlined,
-          title: 'Create group chat',
+          title: AppLocalizations.of(context).chatCreateGroupChat,
           onTap: () {
             // TODO: Navigate to create group screen
           },
         ),
         _buildActionTile(
           icon: Icons.calendar_today_outlined,
-          title: 'Schedule meeting',
+          title: AppLocalizations.of(context).chatScheduleMeeting,
           onTap: () {
             // TODO: Navigate to schedule meeting screen
           },
         ),
         _buildActionTile(
           icon: Icons.dialpad,
-          title: 'Call a number',
+          title: AppLocalizations.of(context).chatCallANumber,
           onTap: () {
             NavigationService.navigateTo(AppRoutes.dialerScreen);
           },

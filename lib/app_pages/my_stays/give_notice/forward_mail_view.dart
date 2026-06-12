@@ -9,6 +9,7 @@ import 'package:revun/app_pages/my_stays/give_notice/notice_submitted_dialog.dar
 import 'package:revun/common_widget/app_common_button.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/keyboard_toolbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/constants.dart' show googleApiKey;
@@ -174,7 +175,9 @@ class _ForwardMailViewState extends State<ForwardMailView> {
 
     return Scaffold(
       backgroundColor: Colors.white,
-      appBar: CommonAppbar(title: "New Residence"),
+      appBar: CommonAppbar(
+        title: AppLocalizations.of(context).forwardMailNewResidence,
+      ),
       bottomNavigationBar: _isKeyboardVisible
           ? KeyboardToolbar(
               focusNodes: [_addressFocusNode, _unitFocusNode],
@@ -192,7 +195,7 @@ class _ForwardMailViewState extends State<ForwardMailView> {
                         child: GestureDetector(
                           onTap: _hasAddress ? null : _onSubmit,
                           child: Text(
-                            "Skip",
+                            AppLocalizations.of(context).skip,
                             style: AppTextStyleSU.regular18(
                               _hasAddress
                                   ? const Color(0xFFE5E7EB)
@@ -205,7 +208,7 @@ class _ForwardMailViewState extends State<ForwardMailView> {
                     SizedBox(
                       width: 243.w,
                       child: AppCommonButton(
-                        text: "Continue",
+                        text: AppLocalizations.of(context).continueButton,
                         backgroundColor: AppColors.newPrimaryColor,
                         onPressed: _onSubmit,
                       ),
@@ -225,11 +228,11 @@ class _ForwardMailViewState extends State<ForwardMailView> {
                   8.verticalSpace,
                   RichText(
                     text: TextSpan(
-                      text: "Forward Your ",
+                      text: AppLocalizations.of(context).forwardMailForwardYour,
                       style: AppTextStyleSU.semiBold24(AppColors.primaryText),
                       children: [
                         TextSpan(
-                          text: "Mail",
+                          text: AppLocalizations.of(context).forwardMailMail,
                           style: AppTextStyleSU.semiBold24(
                             AppColors.newPrimaryColor,
                           ),
@@ -239,7 +242,7 @@ class _ForwardMailViewState extends State<ForwardMailView> {
                   ),
                   24.verticalSpace,
                   Text(
-                    "New location",
+                    AppLocalizations.of(context).forwardMailNewLocation,
                     style: AppTextStyleSU.regular16(
                       AppColors.subTextColor,
                     ).copyWith(letterSpacing: 0.32),
@@ -342,7 +345,7 @@ class _ForwardMailViewState extends State<ForwardMailView> {
                   if (_hasAddress) ...[
                     24.verticalSpace,
                     Text(
-                      "Apt/Unit number",
+                      AppLocalizations.of(context).forwardMailAptUnitNumber,
                       style: AppTextStyleSU.regular16(
                         AppColors.subTextColor,
                       ).copyWith(letterSpacing: 0.32),

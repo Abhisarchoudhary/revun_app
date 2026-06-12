@@ -369,7 +369,7 @@ class _ScheduledTourWidgetState extends State<ScheduledTourWidget> {
                               child: Column(
                                 children: [
                                   Text(
-                                    "Schedule More Tours",
+                                    AppLocalizations.of(context).scheduleTourScheduleMoreTours,
                                     style: AppTextStyleSU.semiBold20(
                                       AppColors.textWhiteColor,
                                       textHeight: 24 / 20,
@@ -380,7 +380,7 @@ class _ScheduledTourWidgetState extends State<ScheduledTourWidget> {
                                     textAlign: TextAlign.center,
                                     text: TextSpan(
                                       text:
-                                          "Don't miss out - these similar listings ",
+                                          AppLocalizations.of(context).scheduleTourDontMissOutSimilarListings,
                                       style: AppTextStyleSU.semiBold17(
                                         AppColors.textWhiteColor,
                                         textHeight: 24 / 20,
@@ -388,7 +388,7 @@ class _ScheduledTourWidgetState extends State<ScheduledTourWidget> {
                                       children: [
                                         TextSpan(
                                           text:
-                                              "could be your perfect fit. Check them out before they're gone!",
+                                              AppLocalizations.of(context).scheduleTourCouldBeYourPerfectFit,
                                           style: AppTextStyleSU.regular18(
                                             AppColors.textWhiteColor,
                                             textHeight: 24 / 20,
@@ -451,7 +451,7 @@ class _ScheduledTourWidgetState extends State<ScheduledTourWidget> {
                                           horizontal: 16.0,
                                         ),
                                         child: Text(
-                                          "Similar Properties",
+                                          AppLocalizations.of(context).scheduleTourSimilarProperties,
                                           style: AppTextStyleSU.semiBold20(
                                             AppColors.textWhiteColor,
                                           ),
@@ -778,7 +778,7 @@ class _ScheduledTourWidgetState extends State<ScheduledTourWidget> {
                   SizedBox(),
                   Center(
                     child: Text(
-                      "Just Listed!",
+                      AppLocalizations.of(context).scheduleTourJustListed,
                       style: AppTextStyleSU.semiBold24(AppColors.primaryText),
                     ),
                   ),
@@ -801,7 +801,7 @@ class _ScheduledTourWidgetState extends State<ScheduledTourWidget> {
               ),
               16.verticalSpace,
               Text(
-                "5 similar listings just hit the market in the same neighborhood you booked a tour.",
+                AppLocalizations.of(context).scheduleTourSimilarListingsHitMarket,
                 style: AppTextStyleSU.regular16(
                   AppColors.primaryText,
                   textHeight: 1.25,
@@ -876,7 +876,7 @@ class _ScheduledTourWidgetState extends State<ScheduledTourWidget> {
               16.verticalSpace,
               Center(
                 child: Text(
-                  " Don't miss your chance to see them.",
+                  AppLocalizations.of(context).scheduleTourDontMissYourChance,
                   style: AppTextStyleSU.semiBold16(
                     AppColors.primaryText,
                     textHeight: 1.25,

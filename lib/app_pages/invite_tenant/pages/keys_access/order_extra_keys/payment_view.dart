@@ -4,6 +4,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:revun/app_pages/invite_tenant/pages/keys_access/order_extra_keys/order_keys_models.dart';
 import 'package:revun/app_pages/invite_tenant/pages/keys_access/order_extra_keys/payment_success_view.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
@@ -40,7 +41,7 @@ class _PaymentViewState extends State<PaymentView> {
       backgroundColor: Colors.white,
       appBar: CommonAppbar(
         titleWidget: Text(
-          "Payment",
+          AppLocalizations.of(context).orderKeysPaymentTitle,
           style: AppTextStyleSU.semiBold16(_primary),
         ),
       ),
@@ -53,7 +54,7 @@ class _PaymentViewState extends State<PaymentView> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    "Price Breakdown",
+                    AppLocalizations.of(context).orderKeysPriceBreakdown,
                     style: AppTextStyleSU.semiBold20(_primary),
                   ),
                   16.verticalSpace,
@@ -71,17 +72,17 @@ class _PaymentViewState extends State<PaymentView> {
                         ),
                         12.verticalSpace,
                         _priceRow(
-                          "Service fees",
+                          AppLocalizations.of(context).orderKeysServiceFees,
                           "\$${fee.toStringAsFixed(2)}",
                         ),
                         12.verticalSpace,
                         _priceRow(
-                          "Tax (13% HST)",
+                          AppLocalizations.of(context).orderKeysTaxHst,
                           "\$${tax.toStringAsFixed(2)}",
                         ),
                         12.verticalSpace,
                         _priceRow(
-                          "Total",
+                          AppLocalizations.of(context).orderKeysTotal,
                           "\$${total.toStringAsFixed(2)}",
                           bold: true,
                         ),
@@ -90,7 +91,7 @@ class _PaymentViewState extends State<PaymentView> {
                   ),
                   24.verticalSpace,
                   Text(
-                    "Payment Methods",
+                    AppLocalizations.of(context).orderKeysPaymentMethods,
                     style: AppTextStyleSU.semiBold20(_primary),
                   ),
                   16.verticalSpace,
@@ -317,7 +318,7 @@ class _PaymentViewState extends State<PaymentView> {
               borderRadius: BorderRadius.circular(16.r),
             ),
             child: Text(
-              "Complete Payment",
+              AppLocalizations.of(context).orderKeysCompletePayment,
               style: AppTextStyleSU.semiBold18(Colors.white),
             ),
           ),

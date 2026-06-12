@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:path_provider/path_provider.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/app_pages/documents/cubit/documents_cubit.dart';
 import 'package:revun/app_pages/documents/cubit/documents_state.dart';
 import 'package:revun/app_pages/documents/pages/document_capture/document_capture_config.dart';
@@ -110,14 +111,14 @@ class _DocumentImageEditorViewState extends State<DocumentImageEditorView> {
         context: context,
         builder:
             (context) => AlertDialog(
-              title: Text('Error'),
+              title: Text(AppLocalizations.of(context).documentsErrorTitle),
               content: Text(
-                'An error occurred while processing the image. Please try again.',
+                AppLocalizations.of(context).documentsImageProcessingError,
               ),
               actions: [
                 TextButton(
                   onPressed: () => Navigator.pop(context),
-                  child: Text('OK'),
+                  child: Text(AppLocalizations.of(context).ok),
                 ),
               ],
             ),
@@ -241,11 +242,17 @@ class _DocumentImageEditorViewState extends State<DocumentImageEditorView> {
                           context: context,
                           builder: (context) {
                             return DeleteDialog(
-                              title: "Delete This Photo?",
+                              title:
+                                  AppLocalizations.of(
+                                    context,
+                                  ).documentsDeletePhotoTitle,
                               subtitle:
-                                  "Are you sure you want to Delete This Photo?",
-                              btn2Text: "Delete",
-                              btn1Text: "Cancel",
+                                  AppLocalizations.of(
+                                    context,
+                                  ).documentsDeletePhotoSubtitle,
+                              btn2Text:
+                                  AppLocalizations.of(context).documentsDelete,
+                              btn1Text: AppLocalizations.of(context).cancel,
                               btn2Click: () {
                                 Navigator.of(context).pop();
                                 Navigator.of(context).pop();
@@ -274,7 +281,7 @@ class _DocumentImageEditorViewState extends State<DocumentImageEditorView> {
                 ),
                 16.verticalSpace,
                 Text(
-                  "Please adjust the corners to ensure the document fits perfectly within the lines for an accurate capture.",
+                  AppLocalizations.of(context).documentsAdjustCorners,
                   textAlign: TextAlign.center,
                   style: AppTextStyleSU.regular14(
                     AppColors.textgroundGrey,
@@ -296,7 +303,7 @@ class _DocumentImageEditorViewState extends State<DocumentImageEditorView> {
                       _isLoading
                           ? const LoadingIndicator()
                           : Text(
-                            "Upload",
+                            AppLocalizations.of(context).documentsUpload,
                             style: AppTextStyleSU.semiBold16(Colors.white),
                           ),
                 ),

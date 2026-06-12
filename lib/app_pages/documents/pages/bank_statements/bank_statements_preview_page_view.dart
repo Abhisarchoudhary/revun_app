@@ -23,6 +23,7 @@ import 'package:revun/utils/image_path.dart';
 import 'package:revun/utils/storage.dart';
 import 'package:revun/common_widget/delete_dialog.dart';
 import 'package:revun/utils/svg_icon.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 
 import '../flexible_image_widget.dart';
 
@@ -54,7 +55,7 @@ class _BankStatementsPreviewPageViewState
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: CommonAppbar(
-        title: "Bank Statements",
+        title: AppLocalizations.of(context).bankStatementsTitle,
         // leading: InkWell(
         //   onTap: () {
         //     context.read<DocumentsCubit>().onOkayClickOfBankStatementsPreview(
@@ -81,7 +82,7 @@ class _BankStatementsPreviewPageViewState
           if (bankStatements == null || bankStatements.isEmpty) {
             return Center(
               child: Text(
-                "No bank statements found",
+                AppLocalizations.of(context).bankStatementsEmpty,
                 style: AppTextStyleSU.regular16(AppColors.primaryText),
               ),
             );
@@ -111,17 +112,23 @@ class _BankStatementsPreviewPageViewState
                             ),
                             children: [
                               TextSpan(
-                                text: "Upload your bank statements for the ",
+                                text: AppLocalizations.of(
+                                  context,
+                                ).bankStatementsUploadIntroPrefix,
                               ),
                               TextSpan(
-                                text: "last 30, 60, and 90 days",
+                                text: AppLocalizations.of(
+                                  context,
+                                ).bankStatementsUploadIntroDays,
                                 style: AppTextStyleSU.semiBold16(
                                   AppColors.primaryText,
                                   textHeight: 24 / 16,
                                 ),
                               ),
                               TextSpan(
-                                text: " to verify your financial details.",
+                                text: AppLocalizations.of(
+                                  context,
+                                ).bankStatementsUploadIntroSuffix,
                               ),
                               if (!_isExpanded) TextSpan(text: ".."),
                             ],
@@ -130,7 +137,9 @@ class _BankStatementsPreviewPageViewState
                         if (_isExpanded) ...[
                           16.verticalSpace,
                           Text(
-                            "Accepted format: PDF bank statements or official transaction documents (no screenshots).",
+                            AppLocalizations.of(
+                              context,
+                            ).bankStatementsAcceptedFormat,
                             style: AppTextStyleSU.regular16(
                               AppColors.primaryText,
                               textHeight: 24 / 16,
@@ -138,23 +147,33 @@ class _BankStatementsPreviewPageViewState
                           ),
                           12.verticalSpace,
                           Text(
-                            "Your statements must clearly show:",
+                            AppLocalizations.of(
+                              context,
+                            ).bankStatementsMustShow,
                             style: AppTextStyleSU.regular16(
                               AppColors.primaryText,
                               textHeight: 24 / 16,
                             ),
                           ),
                           8.verticalSpace,
-                          _buildBulletPoint("Your full name"),
-                          4.verticalSpace,
-                          _buildBulletPoint("Bank name and logo"),
-                          4.verticalSpace,
                           _buildBulletPoint(
-                            "Account number (partially visible)",
+                            AppLocalizations.of(context).bankStatementsFullName,
                           ),
                           4.verticalSpace,
                           _buildBulletPoint(
-                            "Complete transaction history for the selected period",
+                            AppLocalizations.of(context).bankStatementsBankName,
+                          ),
+                          4.verticalSpace,
+                          _buildBulletPoint(
+                            AppLocalizations.of(
+                              context,
+                            ).bankStatementsAccountNumber,
+                          ),
+                          4.verticalSpace,
+                          _buildBulletPoint(
+                            AppLocalizations.of(
+                              context,
+                            ).bankStatementsTransactionHistory,
                           ),
                         ],
                         16.verticalSpace,
@@ -166,7 +185,13 @@ class _BankStatementsPreviewPageViewState
                               });
                             },
                             child: Text(
-                              _isExpanded ? "Read less" : "Read more",
+                              _isExpanded
+                                  ? AppLocalizations.of(
+                                    context,
+                                  ).bankStatementsReadLess
+                                  : AppLocalizations.of(
+                                    context,
+                                  ).bankStatementsReadMore,
                               style: AppTextStyleSU.regular16(
                                 AppColors.primaryColor,
                               ).copyWith(decoration: TextDecoration.underline),
@@ -542,15 +567,20 @@ class _BankStatementUploadCard extends StatelessWidget {
                   context: context,
                   builder:
                       (context) => CustomConfirmDialog(
-                        title: "Replace This Item?",
-                        description:
-                            "Are you sure you want to replace this item?",
-                        confirmText: "Replace",
+                        title: AppLocalizations.of(
+                          context,
+                        ).bankStatementsReplaceTitle,
+                        description: AppLocalizations.of(
+                          context,
+                        ).bankStatementsReplaceDescription,
+                        confirmText: AppLocalizations.of(
+                          context,
+                        ).bankStatementsReplace,
                         onConfirm: () {
                           Navigator.pop(context);
                           onReplace();
                         },
-                        cancelText: "Cancel",
+                        cancelText: AppLocalizations.of(context).cancel,
                         onCancel: () => Navigator.pop(context),
                       ),
                 );
@@ -672,12 +702,12 @@ class _BankStatementUploadCard extends StatelessWidget {
                     ),
                     30.verticalSpace,
                     Text(
-                      "Upload or scan bank statement",
+                      AppLocalizations.of(context).bankStatementsUploadOrScan,
                       style: AppTextStyleSU.semiBold16(AppColors.primaryText),
                     ),
                     4.verticalSpace,
                     Text(
-                      "PDF, JPEG or PNG only",
+                      AppLocalizations.of(context).bankStatementsAllowedFormats,
                       style: AppTextStyleSU.regular16(AppColors.primaryText),
                     ),
                   ],
@@ -700,15 +730,20 @@ class _BankStatementUploadCard extends StatelessWidget {
                       context: context,
                       builder:
                           (context) => CustomConfirmDialog(
-                            title: "Replace This Item?",
-                            description:
-                                "Are you sure you want to replace this item?",
-                            confirmText: "Replace",
+                            title: AppLocalizations.of(
+                              context,
+                            ).bankStatementsReplaceTitle,
+                            description: AppLocalizations.of(
+                              context,
+                            ).bankStatementsReplaceDescription,
+                            confirmText: AppLocalizations.of(
+                              context,
+                            ).bankStatementsReplace,
                             onConfirm: () {
                               Navigator.pop(context);
                               onReplace();
                             },
-                            cancelText: "Cancel",
+                            cancelText: AppLocalizations.of(context).cancel,
                             onCancel: () => Navigator.pop(context),
                           ),
                     );
@@ -726,7 +761,7 @@ class _BankStatementUploadCard extends StatelessWidget {
                         ),
                         8.horizontalSpace,
                         Text(
-                          "Replace",
+                          AppLocalizations.of(context).bankStatementsReplace,
                           style: AppTextStyleSU.regular18(textColor),
                         ),
                       ],
@@ -750,7 +785,7 @@ class _BankStatementUploadCard extends StatelessWidget {
                         ),
                         8.horizontalSpace,
                         Text(
-                          "Upload",
+                          AppLocalizations.of(context).bankStatementsUpload,
                           style: AppTextStyleSU.semiBold18(
                             AppColors.newPrimaryColor,
                           ),
@@ -796,7 +831,7 @@ class _DownloadBankStatementButtonState
           ),
           8.horizontalSpace,
           Text(
-            "Download",
+            AppLocalizations.of(context).bankStatementsDownload,
             style: AppTextStyleSU.semiBold18(AppColors.primaryColor),
           ),
         ],
@@ -906,13 +941,13 @@ class _DownloadBankStatementButtonState
       if (saved) {
         log('✅ Document saved successfully');
         ShowAppMessage.showToast(
-          "Document saved to Photos",
+          AppLocalizations.of(context).bankStatementsSavedToPhotos,
           type: ToastType.success,
         );
       } else {
         log('❌ Failed to save document (returned false)');
         ShowAppMessage.showToast(
-          "Unable to save the document",
+          AppLocalizations.of(context).bankStatementsUnableToSave,
           type: ToastType.error,
         );
       }
@@ -929,12 +964,13 @@ class _DownloadBankStatementButtonState
           exception.message?.contains('No implementation found') == true) {
         log('⚠️ Plugin not registered - app needs to be rebuilt');
         ShowAppMessage.showToast(
-          "Please rebuild the app to enable document saving",
+          AppLocalizations.of(context).bankStatementsRebuildToSave,
           type: ToastType.error,
         );
       } else {
         ShowAppMessage.showToast(
-          exception.message ?? "Document download failed",
+          exception.message ??
+              AppLocalizations.of(context).bankStatementsDownloadFailed,
           type: ToastType.error,
         );
       }
@@ -946,7 +982,7 @@ class _DownloadBankStatementButtonState
           errorString.contains('No implementation found')) {
         log('⚠️ Plugin not registered - app needs to be rebuilt');
         ShowAppMessage.showToast(
-          "Please rebuild the app to enable document saving",
+          AppLocalizations.of(context).bankStatementsRebuildToSave,
           type: ToastType.error,
         );
       } else {

@@ -6,6 +6,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:revun/app_pages/properties/cubit/map_cubit.dart';
 import 'package:revun/app_pages/properties/widgets/expandable_place_tile.dart';
 import 'package:revun/app_pages/property_details/cubit/property_detail_cubit.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/models/google_place_detail_model.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
@@ -116,7 +117,9 @@ class _NearbyListWidgetState extends State<NearbyListWidget> {
                         child: widget.googlePlaceDetailsList.isEmpty
                             ? Center(
                               child: Text(
-                                "No nearby places found",
+                                AppLocalizations.of(
+                                  context,
+                                ).propertyNoNearbyPlaces,
                                 style: AppTextStyleSU.semiBold16(
                                   widget.titleColor,
                                 ),

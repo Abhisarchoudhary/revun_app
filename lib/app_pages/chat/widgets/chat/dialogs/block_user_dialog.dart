@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
@@ -36,7 +37,7 @@ class BlockUserDialog extends StatelessWidget {
                 TextButton(
                   onPressed: () => Navigator.pop(context),
                   child: Text(
-                    'Cancel',
+                    AppLocalizations.of(context).cancel,
                     style: AppTextStyleSU.medium14(AppColors.primaryText),
                   ),
                 ),
@@ -44,7 +45,7 @@ class BlockUserDialog extends StatelessWidget {
                 TextButton(
                   onPressed: () => Navigator.pop(context, true),
                   child: Text(
-                    'Block',
+                    AppLocalizations.of(context).chatBlockUserConfirm,
                     style: AppTextStyleSU.medium14(AppColors.errorColor),
                   ),
                 ),

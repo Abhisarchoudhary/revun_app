@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/routes/app_pages.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
@@ -12,7 +13,7 @@ class ChangePasswordPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CommonAppbar(title: 'FAQs'),
+      appBar: CommonAppbar(title: AppLocalizations.of(context).faqsTitle),
       body: SingleChildScrollView(
         padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 16.0),
         child: Column(
@@ -23,11 +24,15 @@ class ChangePasswordPage extends StatelessWidget {
               text: TextSpan(
                 children: [
                   TextSpan(
-                    text: "Help center > Getting Started & Account > ",
+                    text: AppLocalizations.of(
+                      context,
+                    ).helpCenterPasswordBreadcrumbPrefix,
                     style: AppTextStyleSU.regular14(AppColors.subTextColor2).copyWith(height: 1.4),
                   ),
                   TextSpan(
-                    text: "How do I\nchange my password or email?",
+                    text: AppLocalizations.of(
+                      context,
+                    ).helpCenterPasswordBreadcrumbCurrent,
                     style: AppTextStyleSU.regular14(AppColors.blueSegment).copyWith(height: 1.4),
                   ),
                 ],
@@ -36,33 +41,33 @@ class ChangePasswordPage extends StatelessWidget {
             20.verticalSpace,
             // --- MAIN TITLE ---
             Text(
-              "How do I change my password or email?",
+              AppLocalizations.of(context).helpCenterPasswordTitle,
               style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
             ),
             20.verticalSpace,
 
             // --- INTRO PARAGRAPHS ---
             Text(
-              "Keeping your account secure and your contact information up to date is essential. You can update both your password and your registered email address directly from the Settings menu.",
+              AppLocalizations.of(context).helpCenterPasswordIntro,
               style: AppTextStyleSU.regular16(
                 AppColors.primaryText,
               ).copyWith(height: 1.4),
             ),
             const SizedBox(height: 16),
             Text(
-              "For your security, we will ask you to verify your identity using a One-Time Password (OTP) sent to your current email address before allowing any changes.",
+              AppLocalizations.of(context).helpCenterPasswordSecurityNote,
               style: AppTextStyleSU.regular16(AppColors.primaryText).copyWith(height: 1.4),
             ),
             const SizedBox(height: 32),
 
             // --- TO CHANGE PASSWORD SECTION ---
             Text(
-              "To Change Your Password",
+              AppLocalizations.of(context).helpCenterToChangePassword,
               style: AppTextStyleSU.semiBold18(AppColors.primaryColor),
             ),
             20.verticalSpace,
             Text(
-              "If you believe your account is compromised or you simply want to update your credentials, follow these steps:",
+              AppLocalizations.of(context).helpCenterPasswordStepsIntro,
               style: AppTextStyleSU.regular16(
                 AppColors.primaryText,
               ).copyWith(height: 1.4),
@@ -71,136 +76,168 @@ class ChangePasswordPage extends StatelessWidget {
 
             // Password Steps List
             _buildNumberedStep(1, [
-              const TextSpan(
-                text: "Tap the Profile icon in the bottom navigation bar.",
+              TextSpan(
+                text: AppLocalizations.of(context).helpCenterStepTapProfileIcon,
               ),
             ]),
             _buildNumberedStep(2, [
-              const TextSpan(text: "Select Settings (gear icon) and tap on "),
               TextSpan(
-                text: "Account",
-                style: TextStyle(fontWeight: FontWeight.w700),
+                text: AppLocalizations.of(context).helpCenterStepSelectSettings,
               ),
-              const TextSpan(text: "."),
+              TextSpan(
+                text: AppLocalizations.of(context).helpCenterAccount,
+                style: const TextStyle(fontWeight: FontWeight.w700),
+              ),
+              TextSpan(text: AppLocalizations.of(context).helpCenterPeriod),
             ]),
             _buildNumberedStep(3, [
               TextSpan(
-                text: "Select Password",
-                style: TextStyle(fontWeight: FontWeight.w700),
+                text: AppLocalizations.of(context).helpCenterSelectPassword,
+                style: const TextStyle(fontWeight: FontWeight.w700),
               ),
-              const TextSpan(text: " from the menu."),
+              TextSpan(text: AppLocalizations.of(context).helpCenterFromTheMenu),
             ]),
             _buildNumberedStep(4, [
-              const TextSpan(text: "Tap Change Password."),
+              TextSpan(
+                text: AppLocalizations.of(context).helpCenterTapChangePassword,
+              ),
             ]),
             _buildNumberedStep(5, [
-              const TextSpan(text: "Check your email inbox for a "),
               TextSpan(
-                text: "verification",
-                style: TextStyle(fontWeight: FontWeight.w700),
+                text: AppLocalizations.of(context).helpCenterCheckEmailInboxFor,
               ),
-              const TextSpan(text: " code and enter it in the app."),
+              TextSpan(
+                text: AppLocalizations.of(context).helpCenterVerification,
+                style: const TextStyle(fontWeight: FontWeight.w700),
+              ),
+              TextSpan(
+                text: AppLocalizations.of(context).helpCenterCodeEnterInApp,
+              ),
             ]),
             _buildNumberedStep(6, [
-              const TextSpan(text: "Enter your "),
+              TextSpan(text: AppLocalizations.of(context).helpCenterEnterYour),
               TextSpan(
-                text: "New Password",
-                style: TextStyle(fontWeight: FontWeight.w700),
+                text: AppLocalizations.of(context).helpCenterNewPassword,
+                style: const TextStyle(fontWeight: FontWeight.w700),
               ),
-              const TextSpan(text: ", confirm it, and tap Save."),
+              TextSpan(
+                text: AppLocalizations.of(context).helpCenterConfirmItTapSave,
+              ),
             ]),
             20.verticalSpace,
 
             // Change Password Link
-            _buildActionLink("Change password"),
+            _buildActionLink(
+              AppLocalizations.of(context).helpCenterChangePasswordLink,
+            ),
 
             24.verticalSpace,
 
             // --- TO CHANGE EMAIL SECTION ---
             Text(
-              "To Change Your Email Address",
+              AppLocalizations.of(context).helpCenterToChangeEmail,
               style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
             ),
             20.verticalSpace,
             Text(
-              "This will update the email you use to log in and receive notifications.",
+              AppLocalizations.of(context).helpCenterEmailIntro,
               style: AppTextStyleSU.regular16(AppColors.primaryText).copyWith(height: 1.4),
             ),
             20.verticalSpace,
 
             // Email Steps List
             _buildNumberedStep(1, [
-              const TextSpan(
-                text: "Tap the Profile icon in the bottom navigation bar.",
+              TextSpan(
+                text: AppLocalizations.of(context).helpCenterStepTapProfileIcon,
               ),
             ]),
             _buildNumberedStep(2, [
-              const TextSpan(text: "Select Settings (gear icon) and tap on "),
               TextSpan(
-                text: "Account",
-                style: TextStyle(fontWeight: FontWeight.w700),
+                text: AppLocalizations.of(context).helpCenterStepSelectSettings,
               ),
-              const TextSpan(text: "."),
+              TextSpan(
+                text: AppLocalizations.of(context).helpCenterAccount,
+                style: const TextStyle(fontWeight: FontWeight.w700),
+              ),
+              TextSpan(text: AppLocalizations.of(context).helpCenterPeriod),
             ]),
             _buildNumberedStep(3, [
               TextSpan(
-                text: "Select Email",
-                style: TextStyle(fontWeight: FontWeight.w700),
+                text: AppLocalizations.of(context).helpCenterSelectEmail,
+                style: const TextStyle(fontWeight: FontWeight.w700),
               ),
-              const TextSpan(text: " from the menu."),
+              TextSpan(text: AppLocalizations.of(context).helpCenterFromTheMenu),
             ]),
-            _buildNumberedStep(4, [const TextSpan(text: "Tap Change Email.")]),
+            _buildNumberedStep(4, [
+              TextSpan(
+                text: AppLocalizations.of(context).helpCenterTapChangeEmail,
+              ),
+            ]),
             _buildNumberedStep(5, [
               TextSpan(
-                text: "Enter the OTP",
-                style: TextStyle(fontWeight: FontWeight.w700),
+                text: AppLocalizations.of(context).helpCenterEnterOtp,
+                style: const TextStyle(fontWeight: FontWeight.w700),
               ),
-              const TextSpan(text: " sent to your current email address."),
+              TextSpan(
+                text: AppLocalizations.of(context).helpCenterSentToCurrentEmail,
+              ),
             ]),
             _buildNumberedStep(6, [
-              const TextSpan(text: "Type in the "),
+              TextSpan(text: AppLocalizations.of(context).helpCenterTypeInThe),
               TextSpan(
-                text: "new email address",
-                style: TextStyle(fontWeight: FontWeight.w700),
+                text: AppLocalizations.of(context).helpCenterNewEmailAddress,
+                style: const TextStyle(fontWeight: FontWeight.w700),
               ),
-              const TextSpan(text: " you wish to use."),
+              TextSpan(
+                text: AppLocalizations.of(context).helpCenterYouWishToUse,
+              ),
             ]),
             _buildNumberedStep(7, [
-              const TextSpan(text: "Enter the "),
+              TextSpan(text: AppLocalizations.of(context).helpCenterEnterThe),
               TextSpan(
-                text: "second OTP",
-                style: TextStyle(fontWeight: FontWeight.w700),
+                text: AppLocalizations.of(context).helpCenterSecondOtp,
+                style: const TextStyle(fontWeight: FontWeight.w700),
               ),
-              const TextSpan(
-                text: " sent to your new email address to confirm ownership.",
+              TextSpan(
+                text: AppLocalizations.of(
+                  context,
+                ).helpCenterSentToNewEmailConfirm,
               ),
             ]),
             const SizedBox(height: 16),
 
             // Change Email Link
-            _buildActionLink("Change email"),
+            _buildActionLink(
+              AppLocalizations.of(context).helpCenterChangeEmailLink,
+            ),
 
             const SizedBox(height: 32),
 
             // --- RELATED TOPICS ---
             Text(
-              "Related topics",
+              AppLocalizations.of(context).helpCenterRelatedTopics,
               style: AppTextStyleSU.semiBold16(
                 AppColors.subTextColor2,
               ).copyWith(fontWeight: FontWeight.w700),
             ),
             20.verticalSpace,
-            _buildRelatedLink("How do I change my display name?"),
+            _buildRelatedLink(
+              AppLocalizations.of(context).helpCenterRelatedDisplayName,
+            ),
             20.verticalSpace,
-            _buildRelatedLink("How do I change my phone number?"),
+            _buildRelatedLink(
+              AppLocalizations.of(context).helpCenterRelatedPhoneNumber,
+            ),
             20.verticalSpace,
-            _buildRelatedLink("What type of password is considered strong?"),
+            _buildRelatedLink(
+              AppLocalizations.of(context).helpCenterRelatedStrongPassword,
+            ),
 
             40.verticalSpace,
 
             // --- FOOTER SUPPORT SECTION ---
             Text(
-              "Did not find your answer? Write to us",
+              AppLocalizations.of(context).helpCenterWriteToUs,
               style: AppTextStyleSU.semiBold20(AppColors.subTextColor2),
             ),
             23.verticalSpace,
@@ -212,7 +249,7 @@ class ChangePasswordPage extends StatelessWidget {
             ),
             24.verticalSpace,
             Text(
-              "Could not find your answer?",
+              AppLocalizations.of(context).helpCenterCouldNotFindAnswer,
               style: AppTextStyleSU.semiBold16(AppColors.subTextColor2),
             ),
             16.verticalSpace,
@@ -236,7 +273,7 @@ class ChangePasswordPage extends StatelessWidget {
                   ),
                 ),
                 child: Text(
-                  "Raise a ticket",
+                  AppLocalizations.of(context).helpCenterRaiseATicket,
                   style: AppTextStyleSU.semiBold16(
                     AppColors.primaryColor,
                   ).copyWith(fontSize: 16), // Bold Navy text

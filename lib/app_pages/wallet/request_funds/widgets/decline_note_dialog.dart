@@ -2,6 +2,7 @@ import 'dart:ui';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
@@ -72,7 +73,7 @@ class _DeclineNoteDialogState extends State<DeclineNoteDialog> {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Text(
-                    'Write a note',
+                    AppLocalizations.of(context).declineNoteTitle,
                     textAlign: TextAlign.center,
                     style: AppTextStyleSU.semiBold18(AppColors.primaryText),
                   ),
@@ -113,7 +114,7 @@ class _DeclineNoteDialogState extends State<DeclineNoteDialog> {
                       TextButton(
                         onPressed: () => Navigator.of(context).pop(''),
                         child: Text(
-                          'Skip',
+                          AppLocalizations.of(context).skip,
                           style: AppTextStyleSU.regular16(
                             AppColors.primaryText,
                           ),
@@ -128,7 +129,7 @@ class _DeclineNoteDialogState extends State<DeclineNoteDialog> {
                                 ).pop(_controller.text.trim())
                                 : null,
                         child: Text(
-                          'Send',
+                          AppLocalizations.of(context).declineNoteSend,
                           style: AppTextStyleSU.semiBold16(
                             _hasText
                                 ? AppColors.newPrimaryColor

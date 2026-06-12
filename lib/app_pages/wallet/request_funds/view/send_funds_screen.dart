@@ -8,6 +8,7 @@ import 'package:revun/app_pages/wallet/request_funds/widgets/wallet_user_agreeme
 import 'package:revun/common_widget/app_common_button.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/keyboard_toolbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
@@ -211,7 +212,7 @@ class _SendFundsScreenState extends State<SendFundsScreen> {
     return Scaffold(
       backgroundColor: Colors.white,
       resizeToAvoidBottomInset: true,
-      appBar: CommonAppbar(title: 'Send to'),
+      appBar: CommonAppbar(title: AppLocalizations.of(context).sendFundsTitle),
       body: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: _dismissAll,
@@ -245,7 +246,7 @@ class _SendFundsScreenState extends State<SendFundsScreen> {
     child: Row(
       children: [
         Text(
-          'Send to',
+          AppLocalizations.of(context).sendFundsTitle,
           style: AppTextStyleSU.regular16(AppColors.secondaryText),
         ),
         const Spacer(),
@@ -253,7 +254,7 @@ class _SendFundsScreenState extends State<SendFundsScreen> {
         8.horizontalSpace,
         Text(
           widget.payload.recipientName.isEmpty
-              ? 'Recipient'
+              ? AppLocalizations.of(context).sendFundsRecipient
               : widget.payload.recipientName,
           style: AppTextStyleSU.regular16(AppColors.primaryText),
         ),
@@ -307,7 +308,7 @@ class _SendFundsScreenState extends State<SendFundsScreen> {
         maxLength: _noteMaxChars,
         style: AppTextStyleSU.regular16(AppColors.primaryText),
         decoration: InputDecoration(
-          hintText: 'Add a note (optional)',
+          hintText: AppLocalizations.of(context).sendFundsAddNote,
           hintStyle: AppTextStyleSU.regular16(AppColors.textPlaceholder),
           border: InputBorder.none,
           focusedBorder: InputBorder.none,
@@ -330,7 +331,7 @@ class _SendFundsScreenState extends State<SendFundsScreen> {
             children: [
               Expanded(
                 child: Text(
-                  'Repay date',
+                  AppLocalizations.of(context).sendFundsRepayDate,
                   style: AppTextStyleSU.regular(AppColors.primaryText, 18),
                 ),
               ),
@@ -371,7 +372,7 @@ class _SendFundsScreenState extends State<SendFundsScreen> {
                   Expanded(
                     child: Text(
                       _repayDate == null
-                          ? 'DD/MM/YYYY'
+                          ? AppLocalizations.of(context).sendFundsDatePlaceholder
                           : _formatDate(_repayDate!),
                       style: AppTextStyleSU.regular(
                         _repayDate == null
@@ -401,7 +402,10 @@ class _SendFundsScreenState extends State<SendFundsScreen> {
 
   Widget _quickPill(int days) {
     final isSelected = _selectedQuickDays == days;
-    final label = days == 0 ? 'Today' : '$days day${days == 1 ? '' : 's'}';
+    final label =
+        days == 0
+            ? AppLocalizations.of(context).sendFundsToday
+            : '$days day${days == 1 ? '' : 's'}';
     return InkWell(
       onTap: () => _pickQuickDays(days),
       borderRadius: BorderRadius.circular(100.r),
@@ -435,7 +439,7 @@ class _SendFundsScreenState extends State<SendFundsScreen> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'Payment Methods',
+          AppLocalizations.of(context).sendFundsPaymentMethods,
           style: AppTextStyleSU.semiBold(AppColors.primaryText, 20),
         ),
         12.verticalSpace,
@@ -543,7 +547,7 @@ class _SendFundsScreenState extends State<SendFundsScreen> {
           padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 24.h),
           child: AppCommonButton(
             width: double.infinity,
-            text: 'Pay',
+            text: AppLocalizations.of(context).sendFundsPay,
             isDisabled: !_canPay,
             onPressed: _onPay,
           ),

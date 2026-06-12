@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/common_widget/app_common_button_container.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/theme/app_colors.dart';
@@ -40,7 +41,7 @@ class WorkInProgressPage extends StatelessWidget {
               32.verticalSpace,
               // Title
               Text(
-                "Coming Soon!",
+                AppLocalizations.of(context).workInProgressComingSoon,
                 style: AppTextStyleSU.semiBold24(
                   AppColors.primaryColor,
                   textHeight: 1.2,
@@ -50,7 +51,8 @@ class WorkInProgressPage extends StatelessWidget {
               16.verticalSpace,
               // Description
               Text(
-                subtitle ?? "This feature is currently under development.\nCheck back soon for updates!",
+                subtitle ??
+                    AppLocalizations.of(context).workInProgressDescription,
                 style: AppTextStyleSU.regular16(
                   const Color(0xFF6A7282),
                   textHeight: 1.5,
@@ -62,7 +64,7 @@ class WorkInProgressPage extends StatelessWidget {
               SizedBox(
                 width: double.infinity,
                 child: AppCommonButtonContainer(
-                  text: "Go Back",
+                  text: AppLocalizations.of(context).workInProgressGoBack,
                   height: 50.h,
                   onPressed: () => Navigator.pop(context),
                   borderRadius: BorderRadius.circular(16.r),

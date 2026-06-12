@@ -5,6 +5,7 @@ import 'package:intl/intl.dart' as intl;
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/keyboard_toolbar.dart';
 import 'package:revun/extensions/screen_dimensions.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/constants.dart';
@@ -149,7 +150,7 @@ class _CounterOfferViewState extends State<CounterOfferView> {
     return Scaffold(
       backgroundColor: Colors.white,
       resizeToAvoidBottomInset: false,
-      appBar: CommonAppbar(title: "Counter Offer"),
+      appBar: CommonAppbar(title: AppLocalizations.of(context).counterOfferTitle),
       body: Stack(
         children: [
           SingleChildScrollView(
@@ -162,11 +163,11 @@ class _CounterOfferViewState extends State<CounterOfferView> {
                   padding: EdgeInsets.symmetric(horizontal: 16.w),
                   child: RichText(
                     text: TextSpan(
-                      text: "Make your counter ",
+                      text: AppLocalizations.of(context).counterOfferMakeYourCounter,
                       style: AppTextStyleSU.semiBold24(AppColors.primaryText),
                       children: [
                         TextSpan(
-                          text: "offer!",
+                          text: AppLocalizations.of(context).counterOfferWord,
                           style: AppTextStyleSU.semiBold24(
                             AppColors.blueSegment,
                           ),
@@ -294,7 +295,7 @@ class _CounterOfferViewState extends State<CounterOfferView> {
                 ),
                 alignment: Alignment.center,
                 child: Text(
-                  "Next",
+                  AppLocalizations.of(context).next,
                   style: AppTextStyleSU.semiBold18(
                     enabled
                         ? AppColors.textWhiteColor
@@ -351,7 +352,9 @@ class _CounterOfferViewState extends State<CounterOfferView> {
               ),
               8.horizontalSpace,
               Text(
-                isEditing ? "Cancel" : "Change",
+                isEditing
+                    ? AppLocalizations.of(context).cancel
+                    : AppLocalizations.of(context).counterOfferChange,
                 style: AppTextStyleSU.regular16(
                   isEditing ? AppColors.primaryColor : AppColors.blueSegment,
                 ),
@@ -383,7 +386,7 @@ class _CounterOfferViewState extends State<CounterOfferView> {
                   border: InputBorder.none,
                   focusedBorder: InputBorder.none,
                   contentPadding: EdgeInsets.only(left: 12.w, bottom: 11.h),
-                  hintText: "Enter the rent you're offering",
+                  hintText: AppLocalizations.of(context).counterOfferRentHint,
                   hintStyle: AppTextStyleSU.regular18(
                     AppColors.activeBorderColor,
                   ),
@@ -429,7 +432,7 @@ class _CounterOfferViewState extends State<CounterOfferView> {
                 controller: controller,
                 style: AppTextStyleSU.regular18(AppColors.primaryColor),
                 decoration: InputDecoration(
-                  hintText: "Select the date you're offering",
+                  hintText: AppLocalizations.of(context).counterOfferMoveInHint,
                   hintStyle: AppTextStyleSU.regular18(
                     AppColors.activeBorderColor,
                   ),
@@ -475,7 +478,7 @@ class _CounterOfferViewState extends State<CounterOfferView> {
                     Padding(
                       padding: EdgeInsets.symmetric(vertical: 16.h),
                       child: Text(
-                        "Choose the length of the lease",
+                        AppLocalizations.of(context).counterOfferLeaseSheetTitle,
                         style: AppTextStyleSU.semiBold18(
                           AppColors.primaryColor,
                         ),
@@ -533,7 +536,7 @@ class _CounterOfferViewState extends State<CounterOfferView> {
                 controller: controller,
                 style: AppTextStyleSU.regular18(AppColors.primaryColor),
                 decoration: InputDecoration(
-                  hintText: "Choose the length of the lease",
+                  hintText: AppLocalizations.of(context).counterOfferLeaseHint,
                   hintStyle: AppTextStyleSU.regular18(
                     AppColors.activeBorderColor,
                   ),

@@ -6,6 +6,7 @@ import 'package:revun/app_pages/chat/utils.dart';
 import 'package:revun/common_widget/app_image.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:stream_chat_flutter/stream_chat_flutter.dart';
 
 import 'package:revun/theme/app_colors.dart';
@@ -130,7 +131,7 @@ class ChatListTile extends StatelessWidget {
                             _buildUnreadBadge(unreadCount)
                           else if (_isMessageSeen(lastMessage, currentUser))
                             Text(
-                              'Seen',
+                              AppLocalizations.of(context).chatSeen,
                               style: TextStyle(
                                 fontSize: 12.sp,
                                 color: AppColors.secondaryText,

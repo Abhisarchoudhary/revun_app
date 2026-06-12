@@ -10,6 +10,7 @@ import 'package:revun/app_pages/invite_to_tour/widgets/search_result_item.dart';
 import 'package:revun/common_widget/app_textfield.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/show_app_message.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/models/tenant_search/tenant_search_response.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
@@ -113,7 +114,7 @@ class _FindExistingUserViewState extends State<FindExistingUserView> {
     final tourId = widget.tourId;
     if (tourId == null || tourId.isEmpty) {
       ShowAppMessage.showToast(
-        'Missing tour reference. Please go back and retry.',
+        AppLocalizations.of(context).inviteToTourMissingTourReference,
         type: ToastType.error,
       );
       return;
@@ -143,7 +144,7 @@ class _FindExistingUserViewState extends State<FindExistingUserView> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      appBar: CommonAppbar(title: 'Invite Guest'),
+      appBar: CommonAppbar(title: AppLocalizations.of(context).inviteToTourInviteGuest),
       body: Padding(
         padding: EdgeInsets.symmetric(horizontal: 16.w),
         child: Column(
@@ -151,14 +152,14 @@ class _FindExistingUserViewState extends State<FindExistingUserView> {
           children: [
             32.verticalSpace,
             Text(
-              'Find an existing user by their email or phone number.',
+              AppLocalizations.of(context).inviteToTourFindExistingUserPrompt,
               style: AppTextStyleSU.regular16(AppColors.primaryText),
             ),
             24.verticalSpace,
             Padding(
               padding: EdgeInsets.only(left: 4.w),
               child: Text(
-                'Email or phone number',
+                AppLocalizations.of(context).inviteToTourEmailOrPhoneLabel,
                 style: AppTextStyleSU.regular16(AppColors.textSecondary),
               ),
             ),
@@ -192,7 +193,7 @@ class _FindExistingUserViewState extends State<FindExistingUserView> {
       return Padding(
         padding: EdgeInsets.symmetric(vertical: 16.h),
         child: Text(
-          'No users found.',
+          AppLocalizations.of(context).inviteToTourNoUsersFound,
           style: AppTextStyleSU.regular16(AppColors.subTextColor),
         ),
       );
@@ -216,7 +217,7 @@ class _FindExistingUserViewState extends State<FindExistingUserView> {
             SvgPicture.string(_qrCodeSvg, height: 32.h, width: 32.w),
             12.horizontalSpace,
             Text(
-              'Add via QR code',
+              AppLocalizations.of(context).inviteToTourAddViaQrCode,
               style: AppTextStyleSU.regular16(AppColors.primaryText),
             ),
           ],
@@ -230,7 +231,7 @@ class _FindExistingUserViewState extends State<FindExistingUserView> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'Search result',
+          AppLocalizations.of(context).inviteToTourSearchResult,
           style: AppTextStyleSU.regular16(AppColors.subTextColor),
         ),
         12.verticalSpace,

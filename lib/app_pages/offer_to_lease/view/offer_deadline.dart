@@ -6,6 +6,7 @@ import 'package:intl/intl.dart';
 import 'package:revun/app_pages/offer_to_lease/cubit/reserve_cubit.dart';
 import 'package:revun/common_widget/app_bar_common.dart';
 import 'package:revun/common_widget/app_common_button_container.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/routes/app_pages.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
@@ -48,7 +49,7 @@ class _OfferDeadlineState extends State<OfferDeadline> {
     return Scaffold(
       appBar: AppBarCommon(
         assetPath: ImagePath.backThemeIcon,
-        titleText: "Offer to Lease",
+        titleText: AppLocalizations.of(context).offerToLeaseTitle,
         iconHeight: 40,
       ),
       bottomNavigationBar: SafeArea(
@@ -68,7 +69,7 @@ class _OfferDeadlineState extends State<OfferDeadline> {
               context.read<ReserveCubit>().setOfferDeadline(deadline);
               NavigationService.navigateTo(AppRoutes.inviteTenantView);
             },
-            text: "Continue",
+            text: AppLocalizations.of(context).offerToLeaseContinue,
             height: 50.h,
             borderRadius: BorderRadius.circular(16.r),
             fontStyle: AppTextStyleSU.semiBold18(Colors.white),
@@ -83,11 +84,14 @@ class _OfferDeadlineState extends State<OfferDeadline> {
               padding: EdgeInsets.fromLTRB(16.w, 24.h, 16.w, 0),
               child: RichText(
                 text: TextSpan(
-                  text: "Offer ",
+                  text: AppLocalizations.of(context).offerToLeaseOfferPrefix,
                   style: AppTextStyleSU.semiBold24(AppColors.primaryText),
                   children: [
                     TextSpan(
-                      text: "Deadline",
+                      text:
+                          AppLocalizations.of(
+                            context,
+                          ).offerToLeaseDeadlineHighlight,
                       style: AppTextStyleSU.semiBold24(
                         AppColors.newPrimaryColor,
                       ),
@@ -112,7 +116,7 @@ class _OfferDeadlineState extends State<OfferDeadline> {
                   Padding(
                     padding: EdgeInsets.only(left: 4.w, bottom: 8.h),
                     child: Text(
-                      "Offer Ends On",
+                      AppLocalizations.of(context).offerToLeaseOfferEndsOn,
                       style: AppTextStyleSU.regular16(AppColors.secondaryText),
                     ),
                   ),
@@ -229,7 +233,9 @@ class _OfferDeadlineState extends State<OfferDeadline> {
                   Padding(
                     padding: EdgeInsets.all(4.w),
                     child: Text(
-                      "Pick the date and time your offer ends. The landlord must accept it before then, or your offer will expire.",
+                      AppLocalizations.of(
+                        context,
+                      ).offerToLeaseDeadlineHelperText,
                       style: AppTextStyleSU.regular14(
                         AppColors.subTextColor,
                         textHeight: 20 / 14,

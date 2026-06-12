@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
 enum LockboxOrderStage { placed, preparing, outForDelivery, delivered }
@@ -95,7 +96,7 @@ class OrderLockboxDetailView extends StatelessWidget {
       backgroundColor: Colors.white,
       appBar: CommonAppbar(
         titleWidget: Text(
-          "Order Detail",
+          AppLocalizations.of(context).orderLockboxOrderDetail,
           style: AppTextStyleSU.semiBold16(_primary),
         ),
         actions: [
@@ -399,17 +400,17 @@ class OrderLockboxDetailView extends StatelessWidget {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     _menuItem(
-                      title: "View Receipt",
+                      title: AppLocalizations.of(context).orderLockboxViewReceipt,
                       icon: _receiptIcon,
                       onTap: () => Navigator.pop(context),
                     ),
                     _menuItem(
-                      title: "Contact Support",
+                      title: AppLocalizations.of(context).orderLockboxContactSupport,
                       icon: _supportIcon,
                       onTap: () => Navigator.pop(context),
                     ),
                     _menuItem(
-                      title: "Cancel Order",
+                      title: AppLocalizations.of(context).orderLockboxCancelOrder,
                       icon: _cancelIcon,
                       color: _red,
                       onTap: () => Navigator.pop(context),

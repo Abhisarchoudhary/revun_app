@@ -10,6 +10,7 @@ import 'package:revun/app_pages/settings/help_and_feedback/lodge_dispute/log_dis
 import 'package:revun/common_widget/app_common_button_container.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/keyboard_toolbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
@@ -120,7 +121,9 @@ class _LodgeDisputeDetailsScreenState extends State<LodgeDisputeDetailsScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       resizeToAvoidBottomInset: false,
-      appBar: CommonAppbar(title: 'Dispute case'),
+      appBar: CommonAppbar(
+        title: AppLocalizations.of(context).lodgeDisputeCaseTitle,
+      ),
       body: BlocConsumer<CreateDisputeCubit, CreateDisputeState>(
         listener: (context, state) {
           if (state.errorMessage != null && state.errorMessage!.isNotEmpty) {
@@ -153,20 +156,36 @@ class _LodgeDisputeDetailsScreenState extends State<LodgeDisputeDetailsScreen> {
                             AppColors.primaryColor,
                           ),
                           children: [
-                            const TextSpan(text: 'Lodge legal '),
                             TextSpan(
-                              text: 'dispute',
+                              text:
+                                  AppLocalizations.of(
+                                    context,
+                                  ).lodgeDisputeHeadingPart1,
+                            ),
+                            TextSpan(
+                              text:
+                                  AppLocalizations.of(
+                                    context,
+                                  ).lodgeDisputeHeadingHighlight,
                               style: AppTextStyleSU.semiBold24(
                                 AppColors.blueSegment,
                               ),
                             ),
-                            const TextSpan(text: ' case'),
+                            TextSpan(
+                              text:
+                                  AppLocalizations.of(
+                                    context,
+                                  ).lodgeDisputeHeadingPart2,
+                            ),
                           ],
                         ),
                       ),
                       30.verticalSpace,
 
-                      _buildLabel('What is the core issue?', isRequired: true),
+                      _buildLabel(
+                        AppLocalizations.of(context).lodgeDisputeCoreIssueLabel,
+                        isRequired: true,
+                      ),
                       const SizedBox(height: 8),
                       Container(
                         padding: const EdgeInsets.symmetric(horizontal: 0),
@@ -192,7 +211,9 @@ class _LodgeDisputeDetailsScreenState extends State<LodgeDisputeDetailsScreen> {
                             focusedErrorBorder: InputBorder.none,
                           ),
                           hint: Text(
-                            '-- Select --',
+                            AppLocalizations.of(
+                              context,
+                            ).lodgeDisputeSelectPlaceholder,
                             style: AppTextStyleSU.regular18(
                               AppColors.buttonDisabledColor,
                             ),
@@ -214,7 +235,9 @@ class _LodgeDisputeDetailsScreenState extends State<LodgeDisputeDetailsScreen> {
                                   .toList(),
                           validator: (value) {
                             if (value == null)
-                              return 'Please select core issue.';
+                              return AppLocalizations.of(
+                                context,
+                              ).lodgeDisputeSelectCoreIssueError;
                             return null;
                           },
                           onChanged:
@@ -248,7 +271,9 @@ class _LodgeDisputeDetailsScreenState extends State<LodgeDisputeDetailsScreen> {
                       const SizedBox(height: 24),
 
                       _buildLabel(
-                        'Which property is this dispute related to?',
+                        AppLocalizations.of(
+                          context,
+                        ).lodgeDisputePropertyLabel,
                         isRequired: true,
                       ),
                       const SizedBox(height: 12),
@@ -256,7 +281,9 @@ class _LodgeDisputeDetailsScreenState extends State<LodgeDisputeDetailsScreen> {
                       const SizedBox(height: 24),
 
                       _buildLabel(
-                        'Who is the dispute against?',
+                        AppLocalizations.of(
+                          context,
+                        ).lodgeDisputeAgainstLabel,
                         isRequired: true,
                       ),
                       const SizedBox(height: 8),
@@ -265,7 +292,7 @@ class _LodgeDisputeDetailsScreenState extends State<LodgeDisputeDetailsScreen> {
                         focusNode: _searchFocusNode,
                         textInputAction: TextInputAction.search,
                         decoration: InputDecoration(
-                          hintText: 'Search',
+                          hintText: AppLocalizations.of(context).search,
                           hintStyle: AppTextStyleSU.regular16(
                             AppColors.subTextColor2,
                           ),
@@ -321,7 +348,7 @@ class _LodgeDisputeDetailsScreenState extends State<LodgeDisputeDetailsScreen> {
               Padding(
                 padding: EdgeInsets.fromLTRB(16, 12, 16, 24),
                 child: AppCommonButtonContainer(
-                  text: "Continue",
+                  text: AppLocalizations.of(context).continueButton,
                   onPressed: () {
                     if (_isFormValid) {
                       Navigator.push(
@@ -393,7 +420,7 @@ class _LodgeDisputeDetailsScreenState extends State<LodgeDisputeDetailsScreen> {
           borderRadius: BorderRadius.circular(12),
         ),
         child: Text(
-          'No properties found',
+          AppLocalizations.of(context).lodgeDisputeNoProperties,
           style: AppTextStyleSU.regular16(AppColors.subTextColor2),
         ),
       );
@@ -520,7 +547,7 @@ class _LodgeDisputeDetailsScreenState extends State<LodgeDisputeDetailsScreen> {
               ),
               const SizedBox(height: 8),
               Text(
-                'No user found',
+                AppLocalizations.of(context).lodgeDisputeNoUser,
                 style: AppTextStyleSU.regular16(AppColors.subTextColor2),
               ),
             ],

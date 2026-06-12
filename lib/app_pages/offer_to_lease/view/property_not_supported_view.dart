@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:revun/common_widget/app_bar_common.dart';
 import 'package:revun/common_widget/app_common_button_container.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/routes/app_pages.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
@@ -17,7 +18,7 @@ class PropertyNotSupportedView extends StatelessWidget {
     return Scaffold(
       appBar: AppBarCommon(
         assetPath: ImagePath.backThemeIcon,
-        titleText: "Availability",
+        titleText: AppLocalizations.of(context).propertyNotSupportedAppBarTitle,
         iconHeight: 40,
       ),
       body: Column(
@@ -31,11 +32,15 @@ class PropertyNotSupportedView extends StatelessWidget {
                   32.verticalSpace,
                   RichText(
                     text: TextSpan(
-                      text: "This property isn't supported ",
+                      text: AppLocalizations.of(
+                        context,
+                      ).propertyNotSupportedTitlePrefix,
                       style: AppTextStyleSU.semiBold23(AppColors.primaryText),
                       children: [
                         TextSpan(
-                          text: "yet",
+                          text: AppLocalizations.of(
+                            context,
+                          ).propertyNotSupportedTitleYet,
                           style: AppTextStyleSU.semiBold23(
                             AppColors.newPrimaryColor,
                           ),
@@ -45,7 +50,7 @@ class PropertyNotSupportedView extends StatelessWidget {
                   ),
                   12.verticalSpace,
                   Text(
-                    "Revun currently works with licensed partner brokerages.\nThis property isn't connected to one yet.",
+                    AppLocalizations.of(context).propertyNotSupportedSubtitle,
                     style: AppTextStyleSU.regular14(
                       AppColors.subTextColor,
                     ).copyWith(height: 1.4),
@@ -81,7 +86,9 @@ class PropertyNotSupportedView extends StatelessWidget {
                   arguments: {'userRole': 'tenant'},
                 );
               },
-              text: "Continue As Tenant",
+              text: AppLocalizations.of(
+                context,
+              ).propertyNotSupportedContinueAsTenant,
               backgroundColor: Colors.transparent,
               textColor: AppColors.newPrimaryColor,
               borderColor: Colors.transparent,
@@ -96,7 +103,7 @@ class PropertyNotSupportedView extends StatelessWidget {
             onPressed: () {
               NavigationService.navigateTo(AppRoutes.signUpWithResume);
             },
-            text: "Join Revun",
+            text: AppLocalizations.of(context).propertyNotSupportedJoinRevun,
             borderRadius: BorderRadius.circular(16.r),
             height: 50.h,
           ),
@@ -139,12 +146,16 @@ class _InfoBox extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  "Why this happens",
+                  AppLocalizations.of(
+                    context,
+                  ).propertyNotSupportedWhyThisHappensTitle,
                   style: AppTextStyleSU.regular18(AppColors.primaryText),
                 ),
                 4.verticalSpace,
                 Text(
-                  "This property is not represented by a Revun-connected brokerage, so we can't process the reservation through the platform.",
+                  AppLocalizations.of(
+                    context,
+                  ).propertyNotSupportedWhyThisHappensBody,
                   style: AppTextStyleSU.regular16(
                     AppColors.subTextColor,
                   ).copyWith(height: 1.4),
@@ -166,11 +177,15 @@ class _WhyAgentsSection extends StatelessWidget {
       children: [
         RichText(
           text: TextSpan(
-            text: "Why Agents Use ",
+            text: AppLocalizations.of(
+              context,
+            ).propertyNotSupportedWhyAgentsUsePrefix,
             style: AppTextStyleSU.semiBold20(AppColors.primaryText),
             children: [
               TextSpan(
-                text: "Revun",
+                text: AppLocalizations.of(
+                  context,
+                ).propertyNotSupportedWhyAgentsUseRevun,
                 style: AppTextStyleSU.semiBold20(AppColors.newPrimaryColor),
               ),
             ],
@@ -184,9 +199,12 @@ class _WhyAgentsSection extends StatelessWidget {
 <path d="M20.998 24.893L22.798 26.5L26.998 21.5" stroke="#176FEB" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
 ''',
-          title: "Receive Qualified Leads",
-          description:
-              "Get verified tenant leads directly through the platform.",
+          title: AppLocalizations.of(
+            context,
+          ).propertyNotSupportedBenefitQualifiedLeadsTitle,
+          description: AppLocalizations.of(
+            context,
+          ).propertyNotSupportedBenefitQualifiedLeadsDescription,
         ),
         16.verticalSpace,
         _BenefitCard(
@@ -195,8 +213,12 @@ class _WhyAgentsSection extends StatelessWidget {
 <path d="M22.998 33H21.998C18.227 33 16.341 33 15.17 31.828C13.999 30.656 13.998 28.771 13.998 25V22C13.998 18.229 13.998 16.343 15.17 15.172C16.342 14.001 18.227 14 21.998 14H23.998C27.769 14 29.655 14 30.826 15.172C31.997 16.344 31.998 18.229 31.998 22V22.5M18.998 19H26.998M18.998 23.5H26.998M18.998 28H22.998M29.405 26.404C29.4522 26.2852 29.5339 26.1833 29.6397 26.1115C29.7454 26.0397 29.8702 26.0014 29.998 26.0014C30.1258 26.0014 30.2507 26.0397 30.3564 26.1115C30.4622 26.1833 30.5439 26.2852 30.591 26.404L30.628 26.497C30.8845 27.1472 31.2719 27.7377 31.7661 28.232C32.2603 28.7262 32.8509 29.1135 33.501 29.37L33.594 29.407C33.7128 29.4541 33.8147 29.5359 33.8865 29.6416C33.9583 29.7473 33.9967 29.8722 33.9967 30C33.9967 30.1278 33.9583 30.2527 33.8865 30.3584C33.8147 30.4641 33.7128 30.5459 33.594 30.593L33.501 30.63C32.8509 30.8865 32.2603 31.2738 31.7661 31.768C31.2719 32.2623 30.8845 32.8528 30.628 33.503L30.591 33.596C30.5439 33.7148 30.4622 33.8167 30.3564 33.8885C30.2507 33.9603 30.1258 33.9986 29.998 33.9986C29.8702 33.9986 29.7454 33.9603 29.6397 33.8885C29.5339 33.8167 29.4522 33.7148 29.405 33.596L29.368 33.503C29.1116 32.8528 28.7242 32.2623 28.23 31.768C27.7358 31.2738 27.1452 30.8865 26.495 30.63L26.402 30.593C26.2833 30.5459 26.1814 30.4641 26.1096 30.3584C26.0378 30.2527 25.9994 30.1278 25.9994 30C25.9994 29.8722 26.0378 29.7473 26.1096 29.6416C26.1814 29.5359 26.2833 29.4541 26.402 29.407L26.495 29.37C27.1452 29.1135 27.7358 28.7262 28.23 28.232C28.7242 27.7377 29.1116 27.1472 29.368 26.497L29.405 26.404Z" stroke="#176FEB" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
 ''',
-          title: "Automated Paperwork",
-          description: "Generate and sign documents digitally in minutes.",
+          title: AppLocalizations.of(
+            context,
+          ).propertyNotSupportedBenefitAutomatedPaperworkTitle,
+          description: AppLocalizations.of(
+            context,
+          ).propertyNotSupportedBenefitAutomatedPaperworkDescription,
         ),
         16.verticalSpace,
         _BenefitCard(
@@ -207,9 +229,12 @@ class _WhyAgentsSection extends StatelessWidget {
 <path d="M15.998 34H31.998" stroke="#176FEB" stroke-width="1.5" stroke-linecap="round"/>
 </svg>
 ''',
-          title: "Integrated Payments",
-          description:
-              "Collect deposits and rent using Apple Pay, Google Pay, or cards.",
+          title: AppLocalizations.of(
+            context,
+          ).propertyNotSupportedBenefitIntegratedPaymentsTitle,
+          description: AppLocalizations.of(
+            context,
+          ).propertyNotSupportedBenefitIntegratedPaymentsDescription,
         ),
         16.verticalSpace,
         _BenefitCard(
@@ -221,9 +246,12 @@ class _WhyAgentsSection extends StatelessWidget {
 <path d="M26.998 22C27.5503 22 27.998 21.5523 27.998 21C27.998 20.4477 27.5503 20 26.998 20C26.4458 20 25.998 20.4477 25.998 21C25.998 21.5523 26.4458 22 26.998 22Z" stroke="#176FEB" stroke-width="1.5" stroke-linejoin="round"/>
 </svg>
 ''',
-          title: "All Transactions in One Place",
-          description:
-              "Track clients, documents, and payments from a single dashboard.",
+          title: AppLocalizations.of(
+            context,
+          ).propertyNotSupportedBenefitAllTransactionsTitle,
+          description: AppLocalizations.of(
+            context,
+          ).propertyNotSupportedBenefitAllTransactionsDescription,
         ),
         16.verticalSpace,
         _BenefitCard(
@@ -232,9 +260,12 @@ class _WhyAgentsSection extends StatelessWidget {
 <path d="M20.498 22.5H27.498M20.498 26H27.498M23.998 33C28.9686 33 32.998 28.9706 32.998 24C32.998 19.0294 28.9686 15 23.998 15C19.0275 15 14.998 19.0294 14.998 24C14.998 25.1971 15.2318 26.3397 15.6561 27.3845C15.7373 27.5845 15.7779 27.6845 15.796 27.7653C15.8138 27.8443 15.8202 27.9028 15.8203 27.9839C15.8203 28.0667 15.8052 28.1569 15.7752 28.3374L15.1822 31.8952C15.1201 32.2678 15.089 32.4541 15.1468 32.5888C15.1974 32.7067 15.2913 32.8007 15.4092 32.8512C15.5439 32.909 15.7302 32.878 16.1028 32.8159L19.6607 32.2229C19.8411 32.1928 19.9314 32.1778 20.0142 32.1778C20.0952 32.1778 20.1537 32.1843 20.2328 32.202C20.3136 32.2201 20.4136 32.2607 20.6135 32.3419C21.6584 32.7663 22.8009 33 23.998 33Z" stroke="#176FEB" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
 ''',
-          title: "Built-in Communication",
-          description:
-              "Chat with clients, send secure document links, and manage tasks throughout the transaction.",
+          title: AppLocalizations.of(
+            context,
+          ).propertyNotSupportedBenefitBuiltInCommunicationTitle,
+          description: AppLocalizations.of(
+            context,
+          ).propertyNotSupportedBenefitBuiltInCommunicationDescription,
         ),
       ],
     );
@@ -292,15 +323,21 @@ class _JoinRevunSection extends StatelessWidget {
         children: [
           RichText(
             text: TextSpan(
-              text: "Join ",
+              text: AppLocalizations.of(
+                context,
+              ).propertyNotSupportedJoinSectionJoin,
               style: AppTextStyleSU.semiBold18(AppColors.primaryText),
               children: [
                 TextSpan(
-                  text: "Revun",
+                  text: AppLocalizations.of(
+                    context,
+                  ).propertyNotSupportedJoinSectionRevun,
                   style: AppTextStyleSU.semiBold18(AppColors.newPrimaryColor),
                 ),
                 TextSpan(
-                  text: " to manage this reservation",
+                  text: AppLocalizations.of(
+                    context,
+                  ).propertyNotSupportedJoinSectionToManage,
                   style: AppTextStyleSU.semiBold18(AppColors.primaryText),
                 ),
               ],
@@ -314,12 +351,18 @@ class _JoinRevunSection extends StatelessWidget {
               ).copyWith(height: 1.3),
               children: [
                 TextSpan(
-                  text: "Agents and brokerages can join Revun ",
+                  text: AppLocalizations.of(
+                    context,
+                  ).propertyNotSupportedJoinSectionAgentsCanJoin,
                   style: AppTextStyleSU.semiBold14(
                     AppColors.subTextColor,
                   ).copyWith(height: 1.3),
                 ),
-                TextSpan(text: "and complete transactions digitally."),
+                TextSpan(
+                  text: AppLocalizations.of(
+                    context,
+                  ).propertyNotSupportedJoinSectionCompleteDigitally,
+                ),
               ],
             ),
           ),

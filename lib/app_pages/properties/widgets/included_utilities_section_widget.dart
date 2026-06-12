@@ -9,6 +9,7 @@ import 'package:revun/models/rental_preferences_model.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/debouncer.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 
 class IncludedUtilitiesSectionWidget extends StatelessWidget {
   final Map<String, Map<String, String>> includedUtilities;
@@ -47,7 +48,7 @@ class IncludedUtilitiesSectionWidget extends StatelessWidget {
               child: Row(
                 children: [
                   Text(
-                    "Included Utilities",
+                    AppLocalizations.of(context).includedUtilitiesTitle,
                     style: state.showIncludedUtilities ? AppTextStyleSU.semiBold18(AppColors.primaryText) : AppTextStyleSU.regular18(AppColors.primaryText),
                   ),
                   Spacer(),

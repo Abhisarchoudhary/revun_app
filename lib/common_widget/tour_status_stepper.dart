@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:revun/common_widget/app_common_text_button.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
@@ -40,33 +41,33 @@ class TourStatusStepper extends StatefulWidget {
 }
 
 class _TourStatusStepperState extends State<TourStatusStepper> {
-  String _title(TourStep step) {
+  String _title(BuildContext context, TourStep step) {
     switch (step) {
       case TourStep.scheduled:
-        return "Scheduled";
+        return AppLocalizations.of(context).commonTourStatusScheduled;
       case TourStep.confirmed:
-        return "Confirmed";
+        return AppLocalizations.of(context).commonTourStatusConfirmed;
       case TourStep.arrived:
-        return "Arrived";
+        return AppLocalizations.of(context).commonTourStatusArrived;
       case TourStep.departed:
-        return "Departed";
+        return AppLocalizations.of(context).commonTourStatusDeparted;
       case TourStep.cancelled:
-        return "Cancelled";
+        return AppLocalizations.of(context).commonTourStatusCancelled;
     }
   }
 
-  String _description(TourStep step) {
+  String _description(BuildContext context, TourStep step) {
     switch (step) {
       case TourStep.scheduled:
-        return "Your tour has been successfully scheduled with the agent.";
+        return AppLocalizations.of(context).commonTourStatusScheduledDescription;
       case TourStep.confirmed:
-        return "The agent has confirmed your tour details and timing.";
+        return AppLocalizations.of(context).commonTourStatusConfirmedDescription;
       case TourStep.arrived:
-        return "You’ve reached the property & tour is about to begin.";
+        return AppLocalizations.of(context).commonTourStatusArrivedDescription;
       case TourStep.departed:
-        return "You’ve completed the tour. Thank you for visiting!";
+        return AppLocalizations.of(context).commonTourStatusDepartedDescription;
       case TourStep.cancelled:
-        return "Tour has been cancelled by you";
+        return AppLocalizations.of(context).commonTourStatusCancelledDescription;
     }
   }
 
@@ -107,8 +108,8 @@ class _TourStatusStepperState extends State<TourStatusStepper> {
               isCompleted: i < activeIndex,
               showDivider: i != 3,
               iconPath: _getStepIcon(TourStatusStepper.steps[i]),
-              title: _title(TourStatusStepper.steps[i]),
-              description: _description(TourStatusStepper.steps[i]),
+              title: _title(context, TourStatusStepper.steps[i]),
+              description: _description(context, TourStatusStepper.steps[i]),
               time: i == activeIndex ? widget.time : null,
               date: i == activeIndex ? widget.date : null,
             )
@@ -120,15 +121,15 @@ class _TourStatusStepperState extends State<TourStatusStepper> {
               // showDivider: i != activeIndex,
               showDivider: true,
               iconPath: _getStepIcon(TourStatusStepper.steps[i]),
-              title: _title(TourStatusStepper.steps[i]),
-              description: _description(TourStatusStepper.steps[i]),
+              title: _title(context, TourStatusStepper.steps[i]),
+              description: _description(context, TourStatusStepper.steps[i]),
               time: i == activeIndex ? widget.time : null,
               date: i == activeIndex ? widget.date : null,
             ),
           AppCommonTextButton(
             width: double.infinity,
             fontStyle: AppTextStyleSU.semiBold16(AppColors.primaryText),
-            text: isShowMore ? "Show less" :"Show more", onPressed: () {
+            text: isShowMore ? AppLocalizations.of(context).commonShowLess : AppLocalizations.of(context).commonShowMore, onPressed: () {
               setState(() {
                 isShowMore = !isShowMore;
               });

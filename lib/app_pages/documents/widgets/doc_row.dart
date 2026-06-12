@@ -74,7 +74,7 @@ class DocRow extends StatelessWidget {
                     ),
                     4.horizontalSpace,
                     Text(
-                      "Edit",
+                      AppLocalizations.of(context).documentsEdit,
                       style: AppTextStyleSU.regular14(AppColors.subTextColor),
                     ),
                   ],

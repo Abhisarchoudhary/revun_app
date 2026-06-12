@@ -41,7 +41,7 @@ class CanadianIDInfoDialog extends StatelessWidget {
                           children: [
                             2.horizontalSpace,
                             Text(
-                              "Canadian ID",
+                              AppLocalizations.of(context).canadianIdInfoTitle,
                               style: AppTextStyleSU.semiBold16(
                                 AppColors.primaryText,
                               ),
@@ -62,7 +62,7 @@ class CanadianIDInfoDialog extends StatelessWidget {
                     ),
                     40.verticalSpace,
                     Text(
-                      "What Counts as Valid Canadian ID?",
+                      AppLocalizations.of(context).canadianIdInfoHeading,
                       style: AppTextStyleSU.semiBold16(AppColors.primaryText),
                     ),
                     16.verticalSpace,

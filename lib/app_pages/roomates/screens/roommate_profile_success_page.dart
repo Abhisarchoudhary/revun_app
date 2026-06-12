@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/common_widget/app_common_button.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/step_indicator.dart';
@@ -19,7 +20,9 @@ class RoommateProfile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CommonAppbar(title: "Roommate profile"),
+      appBar: CommonAppbar(
+        title: AppLocalizations.of(context).roommateProfileTitle,
+      ),
       body: BlocBuilder<RoommateProfileCubit, RoommateProfileState>(
         builder: (context, state) {
           return SingleChildScrollView(
@@ -31,7 +34,7 @@ class RoommateProfile extends StatelessWidget {
 
                 // Main heading
                 Text(
-                  "Who's moving in?",
+                  AppLocalizations.of(context).roommateWhosMovingIn,
                   style: AppTextStyleSU.semiBold24(AppColors.primaryText),
                 ),
 
@@ -39,7 +42,7 @@ class RoommateProfile extends StatelessWidget {
 
                 // Subtitle
                 Text(
-                  "Tell us if you're moving in alone or with others.",
+                  AppLocalizations.of(context).roommateMovingInSubtitle,
                   style: AppTextStyleSU.regular16(AppColors.primaryText),
                 ),
 
@@ -47,8 +50,8 @@ class RoommateProfile extends StatelessWidget {
 
                 // Single occupant option
                 _buildOccupantOption(
-                  title: "Just you moving in.",
-                  subtitle: "Single Occupant",
+                  title: AppLocalizations.of(context).roommateJustYouMovingIn,
+                  subtitle: AppLocalizations.of(context).roommateSingleOccupant,
                   svgIcon: ImagePath.singleOccupants,
                   isSelected: state.occupantType == "single",
                   onTap: () {
@@ -62,8 +65,9 @@ class RoommateProfile extends StatelessWidget {
 
                 // Multiple occupants - Group option
                 _buildOccupantOption(
-                  title: "Add details of your co-occupants",
-                  subtitle: "Multiple Occupants - Group",
+                  title: AppLocalizations.of(context).roommateAddCoOccupants,
+                  subtitle:
+                      AppLocalizations.of(context).roommateMultipleOccupantsGroup,
                   svgIcon: ImagePath.multipleOccupants,
                   isSelected: state.occupantType == "multiple_group",
                   onTap: () {
@@ -77,8 +81,10 @@ class RoommateProfile extends StatelessWidget {
 
                 // Multiple occupants - Family option
                 _buildOccupantOption(
-                  title: "Add details of your co-occupants next",
-                  subtitle: "Multiple Occupants - Family",
+                  title: AppLocalizations.of(context).roommateAddCoOccupantsNext,
+                  subtitle: AppLocalizations.of(
+                    context,
+                  ).roommateMultipleOccupantsFamily,
                   svgIcon: ImagePath.multipleOccupants,
                   isSelected: state.occupantType == "multiple_family",
                   onTap: () {
@@ -111,7 +117,7 @@ class RoommateProfile extends StatelessWidget {
                   height: 50.h,
                   width: double.infinity,
 
-                  text: "Save & Next",
+                  text: AppLocalizations.of(context).roommateSaveAndNext,
                   onPressed:
                       isOccupantTypeSelected
                           ? () {

@@ -6,6 +6,7 @@ import 'package:revun/app_pages/event_scheduling/cubit/event_scheduling_state.da
 import 'package:revun/common_widget/app_common_button_container.dart';
 import 'package:revun/common_widget/gif_loading_dialog_widget.dart';
 import 'package:revun/common_widget/step_indicator.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
@@ -103,15 +104,15 @@ class _State extends State<PickLocationView> {
             // 8.verticalSpace,
             RichText(
               text: TextSpan(
-                text: "Pick a ",
+                text: AppLocalizations.of(context).eventSchedulingPickA,
                 style: AppTextStyleSU.semiBold24(AppColors.primaryText),
                 children: [
                   TextSpan(
-                    text: "location ",
+                    text: AppLocalizations.of(context).eventSchedulingLocationWord,
                     style: AppTextStyleSU.semiBold24(AppColors.blueSegment2),
                   ),
                   TextSpan(
-                    text: "for your event!",
+                    text: AppLocalizations.of(context).eventSchedulingForYourEventExclaim,
                     style: AppTextStyleSU.semiBold24(AppColors.primaryText),
                   ),
                 ],
@@ -141,7 +142,7 @@ class _State extends State<PickLocationView> {
                         errorBorder: InputBorder.none,
                         focusedErrorBorder: InputBorder.none,
                         contentPadding: EdgeInsets.zero,
-                        hintText: "Search City",
+                        hintText: AppLocalizations.of(context).eventSchedulingSearchCity,
                         hintStyle: AppTextStyleSU.regular14(
                           AppColors.lightText,
                         ),
@@ -192,7 +193,7 @@ class _State extends State<PickLocationView> {
                   _filteredLocations.isEmpty
                       ? Center(
                         child: Text(
-                          "No locations found",
+                          AppLocalizations.of(context).eventSchedulingNoLocationsFound,
                           style: AppTextStyleSU.regular14(
                             AppColors.lightText,
                             textHeight: 18 / 14,
@@ -219,7 +220,7 @@ class _State extends State<PickLocationView> {
             BlocBuilder<EventSchedulingCubit, EventSchedulingState>(
               builder: (context, state) {
                 return AppCommonButtonContainer(
-                  text: "Continue",
+                  text: AppLocalizations.of(context).eventSchedulingContinue,
                   onPressed: () async {
                     Future.delayed(Duration(seconds: 3),() => NavigationService.goBack,);
                     await showDialog(context: context, builder: (context) => GifLoadingDialogWidget(),);

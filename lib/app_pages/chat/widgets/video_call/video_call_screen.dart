@@ -8,6 +8,7 @@ import 'package:revun/app_pages/chat/cubit/audio_call/audio_call_cubit.dart';
 import 'package:revun/app_pages/chat/cubit/audio_call/audio_call_state.dart';
 import 'package:revun/app_pages/chat/cubit/incoming_call/incoming_call_cubit.dart';
 import 'package:revun/app_pages/chat/utils.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:stream_chat_flutter/stream_chat_flutter.dart' as stream_chat;
@@ -137,7 +138,7 @@ class _VideoCallScreenBody extends StatelessWidget {
                 backgroundColor: AppColors.primaryColor,
               ),
               child: Text(
-                'Go Back',
+                AppLocalizations.of(context).videoCallGoBack,
                 style: AppTextStyleSU.medium14(Colors.white),
               ),
             ),
@@ -164,14 +165,16 @@ class _IncomingVideoCallUI extends StatelessWidget {
 
     final displayName =
         state.isGroupCall
-            ? (state.groupName ?? 'Group Call')
+            ? (state.groupName ?? AppLocalizations.of(context).videoCallGroupCall)
             : state.participant.name;
 
     return Column(
       children: [
         const Spacer(flex: 2),
         Text(
-          state.isGroupCall ? 'Incoming group call' : 'Incoming voice call',
+          state.isGroupCall
+              ? AppLocalizations.of(context).videoCallIncomingGroupCall
+              : AppLocalizations.of(context).videoCallIncomingVoiceCall,
           style: AppTextStyleSU.medium16(AppColors.blackColor),
         ),
         SizedBox(height: 24.h),
@@ -215,7 +218,7 @@ class _IncomingVideoCallUI extends StatelessWidget {
                 ),
                 SizedBox(width: 8.w),
                 Text(
-                  'Decline with a message',
+                  AppLocalizations.of(context).videoCallDeclineWithMessage,
                   style: AppTextStyleSU.medium14(Colors.black),
                 ),
               ],
@@ -262,14 +265,16 @@ class _OutgoingVideoCallUI extends StatelessWidget {
 
     final displayName =
         state.isGroupCall
-            ? (state.groupName ?? 'Group Call')
+            ? (state.groupName ?? AppLocalizations.of(context).videoCallGroupCall)
             : state.participant.name;
 
     return Column(
       children: [
         const Spacer(flex: 2),
         Text(
-          isConnecting ? 'Connecting...' : 'Calling...',
+          isConnecting
+              ? AppLocalizations.of(context).videoCallConnecting
+              : AppLocalizations.of(context).videoCallCalling,
           style: AppTextStyleSU.medium16(Colors.black),
         ),
         SizedBox(height: 24.h),
@@ -628,7 +633,9 @@ class _LeftUsersBanner extends StatelessWidget {
                                       ),
                                     )
                                     : Text(
-                                      'Re-invite',
+                                      AppLocalizations.of(
+                                        context,
+                                      ).videoCallReinvite,
                                       style: TextStyle(
                                         fontSize: 10.sp,
                                         fontWeight: FontWeight.w600,
@@ -751,7 +758,7 @@ class _VideoContentArea extends StatelessWidget {
       initialData: call.state.value,
       builder: (context, snapshot) {
         final callState = snapshot.data;
-        if (callState == null) return _buildWaitingScreen();
+        if (callState == null) return _buildWaitingScreen(context);
 
         final allParticipants = callState.callParticipants;
         final remoteParticipants =
@@ -760,7 +767,7 @@ class _VideoContentArea extends StatelessWidget {
             .cast<CallParticipantState?>()
             .firstWhere((p) => p != null && p.isLocal, orElse: () => null);
 
-        if (remoteParticipants.isEmpty) return _buildWaitingScreen();
+        if (remoteParticipants.isEmpty) return _buildWaitingScreen(context);
 
         // Always use grid layout — for both 1-on-1 and group calls
         return _GroupVideoGrid(
@@ -773,7 +780,7 @@ class _VideoContentArea extends StatelessWidget {
     );
   }
 
-  Widget _buildWaitingScreen() {
+  Widget _buildWaitingScreen(BuildContext context) {
     return Container(
       color: const Color(0xFF1A1A2E),
       child: Center(
@@ -784,12 +791,12 @@ class _VideoContentArea extends StatelessWidget {
               Icon(Icons.videocam, color: Colors.white38, size: 48.sp),
               SizedBox(height: 16.h),
               Text(
-                groupName ?? 'Group Call',
+                groupName ?? AppLocalizations.of(context).videoCallGroupCall,
                 style: AppTextStyleSU.bold20(Colors.white),
               ),
               SizedBox(height: 8.h),
               Text(
-                'Waiting for participants to join...',
+                AppLocalizations.of(context).videoCallWaitingForParticipants,
                 style: AppTextStyleSU.regular14(Colors.white54),
               ),
             ] else ...[
@@ -805,7 +812,7 @@ class _VideoContentArea extends StatelessWidget {
               ),
               SizedBox(height: 8.h),
               Text(
-                'Connecting...',
+                AppLocalizations.of(context).videoCallConnecting,
                 style: AppTextStyleSU.regular14(Colors.white54),
               ),
             ],
@@ -863,7 +870,10 @@ class _GroupVideoGridState extends State<_GroupVideoGrid> {
         child: _ParticipantTile(
           call: widget.call,
           participant: p,
-          name: p.isLocal ? 'You' : (p.name.isNotEmpty ? p.name : p.userId),
+          name:
+              p.isLocal
+                  ? AppLocalizations.of(context).videoCallYou
+                  : (p.name.isNotEmpty ? p.name : p.userId),
           isLocal: p.isLocal,
           isAudioMuted: !p.isAudioEnabled,
           isSelfMuted: p.isLocal && widget.isMuted,
@@ -913,7 +923,7 @@ class _GroupVideoGridState extends State<_GroupVideoGrid> {
                         participant: spotlighted,
                         name:
                             spotlighted.isLocal
-                                ? 'You (Screen)'
+                                ? AppLocalizations.of(context).videoCallYouScreen
                                 : '${spotlighted.name.isNotEmpty ? spotlighted.name : spotlighted.userId}\'s Screen',
                       )
                       : _ParticipantTile(
@@ -921,7 +931,7 @@ class _GroupVideoGridState extends State<_GroupVideoGrid> {
                         participant: spotlighted,
                         name:
                             spotlighted.isLocal
-                                ? 'You'
+                                ? AppLocalizations.of(context).videoCallYou
                                 : (spotlighted.name.isNotEmpty
                                     ? spotlighted.name
                                     : spotlighted.userId),
@@ -959,7 +969,7 @@ class _GroupVideoGridState extends State<_GroupVideoGrid> {
                       participant: p,
                       name:
                           p.isLocal
-                              ? 'You'
+                              ? AppLocalizations.of(context).videoCallYou
                               : (p.name.isNotEmpty ? p.name : p.userId),
                       isLocal: p.isLocal,
                       isAudioMuted: !p.isAudioEnabled,
@@ -1132,19 +1142,19 @@ class _ScreenShareTile extends StatelessWidget {
               videoTrackType: SfuTrackType.screenShare,
               videoFit: VideoFit.contain,
               placeholderBuilder:
-                  (_) => const Center(
+                  (context) => Center(
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Icon(
+                        const Icon(
                           Icons.screen_share,
                           color: Colors.white38,
                           size: 48,
                         ),
-                        SizedBox(height: 8),
+                        const SizedBox(height: 8),
                         Text(
-                          'Loading screen share...',
-                          style: TextStyle(color: Colors.white38),
+                          AppLocalizations.of(context).videoCallLoadingScreenShare,
+                          style: const TextStyle(color: Colors.white38),
                         ),
                       ],
                     ),
@@ -1389,11 +1399,12 @@ class _CallActionButton extends StatelessWidget {
 /// Shows a bottom-sheet dialog for selecting a decline message.
 /// Returns the selected/typed message, or null if the user dismissed it.
 Future<String?> showDeclineMessageDialog(BuildContext context) {
-  const presetMessages = [
-    "I'll call you right back.",
-    "Can't talk now. Call me later?",
-    "I'm in a meeting.",
-    "I'm busy right now.",
+  final l10n = AppLocalizations.of(context);
+  final presetMessages = [
+    l10n.videoCallDeclineMsgCallRightBack,
+    l10n.videoCallDeclineMsgCantTalkNow,
+    l10n.videoCallDeclineMsgInMeeting,
+    l10n.videoCallDeclineMsgBusyRightNow,
   ];
 
   return showModalBottomSheet<String>(
@@ -1417,7 +1428,7 @@ Future<String?> showDeclineMessageDialog(BuildContext context) {
           children: [
             Center(
               child: Text(
-                'Select a message',
+                l10n.videoCallSelectAMessage,
                 style: AppTextStyleSU.bold18(AppColors.primaryColor),
               ),
             ),
@@ -1452,7 +1463,7 @@ Future<String?> showDeclineMessageDialog(BuildContext context) {
                     ),
                     SizedBox(width: 12.w),
                     Text(
-                      'Write a custom message',
+                      l10n.videoCallWriteCustomMessage,
                       style: AppTextStyleSU.regular16(AppColors.primaryText),
                     ),
                   ],
@@ -1468,6 +1479,7 @@ Future<String?> showDeclineMessageDialog(BuildContext context) {
 
 Future<String?> _showCustomMessageInput(BuildContext context) {
   final controller = TextEditingController();
+  final l10n = AppLocalizations.of(context);
 
   return showModalBottomSheet<String>(
     context: context,
@@ -1488,7 +1500,7 @@ Future<String?> _showCustomMessageInput(BuildContext context) {
           mainAxisSize: MainAxisSize.min,
           children: [
             Text(
-              'Write a message',
+              l10n.videoCallWriteAMessage,
               style: AppTextStyleSU.bold18(AppColors.primaryColor),
             ),
             SizedBox(height: 16.h),
@@ -1498,7 +1510,7 @@ Future<String?> _showCustomMessageInput(BuildContext context) {
               maxLines: 3,
               minLines: 1,
               decoration: InputDecoration(
-                hintText: 'Type your message...',
+                hintText: l10n.videoCallTypeYourMessage,
                 hintStyle: AppTextStyleSU.regular14(AppColors.secondaryText),
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(12.r),
@@ -1528,7 +1540,7 @@ Future<String?> _showCustomMessageInput(BuildContext context) {
                   ),
                 ),
                 child: Text(
-                  'Send',
+                  l10n.videoCallSend,
                   style: AppTextStyleSU.medium14(Colors.white),
                 ),
               ),

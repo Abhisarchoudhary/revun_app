@@ -6,6 +6,7 @@ import 'package:revun/app_pages/settings/media/cubit/media_settings_cubit.dart';
 import 'package:revun/app_pages/settings/media/cubit/media_settings_state.dart';
 import 'package:revun/app_pages/settings/media/media_auto_download_options_page.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/models/settings/media_settings.dart';
 import 'package:revun/models/settings/notification.dart';
 import 'package:revun/theme/app_colors.dart';
@@ -42,7 +43,7 @@ class _MediaSettingPageState extends State<MediaSettingPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CommonAppbar(title: 'Media'),
+      appBar: CommonAppbar(title: AppLocalizations.of(context).mediaSettingsTitle),
       body: BlocBuilder<MediaSettingsCubit, MediaSettingsState>(
         builder: (context, state) {
           if (state.isLoading && state.settings == null) {
@@ -54,7 +55,8 @@ class _MediaSettingPageState extends State<MediaSettingPage> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Text(
-                    state.errorMessage ?? 'Error loading media settings',
+                    state.errorMessage ??
+                        AppLocalizations.of(context).mediaErrorLoadingSettings,
                     style: const TextStyle(color: Colors.red),
                     textAlign: TextAlign.center,
                   ),
@@ -63,7 +65,7 @@ class _MediaSettingPageState extends State<MediaSettingPage> {
                     onPressed: () {
                       context.read<MediaSettingsCubit>().fetchSettings();
                     },
-                    child: const Text('Retry'),
+                    child: Text(AppLocalizations.of(context).retry),
                   ),
                 ],
               ),
@@ -82,11 +84,13 @@ class _MediaSettingPageState extends State<MediaSettingPage> {
               children: [
                 _buildNavItem(
                   context,
-                  title: 'Media Upload quality',
+                  title: AppLocalizations.of(context).mediaUploadQuality,
                   currentValue:
-                      uploadQuality == 'hd' ? 'HD quality' : 'Standard',
+                      uploadQuality == 'hd'
+                          ? AppLocalizations.of(context).mediaHdQuality
+                          : AppLocalizations.of(context).mediaStandard,
                   headingText:
-                      'Upload quality settings apply to the image, audio and video files only.',
+                      AppLocalizations.of(context).mediaUploadQualityHeading,
                   options: _qualityOptions,
                   initialSelectionId: uploadQuality,
                   onSelectionChanged: (id) {
@@ -95,11 +99,13 @@ class _MediaSettingPageState extends State<MediaSettingPage> {
                 ),
                 _buildNavItem(
                   context,
-                  title: 'Media Download quality',
+                  title: AppLocalizations.of(context).mediaDownloadQuality,
                   currentValue:
-                      downloadQuality == 'hd' ? 'HD quality' : 'Standard',
+                      downloadQuality == 'hd'
+                          ? AppLocalizations.of(context).mediaHdQuality
+                          : AppLocalizations.of(context).mediaStandard,
                   headingText:
-                      'Download quality settings apply to the image, audio and video files only.',
+                      AppLocalizations.of(context).mediaDownloadQualityHeading,
                   options: _qualityOptions,
                   initialSelectionId: downloadQuality,
                   onSelectionChanged: (id) {
@@ -110,20 +116,22 @@ class _MediaSettingPageState extends State<MediaSettingPage> {
                 ),
                 10.verticalSpace,
                 _buildToggleItem(
-                  title: 'Auto-download',
+                  title: AppLocalizations.of(context).mediaAutoDownload,
                   subtitle:
-                      'Turning this off will stop the automatic download of the media.',
+                      AppLocalizations.of(context).mediaAutoDownloadSubtitle,
                   value: autoDownload,
                   onChanged: (val) {
                     context.read<MediaSettingsCubit>().toggleAutoDownload(val);
                   },
                 ),
                 10.verticalSpace,
-                _buildSectionHeader('Auto-downloads'),
+                _buildSectionHeader(
+                  AppLocalizations.of(context).mediaAutoDownloadsHeader,
+                ),
                 10.verticalSpace,
                 _buildAutoDownloadNavItem(
                   context,
-                  title: 'Over mobile data',
+                  title: AppLocalizations.of(context).mediaOverMobileData,
                   currentValue: _formatAutoDownloadSummary(
                     s?.autoDownloadMobileData,
                   ),
@@ -131,7 +139,7 @@ class _MediaSettingPageState extends State<MediaSettingPage> {
                 ),
                 _buildAutoDownloadNavItem(
                   context,
-                  title: 'Over wi-fi',
+                  title: AppLocalizations.of(context).mediaOverWifi,
                   currentValue: _formatAutoDownloadSummary(s?.autoDownloadWifi),
                   isWifi: true,
                 ),

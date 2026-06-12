@@ -3,6 +3,7 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/constants.dart';
@@ -14,14 +15,14 @@ class ServiceTypeListView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CommonAppbar(title: "Service"),
+      appBar: CommonAppbar(title: AppLocalizations.of(context).myStaysService),
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 16.0),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             24.verticalSpace,
-            Text("Select Service Type",style: AppTextStyleSU.semiBold24(AppColors.primaryText),),
+            Text(AppLocalizations.of(context).myStaysSelectServiceType,style: AppTextStyleSU.semiBold24(AppColors.primaryText),),
             16.verticalSpace,
             Expanded(child: GridView.builder(
               itemCount: serviceList[0]['serviceList'].length,

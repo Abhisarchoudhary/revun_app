@@ -45,19 +45,19 @@ class _AllSetDialog extends StatelessWidget {
                     ),
                   ),
                   Text(
-                    "You're All Set!",
+                    AppLocalizations.of(context).addEventAllSetTitle,
                     textAlign: TextAlign.center,
                     style: AppTextStyleSU.semiBold24(AppColors.primaryText),
                   ),
                   20.verticalSpace,
                   Text(
-                    "We've Confirmed your Event of—",
+                    AppLocalizations.of(context).addEventConfirmedEventOf,
                     textAlign: TextAlign.center,
                     style: AppTextStyleSU.regular14(AppColors.primaryText),
                   ),
                   8.verticalSpace,
                   Text(
-                    "Key pickup + SAF Signing",
+                    AppLocalizations.of(context).addEventKeyPickupSafSigning,
                     textAlign: TextAlign.center,
                     style: AppTextStyleSU.semiBold14(AppColors.primaryText),
                   ),
@@ -83,7 +83,7 @@ class _AllSetDialog extends StatelessWidget {
                         ),
                         child: Center(
                           child: Text(
-                            "View Events",
+                            AppLocalizations.of(context).addEventViewEvents,
                             style: AppTextStyleSU.semiBold18(
                               AppColors.textWhiteColor,
                             ),

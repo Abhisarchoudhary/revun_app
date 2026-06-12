@@ -19,6 +19,7 @@ import 'package:revun/app_pages/settings/help_and_feedback/help_center_pages/ten
 import 'package:revun/app_pages/settings/help_and_feedback/help_center_pages/view_financial_statement_page.dart';
 import 'package:revun/app_pages/settings/help_and_feedback/help_center_pages/wallet_add_withdraw_page.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
@@ -28,12 +29,16 @@ class HelpCenterCategoryPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final args = ModalRoute.of(context)?.settings.arguments as Map<String, dynamic>? ?? {};
-    final String categoryTitle = args['title'] as String? ?? 'Category';
+    final String categoryTitle =
+        args['title'] as String? ??
+        AppLocalizations.of(context).helpCenterCategoryDefault;
     final List<String> topics =
         (args['topics'] as List<dynamic>? ?? []).cast<String>();
 
     return Scaffold(
-      appBar: CommonAppbar(title: "Help center"),
+      appBar: CommonAppbar(
+        title: AppLocalizations.of(context).helpCenterCategoryAppBarTitle,
+      ),
       body: SingleChildScrollView(
         padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 30.h),
         child: Column(
@@ -44,7 +49,10 @@ class HelpCenterCategoryPage extends StatelessWidget {
               text: TextSpan(
                 style: AppTextStyleSU.regular14(AppColors.subTextColor2),
                 children: [
-                  const TextSpan(text: 'Help center > '),
+                  TextSpan(
+                    text:
+                        AppLocalizations.of(context).helpCenterCategoryBreadcrumb,
+                  ),
                   TextSpan(
                     text: categoryTitle,
                     style: AppTextStyleSU.regular14(AppColors.blueSegment),

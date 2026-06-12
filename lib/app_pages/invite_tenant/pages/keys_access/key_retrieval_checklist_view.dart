@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
 class KeyRetrievalChecklistView extends StatefulWidget {
@@ -50,7 +51,7 @@ class _KeyRetrievalChecklistViewState extends State<KeyRetrievalChecklistView> {
       backgroundColor: Colors.white,
       appBar: CommonAppbar(
         titleWidget: Text(
-          "Key Retrieval",
+          AppLocalizations.of(context).keyRetrievalChecklistTitle,
           style: AppTextStyleSU.semiBold16(_primary),
         ),
       ),
@@ -65,7 +66,7 @@ class _KeyRetrievalChecklistViewState extends State<KeyRetrievalChecklistView> {
                   Padding(
                     padding: EdgeInsets.symmetric(horizontal: 4.w),
                     child: Text(
-                      "I confirm that I have received:",
+                      AppLocalizations.of(context).keyRetrievalConfirmReceived,
                       style: AppTextStyleSU.semiBold20(_primary),
                     ),
                   ),
@@ -95,7 +96,7 @@ class _KeyRetrievalChecklistViewState extends State<KeyRetrievalChecklistView> {
                     borderRadius: BorderRadius.circular(16.r),
                   ),
                   child: Text(
-                    "Confirm Retrieval",
+                    AppLocalizations.of(context).keyRetrievalConfirmButton,
                     style: AppTextStyleSU.semiBold18(Colors.white),
                   ),
                 ),
@@ -187,14 +188,19 @@ class _LiabilityNoticeDialog extends StatelessWidget {
                   color: _primary,
                 ),
                 children: [
-                  const TextSpan(text: "Lockbox Liability "),
-                  TextSpan(text: "Notice", style: TextStyle(color: _blue)),
+                  TextSpan(
+                    text: AppLocalizations.of(context).keyRetrievalLiabilityTitlePrefix,
+                  ),
+                  TextSpan(
+                    text: AppLocalizations.of(context).keyRetrievalLiabilityTitleHighlight,
+                    style: TextStyle(color: _blue),
+                  ),
                 ],
               ),
             ),
             24.verticalSpace,
             Text(
-              "You've confirmed receipt of your keys and now control the lockbox. From now on, you're fully responsible for the keys, lockbox, and code.\nRevun, the owner, management, and related parties aren't liable for any loss, theft, damage, misuse, unauthorized access, or issues with the keys, lockbox, or property. Any use of the code or lockbox is considered authorized by you.",
+              AppLocalizations.of(context).keyRetrievalLiabilityBody,
               textAlign: TextAlign.justify,
               style: AppTextStyleSU.regular14(
                 _primary,
@@ -207,16 +213,17 @@ class _LiabilityNoticeDialog extends StatelessWidget {
                   _primary,
                 ).copyWith(height: 22 / 16),
                 children: [
-                  const TextSpan(text: "By continuing, you "),
                   TextSpan(
-                    text: "accept",
+                    text: AppLocalizations.of(context).keyRetrievalAcceptPrefix,
+                  ),
+                  TextSpan(
+                    text: AppLocalizations.of(context).keyRetrievalAcceptHighlight,
                     style: AppTextStyleSU.semiBold16(
                       _primary,
                     ).copyWith(height: 22 / 16),
                   ),
-                  const TextSpan(
-                    text:
-                        " full responsibility and release all related parties from any liability related to the lockbox, keys, code, and access to the property.",
+                  TextSpan(
+                    text: AppLocalizations.of(context).keyRetrievalAcceptSuffix,
                   ),
                 ],
               ),
@@ -233,7 +240,10 @@ class _LiabilityNoticeDialog extends StatelessWidget {
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(12.r),
                 ),
-                child: Text("Agree", style: AppTextStyleSU.semiBold16(_blue)),
+                child: Text(
+                  AppLocalizations.of(context).keyRetrievalAgreeButton,
+                  style: AppTextStyleSU.semiBold16(_blue),
+                ),
               ),
             ),
           ],

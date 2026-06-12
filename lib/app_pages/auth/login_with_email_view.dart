@@ -5,6 +5,7 @@ import 'package:revun/app_pages/personal_information/cubit/personal_information_
 import 'package:revun/common_widget/app_bar_common.dart';
 import 'package:revun/common_widget/app_common_dialog.dart';
 import 'package:revun/common_widget/keyboard_toolbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 
 import '../../common_widget/app_common_button.dart';
 import '../../common_widget/app_textfield.dart';
@@ -110,7 +111,9 @@ class _LoginWithEmailViewState extends State<LoginWithEmailView> {
                               ? state.errorText!
                               : '';
                       final buttonText =
-                          isWithoutPassword ? 'Get Link' : 'Login';
+                          isWithoutPassword
+                              ? AppLocalizations.of(context).authGetLink
+                              : AppLocalizations.of(context).authLogin;
 
                       return Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -120,13 +123,16 @@ class _LoginWithEmailViewState extends State<LoginWithEmailView> {
                             text: TextSpan(
                               children: [
                                 TextSpan(
-                                  text: 'Sign in with ',
+                                  text:
+                                      AppLocalizations.of(
+                                        context,
+                                      ).authSignInWith,
                                   style: AppTextStyleSU.semiBold24(
                                     AppColors.primaryText,
                                   ),
                                 ),
                                 TextSpan(
-                                  text: 'Email',
+                                  text: AppLocalizations.of(context).authEmail,
                                   style: AppTextStyleSU.semiBold24(
                                     AppColors.newPrimaryColor,
                                   ),
@@ -136,7 +142,7 @@ class _LoginWithEmailViewState extends State<LoginWithEmailView> {
                           ),
                           32.verticalSpace,
                           Text(
-                            "Email",
+                            AppLocalizations.of(context).authEmail,
                             style: AppTextStyleSU.regular16(
                               AppColors.secondaryText,
                             ),
@@ -187,7 +193,7 @@ class _LoginWithEmailViewState extends State<LoginWithEmailView> {
                             child: Padding(
                               padding: const EdgeInsets.only(top: 4.0),
                               child: Text(
-                                "We'll email you a link to log in instantly.",
+                                AppLocalizations.of(context).authMagicLinkHint,
                                 style: AppTextStyleSU.regular14(
                                   AppColors.secondaryText,
                                 ),
@@ -198,7 +204,7 @@ class _LoginWithEmailViewState extends State<LoginWithEmailView> {
                           Visibility(
                             visible: isLoginWithEmail,
                             child: Text(
-                              'Password',
+                              AppLocalizations.of(context).authPasswordLabel,
                               textAlign: TextAlign.left,
                               style: AppTextStyleSU.regular16(
                                 AppColors.secondaryText,
@@ -299,7 +305,9 @@ class _LoginWithEmailViewState extends State<LoginWithEmailView> {
                                 child: Padding(
                                   padding: EdgeInsets.symmetric(vertical: 8.h),
                                   child: Text(
-                                    "Forgot Password?",
+                                    AppLocalizations.of(
+                                      context,
+                                    ).authForgotPassword,
                                     style: AppTextStyleSU.regular16(
                                       AppColors.secondaryText,
                                     ).copyWith(letterSpacing: .32),
@@ -340,7 +348,10 @@ class _LoginWithEmailViewState extends State<LoginWithEmailView> {
                                 SizedBox(
                                   height: 40.h,
                                   child: AppCommonButton(
-                                    text: 'Login without password',
+                                    text:
+                                        AppLocalizations.of(
+                                          context,
+                                        ).authLoginWithoutPassword,
                                     fontStyle: AppTextStyleSU.semiBold16(
                                       AppColors.newPrimaryColor,
                                     ),
@@ -392,7 +403,7 @@ class _LoginWithEmailViewState extends State<LoginWithEmailView> {
                   bottom: MediaQuery.of(context).viewInsets.bottom,
                   child: KeyboardToolbar(
                     focusNodes: [emailFocusNode, passwordFocusNode],
-                    doneLabel: "Login",
+                    doneLabel: AppLocalizations.of(context).authLogin,
                     onDone: () {
                       _login(
                         widget.comingFrom == AuthType.loginWithEmail.name,
@@ -415,11 +426,11 @@ class _LoginWithEmailViewState extends State<LoginWithEmailView> {
       barrierColor: Colors.black.withOpacity(0.4), // blur bg
       builder:
           (_) => AppCommonDialog(
-            title: "Having trouble logging in?",
+            title: AppLocalizations.of(context).authTroubleLoggingIn,
             titleStyle: AppTextStyleSU.semiBold22(AppColors.primaryText),
             description: "We sent you link that will log you in at $email",
-            primaryButtonText: "Open email",
-            bottomText: 'Try another password',
+            primaryButtonText: AppLocalizations.of(context).authOpenEmail,
+            bottomText: AppLocalizations.of(context).authTryAnotherPassword,
             isDivider: true,
             bottomTextStyle: AppTextStyleSU.semiBold12(AppColors.primaryText),
             onPrimaryPressed: () {

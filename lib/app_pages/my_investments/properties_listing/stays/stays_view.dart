@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/extensions/screen_dimensions.dart';
 import 'package:revun/models/stays/stays_model.dart';
 import 'package:revun/theme/app_colors.dart';
@@ -50,7 +51,7 @@ class _StaysViewState extends State<StaysView> {
             children: [
               8.horizontalSpace,
               Text(
-                "Stays",
+                AppLocalizations.of(context).staysTitle,
                 style: AppTextStyleSU.semiBold20(AppColors.primaryColor),
               ),
               const Spacer(),
@@ -73,7 +74,11 @@ class _StaysViewState extends State<StaysView> {
   }
 
   Widget _tabBars() {
-    final tabs = [" Offers ", " Active ", " Moved-Out "];
+    final tabs = [
+      " ${AppLocalizations.of(context).staysTabOffers} ",
+      " ${AppLocalizations.of(context).staysTabActive} ",
+      " ${AppLocalizations.of(context).staysTabMovedOut} ",
+    ];
 
     return ValueListenableBuilder<int>(
       valueListenable: _selectedIndex,
@@ -131,7 +136,7 @@ class _StaysViewState extends State<StaysView> {
     if (stays.isEmpty || _selectedIndex.value != 1) {
       return Center(
         child: Text(
-          "No offers to show",
+          AppLocalizations.of(context).staysNoOffersToShow,
           style: AppTextStyleSU.regular18(AppColors.subTextColor),
         ),
       );
@@ -171,7 +176,7 @@ class _StaysViewState extends State<StaysView> {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Text(
-                          "Status",
+                          AppLocalizations.of(context).staysStatus,
                           style: AppTextStyleSU.regular16(AppColors.subTextColor),
                         ),
                         Text(
@@ -188,7 +193,7 @@ class _StaysViewState extends State<StaysView> {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Text(
-                          "Term",
+                          AppLocalizations.of(context).staysTerm,
                           style: AppTextStyleSU.regular16(AppColors.subTextColor),
                         ),
                         Text(

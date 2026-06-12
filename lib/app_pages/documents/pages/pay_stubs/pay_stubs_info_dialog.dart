@@ -2,6 +2,7 @@ import 'dart:ui';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
@@ -46,7 +47,7 @@ class PayStubsInfoDialog extends StatelessWidget {
                         const SizedBox(width: 24), // placeholder to balance the close icon
                         Expanded(
                           child: Text(
-                            "Pay stubs",
+                            AppLocalizations.of(context).payStubsInfoTitle,
                             textAlign: TextAlign.center, // ensures text stays centered
                             style: AppTextStyleSU.semiBold16(
                               AppColors.primaryText,
@@ -69,14 +70,18 @@ class PayStubsInfoDialog extends StatelessWidget {
                     16.verticalSpace,
                     RichText(
                       text: TextSpan(
-                        text: "Please upload your last ",
+                        text:
+                            AppLocalizations.of(context).payStubsInfoUploadLast,
                         style: AppTextStyleSU.regular16(
                           AppColors.primaryText,
                           textHeight: 24 / 16,
                         ),
                         children: [
                           TextSpan(
-                            text: "three pay stubs ",
+                            text:
+                                AppLocalizations.of(
+                                  context,
+                                ).payStubsInfoThreePayStubs,
                             style: AppTextStyleSU.semiBold16(
                               AppColors.primaryText,
                               textHeight: 24 / 16,
@@ -84,7 +89,9 @@ class PayStubsInfoDialog extends StatelessWidget {
                           ),
                           TextSpan(
                             text:
-                                "for each source of income.",
+                                AppLocalizations.of(
+                                  context,
+                                ).payStubsInfoForEachSource,
                             style: AppTextStyleSU.regular16(
                               AppColors.primaryText,
                               textHeight: 24 / 16,
@@ -98,7 +105,7 @@ class PayStubsInfoDialog extends StatelessWidget {
                     24.verticalSpace,
                     Text(
 
-                      "These documents are required to verify your current income and employment status.",
+                      AppLocalizations.of(context).payStubsInfoRequiredNote,
                       style: AppTextStyleSU.regular16(
                         AppColors.primaryText,
                         textHeight: 24 / 16,

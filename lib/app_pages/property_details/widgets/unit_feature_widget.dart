@@ -4,6 +4,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:revun/app_pages/property_details/widgets/custom_expandable_widget.dart';
 import 'package:revun/app_pages/property_details/widgets/features_listtile_widget.dart';
 import 'package:revun/common_widget/app_common_text_button.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
@@ -214,7 +215,7 @@ class _UnitFeatureWidgetState extends State<UnitFeatureWidget> {
                   ),
                 );
             }),
-            AppCommonTextButton(width: double.infinity,fontStyle: AppTextStyleSU.semiBold16(AppColors.primaryText),text: isShowMore ? "Show Less" : "Show More", onPressed: () => setState(() => isShowMore = !isShowMore)),
+            AppCommonTextButton(width: double.infinity,fontStyle: AppTextStyleSU.semiBold16(AppColors.primaryText),text: isShowMore ? AppLocalizations.of(context).unitFeatureShowLess : AppLocalizations.of(context).unitFeatureShowMore, onPressed: () => setState(() => isShowMore = !isShowMore)),
             8.verticalSpace,
           ],
         ),

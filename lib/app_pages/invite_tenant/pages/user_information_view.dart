@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/common_widget/app_common_button.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/theme/app_colors.dart';
@@ -31,7 +32,9 @@ class _UserInformationViewState extends State<UserInformationView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CommonAppbar(title: "User Information"),
+      appBar: CommonAppbar(
+        title: AppLocalizations.of(context).userInformationTitle,
+      ),
       body: Padding(
         padding: EdgeInsets.symmetric(horizontal: 16.w),
         child: Column(
@@ -66,7 +69,7 @@ class _UserInformationViewState extends State<UserInformationView> {
             Align(
               alignment: Alignment.centerLeft,
               child: Text(
-                "Does this occupant have a source of income?",
+                AppLocalizations.of(context).userInformationIncomeQuestion,
                 style: AppTextStyleSU.regular16(AppColors.secondaryText),
               ),
             ),
@@ -75,7 +78,7 @@ class _UserInformationViewState extends State<UserInformationView> {
             16.verticalSpace,
             const Spacer(),
             Text(
-              "This includes government assistance, tax benefits, or any funds that are regularly deposited into their bank account.",
+              AppLocalizations.of(context).userInformationIncomeHint,
               style: AppTextStyleSU.regular16(
                 AppColors.subTextColor,
                 textHeight: 20 / 14,
@@ -87,7 +90,7 @@ class _UserInformationViewState extends State<UserInformationView> {
               child: AppCommonButton(
                 width: double.infinity,
                 isDisabled: incomeSource == null,
-                text: "Continue",
+                text: AppLocalizations.of(context).continueButton,
                 backgroundColor: AppColors.newPrimaryColor,
                 onPressed: () async {
                   final completed = await Navigator.push<bool>(
@@ -135,12 +138,21 @@ class _UserInformationViewState extends State<UserInformationView> {
         contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 16.h),
       ),
       hint: Text(
-        'Select',
+        AppLocalizations.of(context).userInformationSelect,
         style: AppTextStyleSU.regular16(AppColors.lightText),
       ),
       items:
           ['Yes', 'No']
-              .map((item) => DropdownMenuItem(value: item, child: Text(item)))
+              .map(
+                (item) => DropdownMenuItem(
+                  value: item,
+                  child: Text(
+                    item == 'Yes'
+                        ? AppLocalizations.of(context).yes
+                        : AppLocalizations.of(context).no,
+                  ),
+                ),
+              )
               .toList(),
       onChanged: (value) {
         setState(() {

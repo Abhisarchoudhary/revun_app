@@ -8,6 +8,7 @@ import 'package:revun/app_pages/offer_to_lease/cubit/find_agent_cubit.dart';
 import 'package:revun/app_pages/offer_to_lease/cubit/find_agent_state.dart';
 import 'package:revun/common_widget/app_bar_common.dart';
 import 'package:revun/common_widget/app_common_button_container.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/models/agent_search/agent_search_response.dart';
 import 'package:revun/routes/app_pages.dart';
 import 'package:revun/theme/app_colors.dart';
@@ -103,7 +104,7 @@ class _FindYourAgentBodyState extends State<_FindYourAgentBody> {
     return Scaffold(
       appBar: AppBarCommon(
         assetPath: ImagePath.backThemeIcon,
-        titleText: "Find Your Agent",
+        titleText: AppLocalizations.of(context).offerToLeaseFindYourAgent,
         iconHeight: 40,
       ),
       body: Column(
@@ -112,7 +113,7 @@ class _FindYourAgentBodyState extends State<_FindYourAgentBody> {
           Padding(
             padding: EdgeInsets.fromLTRB(20.w, 24.h, 20.w, 6.h),
             child: Text(
-              "Search for your agent",
+              AppLocalizations.of(context).offerToLeaseSearchForYourAgent,
               style: AppTextStyleSU.regular16(AppColors.textSecondary),
             ),
           ),
@@ -125,7 +126,10 @@ class _FindYourAgentBodyState extends State<_FindYourAgentBody> {
                 onChanged: _onSearchChanged,
                 style: AppTextStyleSU.regular18(AppColors.primaryText),
                 decoration: InputDecoration(
-                  hintText: "Search name, number or brokerage",
+                  hintText:
+                      AppLocalizations.of(
+                        context,
+                      ).offerToLeaseSearchNameNumberBrokerage,
                   hintStyle: AppTextStyleSU.regular18(
                     AppColors.disableButtonTextColor,
                   ),
@@ -201,8 +205,12 @@ class _FindYourAgentBodyState extends State<_FindYourAgentBody> {
                       padding: EdgeInsets.symmetric(horizontal: 32.w),
                       child: Text(
                         state.status == FindAgentStatus.failure
-                            ? "Couldn't load agents. Pull to retry."
-                            : "No agents found.",
+                            ? AppLocalizations.of(
+                              context,
+                            ).offerToLeaseCouldntLoadAgentsRetry
+                            : AppLocalizations.of(
+                              context,
+                            ).offerToLeaseNoAgentsFound,
                         textAlign: TextAlign.center,
                         style: AppTextStyleSU.regular14(AppColors.subTextColor),
                       ),
@@ -247,7 +255,7 @@ class _FindYourAgentBodyState extends State<_FindYourAgentBody> {
                 padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 42.h),
                 child: AppCommonButtonContainer(
                   onPressed: () => _continue(agent),
-                  text: "Continue",
+                  text: AppLocalizations.of(context).offerToLeaseContinue,
                   borderRadius: BorderRadius.circular(16.r),
                   height: 50.h,
                 ),

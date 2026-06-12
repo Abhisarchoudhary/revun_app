@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:revun/extensions/screen_dimensions.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/models/offer/offer.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
@@ -201,7 +202,7 @@ class _OfferItemState extends State<OfferItem> {
                   ),
                   6.verticalSpace,
                   Text(
-                    "Offer amount",
+                    AppLocalizations.of(context).offerItemOfferAmount,
                     style: AppTextStyleSU.regular16(AppColors.textWhiteColor),
                   ),
                 ],
@@ -216,7 +217,7 @@ class _OfferItemState extends State<OfferItem> {
                   ),
                   6.verticalSpace,
                   Text(
-                    "Move-in date",
+                    AppLocalizations.of(context).offerItemMoveInDate,
                     style: AppTextStyleSU.regular16(AppColors.textWhiteColor),
                   ),
                 ],

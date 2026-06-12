@@ -6,6 +6,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:revun/app_pages/documents/cubit/documents_cubit.dart';
 import 'package:revun/app_pages/documents/cubit/documents_state.dart';
 import 'package:revun/common_widget/delete_dialog.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
@@ -53,7 +54,11 @@ class PayStubSingleDialog extends StatelessWidget {
                 builder: (context, state) {
                   final payStubsDocs = state.payStubsDocsList?[payStubsIndex];
                   if (payStubsDocs == null) {
-                    return Center(child: Text('No document found'));
+                    return Center(
+                      child: Text(
+                        AppLocalizations.of(context).payStubsNoDocumentFound,
+                      ),
+                    );
                   }
 
                   // Get the specific pay stub document based on payStubNumber
@@ -118,7 +123,9 @@ class PayStubSingleDialog extends StatelessWidget {
                               ScaffoldMessenger.of(context).showSnackBar(
                                 SnackBar(
                                   content: Text(
-                                    'This feature is under development.',
+                                    AppLocalizations.of(
+                                      context,
+                                    ).payStubsFeatureUnderDevelopment,
                                   ),
                                   backgroundColor: AppColors.primaryColor,
                                   duration: Duration(seconds: 2),
@@ -179,7 +186,7 @@ class _PayStubDocCard extends StatelessWidget {
                   child: AppCommonButtonContainer(
                     height: 50.h,
                     onPressed: onReplace,
-                    text: "Replace",
+                    text: AppLocalizations.of(context).payStubsReplace,
                     borderRadius: BorderRadius.circular(16.r),
                     backgroundColor: Colors.transparent,
                     textColor:
@@ -207,7 +214,7 @@ class _PayStubDocCard extends StatelessWidget {
                   child: AppCommonButtonContainer(
                     height: 50.h,
                     onPressed: onDownload,
-                    text: "Download",
+                    text: AppLocalizations.of(context).payStubsDownload,
                     borderRadius: BorderRadius.circular(16.r),
                     backgroundColor:
                         hasDocument
@@ -283,12 +290,12 @@ class _PayStubDocCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      "Upload Pay Stub",
+                      AppLocalizations.of(context).payStubsUploadPayStub,
                       style: AppTextStyleSU.semiBold14(AppColors.primaryText),
                     ),
                     8.verticalSpace,
                     Text(
-                      "PDF, JPEG or PNG only",
+                      AppLocalizations.of(context).payStubsFileTypeHint,
                       style: AppTextStyleSU.regular14(AppColors.primaryText),
                     ),
                   ],
@@ -376,10 +383,10 @@ class _PayStubDocCard extends StatelessWidget {
       builder: (dialogContext) {
         return DeleteDialog(
           showCloseButton: true,
-          title: "Are you sure you want\nto delete this item?",
+          title: AppLocalizations.of(context).payStubsDeleteItemTitle,
           subtitle:
-              "If deleted, it will be permanently removed from the system. You can choose to replace it instead.",
-          btn2Text: "Replace",
+              AppLocalizations.of(context).payStubsDeleteItemSubtitle,
+          btn2Text: AppLocalizations.of(context).payStubsReplace,
           btn2Click: () {
             Navigator.pop(dialogContext); // Close delete dialog
             Navigator.pop(context); // Close the pay stub dialog
@@ -389,7 +396,7 @@ class _PayStubDocCard extends StatelessWidget {
               payStubNumber,
             );
           },
-          btn1Text: "Delete",
+          btn1Text: AppLocalizations.of(context).payStubsDelete,
           btn1Click: () {
             Navigator.pop(dialogContext); // Close delete dialog
             context.read<DocumentsCubit>().deletePayStubs(

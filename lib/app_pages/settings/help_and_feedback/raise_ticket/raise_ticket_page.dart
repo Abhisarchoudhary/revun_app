@@ -13,6 +13,7 @@ import 'package:revun/app_pages/settings/help_and_feedback/raise_ticket/cubit/su
 import 'package:revun/common_widget/app_common_button_container.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/keyboard_toolbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
@@ -134,7 +135,7 @@ class _RaiseTicketScreenState extends State<RaiseTicketScreen> {
                 children: [
                   ListTile(
                     leading: const Icon(Icons.photo_library),
-                    title: const Text('Photos'),
+                    title: Text(AppLocalizations.of(context).raiseTicketPhotos),
                     onTap: () {
                       Navigator.pop(context);
                       _pickImages();
@@ -142,7 +143,7 @@ class _RaiseTicketScreenState extends State<RaiseTicketScreen> {
                   ),
                   ListTile(
                     leading: const Icon(Icons.videocam),
-                    title: const Text('Video'),
+                    title: Text(AppLocalizations.of(context).raiseTicketVideo),
                     onTap: () {
                       Navigator.pop(context);
                       _pickVideo();
@@ -150,7 +151,7 @@ class _RaiseTicketScreenState extends State<RaiseTicketScreen> {
                   ),
                   ListTile(
                     leading: const Icon(Icons.audiotrack),
-                    title: const Text('Audio'),
+                    title: Text(AppLocalizations.of(context).raiseTicketAudio),
                     onTap: () {
                       Navigator.pop(context);
                       _pickAudio();
@@ -171,7 +172,9 @@ class _RaiseTicketScreenState extends State<RaiseTicketScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       resizeToAvoidBottomInset: false,
-      appBar: CommonAppbar(title: 'Raise a ticket'),
+      appBar: CommonAppbar(
+        title: AppLocalizations.of(context).raiseTicketRaiseATicket,
+      ),
       body: Stack(
         children: [
           Column(
@@ -183,12 +186,12 @@ class _RaiseTicketScreenState extends State<RaiseTicketScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'Raise a ticket',
+                    AppLocalizations.of(context).raiseTicketRaiseATicket,
                     style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
                   ),
                   SizedBox(height: 12.sp),
                   Text(
-                    'We give our best to resolve any issues you have on our app.',
+                    AppLocalizations.of(context).raiseTicketResolveSubtitle,
                     style: AppTextStyleSU.regular16(
                       AppColors.subTextColor2,
                     ).copyWith(height: 1.5, fontWeight: FontWeight.w400),
@@ -196,7 +199,10 @@ class _RaiseTicketScreenState extends State<RaiseTicketScreen> {
                   const SizedBox(height: 32),
 
                   // Issue Type
-                  _buildLabel('Issue type', isRequired: true),
+                  _buildLabel(
+                    AppLocalizations.of(context).raiseTicketIssueType,
+                    isRequired: true,
+                  ),
                   const SizedBox(height: 8),
                   Container(
                     padding: const EdgeInsets.symmetric(horizontal: 0),
@@ -220,7 +226,7 @@ class _RaiseTicketScreenState extends State<RaiseTicketScreen> {
                         focusedErrorBorder: InputBorder.none,
                       ),
                       hint: Text(
-                        '-- Select --',
+                        AppLocalizations.of(context).raiseTicketSelectHint,
                         style: AppTextStyleSU.regular18(
                           AppColors.buttonDisabledColor,
                         ),
@@ -239,7 +245,7 @@ class _RaiseTicketScreenState extends State<RaiseTicketScreen> {
                               ),
                               const SizedBox(width: 8),
                               Text(
-                                'All',
+                                AppLocalizations.of(context).raiseTicketAll,
                                 style: AppTextStyleSU.regular18(
                                   AppColors.primaryColor,
                                 ),
@@ -277,7 +283,9 @@ class _RaiseTicketScreenState extends State<RaiseTicketScreen> {
                       },
                       validator: (value) {
                         if (value == null) {
-                          return 'Please select feature.';
+                          return AppLocalizations.of(
+                            context,
+                          ).raiseTicketSelectFeatureError;
                         }
                         return null;
                       },
@@ -314,7 +322,10 @@ class _RaiseTicketScreenState extends State<RaiseTicketScreen> {
                   const SizedBox(height: 24),
 
                   // Description
-                  _buildLabel('Description', isRequired: true),
+                  _buildLabel(
+                    AppLocalizations.of(context).raiseTicketDescription,
+                    isRequired: true,
+                  ),
                   const SizedBox(height: 8),
                   Stack(
                     alignment: Alignment.bottomRight,
@@ -327,7 +338,10 @@ class _RaiseTicketScreenState extends State<RaiseTicketScreen> {
                         style: AppTextStyleSU.regular18(AppColors.primaryColor),
                         decoration: InputDecoration(
                           contentPadding: const EdgeInsets.all(16),
-                          hintText: 'Add more details about the issue',
+                          hintText:
+                              AppLocalizations.of(
+                                context,
+                              ).raiseTicketDescriptionHint,
                           hintStyle: AppTextStyleSU.regular18(
                             AppColors.buttonDisabledColor,
                           ),
@@ -373,7 +387,7 @@ class _RaiseTicketScreenState extends State<RaiseTicketScreen> {
 
                   // Add attachments (images, video, audio)
                   Text(
-                    'Add Image',
+                    AppLocalizations.of(context).raiseTicketAddImage,
                     style: AppTextStyleSU.regular16(
                       AppColors.subTextColor2,
                     ).copyWith(fontWeight: FontWeight.w500),
@@ -458,7 +472,9 @@ class _RaiseTicketScreenState extends State<RaiseTicketScreen> {
                                 mainAxisAlignment: MainAxisAlignment.start,
                                 children: [
                                   Text(
-                                    'Evidence',
+                                    AppLocalizations.of(
+                                      context,
+                                    ).raiseTicketEvidence,
                                     // textAlign: TextAlign.left,
                                     style: AppTextStyleSU.semiBold18(
                                       AppColors.primaryColor,
@@ -475,14 +491,18 @@ class _RaiseTicketScreenState extends State<RaiseTicketScreen> {
                               ),
                               16.verticalSpace,
                               Text(
-                                'Upload or capture evidence',
+                                AppLocalizations.of(
+                                  context,
+                                ).raiseTicketUploadEvidence,
                                 style: AppTextStyleSU.semiBold18(
                                   AppColors.primaryColor,
                                 ),
                               ),
                               8.verticalSpace,
                               Text(
-                                'Photos, Videos Or Audios only',
+                                AppLocalizations.of(
+                                  context,
+                                ).raiseTicketMediaTypesOnly,
                                 style: AppTextStyleSU.regular16(
                                   AppColors.primaryColor,
                                 ),
@@ -512,23 +532,31 @@ class _RaiseTicketScreenState extends State<RaiseTicketScreen> {
               return Padding(
                 padding: EdgeInsets.fromLTRB(16, 12, 16, 24),
                 child: AppCommonButtonContainer(
-                  text: "Submit ticket",
+                  text: AppLocalizations.of(context).raiseTicketSubmitTicket,
                   isLoading: state.isSubmitting,
                   onPressed: () async {
                     final issue = _selectedIssue;
                     final desc = _descriptionController.text.trim();
                     if (issue == null || issue.isEmpty) {
                       ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(
-                          content: Text('Please select an issue type'),
+                        SnackBar(
+                          content: Text(
+                            AppLocalizations.of(
+                              context,
+                            ).raiseTicketSelectIssueTypeError,
+                          ),
                         ),
                       );
                       return;
                     }
                     if (desc.isEmpty) {
                       ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(
-                          content: Text('Please enter a description'),
+                        SnackBar(
+                          content: Text(
+                            AppLocalizations.of(
+                              context,
+                            ).raiseTicketEnterDescriptionError,
+                          ),
                         ),
                       );
                       return;

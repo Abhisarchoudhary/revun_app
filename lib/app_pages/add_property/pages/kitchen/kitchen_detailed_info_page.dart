@@ -10,6 +10,7 @@ import 'package:revun/common_widget/app_common_button_container.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/page_step_navigator.dart';
 import 'package:revun/common_widget/step_indicator.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
@@ -37,7 +38,9 @@ class _KitchenDetailedInfoPageState extends State<KitchenDetailedInfoPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CommonAppbar(title: "Detailed Info"),
+      appBar: CommonAppbar(
+        title: AppLocalizations.of(context).addPropertyDetailedInfo,
+      ),
       body: BlocBuilder<AddPropertyCubit, AddPropertyState>(
         builder: (context, state) {
           return Column(
@@ -61,9 +64,13 @@ class _KitchenDetailedInfoPageState extends State<KitchenDetailedInfoPage> {
                         textHeight: 32 / 24,
                       ),
                       children: [
-                        const TextSpan(text: 'Tell us more in '),
                         TextSpan(
-                          text: 'detail',
+                          text: AppLocalizations.of(
+                            context,
+                          ).addPropertyTellUsMoreIn,
+                        ),
+                        TextSpan(
+                          text: AppLocalizations.of(context).addPropertyDetail,
                           style: AppTextStyleSU.semiBold24(
                             const Color(0xFF2972F5),
                             textHeight: 32 / 24,
@@ -96,7 +103,7 @@ class _KitchenDetailedInfoPageState extends State<KitchenDetailedInfoPage> {
                         children: [
                           16.verticalSpace,
                           Text(
-                            "Kitchen",
+                            AppLocalizations.of(context).addPropertyKitchen,
                             style: AppTextStyleSU.semiBold18(
                               AppColors.primaryColor,
                               textHeight: 24 / 18,
@@ -124,7 +131,7 @@ class _KitchenDetailedInfoPageState extends State<KitchenDetailedInfoPage> {
                         ),
                         12.horizontalSpace,
                         Text(
-                          "Countertop",
+                          AppLocalizations.of(context).addPropertyCountertop,
                           style: AppTextStyleSU.regular16(
                             AppColors.primaryColor,
                             textHeight: 1.6,
@@ -149,7 +156,7 @@ class _KitchenDetailedInfoPageState extends State<KitchenDetailedInfoPage> {
                         ),
                         12.horizontalSpace,
                         Text(
-                          "Flooring",
+                          AppLocalizations.of(context).addPropertyFlooring,
                           style: AppTextStyleSU.regular16(
                             AppColors.primaryColor,
                             textHeight: 1.6,
@@ -174,7 +181,7 @@ class _KitchenDetailedInfoPageState extends State<KitchenDetailedInfoPage> {
                         ),
                         12.horizontalSpace,
                         Text(
-                          "Last renovated",
+                          AppLocalizations.of(context).addPropertyLastRenovated,
                           style: AppTextStyleSU.regular16(
                             AppColors.primaryColor,
                             textHeight: 1.6,
@@ -199,7 +206,7 @@ class _KitchenDetailedInfoPageState extends State<KitchenDetailedInfoPage> {
                         ),
                         12.horizontalSpace,
                         Text(
-                          "Windows",
+                          AppLocalizations.of(context).addPropertyWindows,
                           style: AppTextStyleSU.regular16(
                             AppColors.primaryColor,
                             textHeight: 1.6,
@@ -225,7 +232,9 @@ class _KitchenDetailedInfoPageState extends State<KitchenDetailedInfoPage> {
                           ),
                           12.horizontalSpace,
                           Text(
-                            "Window covering",
+                            AppLocalizations.of(
+                              context,
+                            ).addPropertyWindowCovering,
                             style: AppTextStyleSU.regular16(
                               AppColors.primaryColor,
                               textHeight: 1.6,
@@ -251,7 +260,9 @@ class _KitchenDetailedInfoPageState extends State<KitchenDetailedInfoPage> {
                         ),
                         12.horizontalSpace,
                         Text(
-                          "Kitchen appliances",
+                          AppLocalizations.of(
+                            context,
+                          ).addPropertyKitchenAppliances,
                           style: AppTextStyleSU.regular16(
                             AppColors.primaryColor,
                             textHeight: 1.6,
@@ -305,7 +316,9 @@ class _KitchenDetailedInfoPageState extends State<KitchenDetailedInfoPage> {
                         ),
                         12.horizontalSpace,
                         Text(
-                          "Included furniture",
+                          AppLocalizations.of(
+                            context,
+                          ).addPropertyIncludedFurniture,
                           style: AppTextStyleSU.regular16(
                             AppColors.primaryColor,
                             textHeight: 1.6,
@@ -366,7 +379,7 @@ class _KitchenDetailedInfoPageState extends State<KitchenDetailedInfoPage> {
                         AppCommonButtonContainer(
                           height: 50.h,
                           width: 102.w,
-                          text: "Skip",
+                          text: AppLocalizations.of(context).skip,
                           onPressed: () {
                             context
                                 .read<AddPropertyCubit>()
@@ -396,7 +409,9 @@ class _KitchenDetailedInfoPageState extends State<KitchenDetailedInfoPage> {
                                         HasWindow.yes &&
                                     state.kitchenInfoState?.windowCovering ==
                                         null),
-                            text: widget.isEditMode ? "Save" : "Next",
+                            text: widget.isEditMode
+                                ? AppLocalizations.of(context).save
+                                : AppLocalizations.of(context).next,
                             onPressed: () {
                               context
                                   .read<AddPropertyCubit>()
@@ -452,7 +467,8 @@ class _KitchenDetailedInfoPageState extends State<KitchenDetailedInfoPage> {
       ),
       value: state.kitchenInfoState?.counterTop,
       hint: Text(
-        state.kitchenInfoState?.counterTop?.displayName ?? "Select",
+        state.kitchenInfoState?.counterTop?.displayName ??
+            AppLocalizations.of(context).addPropertySelect,
         style: AppTextStyleSU.regular14(AppColors.lightText),
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
@@ -515,7 +531,8 @@ class _KitchenDetailedInfoPageState extends State<KitchenDetailedInfoPage> {
       ),
       value: state.kitchenInfoState?.flooringType,
       hint: Text(
-        state.kitchenInfoState?.flooringType?.displayName ?? "Select",
+        state.kitchenInfoState?.flooringType?.displayName ??
+            AppLocalizations.of(context).addPropertySelect,
         style: AppTextStyleSU.regular14(AppColors.lightText),
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
@@ -578,7 +595,8 @@ class _KitchenDetailedInfoPageState extends State<KitchenDetailedInfoPage> {
       ),
       value: state.kitchenInfoState?.lastRenovatedYear,
       hint: Text(
-        "${state.kitchenInfoState?.lastRenovatedYear ?? "Select year"}",
+        state.kitchenInfoState?.lastRenovatedYear?.toString() ??
+            AppLocalizations.of(context).addPropertySelectYear,
         style: AppTextStyleSU.regular14(AppColors.lightText),
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
@@ -641,7 +659,8 @@ class _KitchenDetailedInfoPageState extends State<KitchenDetailedInfoPage> {
       ),
       value: state.kitchenInfoState?.hasWindow,
       hint: Text(
-        state.kitchenInfoState?.hasWindow?.displayName ?? "Select",
+        state.kitchenInfoState?.hasWindow?.displayName ??
+            AppLocalizations.of(context).addPropertySelect,
         style: AppTextStyleSU.regular14(AppColors.lightText),
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
@@ -704,7 +723,8 @@ class _KitchenDetailedInfoPageState extends State<KitchenDetailedInfoPage> {
       ),
       value: state.kitchenInfoState?.windowCovering,
       hint: Text(
-        state.kitchenInfoState?.windowCovering?.displayName ?? "Select",
+        state.kitchenInfoState?.windowCovering?.displayName ??
+            AppLocalizations.of(context).addPropertySelect,
         style: AppTextStyleSU.regular14(AppColors.lightText),
         maxLines: 1,
         overflow: TextOverflow.ellipsis,

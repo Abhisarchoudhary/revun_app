@@ -36,13 +36,14 @@ class PaymentConfirmationDialog extends StatelessWidget {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Text(
-                        "Woohoo!!!",
+                        AppLocalizations.of(context).addPropertyWoohoo,
                         style: AppTextStyleSU.semiBold24(AppColors.primaryText),
                       ),
                       16.verticalSpace,
                       FittedBox(
                         child: Text(
-                          "Consultation Scheduled Successfully",
+                          AppLocalizations.of(context)
+                              .addPropertyConsultationScheduledSuccessfully,
                           style: AppTextStyleSU.semiBold16(
                             AppColors.primaryText,
                             textHeight: 20 / 16,
@@ -62,8 +63,8 @@ class PaymentConfirmationDialog extends StatelessWidget {
                       24.verticalSpace,
                       RichText(
                         text: TextSpan(
-                          text:
-                              "Confirm your event within 24 hours of your scheduled appointment.",
+                          text: AppLocalizations.of(context)
+                              .addPropertyConfirmEventWithin24Hours,
                           style: AppTextStyleSU.semiBold16(
                             AppColors.primaryText,
                             textHeight: 20 / 16,
@@ -74,7 +75,8 @@ class PaymentConfirmationDialog extends StatelessWidget {
                       24.verticalSpace,
                       RichText(
                         text: TextSpan(
-                          text: "Starting ",
+                          text: AppLocalizations.of(context)
+                              .addPropertyStartingPrefix,
                           style: AppTextStyleSU.regular16(
                             AppColors.primaryText,
                             textHeight: 20 / 16,
@@ -90,8 +92,8 @@ class PaymentConfirmationDialog extends StatelessWidget {
                               ),
                             ),
                             TextSpan(
-                              text:
-                                  " you'll receive a push notification and a text reminder—based on your app settings—to make sure you're all set!",
+                              text: AppLocalizations.of(context)
+                                  .addPropertyReceiveReminderSuffix,
                               style: AppTextStyleSU.regular16(
                                 AppColors.primaryText,
                                 textHeight: 20 / 16,
@@ -114,7 +116,7 @@ class PaymentConfirmationDialog extends StatelessWidget {
                             );
                           },
                           height: 50.h,
-                          text: "Done",
+                          text: AppLocalizations.of(context).done,
                           borderRadius: BorderRadius.circular(16.r),
                         ),
                       ),

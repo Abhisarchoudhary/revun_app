@@ -11,6 +11,7 @@ import 'package:revun/common_widget/app_common_button.dart';
 import 'package:revun/common_widget/app_common_outline_button.dart';
 import 'package:revun/common_widget/step_indicator.dart';
 import 'package:revun/config/preferences_manager.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/routes/app_pages.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
@@ -46,15 +47,15 @@ class CreditReportWidget extends StatefulWidget {
 }
 
 class _CreditReportWidgetState extends State<CreditReportWidget> {
-  final List<Map<String, dynamic>> detailsList = [
+  List<Map<String, dynamic>> detailsList(BuildContext context) => [
     {
       "image":
           '''<svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M16.9998 11.723C14.7581 12.2341 12.797 13.5834 11.5184 15.4944C10.2399 17.4053 9.74091 19.7329 10.1238 22M16.9998 11.723L13.9998 10.5M16.9998 11.723L15.9998 14.5M27.0638 24.5C27.6814 23.2571 28.0018 21.8878 27.9998 20.5C27.9998 16.04 24.7568 12.339 20.4998 11.624M27.0638 24.5L29.9998 22.5M27.0638 24.5L25.4998 21.5M11.5158 25.5C12.3375 26.7314 13.4505 27.7408 14.7561 28.4386C16.0617 29.1364 17.5194 29.501 18.9998 29.5C21.2141 29.5028 23.3513 28.6864 24.9998 27.208M11.5158 25.5H14.9998M11.5158 25.5V29" stroke="#176FEB" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
 ''',
-      "title": "Reusable Report",
-      "subTitle": "Reuse for multiple applications",
+      "title": AppLocalizations.of(context).scheduleTourReusableReportTitle,
+      "subTitle": AppLocalizations.of(context).scheduleTourReusableReportSubtitle,
     },
     {
       "image":
@@ -63,8 +64,8 @@ class _CreditReportWidgetState extends State<CreditReportWidget> {
 <path d="M14.5 19.4338C15.786 17.4688 16.8585 16.6058 17.448 16.2438C17.7265 16.0723 18.063 16.1843 18.208 16.4778C18.5395 17.1503 18.853 18.0743 19.0765 18.8078C19.2085 19.2378 19.8365 19.3303 20.113 18.9753C21.226 17.5473 22.75 16.2498 22.75 16.2498M24.7835 17.1598C25.0035 15.9978 25.012 14.9783 24.9935 14.4383C24.9904 14.3247 24.9438 14.2166 24.8635 14.1362C24.7832 14.0558 24.6751 14.0091 24.5615 14.0058C23.6493 13.9782 22.7367 14.0486 21.8395 14.2158C21.4625 14.2873 21.3375 14.7468 21.6095 15.0183L23.9815 17.3908C24.253 17.6623 24.712 17.5368 24.7835 17.1598Z" stroke="#176FEB" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
 ''',
-      "title": "Equifax Credit Score",
-      "subTitle": "Verified credit data from Equifax",
+      "title": AppLocalizations.of(context).scheduleTourEquifaxCreditScoreTitle,
+      "subTitle": AppLocalizations.of(context).scheduleTourEquifaxCreditScoreSubtitle,
     },
     {
       "image":
@@ -73,8 +74,8 @@ class _CreditReportWidgetState extends State<CreditReportWidget> {
 <path d="M16.002 22.5005L18.502 25.0005L24.002 19.0005" stroke="#176FEB" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
 ''',
-      "title": "Add a Guarantor",
-      "subTitle": "A guarantor can help support your application",
+      "title": AppLocalizations.of(context).scheduleTourAddGuarantorTitle,
+      "subTitle": AppLocalizations.of(context).scheduleTourAddGuarantorSubtitle,
     },
   ];
 
@@ -95,8 +96,8 @@ class _CreditReportWidgetState extends State<CreditReportWidget> {
         assetPath: ImagePath.backThemeIcon,
         titleText:
             widget.arguments?['isRoommate'] == true
-                ? "Roommate Profile"
-                : "Credit Report",
+                ? AppLocalizations.of(context).scheduleTourRoommateProfile
+                : AppLocalizations.of(context).scheduleTourCreditReportTitle,
         iconHeight: 40,
       ),
       body: Column(
@@ -107,11 +108,11 @@ class _CreditReportWidgetState extends State<CreditReportWidget> {
             padding: const EdgeInsets.symmetric(horizontal: 16.0),
             child: RichText(
               text: TextSpan(
-                text: "Strengthen Your ",
+                text: AppLocalizations.of(context).scheduleTourStrengthenYourPrefix,
                 style: AppTextStyleSU.semiBold24(AppColors.primaryText),
                 children: [
                   TextSpan(
-                    text: "Application",
+                    text: AppLocalizations.of(context).scheduleTourApplicationHighlight,
                     style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
                   ),
                 ],
@@ -145,7 +146,7 @@ class _CreditReportWidgetState extends State<CreditReportWidget> {
                         ),
                       ),
                       child: Text(
-                        "\$29 • One-time Fee",
+                        AppLocalizations.of(context).scheduleTourCreditReportPrice,
                         style: AppTextStyleSU.semiBold16(
                           AppColors.textWhiteColor,
                         ),
@@ -173,7 +174,7 @@ class _CreditReportWidgetState extends State<CreditReportWidget> {
                 32.verticalSpace,
                 Column(
                   children:
-                      detailsList.map((item) {
+                      detailsList(context).map((item) {
                         return Padding(
                           padding: EdgeInsets.only(bottom: 16.h),
                           child: Row(
@@ -212,7 +213,7 @@ class _CreditReportWidgetState extends State<CreditReportWidget> {
                 ),
                 4.verticalSpace,
                 Text(
-                  "This report helps landlords review your application more efficiently. Approval is not guaranteed.",
+                  AppLocalizations.of(context).scheduleTourCreditReportDisclaimer,
                   style: AppTextStyleSU.regular16(
                     AppColors.subTextColor,
                     textHeight: 20 / 16,
@@ -231,7 +232,7 @@ class _CreditReportWidgetState extends State<CreditReportWidget> {
                     borderRadius: BorderRadius.circular(16.r),
                     borderColor: Colors.transparent,
                     textColor: AppColors.newPrimaryColor,
-                    text: "Skip",
+                    text: AppLocalizations.of(context).scheduleTourSkip,
                     onPressed: () {
                       if (widget.arguments?['isRoommate'] == true) {
                         NavigationService.goBack;
@@ -263,7 +264,7 @@ class _CreditReportWidgetState extends State<CreditReportWidget> {
                 ],
                 Expanded(
                   child: AppCommonButton(
-                    text: "Get Credit Report",
+                    text: AppLocalizations.of(context).scheduleTourGetCreditReport,
                     borderColor: Colors.transparent,
                     backgroundColor: AppColors.newPrimaryColor,
                     onPressed: () {

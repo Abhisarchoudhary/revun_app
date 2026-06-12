@@ -8,6 +8,7 @@ import 'package:revun/app_pages/event_scheduling/cubit/event_scheduling_state.da
 import 'package:revun/common_widget/app_bar_common.dart';
 import 'package:revun/common_widget/app_common_button_container.dart';
 import 'package:revun/common_widget/step_indicator.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
@@ -32,7 +33,7 @@ class _WhereShouldWeMeetViewState extends State<WhereShouldWeMeetView> {
     return Scaffold(
       appBar: AppBarCommon(
         assetPath: ImagePath.backThemeIcon,
-        titleText: "Schedule Event",
+        titleText: AppLocalizations.of(context).eventSchedulingScheduleEventTitle,
         iconHeight: 40,
       ),
       body: Padding(
@@ -69,15 +70,15 @@ class _WhereShouldWeMeetViewState extends State<WhereShouldWeMeetView> {
             16.verticalSpace,
             RichText(
               text: TextSpan(
-                text: "Where should we ",
+                text: AppLocalizations.of(context).eventSchedulingWhereShouldWe,
                 style: AppTextStyleSU.semiBold24(AppColors.primaryText),
                 children: [
                   TextSpan(
-                    text: "meet ",
+                    text: AppLocalizations.of(context).eventSchedulingMeetWord,
                     style: AppTextStyleSU.semiBold24(AppColors.blueSegment2),
                   ),
                   TextSpan(
-                    text: "you?",
+                    text: AppLocalizations.of(context).eventSchedulingYouQuestion,
                     style: AppTextStyleSU.semiBold24(AppColors.primaryText),
                   ),
                 ],
@@ -104,7 +105,7 @@ class _WhereShouldWeMeetViewState extends State<WhereShouldWeMeetView> {
             BlocBuilder<EventSchedulingCubit, EventSchedulingState>(
               builder: (context, state) {
                 return AppCommonButtonContainer(
-                  text: "Continue",
+                  text: AppLocalizations.of(context).eventSchedulingContinue,
                   onPressed: () {
                     context
                         .read<EventSchedulingCubit>()

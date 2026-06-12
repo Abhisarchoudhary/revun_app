@@ -8,6 +8,7 @@ import 'package:revun/app_pages/properties/properties_view.dart';
 import 'package:revun/app_pages/your_tour/your_tour_view.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 
 class ScheduleSuccessDialog extends StatelessWidget {
   final String callImagePath;
@@ -33,7 +34,7 @@ class ScheduleSuccessDialog extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             Text(
-              'Woohoo!!!',
+              AppLocalizations.of(context).scheduleSuccessTitle,
               textAlign: TextAlign.center,
               style: AppTextStyleSU.semiBold24(
                 AppColors.primaryColor,
@@ -42,7 +43,7 @@ class ScheduleSuccessDialog extends StatelessWidget {
             ),
             24.verticalSpace,
             Text(
-              'Event scheduled successfully',
+              AppLocalizations.of(context).scheduleSuccessSubtitle,
               textAlign: TextAlign.center,
               style: AppTextStyleSU.semiBold18(
                 AppColors.primaryColor,
@@ -69,7 +70,8 @@ class ScheduleSuccessDialog extends StatelessWidget {
                   textHeight: 20 / 16,
                 ),
                 children: [
-                  const TextSpan(text: 'Starting '),
+                  TextSpan(
+                      text: AppLocalizations.of(context).scheduleSuccessStarting),
                   TextSpan(
                     text: formattedDate,
                     style: AppTextStyleSU.semiBold16(
@@ -77,9 +79,9 @@ class ScheduleSuccessDialog extends StatelessWidget {
                       textHeight: 20 / 16,
                     ),
                   ),
-                  const TextSpan(
-                    text:
-                        ", you'll receive a push notification and a text reminder, based on your app settings.",
+                  TextSpan(
+                    text: AppLocalizations.of(context)
+                        .scheduleSuccessReminderSuffix,
                   ),
                 ],
               ),
@@ -105,7 +107,7 @@ class ScheduleSuccessDialog extends StatelessWidget {
                       ),
                       alignment: Alignment.center,
                       child: Text(
-                        'Events',
+                        AppLocalizations.of(context).scheduleSuccessEvents,
                         style: AppTextStyleSU.semiBold18(
                           AppColors.primaryColor,
                           textHeight: 18 / 18,
@@ -127,7 +129,7 @@ class ScheduleSuccessDialog extends StatelessWidget {
                       ),
                       alignment: Alignment.center,
                       child: Text(
-                        'Done',
+                        AppLocalizations.of(context).done,
                         style: AppTextStyleSU.semiBold18(
                           AppColors.primaryColor,
                           textHeight: 18 / 18,

@@ -8,6 +8,7 @@ import 'package:revun/app_pages/add_property/pages/utility_info/utility_info_new
 import 'package:revun/common_widget/app_common_button_container.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/keyboard_toolbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
@@ -121,7 +122,7 @@ class _OccupantInfoPageState extends State<OccupantInfoPage> {
       resizeToAvoidBottomInset: false,
       backgroundColor: Colors.white,
       appBar: CommonAppbar(
-        title: "Property status",
+        title: AppLocalizations.of(context).occupantInfoAppBarTitle,
         onBackPressed: () => Navigator.pop(context),
       ),
       body: Stack(
@@ -142,7 +143,10 @@ class _OccupantInfoPageState extends State<OccupantInfoPage> {
                           24.verticalSpace,
                           // Occupant Type Dropdown
                           _buildDropdownField(
-                            label: "Select an occupant type",
+                            label:
+                                AppLocalizations.of(
+                                  context,
+                                ).occupantInfoSelectOccupantType,
                             value:
                                 _selectedOccupantType != null
                                     ? (_selectedOccupantType ==
@@ -164,7 +168,9 @@ class _OccupantInfoPageState extends State<OccupantInfoPage> {
                           // Notice Period Dropdown
                           _buildDropdownField(
                             label:
-                                "Select notice period for occupants before tours",
+                                AppLocalizations.of(
+                                  context,
+                                ).occupantInfoSelectNoticePeriod,
                             value: _selectedNoticePeriod,
                             options: _noticePeriodOptions,
                             onChanged: (value) {
@@ -181,7 +187,10 @@ class _OccupantInfoPageState extends State<OccupantInfoPage> {
                               children: [
                                 Expanded(
                                   child: _buildTextField(
-                                    label: "Tenant first name",
+                                    label:
+                                        AppLocalizations.of(
+                                          context,
+                                        ).occupantInfoTenantFirstName,
                                     controller: _firstNameController,
                                     focusNode: _firstNameFocusNode,
                                     textInputAction: TextInputAction.next,
@@ -195,7 +204,10 @@ class _OccupantInfoPageState extends State<OccupantInfoPage> {
                                 15.horizontalSpace,
                                 Expanded(
                                   child: _buildTextField(
-                                    label: "Tenant last name",
+                                    label:
+                                        AppLocalizations.of(
+                                          context,
+                                        ).occupantInfoTenantLastName,
                                     controller: _lastNameController,
                                     focusNode: _lastNameFocusNode,
                                     textInputAction: TextInputAction.next,
@@ -214,7 +226,7 @@ class _OccupantInfoPageState extends State<OccupantInfoPage> {
                             24.verticalSpace,
                             // Email
                             _buildTextField(
-                              label: "Email",
+                              label: AppLocalizations.of(context).email,
                               controller: _emailController,
                               focusNode: _emailFocusNode,
                               textInputAction: TextInputAction.done,
@@ -224,7 +236,9 @@ class _OccupantInfoPageState extends State<OccupantInfoPage> {
                                 if (value != null &&
                                     value.isNotEmpty &&
                                     !_isValidEmail(value)) {
-                                  return 'Please enter a valid email';
+                                  return AppLocalizations.of(
+                                    context,
+                                  ).occupantInfoInvalidEmail;
                                 }
                                 return null;
                               },
@@ -267,15 +281,15 @@ class _OccupantInfoPageState extends State<OccupantInfoPage> {
           textHeight: 24 / 24,
         ),
         children: [
-          const TextSpan(text: "Who is "),
+          TextSpan(text: AppLocalizations.of(context).occupantInfoTitlePrefix),
           TextSpan(
-            text: "occupying",
+            text: AppLocalizations.of(context).occupantInfoTitleHighlight,
             style: AppTextStyleSU.semiBold24(
               const Color(0xFF2972F5),
               textHeight: 24 / 24,
             ),
           ),
-          const TextSpan(text: "?"),
+          TextSpan(text: AppLocalizations.of(context).occupantInfoTitleSuffix),
         ],
       ),
     );
@@ -311,7 +325,7 @@ class _OccupantInfoPageState extends State<OccupantInfoPage> {
               hint: Padding(
                 padding: EdgeInsets.only(left: 8.w),
                 child: Text(
-                  'Select',
+                  AppLocalizations.of(context).occupantInfoSelectHint,
                   style: AppTextStyleSU.regular16(
                     const Color(0xFF9AA2B0),
                     textHeight: 16 / 16,
@@ -450,7 +464,7 @@ class _OccupantInfoPageState extends State<OccupantInfoPage> {
         Padding(
           padding: EdgeInsets.only(left: 4.w, bottom: 4.h),
           child: Text(
-            "Phone number",
+            AppLocalizations.of(context).occupantInfoPhoneNumber,
             style: AppTextStyleSU.regular16(
               const Color(0xFF727B8C),
               textHeight: 16 / 16,
@@ -527,7 +541,7 @@ class _OccupantInfoPageState extends State<OccupantInfoPage> {
           12.verticalSpace,
           // Save Button
           AppCommonButtonContainer(
-            text: "Save",
+            text: AppLocalizations.of(context).save,
             height: 50.h,
             onPressed: () async {
               if (_isFormValid) {

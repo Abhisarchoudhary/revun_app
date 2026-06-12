@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:revun/app_pages/roomates/widgets/roomates_property_features_options.dart';
 import 'package:revun/app_pages/roomates/cubit/roommate_profile_cubit.dart';
 import 'package:revun/app_pages/roomates/cubit/roommate_profile_state.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
@@ -26,7 +27,7 @@ class RoomatesIncludedUtilities extends StatelessWidget {
               child: Row(
                 children: [
                   Text(
-                    "Included Utilities",
+                    AppLocalizations.of(context).roommateIncludedUtilities,
                     style: AppTextStyleSU.semiBold18(AppColors.primaryText),
                   ),
                   Spacer(),

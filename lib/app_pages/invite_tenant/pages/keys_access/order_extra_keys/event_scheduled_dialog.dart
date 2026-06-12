@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:revun/app_pages/invite_tenant/pages/keys_access/order_extra_keys/order_keys_models.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
 class EventScheduledDialog extends StatelessWidget {
@@ -64,11 +65,12 @@ class EventScheduledDialog extends StatelessWidget {
                 ),
                 children: [
                   TextSpan(
-                    text: "Event Scheduled ",
+                    text: AppLocalizations.of(context).eventScheduledTitlePrefix,
                     style: TextStyle(color: _primary),
                   ),
                   TextSpan(
-                    text: "Successfully!",
+                    text:
+                        AppLocalizations.of(context).eventScheduledTitleSuffix,
                     style: TextStyle(color: _blue),
                   ),
                 ],
@@ -88,16 +90,17 @@ class EventScheduledDialog extends StatelessWidget {
                   _primary,
                 ).copyWith(height: 22 / 16),
                 children: [
-                  const TextSpan(text: "Starting "),
+                  TextSpan(
+                    text: AppLocalizations.of(context).eventScheduledStarting,
+                  ),
                   TextSpan(
                     text: _startDateLabel,
                     style: AppTextStyleSU.semiBold16(
                       _primary,
                     ).copyWith(height: 22 / 16),
                   ),
-                  const TextSpan(
-                    text:
-                        ", you'll receive a push notification and a text reminder to make sure you're all set!",
+                  TextSpan(
+                    text: AppLocalizations.of(context).eventScheduledReminder,
                   ),
                 ],
               ),
@@ -108,7 +111,10 @@ class EventScheduledDialog extends StatelessWidget {
               behavior: HitTestBehavior.opaque,
               child: Padding(
                 padding: EdgeInsets.symmetric(vertical: 8.h),
-                child: Text("Done", style: AppTextStyleSU.semiBold16(_blue)),
+                child: Text(
+                  AppLocalizations.of(context).done,
+                  style: AppTextStyleSU.semiBold16(_blue),
+                ),
               ),
             ),
           ],

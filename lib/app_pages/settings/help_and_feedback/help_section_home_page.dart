@@ -19,6 +19,7 @@ import 'package:revun/app_pages/settings/help_and_feedback/help_center_pages/vie
 import 'package:revun/app_pages/settings/help_and_feedback/help_center_pages/wallet_add_withdraw_page.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/keyboard_toolbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/routes/app_pages.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
@@ -117,7 +118,7 @@ class _HelpSectionHomePageState extends State<HelpSectionHomePage> {
   Widget build(BuildContext context) {
     return Scaffold(
       resizeToAvoidBottomInset: false,
-      appBar: CommonAppbar(title: "FAQs"),
+      appBar: CommonAppbar(title: AppLocalizations.of(context).helpSectionFaqsTitle),
       body: Stack(
         children: [
           SingleChildScrollView(
@@ -130,12 +131,16 @@ class _HelpSectionHomePageState extends State<HelpSectionHomePage> {
               text: TextSpan(
                 style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
                 children: [
-                  const TextSpan(text: 'How can '),
                   TextSpan(
-                    text: 'we help',
+                    text: AppLocalizations.of(context).helpSectionHowCanPrefix,
+                  ),
+                  TextSpan(
+                    text: AppLocalizations.of(context).helpSectionWeHelp,
                     style: AppTextStyleSU.semiBold24(AppColors.blueSegment),
                   ),
-                  const TextSpan(text: ' you today?'),
+                  TextSpan(
+                    text: AppLocalizations.of(context).helpSectionYouTodaySuffix,
+                  ),
                 ],
               ),
             ),
@@ -147,7 +152,7 @@ class _HelpSectionHomePageState extends State<HelpSectionHomePage> {
               focusNode: _searchFocusNode,
               textInputAction: TextInputAction.search,
               decoration: InputDecoration(
-                hintText: 'Search',
+                hintText: AppLocalizations.of(context).search,
                 hintStyle: AppTextStyleSU.semiBold16(
                   AppColors.buttonDisabledColor,
                 ).copyWith(fontWeight: FontWeight.w400),
@@ -225,7 +230,7 @@ class _HelpSectionHomePageState extends State<HelpSectionHomePage> {
             20.verticalSpace,
             // 3. Common Topics Section (top 10 by default; expand to show all)
             Text(
-              'Common topics',
+              AppLocalizations.of(context).helpSectionCommonTopics,
               style: AppTextStyleSU.bold16(
                 AppColors.subTextColor2,
               ).copyWith(fontWeight: FontWeight.w700),
@@ -246,7 +251,9 @@ class _HelpSectionHomePageState extends State<HelpSectionHomePage> {
                   child: Padding(
                     padding: EdgeInsets.symmetric(vertical: 8.h),
                     child: Text(
-                      _topicsExpanded ? 'Show less' : 'View all topics',
+                      _topicsExpanded
+                          ? AppLocalizations.of(context).helpSectionShowLess
+                          : AppLocalizations.of(context).helpSectionViewAllTopics,
                       style: AppTextStyleSU.bold14(
                         AppColors.subTextColor2,
                       ).copyWith(fontWeight: FontWeight.w600),
@@ -258,7 +265,7 @@ class _HelpSectionHomePageState extends State<HelpSectionHomePage> {
 
             // 4. Categories Section
             Text(
-              'Categories',
+              AppLocalizations.of(context).helpSectionCategories,
               style: AppTextStyleSU.bold16(
                 AppColors.subTextColor2,
               ).copyWith(fontWeight: FontWeight.w700),
@@ -267,7 +274,7 @@ class _HelpSectionHomePageState extends State<HelpSectionHomePage> {
 
             _buildCategoryItem(
               'Getting Started & Account',
-              'Profile, ID Verification',
+              AppLocalizations.of(context).helpSectionGettingStartedSubtitle,
             ),
             // _buildCategoryItem(
             //   'Rent & Payments',
@@ -275,7 +282,7 @@ class _HelpSectionHomePageState extends State<HelpSectionHomePage> {
             // ),
             _buildCategoryItem(
               'Stay & Maintenance',
-              'Maintenance request, Rent payment',
+              AppLocalizations.of(context).helpSectionStayMaintenanceSubtitle,
             ),
             // _buildCategoryItem(
             //   'Leasing & Applications',
@@ -283,19 +290,19 @@ class _HelpSectionHomePageState extends State<HelpSectionHomePage> {
             // ),
             _buildCategoryItem(
               'Document Vault & Privacy',
-              'Verification, Required documents, Leasing',
+              AppLocalizations.of(context).helpSectionDocumentVaultSubtitle,
             ),
             _buildCategoryItem(
               'Safety & Security',
-              'Harassment, Emergency procedures',
+              AppLocalizations.of(context).helpSectionSafetySecuritySubtitle,
             ),
             _buildCategoryItem(
               'Wallet & Payments',
-              'AutoPay, Transaction details',
+              AppLocalizations.of(context).helpSectionWalletPaymentsSubtitle,
             ),
             _buildCategoryItem(
               'Property Management',
-              'Listing properties, Rent payment',
+              AppLocalizations.of(context).helpSectionPropertyManagementSubtitle,
             ),
 
             // _buildCategoryItem(
@@ -413,7 +420,7 @@ class _HelpSectionHomePageState extends State<HelpSectionHomePage> {
                 padding: EdgeInsets.symmetric(vertical: 10.h),
                 child: Center(
                   child: Text(
-                    'View all results',
+                    AppLocalizations.of(context).helpSectionViewAllResults,
                     style: AppTextStyleSU.regular14(
                       AppColors.subTextColor2,
                     ).copyWith(fontWeight: FontWeight.w600),

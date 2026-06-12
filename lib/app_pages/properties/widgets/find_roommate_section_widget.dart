@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:revun/app_pages/profile/login_first.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/app_pages/roomates/cubit/roommate_profile_cubit.dart';
 import 'package:revun/app_pages/roomates/screens/skiable_pages/skiable_pages/roommate_dashboard_page.dart';
 import 'package:revun/common_widget/roommate_loading_dialog.dart';
@@ -23,7 +24,10 @@ class FindRoommateSectionWidget extends StatelessWidget {
           Navigator.push(
             context,
             MaterialPageRoute(
-              builder: (context) => LoginToContinue(title: "Roommates"),
+              builder:
+                  (context) => LoginToContinue(
+                    title: AppLocalizations.of(context).roommateLoginTitle,
+                  ),
             ),
           );
         } else {
@@ -70,7 +74,7 @@ class FindRoommateSectionWidget extends StatelessWidget {
                 fit: BoxFit.cover,
               ),
               Text(
-                "Find a roommates",
+                AppLocalizations.of(context).findRoommateTitle,
                 style: AppTextStyleSU.semiBold16(AppColors.primaryText),
               ),
               Icon(Icons.arrow_forward_ios,size: 16,),

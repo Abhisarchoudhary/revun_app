@@ -5,6 +5,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:revun/app_pages/current_residence/cubit/current_residence_cubit.dart';
 import 'package:revun/common_widget/app_common_button_container.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/routes/app_pages.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
@@ -35,7 +36,9 @@ class _PropertyStepOneState extends State<PropertyStepOne> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CommonAppbar(title: "Current Residence"),
+      appBar: CommonAppbar(
+        title: AppLocalizations.of(context).currentResidenceTitle,
+      ),
 
       // appBar: AppBar(title: const Text("Current Residence"), centerTitle: true),
       body: Padding(
@@ -46,11 +49,11 @@ class _PropertyStepOneState extends State<PropertyStepOne> {
             Row(
               children: [
                 Text(
-                  "Property ",
+                  AppLocalizations.of(context).currentResidencePropertyWord,
                   style: AppTextStyleSU.semiBold24(AppColors.textBlackColor),
                 ),
                 Text(
-                  'Type',
+                  AppLocalizations.of(context).currentResidenceTypeWord,
                   style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
                 ),
               ],
@@ -213,7 +216,7 @@ class _PropertyStepOneState extends State<PropertyStepOne> {
                 }
               },
 
-              text: "Next",
+              text: AppLocalizations.of(context).currentResidenceNext,
               textColor:
                   selectedIndex != -1
                       ? AppColors.textWhiteColor

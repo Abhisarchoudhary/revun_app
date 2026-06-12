@@ -8,6 +8,7 @@ import 'package:revun/app_pages/settings/privacy_and_security/app_lock_verify_sc
 import 'package:revun/app_pages/settings/privacy_and_security/cubit/login_activity_cubit.dart';
 import 'package:revun/app_pages/settings/privacy_and_security/cubit/login_activity_state.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/services/secure_storage_service.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
@@ -39,7 +40,7 @@ class _AppLockSetupPageState extends State<AppLockSetupPage> {
             (_) => BlocProvider(
               create: (_) => ValidatePasswordCubit(),
               child: AuthenticationScreen(
-                title: 'Verification',
+                title: AppLocalizations.of(context).appLockVerification,
                 // titleText: 'Enter your password to enable app lock',
                 onPasswordVerified: () {
                   Navigator.of(context).pop();
@@ -49,7 +50,7 @@ class _AppLockSetupPageState extends State<AppLockSetupPage> {
                       builder:
                           (_) => CreatePinScreen(
                             mode: AppLockPinMode.setNewPin,
-                            title: 'Create a PIN',
+                            title: AppLocalizations.of(context).appLockCreatePin,
                             onPinCreated: (String pin) async {
                               await SecureStorageService.savePin(pin);
                               if (!context.mounted) return;
@@ -61,9 +62,11 @@ class _AppLockSetupPageState extends State<AppLockSetupPage> {
                               if (!context.mounted) return;
                               if (updated) {
                                 ScaffoldMessenger.of(context).showSnackBar(
-                                  const SnackBar(
-                                    content: Text('App lock enabled'),
-                                    backgroundColor: Color(0xFF27AE60),
+                                  SnackBar(
+                                    content: Text(
+                                      AppLocalizations.of(context).appLockEnabled,
+                                    ),
+                                    backgroundColor: const Color(0xFF27AE60),
                                   ),
                                 );
                               }
@@ -86,7 +89,7 @@ class _AppLockSetupPageState extends State<AppLockSetupPage> {
         builder:
             (_) => AppLockVerifyScreen(
               canCancel: true,
-              title: 'Turn off app lock',
+              title: AppLocalizations.of(context).appLockTurnOff,
               // subtitle: 'Enter your PIN to disable app lock',
               onSuccess: () async {
                 await SecureStorageService.deletePin();
@@ -99,9 +102,11 @@ class _AppLockSetupPageState extends State<AppLockSetupPage> {
                 if (!context.mounted) return;
                 Navigator.of(context).pop();
                 ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(
-                    content: Text('App lock disabled'),
-                    backgroundColor: Color(0xFF27AE60),
+                  SnackBar(
+                    content: Text(
+                      AppLocalizations.of(context).appLockDisabled,
+                    ),
+                    backgroundColor: const Color(0xFF27AE60),
                   ),
                 );
               },
@@ -118,7 +123,7 @@ class _AppLockSetupPageState extends State<AppLockSetupPage> {
             (_) => BlocProvider(
               create: (_) => ValidatePasswordCubit(),
               child: AuthenticationScreen(
-                title: 'Verification',
+                title: AppLocalizations.of(context).appLockVerification,
                 // titleText: 'Enter your password to change PIN',
                 onPasswordVerified: () {
                   Navigator.of(context).pop();
@@ -128,8 +133,8 @@ class _AppLockSetupPageState extends State<AppLockSetupPage> {
                       builder:
                           (_) => AppLockVerifyScreen(
                             canCancel: true,
-                            title: 'Change PIN',
-                            subtitle: 'Enter your current PIN to continue',
+                            title: AppLocalizations.of(context).appLockChangePin,
+                            subtitle: AppLocalizations.of(context).appLockEnterCurrentPin,
                             onSuccess: () {
                               Navigator.of(context).pop();
                               if (!context.mounted) return;
@@ -138,7 +143,7 @@ class _AppLockSetupPageState extends State<AppLockSetupPage> {
                                   builder:
                                       (_) => CreatePinScreen(
                                         mode: AppLockPinMode.changePin,
-                                        title: 'Set new PIN',
+                                        title: AppLocalizations.of(context).appLockSetNewPin,
                                         onPinCreated: (String pin) async {
                                           await SecureStorageService.savePin(
                                             pin,
@@ -147,11 +152,11 @@ class _AppLockSetupPageState extends State<AppLockSetupPage> {
                                           ScaffoldMessenger.of(
                                             context,
                                           ).showSnackBar(
-                                            const SnackBar(
+                                            SnackBar(
                                               content: Text(
-                                                'PIN changed successfully',
+                                                AppLocalizations.of(context).appLockPinChanged,
                                               ),
-                                              backgroundColor: Color(
+                                              backgroundColor: const Color(
                                                 0xFF27AE60,
                                               ),
                                             ),
@@ -175,7 +180,7 @@ class _AppLockSetupPageState extends State<AppLockSetupPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CommonAppbar(title: 'App lock'),
+      appBar: CommonAppbar(title: AppLocalizations.of(context).appLockTitle),
       body: BlocBuilder<LoginActivityCubit, LoginActivityState>(
         buildWhen:
             (a, b) =>
@@ -191,8 +196,8 @@ class _AppLockSetupPageState extends State<AppLockSetupPage> {
               children: [
                 16.verticalSpace,
                 _buildToggleItem(
-                  title: 'App lock',
-                  subtitle: 'It will add a layer of security to the app.',
+                  title: AppLocalizations.of(context).appLockTitle,
+                  subtitle: AppLocalizations.of(context).appLockToggleSubtitle,
                   value: appLock,
                   onChanged: (val) async {
                     if (val) {
@@ -205,7 +210,7 @@ class _AppLockSetupPageState extends State<AppLockSetupPage> {
                 16.verticalSpace,
                 appLock
                     ? _buildNavItem2(
-                      title: 'Change PIN',
+                      title: AppLocalizations.of(context).appLockChangePin,
                       onTap: () => _changePin(context),
                     )
                     : const SizedBox.shrink(),

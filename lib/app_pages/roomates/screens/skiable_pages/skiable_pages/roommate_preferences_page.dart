@@ -12,6 +12,7 @@ import 'package:revun/app_pages/roomates/widgets/hero_image_overlay.dart';
 import 'package:revun/common_widget/loading_indicator.dart';
 import 'package:revun/common_widget/step_indicator.dart'
     show PercentageStepIndicator, CustomDivider;
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
@@ -43,7 +44,7 @@ class _RoommatePreferencesPageState extends State<RoommatePreferencesPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: CommonAppbar(
-        title: "Roommate preferences",
+        title: AppLocalizations.of(context).roommatePreferences,
         actions: [
           TextButton(
             onPressed: () {
@@ -57,7 +58,7 @@ class _RoommatePreferencesPageState extends State<RoommatePreferencesPage> {
               );
             },
             child: Text(
-              "Skip",
+              AppLocalizations.of(context).skip,
               style: AppTextStyleSU.regular14(
                 AppColors.primaryColor,
                 isUnderline: true,
@@ -84,7 +85,7 @@ class _RoommatePreferencesPageState extends State<RoommatePreferencesPage> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    "What best describes your work/study setup?",
+                    AppLocalizations.of(context).roommateWorkSetupQuestion,
                     style: AppTextStyleSU.semiBold18(
                       AppColors.primaryText,
                       textHeight: 24 / 18,
@@ -106,7 +107,7 @@ class _RoommatePreferencesPageState extends State<RoommatePreferencesPage> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    "What's your sleep schedule?",
+                    AppLocalizations.of(context).roommateSleepScheduleQuestion,
                     style: AppTextStyleSU.semiBold18(AppColors.primaryText),
                   ),
                   16.verticalSpace,
@@ -173,7 +174,7 @@ class _RoommatePreferencesPageState extends State<RoommatePreferencesPage> {
                       state.isSavingPreferences
                           ? const LoadingIndicator()
                           : Text(
-                            "Save & Next",
+                            AppLocalizations.of(context).roommateSaveAndNext,
                             style: AppTextStyleSU.semiBold18(
                               AppColors.textWhiteColor,
                             ),

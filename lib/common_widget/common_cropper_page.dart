@@ -8,6 +8,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:revun/common_widget/app_common_button.dart';
 import 'package:revun/common_widget/delete_dialog.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
@@ -143,10 +144,10 @@ class _CommonCropperPageState extends State<CommonCropperPage> {
                   context: context,
                   builder:
                       (context) => DeleteDialog(
-                        title: "Delete This Photo?",
-                        subtitle: "Are you sure you want to Delete This Photo?",
-                        btn1Text: "Cancel",
-                        btn2Text: "Delete",
+                        title: AppLocalizations.of(context).commonDeleteThisPhotoTitle,
+                        subtitle: AppLocalizations.of(context).commonDeleteThisPhotoSubtitle,
+                        btn1Text: AppLocalizations.of(context).commonCancel,
+                        btn2Text: AppLocalizations.of(context).commonDelete,
                         btn1Click: () => Navigator.of(context).pop(),
                         btn2Click: () {
                           Navigator.of(context).pop();
@@ -163,8 +164,7 @@ class _CommonCropperPageState extends State<CommonCropperPage> {
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16),
             child: Text(
-              "Please adjust the corners to ensure the document fits "
-              "perfectly within the lines for an accurate capture.",
+              AppLocalizations.of(context).commonAdjustCornersInstruction,
               textAlign: TextAlign.center,
               style: AppTextStyleSU.regular14(
                 AppColors.textgroundGrey,
@@ -179,7 +179,7 @@ class _CommonCropperPageState extends State<CommonCropperPage> {
             child: Padding(
               padding: EdgeInsets.symmetric(horizontal: 20, vertical: 12),
               child: AppCommonButton(
-                text: "Upload",
+                text: AppLocalizations.of(context).commonUpload,
                 onPressed: _cropAndReturn,
                 isLoading: isProcessing,
                 width: double.infinity,

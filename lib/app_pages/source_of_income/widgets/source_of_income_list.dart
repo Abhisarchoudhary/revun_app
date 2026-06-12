@@ -5,6 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:revun/app_pages/source_of_income/cubit/source_of_income_state.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/common_widget/app_common_button_container.dart';
 import 'package:revun/routes/app_pages.dart';
@@ -77,13 +78,15 @@ class _SourceOfIncomeListViewState extends State<SourceOfIncomeListView> {
                   children: [
                     8.verticalSpace,
                     Text(
-                      "Delete selected income?",
+                      AppLocalizations.of(context).sourceIncomeDeleteSelectedTitle,
                       style: AppTextStyleSU.semiBold20(AppColors.primaryText),
                       textAlign: TextAlign.center,
                     ),
                     20.verticalSpace,
                     Text(
-                      "Are you sure you want to Delete selected\nIncome?",
+                      AppLocalizations.of(
+                        context,
+                      ).sourceIncomeDeleteSelectedConfirm,
                       style: AppTextStyleSU.regular16(
                         AppColors.primaryText,
                         textHeight: 1.25,
@@ -96,7 +99,7 @@ class _SourceOfIncomeListViewState extends State<SourceOfIncomeListView> {
                         Expanded(
                           child: AppCommonButton(
                             height: 50,
-                            text: "Cancel",
+                            text: AppLocalizations.of(context).sourceIncomeCancel,
                             onPressed: () {
                               Navigator.of(context).pop();
                             },
@@ -113,7 +116,7 @@ class _SourceOfIncomeListViewState extends State<SourceOfIncomeListView> {
                         Expanded(
                           child: AppCommonButton(
                             height: 50,
-                            text: "Delete",
+                            text: AppLocalizations.of(context).sourceIncomeDelete,
                             backgroundColor: AppColors.textWhiteColor,
                             borderColor: AppColors.textWhiteColor,
                             onPressed: () {
@@ -151,29 +154,33 @@ class _SourceOfIncomeListViewState extends State<SourceOfIncomeListView> {
   String getIncomeTypeLabel(SourceOfIncomeType type) {
     switch (type) {
       case SourceOfIncomeType.employed:
-        return 'Employed';
+        return AppLocalizations.of(context).sourceIncomeTypeEmployed;
       case SourceOfIncomeType.selfEmployed:
-        return 'Self employed';
+        return AppLocalizations.of(context).sourceIncomeTypeSelfEmployed;
       case SourceOfIncomeType.governmentAssistance:
-        return 'Government Assistance';
+        return AppLocalizations.of(context).sourceIncomeTypeGovernmentAssistance;
       case SourceOfIncomeType.studentNoIncome:
-        return 'Student - No Income';
+        return AppLocalizations.of(context).sourceIncomeTypeStudentNoIncome;
       case SourceOfIncomeType.studentSupported:
-        return 'Student - Supported';
+        return AppLocalizations.of(context).sourceIncomeTypeStudentSupported;
     }
   }
 
   String getIncomeDisplayName(SourceOfIncomeData income) {
     switch (income.sourceOfIncomeType) {
       case SourceOfIncomeType.employed:
-        return income.occupation ?? 'Unknown Employer';
+        return income.occupation ??
+            AppLocalizations.of(context).sourceIncomeUnknownEmployer;
       case SourceOfIncomeType.selfEmployed:
-        return income.serviceProvider ?? 'Self Employed Business';
+        return income.serviceProvider ??
+            AppLocalizations.of(context).sourceIncomeSelfEmployedBusiness;
       case SourceOfIncomeType.governmentAssistance:
-        return income.governmentProgram ?? 'Government Program';
+        return income.governmentProgram ??
+            AppLocalizations.of(context).sourceIncomeGovernmentProgram;
       case SourceOfIncomeType.studentNoIncome:
       case SourceOfIncomeType.studentSupported:
-        return income.schoolName ?? 'Educational Institution';
+        return income.schoolName ??
+            AppLocalizations.of(context).sourceIncomeEducationalInstitution;
     }
   }
 
@@ -206,7 +213,7 @@ class _SourceOfIncomeListViewState extends State<SourceOfIncomeListView> {
                   },
                 ),
         title: Text(
-          isSelectionMode ? '' : 'Source of Income',
+          isSelectionMode ? '' : AppLocalizations.of(context).sourceIncomeTitle,
           style: AppTextStyleSU.semiBold16(AppColors.primaryText),
         ),
         centerTitle: isSelectionMode ? false : true,
@@ -370,14 +377,18 @@ class _SourceOfIncomeListViewState extends State<SourceOfIncomeListView> {
                               ),
                               16.verticalSpace,
                               Text(
-                                'No income sources added yet',
+                                AppLocalizations.of(
+                                  context,
+                                ).sourceIncomeNoSourcesAddedYet,
                                 style: AppTextStyleSU.medium16(
                                   AppColors.lightText,
                                 ),
                               ),
                               8.verticalSpace,
                               Text(
-                                'Tap "Add Additional Income" to get started',
+                                AppLocalizations.of(
+                                  context,
+                                ).sourceIncomeTapToGetStarted,
                                 style: AppTextStyleSU.regular14(
                                   AppColors.lightText,
                                 ),
@@ -536,7 +547,7 @@ class _SourceOfIncomeListViewState extends State<SourceOfIncomeListView> {
                         // );
                       },
                       borderRadius: BorderRadius.circular(16.r),
-                      text: 'Delete Income',
+                      text: AppLocalizations.of(context).sourceIncomeDeleteIncome,
                       borderWidth: 1.5,
                       fontStyle: AppTextStyleSU.semiBold14(
                         AppColors.primaryColor,
@@ -569,7 +580,7 @@ class _SourceOfIncomeListViewState extends State<SourceOfIncomeListView> {
                         );
                       },
                       borderRadius: BorderRadius.circular(50.r),
-                      text: 'Additional Income',
+                      text: AppLocalizations.of(context).sourceIncomeAdditionalIncome,
                       height: 40.h,
                       width: 188.w,
                       // width: 211.w,

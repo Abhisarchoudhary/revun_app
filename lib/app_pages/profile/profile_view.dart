@@ -11,6 +11,7 @@ import 'package:revun/app_pages/roomates/cubit/roommate_profile_cubit.dart';
 import 'package:revun/app_pages/roomates/screens/skiable_pages/skiable_pages/roommate_dashboard_page.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/roommate_loading_dialog.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/extensions/screen_dimensions.dart';
 import 'package:revun/routes/app_pages.dart';
 import 'package:revun/utils/constants.dart';
@@ -36,7 +37,7 @@ class _ProfileViewState extends State<ProfileView> {
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: CommonAppbar(
-        title: "Profile",
+        title: AppLocalizations.of(context).profileTitle,
         leading: Container(),
         actions: [
           IconButton(
@@ -109,7 +110,10 @@ class _ProfileViewState extends State<ProfileView> {
           Navigator.push(
             context,
             MaterialPageRoute(
-              builder: (context) => LoginToContinue(title: "My Details"),
+              builder:
+                  (context) => LoginToContinue(
+                    title: AppLocalizations.of(context).profileMyDetails,
+                  ),
             ),
           );
         } else {
@@ -163,7 +167,9 @@ class _ProfileViewState extends State<ProfileView> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  token == null ? "Your Name" : 'John D',
+                  token == null
+                      ? AppLocalizations.of(context).profileYourName
+                      : 'John D',
                   style: AppTextStyleSU.semiBold20(AppColors.primaryText),
                 ),
                 8.verticalSpace,
@@ -190,7 +196,7 @@ class _ProfileViewState extends State<ProfileView> {
                       Padding(
                         padding: EdgeInsets.only(top: 4),
                         child: Text(
-                          "Rating",
+                          AppLocalizations.of(context).profileRating,
                           style: AppTextStyleSU.regular16(
                             AppColors.subTextColor2,
                           ),
@@ -261,7 +267,10 @@ class _ProfileViewState extends State<ProfileView> {
                   Navigator.push(
                     context,
                     MaterialPageRoute(
-                      builder: (context) => LoginToContinue(title: "My stays"),
+                      builder:
+                          (context) => LoginToContinue(
+                            title: AppLocalizations.of(context).profileMyStays,
+                          ),
                     ),
                   );
                 } else {
@@ -323,7 +332,10 @@ class _ProfileViewState extends State<ProfileView> {
                   Navigator.push(
                     context,
                     MaterialPageRoute(
-                      builder: (context) => LoginToContinue(title: "Wallet"),
+                      builder:
+                          (context) => LoginToContinue(
+                            title: AppLocalizations.of(context).profileWallet,
+                          ),
                     ),
                   );
                 } else {
@@ -388,6 +400,15 @@ class _ProfileViewState extends State<ProfileView> {
     required VoidCallback onTap,
     bool isSelected = false,
   }) {
+    final l10n = AppLocalizations.of(context);
+    final Map<String, String> cardTitleLabels = {
+      "My Stays": l10n.profileMyStays,
+      "My Events": l10n.profileMyEvents,
+      "Wallet": l10n.profileWallet,
+      "My Investments": l10n.profileMyInvestments,
+      "List a property": l10n.profileListAProperty,
+    };
+    final String displayTitle = cardTitleLabels[title] ?? title;
     return GestureDetector(
       onTap: onTap,
       child: Container(
@@ -454,7 +475,7 @@ class _ProfileViewState extends State<ProfileView> {
                             ? 10.verticalSpace
                             : 20.verticalSpace,
                         Text(
-                          title,
+                          displayTitle,
                           textAlign: TextAlign.center,
                           style: AppTextStyleSU.regular16(
                             AppColors.primaryText,
@@ -481,13 +502,16 @@ class _ProfileViewState extends State<ProfileView> {
         _buildPersonalInfoItem(
           context,
           icon: ImagePath.myDetails,
-          title: "My Details",
+          title: AppLocalizations.of(context).profileMyDetails,
           onTap: () {
             if (token == null) {
               Navigator.push(
                 context,
                 MaterialPageRoute(
-                  builder: (context) => LoginToContinue(title: "My Details"),
+                  builder:
+                      (context) => LoginToContinue(
+                        title: AppLocalizations.of(context).profileMyDetails,
+                      ),
                 ),
               );
             } else {
@@ -499,14 +523,17 @@ class _ProfileViewState extends State<ProfileView> {
         _buildPersonalInfoItem(
           context,
           icon: ImagePath.documentsVault,
-          title: "Documents Vault",
+          title: AppLocalizations.of(context).profileDocumentsVault,
           onTap: () {
             if (token == null) {
               Navigator.push(
                 context,
                 MaterialPageRoute(
                   builder:
-                      (context) => LoginToContinue(title: "Documents Vault"),
+                      (context) => LoginToContinue(
+                        title:
+                            AppLocalizations.of(context).profileDocumentsVault,
+                      ),
                 ),
               );
             } else {
@@ -518,7 +545,7 @@ class _ProfileViewState extends State<ProfileView> {
         _buildPersonalInfoItem(
           context,
           icon: ImagePath.getPreApproved,
-          title: "Get Pre Approved",
+          title: AppLocalizations.of(context).profileGetPreApproved,
           onTap: () {
             isGetPreApprovedTileTapped = true;
             NavigationService.navigateTo(AppRoutes.idSelectionView);
@@ -528,7 +555,7 @@ class _ProfileViewState extends State<ProfileView> {
         _buildPersonalInfoItem(
           context,
           icon: ImagePath.marketTrends,
-          title: "Market Trends",
+          title: AppLocalizations.of(context).profileMarketTrends,
           onTap: () {
             // Handle Market Trends
           },
@@ -536,13 +563,16 @@ class _ProfileViewState extends State<ProfileView> {
         _buildPersonalInfoItem(
           context,
           icon: ImagePath.roommates,
-          title: "Roommates",
+          title: AppLocalizations.of(context).profileRoommates,
           onTap: () async {
             if (token == null) {
               Navigator.push(
                 context,
                 MaterialPageRoute(
-                  builder: (context) => LoginToContinue(title: "Roommates"),
+                  builder:
+                      (context) => LoginToContinue(
+                        title: AppLocalizations.of(context).profileRoommates,
+                      ),
                 ),
               );
             } else {
@@ -567,7 +597,7 @@ class _ProfileViewState extends State<ProfileView> {
         _buildPersonalInfoItem(
           context,
           icon: ImagePath.referralsAndRewards,
-          title: "Referrals & Rewards",
+          title: AppLocalizations.of(context).profileReferralsAndRewards,
           onTap: () {
             // Handle Referrals & Rewards
           },
@@ -603,17 +633,18 @@ class _ProfileViewState extends State<ProfileView> {
   }
 
   Widget _buildHorizontalServiceList(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final List<Map<String, String>> services = [
-      {"img": ImagePath.tenantPlacement, "title": "Tenant placement"},
-      {"img": ImagePath.propertyManagement, "title": "Property Management"},
-      {"img": ImagePath.maintenance, "title": "Maintenance"},
-      {"img": ImagePath.rentalGuarantee, "title": "Rental Guarantee"},
-      {"img": ImagePath.financing, "title": "Financing"},
-      {"img": ImagePath.insurance, "title": "Insurance"},
-      {"img": ImagePath.legal, "title": "Legal"},
-      {"img": ImagePath.movers, "title": "Movers"},
-      {"img": ImagePath.phoneInternetCable, "title": "Phone, Internet & Cable"},
-      {"img": ImagePath.profileFurniture, "title": "Furniture"},
+      {"img": ImagePath.tenantPlacement, "title": l10n.profileServiceTenantPlacement},
+      {"img": ImagePath.propertyManagement, "title": l10n.profileServicePropertyManagement},
+      {"img": ImagePath.maintenance, "title": l10n.profileServiceMaintenance},
+      {"img": ImagePath.rentalGuarantee, "title": l10n.profileServiceRentalGuarantee},
+      {"img": ImagePath.financing, "title": l10n.profileServiceFinancing},
+      {"img": ImagePath.insurance, "title": l10n.profileServiceInsurance},
+      {"img": ImagePath.legal, "title": l10n.profileServiceLegal},
+      {"img": ImagePath.movers, "title": l10n.profileServiceMovers},
+      {"img": ImagePath.phoneInternetCable, "title": l10n.profileServicePhoneInternetCable},
+      {"img": ImagePath.profileFurniture, "title": l10n.profileServiceFurniture},
     ];
 
     return SizedBox(
@@ -703,7 +734,7 @@ class _ProfileViewState extends State<ProfileView> {
 
   void _showProfileMenu(BuildContext context) {
     showGeneralDialog(
-      barrierLabel: "Menu",
+      barrierLabel: AppLocalizations.of(context).profileMenuBarrierLabel,
       barrierDismissible: true,
       barrierColor: Colors.black.withOpacity(0.2),
       transitionDuration: Duration(milliseconds: 200),
@@ -726,7 +757,7 @@ class _ProfileViewState extends State<ProfileView> {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     _menuItem(
-                      "My QR code",
+                      AppLocalizations.of(context).qrCodeMyQrCodeTitle,
                       ImagePath.myQrCodeIcon,
                       onTap: () {
                         if (token == null) {
@@ -734,8 +765,12 @@ class _ProfileViewState extends State<ProfileView> {
                             context,
                             MaterialPageRoute(
                               builder:
-                                  (context) =>
-                                      LoginToContinue(title: "My QR code"),
+                                  (context) => LoginToContinue(
+                                    title:
+                                        AppLocalizations.of(
+                                          context,
+                                        ).qrCodeMyQrCodeTitle,
+                                  ),
                             ),
                           );
                         } else {
@@ -745,20 +780,38 @@ class _ProfileViewState extends State<ProfileView> {
                     ),
                     _divider(),
                     _menuItem(
-                      "Settings",
+                      AppLocalizations.of(context).profileMenuSettings,
                       ImagePath.settingsIcon2,
                       onTap: () {
                         NavigationService.navigateTo(AppRoutes.settingsPage);
                       },
                     ),
-                    _menuItem("Security", ImagePath.securityIcon),
-                    _menuItem("Privacy", ImagePath.privacyIcon),
+                    _menuItem(
+                      AppLocalizations.of(context).profileMenuSecurity,
+                      ImagePath.securityIcon,
+                    ),
+                    _menuItem(
+                      AppLocalizations.of(context).profileMenuPrivacy,
+                      ImagePath.privacyIcon,
+                    ),
                     _divider(),
-                    _menuItem("Services", ImagePath.servicesIcon2),
-                    _menuItem("Careers", ImagePath.careersIcon2),
+                    _menuItem(
+                      AppLocalizations.of(context).profileMenuServices,
+                      ImagePath.servicesIcon2,
+                    ),
+                    _menuItem(
+                      AppLocalizations.of(context).profileMenuCareers,
+                      ImagePath.careersIcon2,
+                    ),
                     _divider(),
-                    _menuItem("Support", ImagePath.supportIcon),
-                    _menuItem("About Revun", ImagePath.logoIcon),
+                    _menuItem(
+                      AppLocalizations.of(context).profileMenuSupport,
+                      ImagePath.supportIcon,
+                    ),
+                    _menuItem(
+                      AppLocalizations.of(context).profileMenuAboutRevun,
+                      ImagePath.logoIcon,
+                    ),
                   ],
                 ),
               ),

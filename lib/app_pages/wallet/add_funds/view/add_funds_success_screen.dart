@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
 class AddFundsSuccessScreen extends StatefulWidget {
@@ -70,7 +71,7 @@ class _AddFundsSuccessScreenState extends State<AddFundsSuccessScreen> {
                 ),
                 20.verticalSpace,
                 Text(
-                  'Funds added to wallet',
+                  AppLocalizations.of(context).addFundsSuccessTitle,
                   textAlign: TextAlign.center,
                   style: AppTextStyleSU.semiBold20(
                     AddFundsSuccessScreen._success,
@@ -78,7 +79,7 @@ class _AddFundsSuccessScreenState extends State<AddFundsSuccessScreen> {
                 ),
                 12.verticalSpace,
                 Text(
-                  'No further action is required from you.',
+                  AppLocalizations.of(context).addFundsSuccessNoAction,
                   textAlign: TextAlign.center,
                   style: AppTextStyleSU.regular16(
                     AddFundsSuccessScreen._success,

@@ -6,6 +6,7 @@ import 'package:revun/app_pages/add_property/add_property_cubit.dart';
 import 'package:revun/app_pages/add_property/add_property_state.dart';
 import 'package:revun/common_widget/app_common_button_container.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/models/tour_and_task/tour_slots.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
@@ -31,7 +32,9 @@ class _PropertyAssessmentPickADatePageState
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CommonAppbar(title: "Property Assessment"),
+      appBar: CommonAppbar(
+        title: AppLocalizations.of(context).addPropertyAssessmentTitle,
+      ),
       body: Padding(
         padding: EdgeInsets.symmetric(horizontal: 16.w),
         child: Column(
@@ -39,7 +42,7 @@ class _PropertyAssessmentPickADatePageState
           children: [
             8.verticalSpace,
             Text(
-              "Schedule Event",
+              AppLocalizations.of(context).addPropertyAssessmentScheduleEvent,
               style: AppTextStyleSU.semiBold16(
                 AppColors.lightText,
                 textHeight: 18 / 16,
@@ -48,15 +51,21 @@ class _PropertyAssessmentPickADatePageState
             8.verticalSpace,
             RichText(
               text: TextSpan(
-                text: "Pick a ",
+                text: AppLocalizations.of(context).addPropertyAssessmentPickA,
                 style: AppTextStyleSU.semiBold24(AppColors.primaryText),
                 children: [
                   TextSpan(
-                    text: "date ",
+                    text:
+                        AppLocalizations.of(
+                          context,
+                        ).addPropertyAssessmentDateWord,
                     style: AppTextStyleSU.semiBold24(AppColors.blueSegment2),
                   ),
                   TextSpan(
-                    text: "for your event!",
+                    text:
+                        AppLocalizations.of(
+                          context,
+                        ).addPropertyAssessmentForYourEvent,
                     style: AppTextStyleSU.semiBold24(AppColors.primaryText),
                   ),
                 ],
@@ -197,19 +206,28 @@ class _PropertyAssessmentPickADatePageState
                       if (state.propertyAssessmentData?.assessmentDate != null)
                         RichText(
                           text: TextSpan(
-                            text: "Pick a ",
+                            text:
+                                AppLocalizations.of(
+                                  context,
+                                ).addPropertyAssessmentPickA,
                             style: AppTextStyleSU.semiBold24(
                               AppColors.primaryText,
                             ),
                             children: [
                               TextSpan(
-                                text: "time",
+                                text:
+                                    AppLocalizations.of(
+                                      context,
+                                    ).addPropertyAssessmentTimeWord,
                                 style: AppTextStyleSU.semiBold24(
                                   AppColors.blueSegment,
                                 ),
                               ),
                               TextSpan(
-                                text: " for your tour.",
+                                text:
+                                    AppLocalizations.of(
+                                      context,
+                                    ).addPropertyAssessmentForYourTour,
                                 style: AppTextStyleSU.semiBold24(
                                   AppColors.primaryText,
                                 ),
@@ -287,7 +305,7 @@ class _PropertyAssessmentPickADatePageState
             BlocBuilder<AddPropertyCubit, AddPropertyState>(
               builder: (context, state) {
                 return AppCommonButtonContainer(
-                  text: "Save",
+                  text: AppLocalizations.of(context).save,
                   onPressed: () {
                     context
                         .read<AddPropertyCubit>()

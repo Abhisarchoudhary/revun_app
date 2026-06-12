@@ -9,6 +9,7 @@ import 'package:revun/common_widget/app_common_button.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/loading_indicator.dart';
 import 'package:revun/common_widget/step_indicator.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
@@ -45,7 +46,7 @@ class _RoommatePetBoundariesPageState extends State<RoommatePetBoundariesPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: CommonAppbar(
-        title: "Roommate preferences",
+        title: AppLocalizations.of(context).roommatePreferences,
         actions: [
           TextButton(
             onPressed: () {
@@ -59,7 +60,7 @@ class _RoommatePetBoundariesPageState extends State<RoommatePetBoundariesPage> {
               );
             },
             child: Text(
-              "Skip",
+              AppLocalizations.of(context).skip,
               style: AppTextStyleSU.regular14(
                 AppColors.primaryColor,
                 isUnderline: true,
@@ -76,7 +77,7 @@ class _RoommatePetBoundariesPageState extends State<RoommatePetBoundariesPage> {
             // Hero Image
             HeroImageOverlay(
               imagePath: ImagePath.roommatePreferencesImage8,
-              text: "Pets, allergies & lifestyle choices",
+              text: AppLocalizations.of(context).roommatePetsLifestyleTitle,
               blurIntensity: 15,
               height: 220,
             ),
@@ -89,7 +90,7 @@ class _RoommatePetBoundariesPageState extends State<RoommatePetBoundariesPage> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    "What are your pet boundaries?",
+                    AppLocalizations.of(context).roommatePetBoundariesQuestion,
                     style: AppTextStyleSU.semiBold18(AppColors.primaryText),
                   ),
                   16.verticalSpace,
@@ -109,7 +110,7 @@ class _RoommatePetBoundariesPageState extends State<RoommatePetBoundariesPage> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    "Do you have allergies?",
+                    AppLocalizations.of(context).roommatePetAllergiesQuestion,
                     style: AppTextStyleSU.semiBold18(AppColors.primaryText),
                   ),
                   16.verticalSpace,
@@ -178,7 +179,7 @@ class _RoommatePetBoundariesPageState extends State<RoommatePetBoundariesPage> {
                       state.isSavingPreferences
                           ? const LoadingIndicator()
                           : Text(
-                            "Save & Next",
+                            AppLocalizations.of(context).roommateSaveAndNext,
                             style: AppTextStyleSU.semiBold18(
                               AppColors.textWhiteColor,
                             ),

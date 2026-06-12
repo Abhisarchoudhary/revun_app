@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
@@ -21,7 +22,7 @@ class _ViewProfileViewState extends State<ViewProfileView> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      appBar: CommonAppbar(title: "Profile"),
+      appBar: CommonAppbar(title: AppLocalizations.of(context).profileTitle),
       body: SingleChildScrollView(
         padding: EdgeInsets.symmetric(horizontal: 16.w),
         child: Column(
@@ -135,7 +136,7 @@ class _ViewProfileViewState extends State<ViewProfileView> {
                   Padding(
                     padding: EdgeInsets.only(top: 4),
                     child: Text(
-                      "Rating",
+                      AppLocalizations.of(context).profileRating,
                       style: AppTextStyleSU.regular16(AppColors.subTextColor2),
                     ),
                   ),
@@ -178,7 +179,7 @@ class _ViewProfileViewState extends State<ViewProfileView> {
                   ),
                   4.horizontalSpace,
                   Text(
-                    "Points",
+                    AppLocalizations.of(context).viewProfilePoints,
                     style: AppTextStyleSU.regular16(AppColors.subTextColor2),
                   ),
                 ],
@@ -195,7 +196,7 @@ class _ViewProfileViewState extends State<ViewProfileView> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          "Introduction",
+          AppLocalizations.of(context).viewProfileIntroduction,
           style: AppTextStyleSU.semiBold18(AppColors.primaryText),
         ),
         16.verticalSpace,
@@ -230,9 +231,7 @@ class _ViewProfileViewState extends State<ViewProfileView> {
         16.verticalSpace,
         // Bio text
         Text(
-          "I'm 27 years old and work full-time as a bank teller with a steady 9-to-5 schedule. Since my weekdays are usually structured, I really appreciate coming home to a space that feels calm, clean, and welcoming. I'm looking for a long-term living arrangement (12+ months) with a roommate who values mutual respect and a comfortable home environment."
-          "\n\n"
-          "I'd describe myself as more on the introverted side, but I enjoy occasional conversations, shared meals, or movie nights. I also value personal space and quiet time, so I'm respectful of boundaries. On weekends, I usually like to relax, catch up on reading, or explore new cafés around the city.",
+          AppLocalizations.of(context).viewProfileBio,
           style: AppTextStyleSU.regular16(
             AppColors.primaryText,
             textHeight: 24 / 16,
@@ -245,7 +244,9 @@ class _ViewProfileViewState extends State<ViewProfileView> {
         GestureDetector(
           onTap: () => setState(() => _isExpanded = !_isExpanded),
           child: Text(
-            _isExpanded ? "Read less" : "Read more",
+            _isExpanded
+                ? AppLocalizations.of(context).viewProfileReadLess
+                : AppLocalizations.of(context).viewProfileReadMore,
             style: AppTextStyleSU.semiBold16(AppColors.secondaryText),
           ),
         ),
@@ -261,7 +262,7 @@ class _ViewProfileViewState extends State<ViewProfileView> {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Text(
-              "Reviews",
+              AppLocalizations.of(context).viewProfileReviews,
               style: AppTextStyleSU.semiBold18(AppColors.primaryText),
             ),
             _buildStarRating(4.5),
@@ -278,10 +279,9 @@ class _ViewProfileViewState extends State<ViewProfileView> {
                 height: 190.h,
                 child: _buildReviewCard(
                   name: "James C",
-                  role: "Landlord",
+                  role: AppLocalizations.of(context).viewProfileRoleLandlord,
                   timeAgo: "3 days ago",
-                  review:
-                      "John was a responsible tenant who paid rent on time. He kept the unit clean and followed all house rules.",
+                  review: AppLocalizations.of(context).viewProfileReviewSample1,
                   imageAsset: ImagePath.tenantFrame,
                 ),
               ),
@@ -291,10 +291,9 @@ class _ViewProfileViewState extends State<ViewProfileView> {
                 height: 190.h,
                 child: _buildReviewCard(
                   name: "Sarah M",
-                  role: "Landlord",
+                  role: AppLocalizations.of(context).viewProfileRoleLandlord,
                   timeAgo: "2 weeks ago",
-                  review:
-                      "John was a great tenant. He was always communicative and professional throughout the tenancy.",
+                  review: AppLocalizations.of(context).viewProfileReviewSample2,
                   imageAsset: ImagePath.tenantFrame,
                 ),
               ),

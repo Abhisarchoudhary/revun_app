@@ -12,12 +12,12 @@ import 'package:revun/common_widget/app_bar_common.dart';
 import 'package:revun/common_widget/app_common_button.dart';
 import 'package:revun/common_widget/app_underline_text.dart';
 import 'package:revun/common_widget/show_app_message.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/routes/app_pages.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
 import 'package:revun/utils/navigation.dart';
-import 'package:revun/utils/strings.dart';
 import 'package:revun/utils/svg_icon.dart';
 
 class CommonOtpPage extends StatefulWidget {
@@ -91,7 +91,7 @@ class _CommonOtpPageState extends State<CommonOtpPage> {
       appBar: AppBarCommon(
         assetPath: ImagePath.backThemeIcon,
         iconHeight: 40,
-        titleText: Strings.enterCode,
+        titleText: AppLocalizations.of(context).commonOtpEnterCode,
       ),
       resizeToAvoidBottomInset: true,
       body: ctx.isAccountChange ? _buildAccountChangeBody() : _buildAuthBody(),
@@ -138,7 +138,7 @@ class _CommonOtpPageState extends State<CommonOtpPage> {
                     : widget.otpContext == OtpContext.changeEmail
                     ? 'We sent 6-digit code to ${widget.email}'
                     : widget.otpContext == OtpContext.changeRecoveryPhone
-                    ? 'We sent 6-digit code to your registered phone'
+                    ? AppLocalizations.of(context).commonOtpSentToRegisteredPhone
                     : 'We sent 6-digit code to ${widget.countryCode} ${widget.phoneNumber}',
                 textAlign: TextAlign.left,
                 style: (hasError
@@ -162,7 +162,7 @@ class _CommonOtpPageState extends State<CommonOtpPage> {
                       child: Row(
                         children: [
                           AppUnderlinedText(
-                            text: 'Resend code',
+                            text: AppLocalizations.of(context).commonOtpResendCode,
                             style: AppTextStyleSU.semiBold14(
                               AppColors.lightText,
                               isUnderline: true,
@@ -204,7 +204,7 @@ class _CommonOtpPageState extends State<CommonOtpPage> {
                         }
                         if (mounted && !success) {
                           ShowAppMessage.showToast(
-                            cubit.state.otpMessage ?? 'Failed to resend',
+                            cubit.state.otpMessage ?? AppLocalizations.of(context).commonOtpFailedToResend,
                             type: ToastType.error,
                           );
                         }
@@ -214,7 +214,7 @@ class _CommonOtpPageState extends State<CommonOtpPage> {
                         child: Row(
                           children: [
                             AppUnderlinedText(
-                              text: 'Resend code',
+                              text: AppLocalizations.of(context).commonOtpResendCode,
                               style: AppTextStyleSU.semiBold14(
                                 AppColors.primaryText,
                                 isUnderline: true,
@@ -249,7 +249,7 @@ class _CommonOtpPageState extends State<CommonOtpPage> {
                 width: double.infinity,
                 height: 50.h,
                 child: AppCommonButton(
-                  text: 'Verify',
+                  text: AppLocalizations.of(context).commonOtpVerify,
                   isLoading: state.isLoadingVerify,
                   onPressed: () async {
                     FocusScope.of(context).unfocus();
@@ -280,16 +280,16 @@ class _CommonOtpPageState extends State<CommonOtpPage> {
                     if (success && mounted) {
                       ShowAppMessage.showToast(
                         widget.otpContext == OtpContext.changeEmail
-                            ? 'Email updated successfully'
+                            ? AppLocalizations.of(context).commonOtpEmailUpdatedSuccessfully
                             : widget.otpContext ==
                                 OtpContext.changeRecoveryPhone
-                            ? 'Recovery phone updated successfully'
-                            : 'Phone number updated successfully',
+                            ? AppLocalizations.of(context).commonOtpRecoveryPhoneUpdatedSuccessfully
+                            : AppLocalizations.of(context).commonOtpPhoneNumberUpdatedSuccessfully,
                       );
                       Navigator.of(context).pop(true);
                     } else if (mounted) {
                       ShowAppMessage.showToast(
-                        cubit.state.otpMessage ?? 'Verification failed',
+                        cubit.state.otpMessage ?? AppLocalizations.of(context).commonOtpVerificationFailed,
                         type: ToastType.error,
                       );
                     }
@@ -388,7 +388,7 @@ class _CommonOtpPageState extends State<CommonOtpPage> {
                           child: Row(
                             children: [
                               AppUnderlinedText(
-                                text: 'Resend code',
+                                text: AppLocalizations.of(context).commonOtpResendCode,
                                 style: AppTextStyleSU.semiBold14(
                                   AppColors.lightText,
                                   isUnderline: true,
@@ -422,7 +422,7 @@ class _CommonOtpPageState extends State<CommonOtpPage> {
                             child: Row(
                               children: [
                                 AppUnderlinedText(
-                                  text: 'Resend code',
+                                  text: AppLocalizations.of(context).commonOtpResendCode,
                                   style: AppTextStyleSU.semiBold14(
                                     AppColors.primaryText,
                                     isUnderline: true,
@@ -458,7 +458,7 @@ class _CommonOtpPageState extends State<CommonOtpPage> {
                                 ),
                                 8.horizontalSpace,
                                 Text(
-                                  'Edit phone number',
+                                  AppLocalizations.of(context).commonOtpEditPhoneNumber,
                                   style: AppTextStyleSU.regular14(
                                     AppColors.primaryText,
                                   ),
@@ -473,7 +473,7 @@ class _CommonOtpPageState extends State<CommonOtpPage> {
                     width: double.infinity,
                     height: 50.h,
                     child: AppCommonButton(
-                      text: 'Verify',
+                      text: AppLocalizations.of(context).commonOtpVerify,
                       isLoading: state.isLoadingVerify,
                       onPressed: () async {
                         FocusScope.of(context).unfocus();

@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl/intl.dart';
 import 'package:revun/app_pages/your_tour/widgets/tour_list_widget.dart';
 import 'package:revun/common_widget/app_common_text_button.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/models/tour_and_task/tour_and_task.dart';
 import 'package:revun/routes/app_pages.dart';
 import 'package:revun/theme/app_colors.dart';
@@ -36,11 +37,14 @@ class TimeAdjustedDialogWidget extends StatelessWidget {
             children: [
               RichText(
                 text: TextSpan(
-                  text: "Time ",
+                  text: AppLocalizations.of(context).tourTimeUpdatedTitlePrefix,
                   style: AppTextStyleSU.semiBold24(AppColors.primaryText),
                   children: [
                     TextSpan(
-                      text: "Updated",
+                      text:
+                          AppLocalizations.of(
+                            context,
+                          ).tourTimeUpdatedTitleHighlight,
                       style: AppTextStyleSU.semiBold24(
                         AppColors.newPrimaryColor,
                       ),
@@ -54,7 +58,10 @@ class TimeAdjustedDialogWidget extends StatelessWidget {
                 text: TextSpan(
                   children: [
                     TextSpan(
-                      text: "Your tour has been rescheduled by",
+                      text:
+                          AppLocalizations.of(
+                            context,
+                          ).tourRescheduledByPrefix,
                       style: AppTextStyleSU.regular16(
                         AppColors.primaryText,
                         textHeight: 20 / 16,
@@ -69,7 +76,8 @@ class TimeAdjustedDialogWidget extends StatelessWidget {
                       ),
                     ),
                     TextSpan(
-                      text: "\n\nYour agent, Anthony M, has been notified.",
+                      text:
+                          "\n\n${AppLocalizations.of(context).tourAgentNotified}",
                       style: AppTextStyleSU.regular16(
                         AppColors.primaryText,
                         textHeight: 20 / 16,
@@ -93,7 +101,7 @@ class TimeAdjustedDialogWidget extends StatelessWidget {
               ),
               16.verticalSpace,
               AppCommonTextButton(
-                text: "Done",
+                text: AppLocalizations.of(context).done,
                 onPressed:
                     () => NavigationService.navigateToReplacementAndRemove(
                       AppRoutes.yourTourView,

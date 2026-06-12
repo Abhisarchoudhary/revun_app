@@ -551,10 +551,10 @@ class _YourDetailsWidgetState extends State<YourDetailsWidget> {
               padding: EdgeInsets.symmetric(horizontal: 16),
               child: MyAccountTextField(
                 labelTextSize: 16,
-                labelText: "Select a date",
+                labelText: AppLocalizations.of(context).scheduleTourSelectADate,
                 labelSpace: 16.verticalSpace,
                 readOnly: true,
-                hintText: "Choose date",
+                hintText: AppLocalizations.of(context).scheduleTourChooseDate,
                 hasError:
                     state.moveInDateError != null &&
                     state.moveInDateError!.isError == true,
@@ -594,7 +594,7 @@ class _YourDetailsWidgetState extends State<YourDetailsWidget> {
                   padding: EdgeInsets.symmetric(horizontal: 16),
                   child: AppCommonButtonContainer(
                     onPressed: () => _proceedAfterMoveInDate(context),
-                    text: "Continue",
+                    text: AppLocalizations.of(context).scheduleTourContinue,
                     backgroundColor: AppColors.newPrimaryColor,
                     isDisabled: !isEnabled,
                     borderRadius: BorderRadius.circular(16.r),
@@ -618,7 +618,9 @@ Future<void> _proceedAfterMoveInDate(BuildContext context) async {
   final cubit = context.read<ScheduleTourCubit>();
   cubit.validateAndShowError();
   if (cubit.state.preferredMoveInDate == null) {
-    ShowAppMessage.showToast("Please select a move-in date.");
+    ShowAppMessage.showToast(
+      AppLocalizations.of(context).scheduleTourPleaseSelectMoveInDate,
+    );
     return;
   }
 

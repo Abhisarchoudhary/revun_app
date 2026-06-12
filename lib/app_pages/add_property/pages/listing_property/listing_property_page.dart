@@ -8,6 +8,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:revun/app_pages/add_property/pages/listing_property/feature_accordion_item.dart';
 import 'package:revun/common_widget/app_common_button_container.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
@@ -220,7 +221,7 @@ class _ListingPropertyPageState extends State<ListingPropertyPage> {
                   color: Colors.white,
                 ),
                 child: AppCommonButtonContainer(
-                  text: "List Property",
+                  text: AppLocalizations.of(context).listingPropertyListButton,
                   onPressed: () async {
                     final success = await context.read<AddPropertyCubit>().submitFullProperty();
                     if (success) {

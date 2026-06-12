@@ -2,6 +2,7 @@ import 'dart:ui';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
@@ -12,7 +13,7 @@ class AutoPayCurrentDuesDialog extends StatelessWidget {
     return showGeneralDialog<bool>(
       context: context,
       barrierDismissible: true,
-      barrierLabel: 'AutoPay current dues',
+      barrierLabel: AppLocalizations.of(context).autopayCurrentDuesTitle,
       barrierColor: AppColors.primaryColor.withOpacity(0.5),
       pageBuilder: (_, __, ___) => const AutoPayCurrentDuesDialog(),
       transitionBuilder: (_, animation, __, child) {
@@ -45,13 +46,13 @@ class AutoPayCurrentDuesDialog extends StatelessWidget {
               child: Column(
                 children: [
                   Text(
-                    'AutoPay current dues?',
+                    AppLocalizations.of(context).autopayCurrentDuesQuestion,
                     textAlign: TextAlign.center,
                     style: AppTextStyleSU.bold(AppColors.primaryText, 20),
                   ),
                   16.verticalSpace,
                   Text(
-                    'We noticed that you have some dues pending to be paid. We can pay them with a single tap.',
+                    AppLocalizations.of(context).autopayCurrentDuesMessage,
                     textAlign: TextAlign.center,
                     style: AppTextStyleSU.regular16(AppColors.primaryText),
                   ),
@@ -69,7 +70,7 @@ class AutoPayCurrentDuesDialog extends StatelessWidget {
                       child: Padding(
                         padding: EdgeInsets.symmetric(vertical: 14.h),
                         child: Text(
-                          'Cancel',
+                          AppLocalizations.of(context).cancel,
                           textAlign: TextAlign.center,
                           style: AppTextStyleSU.regular16(
                             AppColors.primaryText,
@@ -84,7 +85,7 @@ class AutoPayCurrentDuesDialog extends StatelessWidget {
                       child: Padding(
                         padding: EdgeInsets.symmetric(vertical: 14.h),
                         child: Text(
-                          'Pay',
+                          AppLocalizations.of(context).autopayPay,
                           textAlign: TextAlign.center,
                           style: AppTextStyleSU.semiBold16(
                             const Color(0xFF5EA500),

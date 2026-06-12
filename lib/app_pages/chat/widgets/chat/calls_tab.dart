@@ -6,6 +6,7 @@ import 'package:revun/app_pages/chat/cubit/call_history/call_history_state.dart'
 import 'package:revun/app_pages/chat/cubit/chat/chat_cubit.dart';
 import 'package:revun/app_pages/chat/cubit/chat/chat_state.dart';
 import 'package:revun/app_pages/chat/widgets/chat/call_history_item.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
@@ -20,7 +21,7 @@ class CallsTab extends StatelessWidget {
         if (chatState.status != ChatStatus.connected ||
             chatState.videoClient == null ||
             chatState.userId == null) {
-          return _buildLoadingState();
+          return _buildLoadingState(context);
         }
 
         // Provide CallHistoryCubit
@@ -36,7 +37,7 @@ class CallsTab extends StatelessWidget {
     );
   }
 
-  Widget _buildLoadingState() {
+  Widget _buildLoadingState(BuildContext context) {
     return Center(
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
@@ -44,7 +45,7 @@ class CallsTab extends StatelessWidget {
           CircularProgressIndicator(color: AppColors.primaryColor),
           SizedBox(height: 16.h),
           Text(
-            'Loading...',
+            AppLocalizations.of(context).loading,
             style: TextStyle(fontSize: 14.sp, color: AppColors.secondaryText),
           ),
         ],
@@ -80,14 +81,14 @@ class _CallsTabContent extends StatelessWidget {
         children: [
           _buildFilterChip(
             context,
-            'All',
+            AppLocalizations.of(context).chatCallFilterAll,
             CallFilterType.all,
             state.filter == CallFilterType.all,
           ),
           SizedBox(width: 8.w),
           _buildFilterChip(
             context,
-            'Missed',
+            AppLocalizations.of(context).chatCallFilterMissed,
             CallFilterType.missed,
             state.filter == CallFilterType.missed,
           ),
@@ -132,7 +133,7 @@ class _CallsTabContent extends StatelessWidget {
 
   Widget _buildCallList(BuildContext context, CallHistoryState state) {
     if (state.isLoading) {
-      return _buildLoadingState();
+      return _buildLoadingState(context);
     }
 
     if (state.hasError) {
@@ -140,12 +141,12 @@ class _CallsTabContent extends StatelessWidget {
     }
 
     if (state.callHistory.isEmpty) {
-      return _buildEmptyState();
+      return _buildEmptyState(context);
     }
 
     final filteredCalls = state.filteredCalls;
     if (filteredCalls.isEmpty) {
-      return _buildNoFilteredCallsState(state.filter);
+      return _buildNoFilteredCallsState(context, state.filter);
     }
 
     // Group calls by date
@@ -262,7 +263,7 @@ class _CallsTabContent extends StatelessWidget {
                 ),
                 SizedBox(width: 8.w),
                 Text(
-                  'Loading...',
+                  AppLocalizations.of(context).loading,
                   style: TextStyle(
                     fontSize: 14.sp,
                     color: AppColors.primaryText,
@@ -272,7 +273,7 @@ class _CallsTabContent extends StatelessWidget {
                 Icon(Icons.phone, size: 16.sp, color: AppColors.primaryColor),
                 SizedBox(width: 8.w),
                 Text(
-                  'Load More Calls',
+                  AppLocalizations.of(context).chatCallLoadMore,
                   style: TextStyle(
                     fontSize: 14.sp,
                     color: AppColors.primaryText,
@@ -291,7 +292,7 @@ class _CallsTabContent extends StatelessWidget {
     // Could navigate to call detail screen or start a new call
   }
 
-  Widget _buildLoadingState() {
+  Widget _buildLoadingState(BuildContext context) {
     return Center(
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
@@ -299,7 +300,7 @@ class _CallsTabContent extends StatelessWidget {
           CircularProgressIndicator(color: AppColors.primaryColor),
           SizedBox(height: 16.h),
           Text(
-            'Loading call history...',
+            AppLocalizations.of(context).chatCallLoadingHistory,
             style: TextStyle(fontSize: 14.sp, color: AppColors.secondaryText),
           ),
         ],
@@ -315,7 +316,7 @@ class _CallsTabContent extends StatelessWidget {
           Icon(Icons.phone_outlined, size: 64.sp, color: AppColors.lightText),
           SizedBox(height: 16.h),
           Text(
-            'Failed to load call history',
+            AppLocalizations.of(context).chatCallLoadHistoryFailed,
             style: TextStyle(fontSize: 16.sp, color: AppColors.secondaryText),
           ),
           if (errorMessage != null) ...[
@@ -348,7 +349,7 @@ class _CallsTabContent extends StatelessWidget {
                   ),
                   SizedBox(width: 8.w),
                   Text(
-                    'Retry',
+                    AppLocalizations.of(context).retry,
                     style: TextStyle(
                       fontSize: 14.sp,
                       color: AppColors.primaryColor,
@@ -363,7 +364,7 @@ class _CallsTabContent extends StatelessWidget {
     );
   }
 
-  Widget _buildEmptyState() {
+  Widget _buildEmptyState(BuildContext context) {
     return Center(
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
@@ -371,7 +372,7 @@ class _CallsTabContent extends StatelessWidget {
           Icon(Icons.phone_outlined, size: 64.sp, color: AppColors.lightText),
           SizedBox(height: 16.h),
           Text(
-            'No Calls',
+            AppLocalizations.of(context).chatCallEmptyTitle,
             style: TextStyle(
               fontSize: 18.sp,
               fontWeight: FontWeight.w600,
@@ -380,7 +381,7 @@ class _CallsTabContent extends StatelessWidget {
           ),
           SizedBox(height: 8.h),
           Text(
-            'Call history will appear here',
+            AppLocalizations.of(context).chatCallEmptySubtitle,
             style: TextStyle(fontSize: 14.sp, color: AppColors.secondaryText),
           ),
         ],
@@ -388,8 +389,18 @@ class _CallsTabContent extends StatelessWidget {
     );
   }
 
-  Widget _buildNoFilteredCallsState(CallFilterType filter) {
-    final filterName = filter == CallFilterType.all ? '' : 'missed';
+  Widget _buildNoFilteredCallsState(
+    BuildContext context,
+    CallFilterType filter,
+  ) {
+    final l10n = AppLocalizations.of(context);
+    final isMissed = filter != CallFilterType.all;
+    final title =
+        isMissed ? l10n.chatCallNoMissedCallsTitle : l10n.chatCallNoCallsTitle;
+    final subtitle =
+        isMissed
+            ? l10n.chatCallNoMissedCallsSubtitle
+            : l10n.chatCallNoCallsSubtitle;
 
     return Center(
       child: Column(
@@ -398,7 +409,7 @@ class _CallsTabContent extends StatelessWidget {
           Icon(Icons.phone_outlined, size: 64.sp, color: AppColors.lightText),
           SizedBox(height: 16.h),
           Text(
-            'No $filterName calls',
+            title,
             style: TextStyle(
               fontSize: 18.sp,
               fontWeight: FontWeight.w600,
@@ -407,7 +418,7 @@ class _CallsTabContent extends StatelessWidget {
           ),
           SizedBox(height: 8.h),
           Text(
-            'No $filterName calls found',
+            subtitle,
             style: TextStyle(fontSize: 14.sp, color: AppColors.secondaryText),
           ),
         ],

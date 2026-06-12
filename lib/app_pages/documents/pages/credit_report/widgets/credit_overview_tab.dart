@@ -4,6 +4,7 @@ import 'package:revun/app_pages/documents/pages/credit_report/widgets/equifax_ba
 import 'package:revun/common_widget/step_arc_widget.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 
 // ---------------------------------------------------------------------------
 // Credit Overview Tab
@@ -177,7 +178,7 @@ class CreditOverviewTab extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
                     Text(
-                      'Credit Report Overview',
+                      AppLocalizations.of(context).creditReportOverview,
                       style: AppTextStyleSU.semiBold20(AppColors.primaryText),
                     ),
                     const EquifaxBadge(),
@@ -249,7 +250,7 @@ class CreditOverviewTab extends StatelessWidget {
                                     ),
                                   ),
                                   Text(
-                                    'Poor',
+                                    AppLocalizations.of(context).creditScorePoor,
                                     style: AppTextStyleSU.regular13(
                                       const Color(0xFF6A7282),
                                     ),
@@ -267,12 +268,12 @@ class CreditOverviewTab extends StatelessWidget {
 
                 20.verticalSpace,
                 Text(
-                  'Credit Score',
+                  AppLocalizations.of(context).creditScoreLabel,
                   style: AppTextStyleSU.semiBold16(AppColors.primaryText),
                 ),
                 4.verticalSpace,
                 Text(
-                  'Out of 900',
+                  AppLocalizations.of(context).creditScoreOutOf900,
                   style: AppTextStyleSU.regular12(AppColors.textSecondary),
                 ),
                 // SizedBox(height: 20.h),
@@ -388,7 +389,9 @@ class CreditOverviewTab extends StatelessWidget {
                                       ),
                                       8.verticalSpace,
                                       Text(
-                                        'Great',
+                                        AppLocalizations.of(
+                                          context,
+                                        ).creditScoreGreat,
                                         style: AppTextStyleSU.regular13(
                                           const Color(0xFF6A7282),
                                         ),
@@ -560,14 +563,16 @@ class CreditOverviewTab extends StatelessWidget {
                       Column(
                         children: [
                           Text(
-                            'Debt to income',
+                            AppLocalizations.of(context).creditDebtToIncome,
                             style: AppTextStyleSU.semiBold16(
                               AppColors.primaryColor,
                             ),
                           ),
                           4.verticalSpace,
                           Text(
-                            'As a % of monthly income',
+                            AppLocalizations.of(
+                              context,
+                            ).creditPercentOfMonthlyIncome,
                             style: AppTextStyleSU.regular12(
                               AppColors.textSecondary,
                             ),
@@ -577,14 +582,16 @@ class CreditOverviewTab extends StatelessWidget {
                       Column(
                         children: [
                           Text(
-                            'Rent to income',
+                            AppLocalizations.of(context).creditRentToIncome,
                             style: AppTextStyleSU.semiBold16(
                               AppColors.primaryColor,
                             ),
                           ),
                           4.verticalSpace,
                           Text(
-                            'As a % of monthly income',
+                            AppLocalizations.of(
+                              context,
+                            ).creditPercentOfMonthlyIncome,
                             style: AppTextStyleSU.regular12(
                               AppColors.textSecondary,
                             ),
@@ -611,7 +618,7 @@ class CreditOverviewTab extends StatelessWidget {
                       Row(
                         children: [
                           Text(
-                            'Positives',
+                            AppLocalizations.of(context).creditPositives,
                             style: AppTextStyleSU.semiBold18(
                               AppColors.primaryColor,
                             ),
@@ -633,9 +640,13 @@ class CreditOverviewTab extends StatelessWidget {
                         ],
                       ),
                       16.verticalSpace,
-                      _bulletRow('Good rent to income affordability'),
+                      _bulletRow(
+                        AppLocalizations.of(context).creditGoodAffordability,
+                      ),
                       SizedBox(height: 5.h),
-                      _bulletRow('Good landlord reference'),
+                      _bulletRow(
+                        AppLocalizations.of(context).creditGoodLandlordRef,
+                      ),
                     ],
                   ),
                 ),
@@ -657,7 +668,7 @@ class CreditOverviewTab extends StatelessWidget {
                       Row(
                         children: [
                           Text(
-                            'Warnings',
+                            AppLocalizations.of(context).creditWarnings,
                             style: AppTextStyleSU.semiBold18(
                               AppColors.primaryColor,
                             ),
@@ -681,15 +692,25 @@ class CreditOverviewTab extends StatelessWidget {
                         ],
                       ),
                       16.verticalSpace,
-                      _bulletRow('High debt payments'),
+                      _bulletRow(
+                        AppLocalizations.of(context).creditHighDebtPayments,
+                      ),
                       SizedBox(height: 5.h),
-                      _bulletRow('Failed ID verification'),
+                      _bulletRow(
+                        AppLocalizations.of(context).creditFailedIdVerification,
+                      ),
                       SizedBox(height: 5.h),
-                      _bulletRow('Late payments'),
+                      _bulletRow(
+                        AppLocalizations.of(context).creditLatePayments,
+                      ),
                       SizedBox(height: 5.h),
-                      _bulletRow('Poor credit score'),
+                      _bulletRow(
+                        AppLocalizations.of(context).creditPoorCreditScore,
+                      ),
                       SizedBox(height: 5.h),
-                      _bulletRow('Potential eviction record found'),
+                      _bulletRow(
+                        AppLocalizations.of(context).creditPotentialEviction,
+                      ),
                     ],
                   ),
                 ),
@@ -710,7 +731,7 @@ class CreditOverviewTab extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Equifax Credit Report',
+                  AppLocalizations.of(context).creditEquifaxReport,
                   style: AppTextStyleSU.semiBold18(AppColors.primaryText),
                 ),
 
@@ -731,7 +752,7 @@ class CreditOverviewTab extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text(
-                        'Credit Score',
+                        AppLocalizations.of(context).creditScoreLabel,
                         style: AppTextStyleSU.semiBold16(AppColors.primaryText),
                       ),
                       Text(
@@ -745,11 +766,17 @@ class CreditOverviewTab extends StatelessWidget {
                 ),
                 8.verticalSpace,
                 // Container(height: 1, color: const Color(0xFFE5E7EB)),
-                _infoRow('Monthly debt payment', '\$1,617'),
-                _infoRow('Total debt', '\$220,863'),
-                _warningRow('Collections'),
-                _warningRow('Bankruptcies'),
-                _warningRow('Legal items'),
+                _infoRow(
+                  AppLocalizations.of(context).creditMonthlyDebtPayment,
+                  '\$1,617',
+                ),
+                _infoRow(
+                  AppLocalizations.of(context).creditTotalDebt,
+                  '\$220,863',
+                ),
+                _warningRow(AppLocalizations.of(context).creditCollections),
+                _warningRow(AppLocalizations.of(context).creditBankruptcies),
+                _warningRow(AppLocalizations.of(context).creditLegalItems),
 
                 SizedBox(height: 24.h),
                 Stack(
@@ -886,14 +913,14 @@ class CreditOverviewTab extends StatelessWidget {
                     Expanded(
                       child: _scoreLegendItem(
                         AppColors.errorColor,
-                        'Low',
+                        AppLocalizations.of(context).creditScoreLow,
                         '360-559',
                       ),
                     ),
                     Expanded(
                       child: _scoreLegendItem(
                         AppColors.warningBgColor2,
-                        'Fair',
+                        AppLocalizations.of(context).creditScoreFair,
                         '560-639',
                       ),
                     ),
@@ -901,7 +928,7 @@ class CreditOverviewTab extends StatelessWidget {
                       child: _scoreLegendItem(
                         AppColors.warningColor,
 
-                        'Good',
+                        AppLocalizations.of(context).creditScoreGood,
                         '640-699',
                       ),
                     ),
@@ -914,14 +941,14 @@ class CreditOverviewTab extends StatelessWidget {
                     Expanded(
                       child: _scoreLegendItem(
                         AppColors.verifyColor,
-                        'Great',
+                        AppLocalizations.of(context).creditScoreGreat,
                         '700-759',
                       ),
                     ),
                     Expanded(
                       child: _scoreLegendItem(
                         const Color(0xFF2E7D32),
-                        'Excellent',
+                        AppLocalizations.of(context).creditScoreExcellent,
                         '760+',
                       ),
                     ),

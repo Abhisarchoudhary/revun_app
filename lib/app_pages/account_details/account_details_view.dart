@@ -7,6 +7,7 @@ import 'package:revun/app_pages/account_details/cubit/account_details_state.dart
 import 'package:revun/app_pages/properties/properties_view.dart';
 import 'package:revun/common_widget/app_loader.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
@@ -107,7 +108,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
 
       child: Scaffold(
         appBar: CommonAppbar(
-          title: "My Details",
+          title: AppLocalizations.of(context).accountDetailsMyDetailsTitle,
           actions: [
             IconButton(
               onPressed: () {
@@ -144,7 +145,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                   iconPath: ImagePath.myDetails,
                   iconWidth: 32.w,
                   iconHeight: 32.h,
-                  title: "Personal Information",
+                  title: AppLocalizations.of(context).accountDetailsPersonalInformationTitleCase,
                   value: state.personalInfoProgress,
                   onTap: () {
                     context
@@ -157,7 +158,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                   iconWidth: 32.w,
                   iconHeight: 32.h,
                   iconPath: ImagePath.currentResidence,
-                  title: "Current Residence",
+                  title: AppLocalizations.of(context).accountDetailsCurrentResidenceTitleCase,
                   value: state.currentResidenceProgress,
                   onTap: () {
                     context.read<AccountDetailsCubit>().onCurrentResidenceTap();
@@ -167,7 +168,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                 AccountDetailsRow(
                   iconWidth: 32.w,
                   iconHeight: 32.h,
-                  title: "Source of Income",
+                  title: AppLocalizations.of(context).accountDetailsSourceOfIncomeTitleCase,
                   value: state.sourceOfIncomeProgress,
                   iconPath: ImagePath.sourceOfIncome,
                   onTap: () {
@@ -189,7 +190,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                 AccountDetailsRow(
                   iconWidth: 32.w,
                   iconHeight: 32.h,
-                  title: "References",
+                  title: AppLocalizations.of(context).accountDetailsReferencesTitleCase,
                   value: state.referencesProgress,
                   iconPath: ImagePath.references,
                   onTap: () {
@@ -200,7 +201,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                 AccountDetailsRow(
                   iconWidth: 32.w,
                   iconHeight: 32.h,
-                  title: "Emergency Contact",
+                  title: AppLocalizations.of(context).accountDetailsEmergencyContactTitleCase,
                   value: state.emergencyContactProgress,
                   iconPath: ImagePath.emergencyContact,
                   onTap: () {
@@ -211,7 +212,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                 AccountDetailsRow(
                   iconWidth: 32.w,
                   iconHeight: 32.h,
-                  title: "Vehicles",
+                  title: AppLocalizations.of(context).accountDetailsVehiclesTitleCase,
                   value: state.vehiclesProgress,
                   iconPath: ImagePath.vehicles,
                   onTap: () {
@@ -230,7 +231,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                 AccountDetailsRow(
                   iconWidth: 32.w,
                   iconHeight: 32.h,
-                  title: "Pets",
+                  title: AppLocalizations.of(context).accountDetailsPetsTitleCase,
                   value: state.petsProgress,
                   iconPath: ImagePath.pets,
                   onTap: () {
@@ -250,7 +251,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                   iconWidth: 32.w,
                   iconHeight: 32.h,
                   iconPath: ImagePath.bankDetails,
-                  title: "Bank Details",
+                  title: AppLocalizations.of(context).accountDetailsBankDetailsTitleCase,
                   value: state.bankDetailsProgress,
                   onTap: () {
                     context.read<AccountDetailsCubit>().onBankDetailsTap();
@@ -268,7 +269,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                 AccountDetailsRow(
                   iconWidth: 32.w,
                   iconHeight: 32.h,
-                  title: "Introductory Video",
+                  title: AppLocalizations.of(context).accountDetailsIntroductoryVideoTitleCase,
                   iconPath: ImagePath.introductoryVideo,
                   value: state.introVideoProgress,
                   onTap: () {
@@ -314,7 +315,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                   text: TextSpan(
                     children: [
                       TextSpan(
-                        text: "Let us be your\n",
+                        text: AppLocalizations.of(context).accountDetailsLetUsBeYour,
                         style: AppTextStyleSU.regular18(
                           AppColors.primaryText,
                           textHeight: 20 / 18,
@@ -322,7 +323,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                       ),
 
                       TextSpan(
-                        text: "Guarantor!",
+                        text: AppLocalizations.of(context).accountDetailsGuarantor,
                         style: AppTextStyleSU.bold18(
                           AppColors.primaryText,
                           textHeight: 20 / 18,
@@ -337,7 +338,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                     // Handle Learn more
                   },
                   child: Text(
-                    "Learn more",
+                    AppLocalizations.of(context).accountDetailsLearnMore,
                     style: AppTextStyleSU.bold16(
                       AppColors.newPrimaryColor,
                       textHeight: 24 / 16,
@@ -362,7 +363,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                 top: 8.h,
                 right: 0,
                 child: Text(
-                  "Powered by",
+                  AppLocalizations.of(context).accountDetailsPoweredBy,
                   style: AppTextStyleSU.regular10(AppColors.subTextColor),
                 ),
               ),
@@ -424,7 +425,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
 
   void _showProfileMenu(BuildContext context) {
     showGeneralDialog(
-      barrierLabel: "Menu",
+      barrierLabel: AppLocalizations.of(context).accountDetailsMenuBarrierLabel,
       barrierDismissible: true,
       barrierColor: Colors.transparent,
       transitionDuration: Duration(milliseconds: 200),
@@ -447,24 +448,38 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     _menuItem(
-                      "Documents Vault",
+                      AppLocalizations.of(context).accountDetailsDocumentsVault,
                       ImagePath.documentVault2,
                       14.17.w,
                       16.67.h,
+                      () {
+                        Navigator.pop(context);
+                        NavigationService.navigateTo(AppRoutes.documentsView);
+                      },
                     ),
                     _menuItem(
-                      "View profile as User",
+                      AppLocalizations.of(context).accountDetailsViewProfileAsUser,
                       ImagePath.eyeIcon2,
                       16.41.w,
                       11.67.h,
+                      () {
+                        Navigator.pop(context);
+                        NavigationService.navigateTo(
+                          AppRoutes.viewProfileAsUserView,
+                        );
+                      },
                     ),
 
                     _divider(),
                     _menuItem(
-                      "My QR Code",
+                      AppLocalizations.of(context).accountDetailsMyQrCode,
                       ImagePath.myQRCode2,
                       15.01.w,
                       15.83.h,
+                      () {
+                        Navigator.pop(context);
+                        NavigationService.navigateTo(AppRoutes.myQrCodeView);
+                      },
                     ),
                   ],
                 ),
@@ -490,18 +505,10 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
     String iconPath,
     double iconWidth,
     double iconHeight,
+    VoidCallback onTap,
   ) {
     return InkWell(
-      onTap: () {
-        Navigator.pop(context);
-        if (title == "Documents Vault") {
-          NavigationService.navigateTo(AppRoutes.documentsView);
-        } else if (title == "View profile as User") {
-          NavigationService.navigateTo(AppRoutes.viewProfileAsUserView);
-        } else {
-          NavigationService.navigateTo(AppRoutes.myQrCodeView);
-        }
-      },
+      onTap: onTap,
       child: Padding(
         padding: EdgeInsets.symmetric(horizontal: 16, vertical: 14),
         child: Row(

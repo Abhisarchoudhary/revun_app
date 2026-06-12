@@ -9,6 +9,7 @@ import 'package:revun/app_pages/settings/common_authentication_screen.dart';
 import 'package:revun/app_pages/settings/accounts_detail/reset_password_page.dart';
 import 'package:revun/common_widget/app_common_outline_button.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/ios_date_formatter.dart';
@@ -65,7 +66,7 @@ class _EmailNotddedPageState extends State<EmailNotddedPage> {
       MaterialPageRoute(
         builder:
             (_) => AuthenticationScreen(
-              title: 'Verification',
+              title: AppLocalizations.of(context).emailDetailVerification,
               onPasswordVerified: () {
                 Navigator.pop(context);
                 if (mounted) _navigateToEnterEmail();
@@ -81,7 +82,7 @@ class _EmailNotddedPageState extends State<EmailNotddedPage> {
     // final hasEmail = (userData?.email ?? '').trim().isNotEmpty;
 
     return Scaffold(
-      appBar: CommonAppbar(title: 'Email'),
+      appBar: CommonAppbar(title: AppLocalizations.of(context).email),
       body: BlocBuilder<AccountDetailCubit, AccountDetailState>(
         // buildWhen:
         //     (prev, curr) =>
@@ -109,7 +110,7 @@ class _EmailNotddedPageState extends State<EmailNotddedPage> {
                 16.verticalSpace,
                 if (hasEmail) ...[
                   Text(
-                    'Email',
+                    AppLocalizations.of(context).email,
                     style: AppTextStyleSU.regular18(AppColors.primaryColor),
                   ),
                   SizedBox(height: 8.h),
@@ -131,7 +132,7 @@ class _EmailNotddedPageState extends State<EmailNotddedPage> {
                           tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                         ),
                         child: Text(
-                          'Change',
+                          AppLocalizations.of(context).emailDetailChange,
                           style: AppTextStyleSU.semiBold14(
                             AppColors.primaryColor,
                           ),
@@ -141,19 +142,19 @@ class _EmailNotddedPageState extends State<EmailNotddedPage> {
                   ),
                 ] else ...[
                   Text(
-                    'Your email is not added',
+                    AppLocalizations.of(context).emailDetailNotAdded,
                     style: AppTextStyleSU.semiBold24(AppColors.primaryText),
                   ),
                   16.verticalSpace,
                   Text(
-                    'There was no email added at the time of sign up. You can add it now and even change it later.',
+                    AppLocalizations.of(context).emailDetailNotAddedDescription,
                     style: AppTextStyleSU.regular16(
                       AppColors.subTextColor2,
                     ).copyWith(height: 1.5),
                   ),
                   30.verticalSpace,
                   AppCommonOutlineButton(
-                    text: 'Add email',
+                    text: AppLocalizations.of(context).emailDetailAddEmail,
                     onPressed: _navigateToEnterEmail,
                     height: 50.h,
                     width: double.infinity,
@@ -167,7 +168,7 @@ class _EmailNotddedPageState extends State<EmailNotddedPage> {
                 if (historyItems.isNotEmpty || hasEmail) ...[
                   35.verticalSpace,
                   Text(
-                    'History',
+                    AppLocalizations.of(context).emailDetailHistory,
                     style: AppTextStyleSU.semiBold16(AppColors.subTextColor2),
                   ),
                   20.verticalSpace,
@@ -175,7 +176,9 @@ class _EmailNotddedPageState extends State<EmailNotddedPage> {
                     (item) => _buildHistoryItem(
                       email: item.email ?? '',
                       date: item.date ?? '',
-                      label: item.label ?? 'Updated to',
+                      label:
+                          item.label ??
+                          AppLocalizations.of(context).emailDetailUpdatedTo,
                     ),
                   ),
                 ],

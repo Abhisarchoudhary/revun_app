@@ -110,11 +110,11 @@ class CalendarWidget extends StatelessWidget {
             if (state.selectedDate != null)
               RichText(
                 text: TextSpan(
-                  text: "Choose Your Tour ",
+                  text: AppLocalizations.of(context).scheduleTourChooseYourTour,
                   style: AppTextStyleSU.semiBold24(AppColors.primaryText),
                   children: [
                     TextSpan(
-                      text: "Time",
+                      text: AppLocalizations.of(context).scheduleTourTimeWord,
                       style: AppTextStyleSU.semiBold24(
                         AppColors.newPrimaryColor,
                       ),
@@ -184,7 +184,7 @@ class CalendarWidget extends StatelessWidget {
                 if (state.selectedDate == null ||
                     state.selectedTimeSlot == null) {
                   ShowAppMessage.showToast(
-                    "Please select date and time.",
+                    AppLocalizations.of(context).scheduleTourSelectDateAndTime,
                     type: ToastType.error,
                   );
                 } else {
@@ -206,7 +206,7 @@ class CalendarWidget extends StatelessWidget {
               backgroundColor: AppColors.newPrimaryColor,
               isDisabled:
                   state.selectedDate == null || state.selectedTimeSlot == null,
-              text: "Continue",
+              text: AppLocalizations.of(context).scheduleTourContinue,
               borderRadius: BorderRadius.circular(16.r),
             ),
           ],

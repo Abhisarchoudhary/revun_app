@@ -11,6 +11,7 @@ import 'package:revun/app_pages/event_scheduling/cubit/event_scheduling_state.da
 import 'package:revun/common_widget/app_bar_common.dart';
 import 'package:revun/common_widget/app_common_button_container.dart';
 import 'package:revun/common_widget/step_indicator.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/routes/app_pages.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
@@ -85,7 +86,7 @@ class _AlmostDoneViewState extends State<AlmostDoneView> {
     return Scaffold(
       appBar: AppBarCommon(
         assetPath: ImagePath.backThemeIcon,
-        titleText: "Schedule",
+        titleText: AppLocalizations.of(context).eventSchedulingScheduleTitle,
         iconHeight: 40,
       ),
       body: Padding(
@@ -101,13 +102,17 @@ class _AlmostDoneViewState extends State<AlmostDoneView> {
                       16.verticalSpace,
                       RichText(
                         text: TextSpan(
-                          text: "Almost done—just",
+                          text: AppLocalizations.of(
+                            context,
+                          ).eventSchedulingAlmostDoneJust,
                           style: AppTextStyleSU.semiBold24(
                             AppColors.primaryText,
                           ),
                           children: [
                             TextSpan(
-                              text: " check!",
+                              text: AppLocalizations.of(
+                                context,
+                              ).eventSchedulingAlmostDoneCheck,
                               style: AppTextStyleSU.semiBold24(
                                 AppColors.blueSegment2,
                               ),
@@ -123,8 +128,12 @@ class _AlmostDoneViewState extends State<AlmostDoneView> {
                                 : ImagePath.virtualIcon,
                         text:
                             state.selectedMeetType == MeetType.inPerson
-                                ? "In person consultation"
-                                : "Virtual consultation",
+                                ? AppLocalizations.of(
+                                  context,
+                                ).eventSchedulingInPersonConsultation
+                                : AppLocalizations.of(
+                                  context,
+                                ).eventSchedulingVirtualConsultation,
                       ),
                       8.verticalSpace,
                       InfoRow(
@@ -187,7 +196,9 @@ class _AlmostDoneViewState extends State<AlmostDoneView> {
                       ),
                       24.verticalSpace,
                       Text(
-                          "Location details:",
+                          AppLocalizations.of(
+                            context,
+                          ).eventSchedulingLocationDetails,
                           style: AppTextStyleSU.semiBold18(
                             AppColors.primaryText,
                           ),
@@ -209,7 +220,9 @@ class _AlmostDoneViewState extends State<AlmostDoneView> {
                           Expanded(
                             child: Text(
                               // "$addressLine1$addressLine2",
-                              "290 King St E,\nKitchener, ON N2H 2V5, Canada",
+                              AppLocalizations.of(
+                                context,
+                              ).eventSchedulingSampleLocationAddress,
                               style: AppTextStyleSU.regular18(
                                 AppColors.primaryText,
                                 textHeight: 24/18,
@@ -221,7 +234,7 @@ class _AlmostDoneViewState extends State<AlmostDoneView> {
                         ],
                       ),
                       24.verticalSpace,
-                      Text("Meeting with:",style: AppTextStyleSU.semiBold18(AppColors.primaryText),),
+                      Text(AppLocalizations.of(context).eventSchedulingMeetingWith,style: AppTextStyleSU.semiBold18(AppColors.primaryText),),
                       12.verticalSpace,
                       Row(
                         children: [
@@ -267,7 +280,9 @@ class _AlmostDoneViewState extends State<AlmostDoneView> {
                               4.verticalSpace,
                               Text(
                                 // data?.propertyDetails2?.owner?.type ??
-                                'Finance Specialist',
+                                AppLocalizations.of(
+                                  context,
+                                ).eventSchedulingFinanceSpecialist,
                                 style: AppTextStyleSU.regular14(
                                   AppColors.subTextColor,
                                 ),
@@ -295,7 +310,9 @@ class _AlmostDoneViewState extends State<AlmostDoneView> {
                 BlocBuilder<EventSchedulingCubit, EventSchedulingState>(
                   builder: (context, state) {
                     return AppCommonButtonContainer(
-                      text: "Schedule",
+                      text: AppLocalizations.of(
+                        context,
+                      ).eventSchedulingScheduleButton,
                       onPressed: () {
                         context.read<EventSchedulingCubit>().createEvent().then((value) {
                           if(value != null){
@@ -377,13 +394,15 @@ class _Dialog extends StatelessWidget {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Text(
-                        "Woohoo!!!",
+                        AppLocalizations.of(context).eventSchedulingWoohoo,
                         style: AppTextStyleSU.semiBold24(AppColors.primaryText),
                       ),
                       16.verticalSpace,
                       FittedBox(
                         child: Text(
-                          "Consultation Scheduled Successfully",
+                          AppLocalizations.of(
+                            context,
+                          ).eventSchedulingConsultationScheduledSuccess,
                           style: AppTextStyleSU.semiBold16(
                             AppColors.primaryText,
                             textHeight: 20 / 16,
@@ -403,8 +422,9 @@ class _Dialog extends StatelessWidget {
                       24.verticalSpace,
                       RichText(
                         text: TextSpan(
-                          text:
-                              "Confirm your event within 24 hours of your scheduled appointment.",
+                          text: AppLocalizations.of(
+                            context,
+                          ).eventSchedulingConfirmWithin24Hours,
                           style: AppTextStyleSU.semiBold16(
                             AppColors.primaryText,
                             textHeight: 20 / 16,
@@ -415,7 +435,9 @@ class _Dialog extends StatelessWidget {
                       24.verticalSpace,
                       RichText(
                         text: TextSpan(
-                          text: "Starting ",
+                          text: AppLocalizations.of(
+                            context,
+                          ).eventSchedulingStartingPrefix,
                           style: AppTextStyleSU.regular16(
                             AppColors.primaryText,
                             textHeight: 20 / 16,
@@ -431,8 +453,9 @@ class _Dialog extends StatelessWidget {
                               ),
                             ),
                             TextSpan(
-                              text:
-                                  " you'll receive a push notification and a text reminder—based on your app settings—to make sure you're all set!",
+                              text: AppLocalizations.of(
+                                context,
+                              ).eventSchedulingReminderSuffix,
                               style: AppTextStyleSU.regular16(
                                 AppColors.primaryText,
                                 textHeight: 20 / 16,
@@ -452,7 +475,9 @@ class _Dialog extends StatelessWidget {
                             );
                           },
                           height: 50.h,
-                          text: "Done",
+                          text: AppLocalizations.of(
+                            context,
+                          ).eventSchedulingDoneButton,
                           borderRadius: BorderRadius.circular(16.r),
                         ),
                       ),

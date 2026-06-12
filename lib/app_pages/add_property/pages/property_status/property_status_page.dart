@@ -6,6 +6,7 @@ import 'package:revun/app_pages/add_property/add_property_state.dart';
 import 'package:revun/common_widget/app_common_button_container.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/step_indicator.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/app_pages/add_property/pages/occupant_info/occupant_info_page.dart';
@@ -27,7 +28,9 @@ class _PropertyStatusPageState extends State<PropertyStatusPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CommonAppbar(title: "Property status"),
+      appBar: CommonAppbar(
+        title: AppLocalizations.of(context).addPropertyStatusTitle,
+      ),
       body: Padding(
         padding: EdgeInsets.symmetric(horizontal: 16.w),
         child: BlocBuilder<AddPropertyCubit, AddPropertyState>(
@@ -43,21 +46,31 @@ class _PropertyStatusPageState extends State<PropertyStatusPage> {
                       textHeight: 32 / 24,
                     ),
                     children: [
-                      const TextSpan(text: "Is someone "),
                       TextSpan(
-                        text: "living",
+                        text: AppLocalizations.of(
+                          context,
+                        ).addPropertyStatusQuestionPrefix,
+                      ),
+                      TextSpan(
+                        text: AppLocalizations.of(
+                          context,
+                        ).addPropertyStatusQuestionHighlight,
                         style: AppTextStyleSU.semiBold24(
                           const Color(0xFF2972F5),
                           textHeight: 32 / 24,
                         ),
                       ),
-                      const TextSpan(text: " in the unit?"),
+                      TextSpan(
+                        text: AppLocalizations.of(
+                          context,
+                        ).addPropertyStatusQuestionSuffix,
+                      ),
                     ],
                   ),
                 ),
                 16.verticalSpace,
                 Text(
-                  "Select whether a tenant is living there or not.",
+                  AppLocalizations.of(context).addPropertyStatusSubtitle,
                   style: AppTextStyleSU.regular16(
                     const Color(0xFF99A1AF),
                     textHeight: 16 / 16,
@@ -68,8 +81,9 @@ class _PropertyStatusPageState extends State<PropertyStatusPage> {
                   isSelected:
                       state.propertyStatusData?.selectedPropertyStatus ==
                       PropertyStatus.occupied,
-                  title: "Occupied – ",
-                  subTitle: "Someone lives here now",
+                  title: AppLocalizations.of(context).addPropertyStatusOccupiedTitle,
+                  subTitle:
+                      AppLocalizations.of(context).addPropertyStatusOccupiedSubtitle,
                   onTap: () {
                     context.read<AddPropertyCubit>().propertyStatusChanged(
                       PropertyStatus.occupied,
@@ -81,8 +95,9 @@ class _PropertyStatusPageState extends State<PropertyStatusPage> {
                   isSelected:
                       state.propertyStatusData?.selectedPropertyStatus ==
                       PropertyStatus.vacant,
-                  title: "Vacant – ",
-                  subTitle: "No one lives here",
+                  title: AppLocalizations.of(context).addPropertyStatusVacantTitle,
+                  subTitle:
+                      AppLocalizations.of(context).addPropertyStatusVacantSubtitle,
                   onTap: () {
                     context.read<AddPropertyCubit>().propertyStatusChanged(
                       PropertyStatus.vacant,
@@ -91,7 +106,7 @@ class _PropertyStatusPageState extends State<PropertyStatusPage> {
                 ),
                 Spacer(),
                 AppCommonButtonContainer(
-                  text: "Save",
+                  text: AppLocalizations.of(context).save,
                   isDisabled:
                       state.propertyStatusData?.selectedPropertyStatus == null,
                   onPressed: () {

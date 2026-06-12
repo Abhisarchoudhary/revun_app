@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:revun/app_pages/schedule_tour/schedule_tour_view.dart';
 import 'package:revun/app_pages/your_tour/your_tour_view.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
@@ -44,13 +45,13 @@ class _MaintenanceScheduleSuccessSheet extends StatelessWidget {
         children: [
           24.verticalSpace,
           Text(
-            "Woohoo!!!",
+            AppLocalizations.of(context).maintenanceSuccessWoohoo,
             style: AppTextStyleSU.semiBold24(AppColors.primaryText),
             textAlign: TextAlign.center,
           ),
           12.verticalSpace,
           Text(
-            "Work Order Scheduled Successfully",
+            AppLocalizations.of(context).maintenanceSuccessWorkOrderScheduled,
             style: AppTextStyleSU.semiBold18(AppColors.primaryText),
             textAlign: TextAlign.center,
           ),
@@ -66,7 +67,7 @@ class _MaintenanceScheduleSuccessSheet extends StatelessWidget {
           ),
           20.verticalSpace,
           Text(
-            "Confirm your service within 24 hours to lock in your appointment.",
+            AppLocalizations.of(context).maintenanceSuccessConfirmWithin24Hours,
             style: AppTextStyleSU.semiBold16(
               AppColors.primaryText,
             ).copyWith(height: 1.1),
@@ -76,20 +77,23 @@ class _MaintenanceScheduleSuccessSheet extends StatelessWidget {
           RichText(
             textAlign: TextAlign.center,
             text: TextSpan(
-              text: "Starting ",
+              text: AppLocalizations.of(context).maintenanceSuccessStartingPrefix,
               style: AppTextStyleSU.regular16(
                 AppColors.primaryText,
               ).copyWith(height: 1.1),
               children: [
                 TextSpan(
-                  text: "Tuesday, May 13, 2025",
+                  text: AppLocalizations.of(
+                    context,
+                  ).maintenanceSuccessStartDatePlaceholder,
                   style: AppTextStyleSU.semiBold16(
                     AppColors.primaryText,
                   ).copyWith(height: 1.1),
                 ),
                 TextSpan(
-                  text:
-                      ", you'll receive a push notification and a text reminder—based on your app settings—to make sure you’re all set!",
+                  text: AppLocalizations.of(
+                    context,
+                  ).maintenanceSuccessReminderSuffix,
                   style: AppTextStyleSU.regular16(
                     AppColors.primaryText,
                   ).copyWith(height: 1.1),
@@ -113,7 +117,7 @@ class _MaintenanceScheduleSuccessSheet extends StatelessWidget {
               );
             },
             child: Text(
-              "Done",
+              AppLocalizations.of(context).done,
               style: AppTextStyleSU.semiBold16(const Color(0xFF176FEB)),
             ),
           ),

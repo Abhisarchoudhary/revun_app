@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:revun/app_pages/invite_tenant/pages/keys_access/order_extra_keys/order_keys_intro_view.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
 class KeysListView extends StatelessWidget {
@@ -35,7 +36,7 @@ class KeysListView extends StatelessWidget {
       backgroundColor: Colors.white,
       appBar: CommonAppbar(
         titleWidget: Text(
-          "Keys",
+          AppLocalizations.of(context).keysListTitle,
           style: AppTextStyleSU.semiBold16(_primary),
         ),
       ),
@@ -53,7 +54,7 @@ class KeysListView extends StatelessWidget {
                       children: [
                         Expanded(
                           child: Text(
-                            "Included Keys",
+                            AppLocalizations.of(context).keysListIncludedKeysTitle,
                             style: AppTextStyleSU.semiBold20(_primary),
                           ),
                         ),
@@ -75,16 +76,16 @@ class KeysListView extends StatelessWidget {
                   ),
                   16.verticalSpace,
                   Text(
-                    "Your first set of keys is included with the \$250 key deposit. If you require an additional set of keys, you can order them by clicking Order Extra Keys below.",
+                    AppLocalizations.of(context).keysListIncludedKeysDescription,
                     style: AppTextStyleSU.regular14(_subtext)
                         .copyWith(height: 19.6 / 14),
                   ),
                   16.verticalSpace,
                   _grid(),
                   24.verticalSpace,
-                  _additionalKey(),
+                  _additionalKey(context),
                   16.verticalSpace,
-                  _legalNote(),
+                  _legalNote(context),
                 ],
               ),
             ),
@@ -131,7 +132,7 @@ class KeysListView extends StatelessWidget {
     );
   }
 
-  Widget _additionalKey() {
+  Widget _additionalKey(BuildContext context) {
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: 4.w),
       child: Row(
@@ -142,13 +143,13 @@ class KeysListView extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  "Additional Key",
+                  AppLocalizations.of(context).keysListAdditionalKeyTitle,
                   style: AppTextStyleSU.semiBold18(_primary)
                       .copyWith(height: 24 / 18),
                 ),
                 8.verticalSpace,
                 Text(
-                  "Securely cut and prepared key",
+                  AppLocalizations.of(context).keysListSecurelyCutKey,
                   style: AppTextStyleSU.regular14(_subtext)
                       .copyWith(height: 20 / 14),
                 ),
@@ -158,14 +159,16 @@ class KeysListView extends StatelessWidget {
                     style: AppTextStyleSU.regular16(_subtext)
                         .copyWith(height: 20 / 16),
                     children: [
-                      const TextSpan(text: "A service fee of "),
+                      TextSpan(
+                        text: AppLocalizations.of(context).keysListServiceFeePrefix,
+                      ),
                       TextSpan(
                         text: "\$149.99 + HST",
                         style: AppTextStyleSU.semiBold16(_subtext)
                             .copyWith(height: 20 / 16),
                       ),
-                      const TextSpan(
-                        text: " applies for each key request.",
+                      TextSpan(
+                        text: AppLocalizations.of(context).keysListServiceFeeSuffix,
                       ),
                     ],
                   ),
@@ -206,7 +209,7 @@ class KeysListView extends StatelessWidget {
                 ),
                 4.verticalSpace,
                 Text(
-                  "per key",
+                  AppLocalizations.of(context).keysListPerKey,
                   style: AppTextStyleSU.regular14(_subtext),
                 ),
               ],
@@ -217,7 +220,7 @@ class KeysListView extends StatelessWidget {
     );
   }
 
-  Widget _legalNote() {
+  Widget _legalNote(BuildContext context) {
     return Container(
       width: double.infinity,
       padding: EdgeInsets.all(12.w),
@@ -229,12 +232,12 @@ class KeysListView extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            "Legal Acknowledgment",
+            AppLocalizations.of(context).keysLegalAcknowledgmentTitle,
             style: AppTextStyleSU.semiBold16(_red),
           ),
           4.verticalSpace,
           Text(
-            "Unauthorized key duplication is strictly forbidden & may lead to lease termination & legal consequences.",
+            AppLocalizations.of(context).keysLegalAcknowledgmentBody,
             style: AppTextStyleSU.regular14(_subtext)
                 .copyWith(height: 20 / 14),
           ),
@@ -259,7 +262,7 @@ class KeysListView extends StatelessWidget {
                 behavior: HitTestBehavior.opaque,
                 child: Center(
                   child: Text(
-                    "Learn more",
+                    AppLocalizations.of(context).keysListLearnMore,
                     style: AppTextStyleSU.semiBold16(_blue),
                   ),
                 ),
@@ -284,7 +287,7 @@ class KeysListView extends StatelessWidget {
                     borderRadius: BorderRadius.circular(12.r),
                   ),
                   child: Text(
-                    "Order Extra Keys",
+                    AppLocalizations.of(context).keysListOrderExtraKeys,
                     style: AppTextStyleSU.semiBold16(Colors.white),
                   ),
                 ),

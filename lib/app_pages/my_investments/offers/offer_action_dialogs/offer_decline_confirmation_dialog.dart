@@ -2,6 +2,7 @@ import 'dart:ui';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
@@ -67,7 +68,7 @@ class OfferDeclineConfirmationDialog extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             Text(
-              title ?? 'Decline Offer?',
+              title ?? AppLocalizations.of(context).offerDeclineConfirmTitle,
               textAlign: TextAlign.center,
               style: AppTextStyleSU.semiBold24(const Color(0xFF0B2545)),
             ),
@@ -89,7 +90,7 @@ class OfferDeclineConfirmationDialog extends StatelessWidget {
                   GestureDetector(
                     onTap: () => Navigator.of(context).pop(false),
                     child: Text(
-                      'Back',
+                      AppLocalizations.of(context).offerDeclineConfirmBack,
                       style: AppTextStyleSU.semiBold16(const Color(0xFF0B2545)),
                     ),
                   ),
@@ -98,7 +99,8 @@ class OfferDeclineConfirmationDialog extends StatelessWidget {
                       Navigator.of(context).pop(true);
                     },
                     child: Text(
-                      positiveBtn ?? 'Decline Offer',
+                      positiveBtn ??
+                          AppLocalizations.of(context).offerDeclineConfirmAction,
                       style: AppTextStyleSU.semiBold16(const Color(0xFFD80000)),
                     ),
                   ),

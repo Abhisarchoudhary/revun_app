@@ -29,7 +29,7 @@ class SelectTourTypeWidget extends StatelessWidget {
               isDisabled:
                   context.watch<ScheduleTourCubit>().state.selectedTourType ==
                   null,
-              text: "Continue",
+              text: AppLocalizations.of(context).scheduleTourContinue,
               backgroundColor: AppColors.newPrimaryColor,
               borderRadius: BorderRadius.circular(16.r),
             ),

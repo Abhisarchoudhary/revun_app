@@ -7,6 +7,7 @@ import 'package:revun/app_pages/my_investments/multi_status_request_indicator.da
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/feature_onboarding_overlay.dart';
 import 'package:revun/config/preferences_manager.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
@@ -39,7 +40,9 @@ class _MaintenanceScreenState extends State<MaintenanceScreen> {
       bottomPadding: 18.h,
       child: Scaffold(
       backgroundColor: Colors.white,
-      appBar: CommonAppbar(title: "Maintenance"),
+      appBar: CommonAppbar(
+        title: AppLocalizations.of(context).maintenanceTitle,
+      ),
       body: SingleChildScrollView(
         child: Padding(
           padding: EdgeInsets.symmetric(horizontal: 16.w),
@@ -74,7 +77,7 @@ class _MaintenanceScreenState extends State<MaintenanceScreen> {
                             .toString(),
                         style: AppTextStyleSU.semiBold28(AppColors.primaryText),
                       ),
-                      label: "Requests",
+                      label: AppLocalizations.of(context).maintenanceRequests,
                     ),
                   ),
                   16.horizontalSpace,
@@ -84,20 +87,20 @@ class _MaintenanceScreenState extends State<MaintenanceScreen> {
                       crossAxisAlignment: CrossAxisAlignment.end,
                       children: [
                         _buildPropertyTypeChip(
-                          "Completed",
+                          AppLocalizations.of(context).maintenanceCompleted,
                           completedCount,
                           isSelected: false,
                           bgColor: AppColors.primaryColor,
                         ),
                         12.verticalSpace,
                         _buildPropertyTypeChip(
-                          "Pending",
+                          AppLocalizations.of(context).maintenancePending,
                           pendingCount,
                           bgColor: AppColors.subTextColor,
                         ),
                         12.verticalSpace,
                         _buildPropertyTypeChip(
-                          "Canceled",
+                          AppLocalizations.of(context).maintenanceCanceled,
                           cancelledCount,
                           bgColor: AppColors.errorColor,
                         ),
@@ -113,7 +116,7 @@ class _MaintenanceScreenState extends State<MaintenanceScreen> {
               56.verticalSpace,
               Center(
                 child: Text(
-                  "No request to show",
+                  AppLocalizations.of(context).maintenanceNoRequestToShow,
                   style: AppTextStyleSU.semiBold18(AppColors.activeBorderColor),
                 ),
               ),
@@ -135,18 +138,18 @@ class _MaintenanceScreenState extends State<MaintenanceScreen> {
           text: TextSpan(
             children: [
               TextSpan(
-                text: 'Maintenance ',
+                text: AppLocalizations.of(context).maintenanceOnboardingTitleMaintenance,
                 style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
               ),
               TextSpan(
-                text: 'Overview',
+                text: AppLocalizations.of(context).maintenanceOnboardingTitleOverview,
                 style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
               ),
             ],
           ),
         ),
         description:
-            'View all your maintenance requests and track their status from start to finish.',
+            AppLocalizations.of(context).maintenanceOnboardingOverviewDesc,
         content: ClipRRect(
           borderRadius: BorderRadius.circular(20.r),
           child: Image.asset('$assetPath/1.png', fit: BoxFit.contain),
@@ -158,22 +161,22 @@ class _MaintenanceScreenState extends State<MaintenanceScreen> {
           text: TextSpan(
             children: [
               TextSpan(
-                text: 'Easy ',
+                text: AppLocalizations.of(context).maintenanceOnboardingTitleEasy,
                 style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
               ),
               TextSpan(
-                text: 'Request',
+                text: AppLocalizations.of(context).maintenanceOnboardingTitleRequest,
                 style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
               ),
               TextSpan(
-                text: ' Repair',
+                text: AppLocalizations.of(context).maintenanceOnboardingTitleRepair,
                 style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
               ),
             ],
           ),
         ),
         description:
-            'Describe the issue and add photos or video. AI reviews your request and routes it correctly.',
+            AppLocalizations.of(context).maintenanceOnboardingEasyRepairDesc,
         content: ClipRRect(
           borderRadius: BorderRadius.circular(20.r),
           child: Image.asset('$assetPath/2.png', fit: BoxFit.contain),
@@ -185,22 +188,22 @@ class _MaintenanceScreenState extends State<MaintenanceScreen> {
           text: TextSpan(
             children: [
               TextSpan(
-                text: 'AI ',
+                text: AppLocalizations.of(context).maintenanceOnboardingTitleAi,
                 style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
               ),
               TextSpan(
-                text: 'Analyzes',
+                text: AppLocalizations.of(context).maintenanceOnboardingTitleAnalyzes,
                 style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
               ),
               TextSpan(
-                text: ' All Requests',
+                text: AppLocalizations.of(context).maintenanceOnboardingTitleAllRequests,
                 style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
               ),
             ],
           ),
         ),
         description:
-            'Your request is reviewed automatically to understand the issue and urgency.',
+            AppLocalizations.of(context).maintenanceOnboardingAiAnalyzesDesc,
         content: ClipRRect(
           borderRadius: BorderRadius.circular(20.r),
           child: Image.asset('$assetPath/3.png', fit: BoxFit.contain),
@@ -212,18 +215,18 @@ class _MaintenanceScreenState extends State<MaintenanceScreen> {
           text: TextSpan(
             children: [
               TextSpan(
-                text: 'Scope',
+                text: AppLocalizations.of(context).maintenanceOnboardingTitleScope,
                 style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
               ),
               TextSpan(
-                text: ' of Work',
+                text: AppLocalizations.of(context).maintenanceOnboardingTitleOfWork,
                 style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
               ),
             ],
           ),
         ),
         description:
-            'See what work is needed, estimated time, and any important details before scheduling.',
+            AppLocalizations.of(context).maintenanceOnboardingScopeOfWorkDesc,
         content: ClipRRect(
           borderRadius: BorderRadius.circular(20.r),
           child: Image.asset('$assetPath/4.png', fit: BoxFit.contain),
@@ -235,18 +238,18 @@ class _MaintenanceScreenState extends State<MaintenanceScreen> {
           text: TextSpan(
             children: [
               TextSpan(
-                text: 'Schedule',
+                text: AppLocalizations.of(context).maintenanceOnboardingTitleSchedule,
                 style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
               ),
               TextSpan(
-                text: ' a Technician',
+                text: AppLocalizations.of(context).maintenanceOnboardingTitleATechnician,
                 style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
               ),
             ],
           ),
         ),
         description:
-            'Choose a time that works for you and book the technician easily.',
+            AppLocalizations.of(context).maintenanceOnboardingScheduleTechnicianDesc,
         content: ClipRRect(
           borderRadius: BorderRadius.circular(20.r),
           child: Image.asset('$assetPath/5.png', fit: BoxFit.contain),
@@ -258,18 +261,18 @@ class _MaintenanceScreenState extends State<MaintenanceScreen> {
           text: TextSpan(
             children: [
               TextSpan(
-                text: 'Serviceman ',
+                text: AppLocalizations.of(context).maintenanceOnboardingTitleServiceman,
                 style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
               ),
               TextSpan(
-                text: 'on the Way',
+                text: AppLocalizations.of(context).maintenanceOnboardingTitleOnTheWay,
                 style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
               ),
             ],
           ),
         ),
         description:
-            'Track the technician\'s route and share your location so everyone arrives on time.',
+            AppLocalizations.of(context).maintenanceOnboardingServicemanOnWayDesc,
         content: ClipRRect(
           borderRadius: BorderRadius.circular(20.r),
           child: Image.asset('$assetPath/6.png', fit: BoxFit.contain),
@@ -281,18 +284,18 @@ class _MaintenanceScreenState extends State<MaintenanceScreen> {
           text: TextSpan(
             children: [
               TextSpan(
-                text: 'After the Work is ',
+                text: AppLocalizations.of(context).maintenanceOnboardingTitleAfterWorkIs,
                 style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
               ),
               TextSpan(
-                text: 'Done',
+                text: AppLocalizations.of(context).maintenanceOnboardingTitleDone,
                 style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
               ),
             ],
           ),
         ),
         description:
-            'Review before-and-after photos and notes once the issue is resolved.',
+            AppLocalizations.of(context).maintenanceOnboardingReviewPhotosDesc,
         content: ClipRRect(
           borderRadius: BorderRadius.circular(20.r),
           child: Image.asset('$assetPath/7.png', fit: BoxFit.contain),
@@ -315,7 +318,7 @@ class _MaintenanceScreenState extends State<MaintenanceScreen> {
           ),
         ),
         description:
-            'Review before-and-after photos and notes once the issue is resolved.',
+            AppLocalizations.of(context).maintenanceOnboardingReviewPhotosDesc,
         content: ClipRRect(
           borderRadius: BorderRadius.circular(20.r),
           child: Image.asset('$assetPath/8.png', fit: BoxFit.contain),
@@ -397,7 +400,7 @@ class _MaintenanceScreenState extends State<MaintenanceScreen> {
                   alignment: Alignment.center,
                   decoration: BoxDecoration(color: AppColors.iconOverlayColor),
                   child: Text(
-                    'Add request',
+                    AppLocalizations.of(context).maintenanceAddRequest,
                     style: AppTextStyleSU.regular16(AppColors.textWhiteColor),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
@@ -434,7 +437,7 @@ class _MaintenanceScreenState extends State<MaintenanceScreen> {
         child: Row(
           children: [
             Text(
-              "Priority level",
+              AppLocalizations.of(context).maintenancePriorityLevel,
               style: AppTextStyleSU.regular16(AppColors.primaryText),
             ),
             4.horizontalSpace,

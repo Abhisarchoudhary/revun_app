@@ -5,6 +5,7 @@ import 'package:revun/common_widget/app_bar_common.dart';
 import 'package:revun/common_widget/app_common_button.dart';
 import 'package:revun/common_widget/app_textfield.dart';
 import 'package:revun/common_widget/keyboard_toolbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/routes/app_pages.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
@@ -74,12 +75,12 @@ class _ForgotPasswordEmailViewState extends State<ForgotPasswordEmailView> {
       } else {
         setState(() {
           _errorText = (response?['message'] as String?) ??
-              'Failed to send OTP. Please try again.';
+              AppLocalizations.of(context).forgotPasswordSendOtpFailed;
         });
       }
     } catch (_) {
       setState(() {
-        _errorText = 'Something went wrong. Please try again.';
+        _errorText = AppLocalizations.of(context).somethingWentWrongTryAgain;
       });
     } finally {
       if (mounted) {
@@ -124,13 +125,15 @@ class _ForgotPasswordEmailViewState extends State<ForgotPasswordEmailView> {
                         text: TextSpan(
                           children: [
                             TextSpan(
-                              text: 'Forgot ',
+                              text: AppLocalizations.of(context)
+                                  .forgotPasswordTitlePrefix,
                               style: AppTextStyleSU.semiBold24(
                                 AppColors.primaryText,
                               ),
                             ),
                             TextSpan(
-                              text: 'Password?',
+                              text: AppLocalizations.of(context)
+                                  .forgotPasswordTitleHighlight,
                               style: AppTextStyleSU.semiBold24(
                                 AppColors.newPrimaryColor,
                               ),
@@ -140,14 +143,14 @@ class _ForgotPasswordEmailViewState extends State<ForgotPasswordEmailView> {
                       ),
                       8.verticalSpace,
                       Text(
-                        "Enter your registered email and we'll send you a code to reset your password.",
+                        AppLocalizations.of(context).forgotPasswordSubtitle,
                         style: AppTextStyleSU.regular14(
                           AppColors.secondaryText,
                         ),
                       ),
                       32.verticalSpace,
                       Text(
-                        "Email",
+                        AppLocalizations.of(context).forgotPasswordEmailLabel,
                         style: AppTextStyleSU.regular16(
                           AppColors.secondaryText,
                         ),
@@ -193,7 +196,8 @@ class _ForgotPasswordEmailViewState extends State<ForgotPasswordEmailView> {
                         width: double.infinity,
                         height: 50.h,
                         child: AppCommonButton(
-                          text: 'Send OTP',
+                          text: AppLocalizations.of(context)
+                              .forgotPasswordSendOtpButton,
                           isLoading: _isLoading,
                           onPressed: _sendOtp,
                           backgroundColor: backgroundColor,

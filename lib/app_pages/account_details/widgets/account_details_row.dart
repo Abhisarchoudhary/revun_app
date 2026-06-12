@@ -59,7 +59,7 @@ class AccountDetailsRow extends StatelessWidget {
                   ),
                   4.horizontalSpace,
                   Text(
-                    "Edit",
+                    AppLocalizations.of(context).accountDetailsEdit,
                     style: AppTextStyleSU.regular14(AppColors.subTextColor),
                   ),
                 ],

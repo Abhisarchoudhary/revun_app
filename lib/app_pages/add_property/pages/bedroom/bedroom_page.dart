@@ -9,6 +9,7 @@ import 'package:revun/app_pages/add_property/pages/included_furniture/included_f
 import 'package:revun/common_widget/app_common_button_container.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/page_step_navigator.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/common_widget/step_indicator.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
@@ -42,7 +43,7 @@ class _BedroomPageState extends State<BedroomPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: CommonAppbar(
-        title: "Detailed Info",
+        title: AppLocalizations.of(context).addPropertyDetailedInfo,
         onBackPressed: () {
           // Remove last bedroom from list when going back
           context.read<AddPropertyCubit>().bedroomBackPressed();
@@ -72,9 +73,13 @@ class _BedroomPageState extends State<BedroomPage> {
                         textHeight: 32 / 24,
                       ),
                       children: [
-                        const TextSpan(text: 'Tell us more in '),
                         TextSpan(
-                          text: 'detail',
+                          text: AppLocalizations.of(
+                            context,
+                          ).addPropertyTellUsMoreIn,
+                        ),
+                        TextSpan(
+                          text: AppLocalizations.of(context).addPropertyDetail,
                           style: AppTextStyleSU.semiBold24(
                             const Color(0xFF2972F5),
                             textHeight: 32 / 24,
@@ -135,7 +140,7 @@ class _BedroomPageState extends State<BedroomPage> {
                         ),
                         12.horizontalSpace,
                         Text(
-                          "Flooring",
+                          AppLocalizations.of(context).addPropertyFlooring,
                           style: AppTextStyleSU.regular16(
                             AppColors.primaryColor,
                             textHeight: 1.6,
@@ -160,7 +165,7 @@ class _BedroomPageState extends State<BedroomPage> {
                         ),
                         12.horizontalSpace,
                         Text(
-                          "Closets",
+                          AppLocalizations.of(context).addPropertyClosets,
                           style: AppTextStyleSU.regular16(
                             AppColors.primaryColor,
                             textHeight: 1.6,
@@ -185,7 +190,7 @@ class _BedroomPageState extends State<BedroomPage> {
                         ),
                         12.horizontalSpace,
                         Text(
-                          "Fireplace",
+                          AppLocalizations.of(context).addPropertyFireplace,
                           style: AppTextStyleSU.regular16(
                             AppColors.primaryColor,
                             textHeight: 1.6,
@@ -210,7 +215,7 @@ class _BedroomPageState extends State<BedroomPage> {
                         ),
                         12.horizontalSpace,
                         Text(
-                          "Windows",
+                          AppLocalizations.of(context).addPropertyWindows,
                           style: AppTextStyleSU.regular16(
                             AppColors.primaryColor,
                             textHeight: 1.6,
@@ -236,7 +241,9 @@ class _BedroomPageState extends State<BedroomPage> {
                           ),
                           12.horizontalSpace,
                           Text(
-                            "Window covering",
+                            AppLocalizations.of(
+                              context,
+                            ).addPropertyWindowCovering,
                             style: AppTextStyleSU.regular16(
                               AppColors.primaryColor,
                               textHeight: 1.6,
@@ -262,7 +269,7 @@ class _BedroomPageState extends State<BedroomPage> {
                         ),
                         12.horizontalSpace,
                         Text(
-                          "En-suite bath",
+                          AppLocalizations.of(context).addPropertyEnSuiteBath,
                           style: AppTextStyleSU.regular16(
                             AppColors.primaryColor,
                             textHeight: 1.6,
@@ -287,7 +294,9 @@ class _BedroomPageState extends State<BedroomPage> {
                         ),
                         12.horizontalSpace,
                         Text(
-                          "Included furniture",
+                          AppLocalizations.of(
+                            context,
+                          ).addPropertyIncludedFurniture,
                           style: AppTextStyleSU.regular16(
                             AppColors.primaryColor,
                             textHeight: 1.6,
@@ -348,7 +357,7 @@ class _BedroomPageState extends State<BedroomPage> {
                         AppCommonButtonContainer(
                           height: 50.h,
                           width: 102.w,
-                          text: "Skip",
+                          text: AppLocalizations.of(context).skip,
                           onPressed: () {
                             context.read<AddPropertyCubit>().bedroomSkipClicked(
                               isEditMode: widget.isEditMode,
@@ -376,7 +385,9 @@ class _BedroomPageState extends State<BedroomPage> {
                                     state.bedroomInfoState?.windowCovering ==
                                         null) ||
                                 state.bedroomInfoState?.hasBathroom == null,
-                            text: widget.isEditMode ? "Save" : "Next",
+                            text: widget.isEditMode
+                                ? AppLocalizations.of(context).save
+                                : AppLocalizations.of(context).next,
                             onPressed: () {
                               context
                                   .read<AddPropertyCubit>()
@@ -432,7 +443,7 @@ class _BedroomPageState extends State<BedroomPage> {
       ),
       value: state.bedroomInfoState?.flooringType,
       hint: Text(
-        state.bedroomInfoState?.flooringType?.displayName ?? "Select",
+        state.bedroomInfoState?.flooringType?.displayName ?? AppLocalizations.of(context).addPropertySelect,
         style: AppTextStyleSU.regular14(AppColors.lightText),
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
@@ -495,7 +506,7 @@ class _BedroomPageState extends State<BedroomPage> {
       ),
       value: state.bedroomInfoState?.closets,
       hint: Text(
-        state.bedroomInfoState?.closets?.displayName ?? "Select",
+        state.bedroomInfoState?.closets?.displayName ?? AppLocalizations.of(context).addPropertySelect,
         style: AppTextStyleSU.regular14(AppColors.lightText),
         overflow: TextOverflow.ellipsis,
         maxLines: 1,
@@ -558,7 +569,7 @@ class _BedroomPageState extends State<BedroomPage> {
       ),
       value: state.bedroomInfoState?.fireplaceType,
       hint: Text(
-        state.bedroomInfoState?.fireplaceType?.displayName ?? "Select",
+        state.bedroomInfoState?.fireplaceType?.displayName ?? AppLocalizations.of(context).addPropertySelect,
         style: AppTextStyleSU.regular14(AppColors.lightText),
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
@@ -621,7 +632,7 @@ class _BedroomPageState extends State<BedroomPage> {
       ),
       value: state.bedroomInfoState?.hasWindow,
       hint: Text(
-        state.bedroomInfoState?.hasWindow?.displayName ?? "Select",
+        state.bedroomInfoState?.hasWindow?.displayName ?? AppLocalizations.of(context).addPropertySelect,
         style: AppTextStyleSU.regular14(AppColors.lightText),
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
@@ -684,7 +695,7 @@ class _BedroomPageState extends State<BedroomPage> {
       ),
       value: state.bedroomInfoState?.windowCovering,
       hint: Text(
-        state.bedroomInfoState?.windowCovering?.displayName ?? "Select",
+        state.bedroomInfoState?.windowCovering?.displayName ?? AppLocalizations.of(context).addPropertySelect,
         style: AppTextStyleSU.regular14(AppColors.lightText),
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
@@ -747,7 +758,7 @@ class _BedroomPageState extends State<BedroomPage> {
       ),
       value: state.bedroomInfoState?.hasBathroom,
       hint: Text(
-        state.bedroomInfoState?.hasBathroom?.displayName ?? "Select",
+        state.bedroomInfoState?.hasBathroom?.displayName ?? AppLocalizations.of(context).addPropertySelect,
         style: AppTextStyleSU.regular14(AppColors.lightText),
         maxLines: 1,
         overflow: TextOverflow.ellipsis,

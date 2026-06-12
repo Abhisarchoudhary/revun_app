@@ -41,8 +41,8 @@ class _ShelterWidgetState extends State<ShelterWidget> {
                   ),
                 ),
               ),
-              hintText: "Choose date",
-              labelText: "Living Here Since",
+              hintText: AppLocalizations.of(context).currentResidenceChooseDate,
+              labelText: AppLocalizations.of(context).currentResidenceLivingHereSince,
               labelTextSize: 16.sp,
               initialValue:
                   state.livingSinceDate != null

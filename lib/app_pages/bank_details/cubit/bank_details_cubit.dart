@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_image_compress/flutter_image_compress.dart';
 import 'package:revun/app_pages/account_details/cubit/account_details_cubit.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 
 import '../../../../api/api_service/account_details.dart';
 import '../../../../common_widget/show_app_message.dart';
@@ -289,6 +290,7 @@ class BankDetailsCubit extends Cubit<BankDetailsState> {
     String? depositSlipBase64,
     File? file,
   }) async {
+    final l10n = AppLocalizations.of(context);
     try {
       emit(state.copyWith(isLoading: true));
 
@@ -346,7 +348,7 @@ class BankDetailsCubit extends Cubit<BankDetailsState> {
         log("❌ Failed to save bank details: ${response?['message']}");
         // Show error message
         ShowAppMessage.showToast(
-          "Failed to save bank details",
+          l10n.bankDetailsSaveFailed,
           type: ToastType.error,
         );
       }
@@ -354,7 +356,7 @@ class BankDetailsCubit extends Cubit<BankDetailsState> {
       log("Error saving bank details: $e");
       // Show error message
       ShowAppMessage.showToast(
-        "Error saving bank details",
+        l10n.bankDetailsSaveError,
         type: ToastType.error,
       );
     } finally {

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
@@ -28,19 +29,20 @@ class _TextSizeScreenState extends State<TextSizeScreen> {
   }
 
   String get _sizeLabel {
-    if (_sliderValue == 0) return "Small";
-    if (_sliderValue == 1) return "Default";
-    if (_sliderValue == 2) return "Medium";
-    if (_sliderValue == 3) return "Large";
-    if (_sliderValue == 4) return "Extra Large";
-    if (_sliderValue == 5) return "Huge";
-    return "Maximum";
+    final l10n = AppLocalizations.of(context);
+    if (_sliderValue == 0) return l10n.textSizeSmall;
+    if (_sliderValue == 1) return l10n.textSizeDefault;
+    if (_sliderValue == 2) return l10n.textSizeMedium;
+    if (_sliderValue == 3) return l10n.textSizeLarge;
+    if (_sliderValue == 4) return l10n.textSizeExtraLarge;
+    if (_sliderValue == 5) return l10n.textSizeHuge;
+    return l10n.textSizeMaximum;
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CommonAppbar(title: "Text size"),
+      appBar: CommonAppbar(title: AppLocalizations.of(context).textSizeTitle),
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

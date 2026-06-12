@@ -15,6 +15,7 @@ import 'package:revun/common_widget/app_common_button.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/keyboard_toolbar.dart';
 import 'package:revun/common_widget/show_app_message.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/constants.dart' as constants;
@@ -86,7 +87,7 @@ class _RecoveryPhoneScreenState extends State<RecoveryPhoneScreen> {
       MaterialPageRoute(
         builder:
             (_) => AuthenticationScreen(
-              title: 'Verification',
+              title: AppLocalizations.of(context).recoveryPhoneVerification,
               onPasswordVerified: () async {
                 navigator.pop(); // Close AuthenticationScreen
                 await cubit.toggleRecoveryPhone(false);
@@ -130,7 +131,8 @@ class _RecoveryPhoneScreenState extends State<RecoveryPhoneScreen> {
           });
     } else {
       ShowAppMessage.showToast(
-        cubit.state.otpMessage ?? 'Failed to send OTP',
+        cubit.state.otpMessage ??
+            AppLocalizations.of(context).recoveryPhoneFailedToSendOtp,
         type: ToastType.error,
       );
     }
@@ -179,7 +181,9 @@ class _RecoveryPhoneScreenState extends State<RecoveryPhoneScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       resizeToAvoidBottomInset: false,
-      appBar: CommonAppbar(title: "Recovery phone number"),
+      appBar: CommonAppbar(
+        title: AppLocalizations.of(context).recoveryPhoneTitle,
+      ),
       body: Stack(
         children: [
           SafeArea(
@@ -205,7 +209,7 @@ class _RecoveryPhoneScreenState extends State<RecoveryPhoneScreen> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              "Recovery phone number",
+                              AppLocalizations.of(context).recoveryPhoneTitle,
                               style: AppTextStyleSU.regular18(
                                 AppColors.primaryText,
                               ),
@@ -214,7 +218,9 @@ class _RecoveryPhoneScreenState extends State<RecoveryPhoneScreen> {
                             if (state.recoveryPhoneNumberFromApi == null ||
                                 !state.recoveryPhoneEnabled)
                               Text(
-                                "It will help you recover your account",
+                                AppLocalizations.of(
+                                  context,
+                                ).recoveryPhoneHelpText,
                                 style: AppTextStyleSU.regular14(
                                   AppColors.subTextColor2,
                                 ),
@@ -240,7 +246,9 @@ class _RecoveryPhoneScreenState extends State<RecoveryPhoneScreen> {
                                   ),
                                   8.verticalSpace,
                                   Text(
-                                    "It will help you recover your account",
+                                    AppLocalizations.of(
+                                      context,
+                                    ).recoveryPhoneHelpText,
                                     style: AppTextStyleSU.regular14(
                                       AppColors.subTextColor2,
                                     ),
@@ -295,7 +303,7 @@ class _RecoveryPhoneScreenState extends State<RecoveryPhoneScreen> {
                   if (state.recoveryPhoneEnabled &&
                       state.recoveryPhoneNumberFromApi == null) ...[
                     Text(
-                      "Recovery phone number",
+                      AppLocalizations.of(context).recoveryPhoneTitle,
                       style: AppTextStyleSU.regular16(AppColors.secondaryText),
                     ),
                     8.verticalSpace,
@@ -329,7 +337,7 @@ class _RecoveryPhoneScreenState extends State<RecoveryPhoneScreen> {
                                       color: AppColors.fieldBorderColor,
                                     ),
                                   ),
-                                  hintText: 'Search',
+                                  hintText: AppLocalizations.of(context).search,
                                   hintStyle: AppTextStyleSU.regular18(
                                     AppColors.primaryText.withOpacity(.3),
                                   ),
@@ -397,7 +405,9 @@ class _RecoveryPhoneScreenState extends State<RecoveryPhoneScreen> {
                                       isButtonEnabled: isTenDigits && isValid,
                                       showError:
                                           isTenDigits && !isValid
-                                              ? 'Invalid mobile number. Try Again!'
+                                              ? AppLocalizations.of(
+                                                context,
+                                              ).recoveryPhoneInvalidMobileNumber
                                               : null,
                                     );
                               },
@@ -421,7 +431,9 @@ class _RecoveryPhoneScreenState extends State<RecoveryPhoneScreen> {
                                       isButtonEnabled: isTenDigits && isValid,
                                       showError:
                                           isTenDigits && !isValid
-                                              ? 'Invalid mobile number. Try Again!'
+                                              ? AppLocalizations.of(
+                                                context,
+                                              ).recoveryPhoneInvalidMobileNumber
                                               : null,
                                     );
                               },
@@ -468,7 +480,9 @@ class _RecoveryPhoneScreenState extends State<RecoveryPhoneScreen> {
                               ),
                               validator: (value) {
                                 if (value?.number.isEmpty == true) {
-                                  return 'Please enter phone number';
+                                  return AppLocalizations.of(
+                                    context,
+                                  ).recoveryPhonePleaseEnterPhoneNumber;
                                 }
                                 return null;
                               },
@@ -514,7 +528,7 @@ class _RecoveryPhoneScreenState extends State<RecoveryPhoneScreen> {
                             });
                       },
                       child: Text(
-                        "Change recovery number",
+                        AppLocalizations.of(context).recoveryPhoneChangeNumber,
                         style: AppTextStyleSU.semiBold16(
                           AppColors.primaryColor,
                         ),
@@ -528,7 +542,7 @@ class _RecoveryPhoneScreenState extends State<RecoveryPhoneScreen> {
                       width: double.infinity,
                       height: 52.h,
                       child: AppCommonButton(
-                        text: 'Continue',
+                        text: AppLocalizations.of(context).continueButton,
                         elevation: 0,
                         onPressed: _onContinue,
                         isDisabled:
@@ -583,7 +597,7 @@ void showRemoveRecoveryPhoneDialog(
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(
-                'Remove recovery phone number?',
+                AppLocalizations.of(context).recoveryPhoneRemoveTitle,
                 textAlign: TextAlign.center,
                 style: AppTextStyleSU.semiBold20(
                   AppColors.primaryColor,
@@ -608,7 +622,7 @@ void showRemoveRecoveryPhoneDialog(
                         foregroundColor: AppColors.primaryColor,
                       ),
                       child: Text(
-                        'No, cancel',
+                        AppLocalizations.of(context).recoveryPhoneNoCancel,
                         style: AppTextStyleSU.regular16(AppColors.primaryColor),
                       ),
                     ),
@@ -620,7 +634,7 @@ void showRemoveRecoveryPhoneDialog(
                         foregroundColor: AppColors.primaryColor,
                       ),
                       child: Text(
-                        'Yes, Remove',
+                        AppLocalizations.of(context).recoveryPhoneYesRemove,
                         style: AppTextStyleSU.regular16(AppColors.primaryColor),
                       ),
                     ),

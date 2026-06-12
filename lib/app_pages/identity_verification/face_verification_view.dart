@@ -9,6 +9,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_mlkit_face_detection/google_mlkit_face_detection.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/app_pages/identity_verification/cubit/identity_cubit.dart';
 import 'package:revun/app_pages/identity_verification/cubit/identity_state.dart';
 import 'package:revun/routes/app_pages.dart';
@@ -212,10 +213,10 @@ class _FaceVerificationViewState extends State<FaceVerificationView>
                     child: Text(
                       state.detectedFace == null ||
                               state.detectionProgress.toInt() == 0
-                          ? "Center your face"
+                          ? AppLocalizations.of(context).identityVerificationCenterYourFace
                           : state.detectionProgress.toInt() == 1
-                          ? "Got it!"
-                          : "Perfect stay right there",
+                          ? AppLocalizations.of(context).identityVerificationGotIt
+                          : AppLocalizations.of(context).identityVerificationPerfectStayRightThere,
                       style: AppTextStyleSU.regular16(AppColors.primaryColor),
                     ),
                   ),
@@ -275,7 +276,7 @@ class _FaceVerificationViewState extends State<FaceVerificationView>
                       ),
                       const Spacer(),
                       Text(
-                        'Selfie',
+                        AppLocalizations.of(context).identityVerificationSelfie,
                         style: AppTextStyleSU.semiBold16(
                           AppColors.textWhiteColor,
                         ),

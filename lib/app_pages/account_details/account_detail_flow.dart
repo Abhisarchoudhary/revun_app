@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/app_pages/account_details/cubit/account_details_cubit.dart';
 import 'package:revun/app_pages/account_details/cubit/account_details_state.dart';
 import 'package:revun/app_pages/pets/cubit/pets_cubit.dart';
@@ -52,7 +53,7 @@ class _AccountDetailFlowViewState extends State<AccountDetailFlowView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CommonAppbar(title: "My Details"),
+      appBar: CommonAppbar(title: AppLocalizations.of(context).accountDetailsMyDetailsTitle),
       body: BlocBuilder<AccountDetailsCubit, AccountDetailsState>(
         builder: (context, state) {
           if (state.isLoading) {
@@ -69,7 +70,7 @@ class _AccountDetailFlowViewState extends State<AccountDetailFlowView> {
                     24.verticalSpace,
                     _buildRow(
                       iconPath: ImagePath.myDetails,
-                      title: "Personal information",
+                      title: AppLocalizations.of(context).accountDetailsPersonalInformationRow,
                       value: state.personalInfoProgress,
                       requirement: _RowRequirement.required,
                       onTap: () {
@@ -80,7 +81,7 @@ class _AccountDetailFlowViewState extends State<AccountDetailFlowView> {
                     ),
                     _buildRow(
                       iconPath: ImagePath.currentResidence,
-                      title: "Current residence",
+                      title: AppLocalizations.of(context).accountDetailsCurrentResidenceRow,
                       value: state.currentResidenceProgress,
                       requirement: _RowRequirement.required,
                       onTap: () {
@@ -93,7 +94,7 @@ class _AccountDetailFlowViewState extends State<AccountDetailFlowView> {
                       builder: (context, state) {
                         return _buildRow(
                           iconPath: ImagePath.sourceOfIncome,
-                          title: "Source of income",
+                          title: AppLocalizations.of(context).accountDetailsSourceOfIncomeRow,
                           value:
                               (state.sourceOfIncomeList?.length ?? 0)
                                   .toDouble(),
@@ -109,7 +110,7 @@ class _AccountDetailFlowViewState extends State<AccountDetailFlowView> {
                     ),
                     _buildRow(
                       iconPath: ImagePath.references,
-                      title: "References",
+                      title: AppLocalizations.of(context).accountDetailsReferencesRow,
                       value: state.referencesProgress,
                       requirement: _RowRequirement.required,
                       onTap: () {
@@ -118,7 +119,7 @@ class _AccountDetailFlowViewState extends State<AccountDetailFlowView> {
                     ),
                     _buildRow(
                       iconPath: ImagePath.emergencyContact,
-                      title: "Emergency contact",
+                      title: AppLocalizations.of(context).accountDetailsEmergencyContactRow,
                       value: state.emergencyContactProgress,
                       requirement: _RowRequirement.optional,
                       onTap: () {
@@ -131,7 +132,7 @@ class _AccountDetailFlowViewState extends State<AccountDetailFlowView> {
                       builder: (context, vehicleState) {
                         return _buildRow(
                           iconPath: ImagePath.vehicles,
-                          title: "Vehicles",
+                          title: AppLocalizations.of(context).accountDetailsVehiclesRow,
                           value:
                               vehicleState.haveVehicle == HaveVehicle.no
                                   ? 100
@@ -155,7 +156,7 @@ class _AccountDetailFlowViewState extends State<AccountDetailFlowView> {
                       builder: (context, petState) {
                         return _buildRow(
                           iconPath: ImagePath.pets,
-                          title: "Pets",
+                          title: AppLocalizations.of(context).accountDetailsPetsRow,
                           value:
                               petState.havePets == HavePets.no
                                   ? 100
@@ -175,7 +176,7 @@ class _AccountDetailFlowViewState extends State<AccountDetailFlowView> {
                     ),
                     _buildRow(
                       iconPath: ImagePath.bankDetails,
-                      title: "Bank details",
+                      title: AppLocalizations.of(context).accountDetailsBankDetailsRow,
                       value: state.bankDetailsProgress,
                       requirement: _RowRequirement.optional,
                       onTap: () {
@@ -184,7 +185,7 @@ class _AccountDetailFlowViewState extends State<AccountDetailFlowView> {
                     ),
                     _buildRow(
                       iconPath: ImagePath.introductoryVideo,
-                      title: "Introductory video",
+                      title: AppLocalizations.of(context).accountDetailsIntroductoryVideoRow,
                       value: state.introVideoProgress,
                       requirement: _RowRequirement.optional,
                       onTap: () {
@@ -213,12 +214,10 @@ class _AccountDetailFlowViewState extends State<AccountDetailFlowView> {
       TextSpan(
         children: [
           TextSpan(
-            text:
-                "Complete all required sections below before submitting your agreement to lease.\n\n",
+            text: AppLocalizations.of(context).accountDetailsCompleteRequiredSections,
           ),
           TextSpan(
-            text:
-                "This should take about 2 minutes & helps ensure your application can be reviewed without delay.",
+            text: AppLocalizations.of(context).accountDetailsTakesTwoMinutes,
           ),
         ],
       ),
@@ -267,7 +266,7 @@ class _AccountDetailFlowViewState extends State<AccountDetailFlowView> {
         children: [
           Icon(Icons.edit_outlined, size: 14.sp, color: AppColors.subTextColor),
           4.horizontalSpace,
-          Text("Edit", style: AppTextStyleSU.regular14(AppColors.subTextColor)),
+          Text(AppLocalizations.of(context).accountDetailsEditAction, style: AppTextStyleSU.regular14(AppColors.subTextColor)),
         ],
       );
     }
@@ -291,7 +290,7 @@ class _AccountDetailFlowViewState extends State<AccountDetailFlowView> {
     switch (requirement) {
       case _RowRequirement.required:
         return Text(
-          "Required",
+          AppLocalizations.of(context).accountDetailsRequiredLabel,
           style: TextStyle(
             fontFamily: 'Helvetica',
             fontStyle: FontStyle.italic,
@@ -302,7 +301,7 @@ class _AccountDetailFlowViewState extends State<AccountDetailFlowView> {
         );
       case _RowRequirement.optional:
         return Text(
-          "Optional",
+          AppLocalizations.of(context).accountDetailsOptionalLabel,
           style: TextStyle(
             fontFamily: 'Helvetica',
             fontStyle: FontStyle.italic,
@@ -316,7 +315,7 @@ class _AccountDetailFlowViewState extends State<AccountDetailFlowView> {
           TextSpan(
             children: [
               TextSpan(
-                text: "Required ",
+                text: AppLocalizations.of(context).accountDetailsRequiredPrefix,
                 style: TextStyle(
                   fontFamily: 'Helvetica',
                   fontStyle: FontStyle.italic,
@@ -326,7 +325,7 @@ class _AccountDetailFlowViewState extends State<AccountDetailFlowView> {
                 ),
               ),
               TextSpan(
-                text: "(if Applicable)",
+                text: AppLocalizations.of(context).accountDetailsIfApplicableSuffix,
                 style: TextStyle(
                   fontFamily: 'Helvetica',
                   fontStyle: FontStyle.italic,
@@ -361,7 +360,7 @@ class _AccountDetailFlowViewState extends State<AccountDetailFlowView> {
       child: AppCommonButton(
         height: 50.h,
         width: double.infinity,
-        text: "Continue",
+        text: AppLocalizations.of(context).accountDetailsContinueButton,
         isDisabled: !allRequiredFilled,
         backgroundColor: AppColors.newPrimaryColor,
         borderColor: AppColors.newPrimaryColor,

@@ -9,6 +9,7 @@ import 'package:revun/common_widget/app_common_button_container.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/page_step_navigator.dart';
 import 'package:revun/common_widget/step_indicator.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
@@ -34,7 +35,9 @@ class _OutdoorAmenitiesPageState extends State<OutdoorAmenitiesPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CommonAppbar(title: 'Property Features'),
+      appBar: CommonAppbar(
+        title: AppLocalizations.of(context).outdoorAmenitiesAppBarTitle,
+      ),
       body: BlocBuilder<AddPropertyCubit, AddPropertyState>(
         builder: (context, state) {
           return Column(
@@ -57,9 +60,17 @@ class _OutdoorAmenitiesPageState extends State<OutdoorAmenitiesPage> {
                         textHeight: 32 / 24,
                       ),
                       children: [
-                        const TextSpan(text: 'Additional property '),
                         TextSpan(
-                          text: 'features',
+                          text:
+                              AppLocalizations.of(
+                                context,
+                              ).outdoorAmenitiesTitlePrefix,
+                        ),
+                        TextSpan(
+                          text:
+                              AppLocalizations.of(
+                                context,
+                              ).outdoorAmenitiesTitleHighlight,
                           style: AppTextStyleSU.semiBold24(
                             const Color(0xFF0055FF), // Blue highlight
                             textHeight: 32 / 24,
@@ -93,7 +104,9 @@ class _OutdoorAmenitiesPageState extends State<OutdoorAmenitiesPage> {
                         children: [
                           16.horizontalSpace,
                           Text(
-                            "Outdoor Amenities",
+                            AppLocalizations.of(
+                              context,
+                            ).outdoorAmenitiesSectionTitle,
                             style: AppTextStyleSU.semiBold18(
                               AppColors.primaryColor,
                             ),
@@ -217,7 +230,7 @@ class _OutdoorAmenitiesPageState extends State<OutdoorAmenitiesPage> {
                         AppCommonButtonContainer(
                           height: 50.h,
                           width: 102.w,
-                          text: "Skip",
+                          text: AppLocalizations.of(context).skip,
                           onPressed: () {
                             context
                                 .read<AddPropertyCubit>()
@@ -237,7 +250,10 @@ class _OutdoorAmenitiesPageState extends State<OutdoorAmenitiesPage> {
                         Expanded(
                           child: AppCommonButtonContainer(
                             height: 50.h,
-                            text: widget.isEditMode ? "Save" : "Next",
+                            text:
+                                widget.isEditMode
+                                    ? AppLocalizations.of(context).save
+                                    : AppLocalizations.of(context).next,
                             isDisabled:
                                 (state
                                         .outdoorAmenitiesState

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/common_widget/app_common_text_button.dart';
 import 'package:revun/common_widget/app_textfield.dart';
 import 'package:revun/common_widget/show_app_message.dart';
@@ -103,11 +104,11 @@ class _RenameWishlistDialogState extends State<RenameWishlistDialog> {
                       Expanded(child: AppCommonTextButton(
                         borderRadius: BorderRadius.circular(16.r),
                         fontStyle: AppTextStyleSU.regular18(AppColors.primaryText),
-                        text: "Cancel", onPressed: () => NavigationService.goBack,)),
+                        text: AppLocalizations.of(context).cancel, onPressed: () => NavigationService.goBack,)),
                       16.horizontalSpace,
                       Expanded(
                         child: AppCommonTextButton(
-                          text: "Rename",
+                          text: AppLocalizations.of(context).wishlistRename,
                           onPressed: () {
                             if (wishListNameController.text.isNotEmpty) {
                               widget.onCreatePressed(wishListNameController.text.trim());

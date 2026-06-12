@@ -8,6 +8,7 @@ import 'package:revun/app_pages/documents/cubit/documents_cubit.dart';
 import 'package:revun/app_pages/documents/cubit/documents_state.dart';
 import 'package:revun/app_pages/documents/pages/vehicle/vehicle_ids_dialog.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
@@ -55,7 +56,9 @@ class _VehicleNewPageViewState extends State<VehicleNewPageView> {
   Widget build(BuildContext context) {
     if (_isLoading) {
       return Scaffold(
-        appBar: CommonAppbar(title: "Ownership of "),
+        appBar: CommonAppbar(
+          title: AppLocalizations.of(context).documentsOwnershipOf,
+        ),
         body: Center(child: AppLoader()),
       );
     }
@@ -78,7 +81,7 @@ class _VehicleNewPageViewState extends State<VehicleNewPageView> {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Text(
-              "Ownership of ",
+              AppLocalizations.of(context).documentsOwnershipOf,
               style: AppTextStyleSU.semiBold16(AppColors.primaryText),
             ),
             SizedBox(width: 8),
@@ -105,7 +108,7 @@ class _VehicleNewPageViewState extends State<VehicleNewPageView> {
           if (vehicleDocsList.isEmpty) {
             return Center(
               child: Text(
-                'No vehicles found',
+                AppLocalizations.of(context).documentsNoVehiclesFound,
                 style: AppTextStyleSU.regular16(AppColors.primaryText),
               ),
             );

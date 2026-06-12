@@ -26,13 +26,13 @@ class DateSelector extends StatelessWidget {
             ) {
               final dayName =
                   [
-                    'Mon',
-                    'Tue',
-                    'Wed',
-                    'Thu',
-                    'Fri',
-                    'Sat',
-                    'Sun',
+                    AppLocalizations.of(context).weekdayShortMon,
+                    AppLocalizations.of(context).weekdayShortTue,
+                    AppLocalizations.of(context).weekdayShortWed,
+                    AppLocalizations.of(context).weekdayShortThu,
+                    AppLocalizations.of(context).weekdayShortFri,
+                    AppLocalizations.of(context).weekdayShortSat,
+                    AppLocalizations.of(context).weekdayShortSun,
                   ][date.weekday - 1];
               return InkResponse(
                 onTap: onTap,

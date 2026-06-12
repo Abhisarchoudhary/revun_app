@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:revun/app_pages/settings/accounts_detail/account_detail_page.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/routes/app_pages.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
@@ -13,7 +14,7 @@ class MaintenanceRequestPendingPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CommonAppbar(title: 'FAQs'),
+      appBar: CommonAppbar(title: AppLocalizations.of(context).faqs),
       body: SingleChildScrollView(
         padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 16.0),
         child: Column(
@@ -24,13 +25,13 @@ class MaintenanceRequestPendingPage extends StatelessWidget {
               text: TextSpan(
                 children: [
                   TextSpan(
-                    text: "Help center > Stays & Maintenance > ",
+                    text: AppLocalizations.of(context).maintenanceBreadcrumbPrefix,
                     style: AppTextStyleSU.regular14(
                       AppColors.subTextColor2,
                     ).copyWith(height: 1.4),
                   ),
                   TextSpan(
-                    text: "My maintenance request hasn't been answered yet.",
+                    text: AppLocalizations.of(context).maintenanceBreadcrumbCurrent,
                     style: AppTextStyleSU.regular14(
                       AppColors.blueSegment,
                     ).copyWith(height: 1.4),
@@ -42,23 +43,21 @@ class MaintenanceRequestPendingPage extends StatelessWidget {
 
             // --- MAIN TITLE ---
             Text(
-              "My maintenance request hasn't been answered yet",
+              AppLocalizations.of(context).maintenanceTitle,
               style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
             ),
             20.verticalSpace,
 
             // --- INTRO PARAGRAPH ---
             Text(
-              "We strive to address all issues promptly. Our standard Service Level Agreement (SLA) for non‑emergencies is 24–48 business hours. "
-              "If your request is overdue, please check the status bar in your Maintenance tab for updates. "
-              'If the status is "In Progress", a contractor has been assigned and is coordinating the visit.',
+              AppLocalizations.of(context).maintenanceIntroParagraph,
               style: AppTextStyleSU.regular16(
                 AppColors.primaryText,
               ).copyWith(height: 1.4),
             ),
             12.verticalSpace,
             Text(
-              "For urgent emergencies (flooding, no heat, total power loss), please use the Emergency Toggle in the app to reach our 24/7 priority line.",
+              AppLocalizations.of(context).maintenanceEmergencyNote,
               style: AppTextStyleSU.regular16(
                 AppColors.primaryText,
               ).copyWith(height: 1.4),
@@ -67,59 +66,56 @@ class MaintenanceRequestPendingPage extends StatelessWidget {
 
             // --- KNOW THE PROCESS SECTION ---
             Text(
-              "Know the process",
+              AppLocalizations.of(context).maintenanceKnowTheProcess,
               style: AppTextStyleSU.semiBold20(AppColors.primaryColor),
             ),
             12.verticalSpace,
             Text(
-              "These are the steps involved in the maintenance process:",
+              AppLocalizations.of(context).maintenanceProcessStepsIntro,
               style: AppTextStyleSU.regular16(
                 AppColors.primaryText,
               ).copyWith(height: 1.4),
             ),
             20.verticalSpace,
 
-            _buildNumberedStep(1, const [
+            _buildNumberedStep(1, [
               TextSpan(
-                text: "Pending",
-                style: TextStyle(fontWeight: FontWeight.w700),
+                text: AppLocalizations.of(context).maintenanceStatusPending,
+                style: const TextStyle(fontWeight: FontWeight.w700),
               ),
               TextSpan(
-                text:
-                    ": When your maintenance request is pending for approval after submission.",
-              ),
-            ]),
-            _buildNumberedStep(2, const [
-              TextSpan(
-                text: "Schedule",
-                style: TextStyle(fontWeight: FontWeight.w700),
-              ),
-              TextSpan(
-                text:
-                    ": After approval, you can schedule a service date & time.",
+                text: AppLocalizations.of(context).maintenanceStatusPendingDesc,
               ),
             ]),
-            _buildNumberedStep(3, const [
+            _buildNumberedStep(2, [
               TextSpan(
-                text: "In progress",
-                style: TextStyle(fontWeight: FontWeight.w700),
+                text: AppLocalizations.of(context).maintenanceStatusSchedule,
+                style: const TextStyle(fontWeight: FontWeight.w700),
               ),
-              TextSpan(text: ": When service is in progress."),
+              TextSpan(
+                text: AppLocalizations.of(context).maintenanceStatusScheduleDesc,
+              ),
             ]),
-            _buildNumberedStep(4, const [
+            _buildNumberedStep(3, [
               TextSpan(
-                text: "Completed",
-                style: TextStyle(fontWeight: FontWeight.w700),
+                text: AppLocalizations.of(context).maintenanceStatusInProgress,
+                style: const TextStyle(fontWeight: FontWeight.w700),
+              ),
+              TextSpan(text: AppLocalizations.of(context).maintenanceStatusInProgressDesc),
+            ]),
+            _buildNumberedStep(4, [
+              TextSpan(
+                text: AppLocalizations.of(context).maintenanceStatusCompleted,
+                style: const TextStyle(fontWeight: FontWeight.w700),
               ),
               TextSpan(
-                text:
-                    ": As soon as you get the service and approve on the application, the maintenance request will be marked as Completed.",
+                text: AppLocalizations.of(context).maintenanceStatusCompletedDesc,
               ),
             ]),
             24.verticalSpace,
 
             // Action link (copied pattern from change password screen)
-            _buildActionLink("Change password", () {
+            _buildActionLink(AppLocalizations.of(context).maintenanceChangePassword, () {
               Navigator.push(
                 context,
                 MaterialPageRoute(builder: (context) => AccountDetailPage()),
@@ -130,7 +126,7 @@ class MaintenanceRequestPendingPage extends StatelessWidget {
 
             // --- FOOTER SUPPORT SECTION ---
             Text(
-              "Did not find your answer? Write to us",
+              AppLocalizations.of(context).helpWriteToUs,
               style: AppTextStyleSU.semiBold20(AppColors.subTextColor2),
             ),
             23.verticalSpace,
@@ -142,7 +138,7 @@ class MaintenanceRequestPendingPage extends StatelessWidget {
             ),
             24.verticalSpace,
             Text(
-              "Could not find your answer?",
+              AppLocalizations.of(context).helpCouldNotFindAnswer,
               style: AppTextStyleSU.semiBold16(AppColors.subTextColor2),
             ),
             16.verticalSpace,
@@ -165,7 +161,7 @@ class MaintenanceRequestPendingPage extends StatelessWidget {
                   ),
                 ),
                 child: Text(
-                  "Raise a ticket",
+                  AppLocalizations.of(context).helpRaiseATicket,
                   style: AppTextStyleSU.semiBold16(
                     AppColors.primaryColor,
                   ).copyWith(fontSize: 16),

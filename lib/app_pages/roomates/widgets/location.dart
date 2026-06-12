@@ -9,6 +9,7 @@ import 'package:revun/app_pages/properties/cubit/map_state.dart';
 import 'package:revun/app_pages/roomates/cubit/roommate_profile_cubit.dart';
 import 'package:revun/app_pages/roomates/cubit/roommate_profile_state.dart';
 import 'package:revun/common_widget/app_textfield.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/debouncer.dart';
@@ -221,7 +222,7 @@ class LocationSectionWidgetState extends State<PropertyLocationWidget> {
                   return AppTextField(
                     controller: cityController,
                     focusNode: cityFocusNode,
-                    hintText: "Search city",
+                    hintText: AppLocalizations.of(context).locationSearchCity,
                     borderRadius: 8.r,
                     borderColor: AppColors.backButtonBorderColor,
                     focusedColor: AppColors.backButtonBorderColor,
@@ -375,7 +376,10 @@ class LocationSectionWidgetState extends State<PropertyLocationWidget> {
                               width: 20,
                             ),
 
-                    hintText: "Search localities or landmarks",
+                    hintText:
+                        AppLocalizations.of(
+                          context,
+                        ).locationSearchLocalitiesOrLandmarks,
                     borderRadius: 8.r,
                     focusedColor: AppColors.backButtonBorderColor,
                     hintStyle: AppTextStyleSU.regular14(AppColors.lightText),
@@ -481,7 +485,9 @@ class LocationSectionWidgetState extends State<PropertyLocationWidget> {
                               8.horizontalSpace,
                               Expanded(
                                 child: Text(
-                                  "Maximum 3 locations selected",
+                                  AppLocalizations.of(
+                                    context,
+                                  ).locationMaximumThreeLocationsSelected,
                                   style: AppTextStyleSU.regular14(
                                     AppColors.lightText,
                                   ),

@@ -18,6 +18,7 @@ import 'package:revun/common_widget/app_common_button.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/keyboard_toolbar.dart';
 import 'package:revun/common_widget/show_app_message.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
@@ -249,7 +250,9 @@ class _BankDetailsViewState extends State<BankDetailsView> {
           ); // Debug here
           return Scaffold(
             resizeToAvoidBottomInset: false,
-            appBar: CommonAppbar(title: "Bank Details"),
+            appBar: CommonAppbar(
+              title: AppLocalizations.of(context).bankDetailsTitle,
+            ),
             body: Stack(
               children: [
                 SafeArea(
@@ -288,7 +291,9 @@ class _BankDetailsViewState extends State<BankDetailsView> {
                                         mainAxisSize: MainAxisSize.min,
                                         children: [
                                           Text(
-                                            "Account holder full name",
+                                            AppLocalizations.of(
+                                              context,
+                                            ).bankDetailsAccountHolderFullName,
                                             style: AppTextStyleSU.regular16(
                                               AppColors.subTextColor2,
                                             ),
@@ -332,7 +337,9 @@ class _BankDetailsViewState extends State<BankDetailsView> {
                                           controller:
                                               accountHolderNameController,
                                           focusNode: accountHolderNameFocusNode,
-                                          labelText: "Account holder full name",
+                                          labelText: AppLocalizations.of(
+                                            context,
+                                          ).bankDetailsAccountHolderFullName,
                                           labelTextSize: 16.sp,
                                           textInputAction: TextInputAction.next,
                                           readOnly: isAccountHolderNameFromAPI,
@@ -359,7 +366,9 @@ class _BankDetailsViewState extends State<BankDetailsView> {
 
                               RichText(
                                 text: TextSpan(
-                                  text: "Bank name",
+                                  text: AppLocalizations.of(
+                                    context,
+                                  ).bankDetailsBankName,
                                   style: AppTextStyleSU.regular16(
                                     AppColors.subTextColor2,
                                   ),
@@ -417,7 +426,9 @@ class _BankDetailsViewState extends State<BankDetailsView> {
                                                   horizontal: 10,
                                                   vertical: 8,
                                                 ),
-                                            hintText: 'Search ',
+                                            hintText: AppLocalizations.of(
+                                              context,
+                                            ).bankDetailsSearchHint,
                                             hintStyle: AppTextStyleSU.regular14(
                                               AppColors.lightText,
                                             ),
@@ -473,7 +484,9 @@ class _BankDetailsViewState extends State<BankDetailsView> {
                                       focusedErrorBorder: errorBorder,
                                     ),
                                     hint: Text(
-                                      'Select a bank',
+                                      AppLocalizations.of(
+                                        context,
+                                      ).bankDetailsSelectBankHint,
                                       style: AppTextStyleSU.regular16(
                                         AppColors.lightText,
                                       ),
@@ -515,7 +528,9 @@ class _BankDetailsViewState extends State<BankDetailsView> {
                                             .toList(),
                                     validator: (value) {
                                       if (value == null) {
-                                        return 'Please select Bank Name.';
+                                        return AppLocalizations.of(
+                                          context,
+                                        ).bankDetailsSelectBankNameError;
                                       }
                                       return null;
                                     },
@@ -573,7 +588,9 @@ class _BankDetailsViewState extends State<BankDetailsView> {
                                         mainAxisSize: MainAxisSize.min,
                                         children: [
                                           Text(
-                                            "Institution number (A 3-digit bank number)",
+                                            AppLocalizations.of(
+                                              context,
+                                            ).bankDetailsInstitutionNumberLabel,
                                             style: AppTextStyleSU.regular16(
                                               AppColors.subTextColor2,
                                             ),
@@ -604,8 +621,9 @@ class _BankDetailsViewState extends State<BankDetailsView> {
                                         controller: institutionNumberController,
                                         focusNode: institutionNumberFocusNode,
                                         hintText: '000',
-                                        labelText:
-                                            "Institution number (A 3-digit bank number)",
+                                        labelText: AppLocalizations.of(
+                                          context,
+                                        ).bankDetailsInstitutionNumberLabel,
                                         labelTextSize: 16.sp,
                                         textInputAction: TextInputAction.next,
                                         keyboardType: TextInputType.number,
@@ -633,8 +651,9 @@ class _BankDetailsViewState extends State<BankDetailsView> {
                                 controller: transitNumberController,
                                 focusNode: transitNumberFocusNode,
                                 hintText: '000 00',
-                                labelText:
-                                    "Transit number (A 5-digit branch number)",
+                                labelText: AppLocalizations.of(
+                                  context,
+                                ).bankDetailsTransitNumberLabel,
                                 labelTextSize: 16.sp,
                                 keyboardType: TextInputType.number,
                                 textInputAction: TextInputAction.next,
@@ -774,7 +793,9 @@ class _BankDetailsViewState extends State<BankDetailsView> {
                                 controller: accountNumberController,
                                 focusNode: accountNumberFocusNode,
                                 keyboardType: TextInputType.number,
-                                labelText: "Account number",
+                                labelText: AppLocalizations.of(
+                                  context,
+                                ).bankDetailsAccountNumberLabel,
                                 labelTextSize: 16.sp,
                                 hintText: '000 000 000 000',
                                 textInputAction: TextInputAction.done,
@@ -1022,7 +1043,9 @@ class _BankDetailsViewState extends State<BankDetailsView> {
                               onPressed: () {
                                 if (!isFormValid) {
                                   ShowAppMessage.showToast(
-                                    "Please fill all the required fields",
+                                    AppLocalizations.of(
+                                      context,
+                                    ).bankDetailsFillRequiredFields,
                                     type: ToastType.error,
                                   );
                                   return;
@@ -1052,7 +1075,7 @@ class _BankDetailsViewState extends State<BankDetailsView> {
                                   isLoading
                                       ? LoadingIndicator() // <-- SHOW LOADER
                                       : Text(
-                                        "Save",
+                                        AppLocalizations.of(context).bankDetailsSave,
                                         style: AppTextStyleSU.semiBold18(
                                           isFormValid
                                               ? AppColors.textWhiteColor

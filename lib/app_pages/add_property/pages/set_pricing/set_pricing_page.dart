@@ -13,6 +13,7 @@ import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
 import 'package:revun/utils/svg_icon.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 
 class SetPricingPage extends StatefulWidget {
   final bool isEditMode;
@@ -52,7 +53,7 @@ class _SetPricingPageState extends State<SetPricingPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       resizeToAvoidBottomInset: false,
-      appBar: CommonAppbar(title: "Set Pricing"),
+      appBar: CommonAppbar(title: AppLocalizations.of(context).addPropertySetPricingTitle),
       body: Stack(
         children: [
           Padding(
@@ -64,7 +65,7 @@ class _SetPricingPageState extends State<SetPricingPage> {
                 children: [
               8.verticalSpace,
               Text(
-                "Now, Let's set your\nproperty price",
+                AppLocalizations.of(context).addPropertySetPricingHeading,
                 style: AppTextStyleSU.semiBold24(
                   AppColors.primaryColor,
                   textHeight: 32 / 24,
@@ -72,7 +73,7 @@ class _SetPricingPageState extends State<SetPricingPage> {
               ),
               8.verticalSpace,
               Text(
-                "You can change it anytime.",
+                AppLocalizations.of(context).addPropertyChangeAnytime,
                 style: AppTextStyleSU.regular14(AppColors.lightText),
               ),
               32.verticalSpace,
@@ -127,7 +128,7 @@ class _SetPricingPageState extends State<SetPricingPage> {
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       Text(
-                        "Recommended",
+                        AppLocalizations.of(context).addPropertyRecommended,
                         style: AppTextStyleSU.semiBold14(
                           AppColors.blueSegment,
                           textHeight: 1.2,
@@ -142,7 +143,7 @@ class _SetPricingPageState extends State<SetPricingPage> {
                       ),
                       8.horizontalSpace,
                       Text(
-                        "CAD",
+                        AppLocalizations.of(context).addPropertyCurrencyCad,
                         style: AppTextStyleSU.semiBold14(
                           AppColors.primaryColor,
                           textHeight: 1.2,
@@ -156,7 +157,7 @@ class _SetPricingPageState extends State<SetPricingPage> {
               ),
               37.verticalSpace,
               Text(
-                "Check similar listings for recommended price",
+                AppLocalizations.of(context).addPropertyCheckSimilarListings,
                 style: AppTextStyleSU.semiBold16(
                   AppColors.primaryColor,
                   textHeight: 1.2,
@@ -182,7 +183,7 @@ class _SetPricingPageState extends State<SetPricingPage> {
               Row(
                 children: [
                   Text(
-                    "Utilities Included",
+                    AppLocalizations.of(context).addPropertyUtilitiesIncluded,
                     style: AppTextStyleSU.semiBold16(AppColors.primaryColor),
                   ),
                   Spacer(),
@@ -217,7 +218,7 @@ class _SetPricingPageState extends State<SetPricingPage> {
                 builder: (context, state) {
                   return AppCommonButtonContainer(
                     height: 50.h,
-                    text: "Save",
+                    text: AppLocalizations.of(context).save,
                     isDisabled: state.pricingInfoState?.price == null,
                     onPressed: () {
                       context

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:revun/app_pages/my_investments/offers/offers_list_view.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/common_widget/feature_onboarding_overlay.dart';
 import 'package:revun/config/preferences_manager.dart';
 import 'package:revun/models/offer/offer.dart';
@@ -76,11 +77,11 @@ class _OffersViewState extends State<OffersView> {
   Widget build(BuildContext context) {
     return FeatureOnboardingOverlay(
       preferencesKey: PreferencesKeys.offersOnboardingSeen,
-      pages: _offersOnboardingPages(),
+      pages: _offersOnboardingPages(context),
       child: Scaffold(
         backgroundColor: Colors.white,
         appBar: CommonAppbar(
-          title: "Offers",
+          title: AppLocalizations.of(context).offersTitle,
           actions: [
             IconButton(
               onPressed: () {
@@ -113,25 +114,25 @@ class _OffersViewState extends State<OffersView> {
     );
   }
 
-  List<OnboardingPageData> _offersOnboardingPages() {
+  List<OnboardingPageData> _offersOnboardingPages(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     const assetPath = 'assets/tutorial/offers';
     return [
       OnboardingPageData(
         title: RichText(
           textAlign: TextAlign.center,
           text: TextSpan(
-            text: 'Time-Sensitive ',
+            text: l10n.offersOnboardingTimeSensitiveTitle1,
             style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
             children: [
               TextSpan(
-                text: 'Offers',
+                text: l10n.offersOnboardingTimeSensitiveTitle2,
                 style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
               ),
             ],
           ),
         ),
-        description:
-            'Review incoming offers, see key details, and respond before they expire.',
+        description: l10n.offersOnboardingTimeSensitiveDesc,
         content: ClipRRect(
           borderRadius: BorderRadius.circular(20.r),
           child: Image.asset('$assetPath/1.png', fit: BoxFit.contain),
@@ -141,18 +142,17 @@ class _OffersViewState extends State<OffersView> {
         title: RichText(
           textAlign: TextAlign.center,
           text: TextSpan(
-            text: 'Review',
+            text: l10n.offersOnboardingReviewOffersTitle1,
             style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
             children: [
               TextSpan(
-                text: ' Offers',
+                text: l10n.offersOnboardingReviewOffersTitle2,
                 style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
               ),
             ],
           ),
         ),
-        description:
-            'Compare rent, move-in dates, and terms side by side to make an informed decision.',
+        description: l10n.offersOnboardingReviewOffersDesc,
         content: ClipRRect(
           borderRadius: BorderRadius.circular(20.r),
           child: Image.asset('$assetPath/2.png', fit: BoxFit.contain),

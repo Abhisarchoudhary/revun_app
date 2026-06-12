@@ -9,6 +9,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_mlkit_object_detection/google_mlkit_object_detection.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:revun/app_pages/documents/cubit/documents_state.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/app_pages/documents/pages/government/government_image_editor_view.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
@@ -364,7 +365,9 @@ class _GovernmentIdCameraViewState extends State<GovernmentIdCameraView>
 
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('PDF uploaded successfully'),
+            content: Text(
+              AppLocalizations.of(context).documentsPdfUploadedSuccess,
+            ),
             backgroundColor: Colors.green,
           ),
         );
@@ -485,8 +488,8 @@ class _GovernmentIdCameraViewState extends State<GovernmentIdCameraView>
                     const Spacer(),
                     Text(
                       widget.documentSide == DocumentSide.front
-                          ? 'Front side'
-                          : 'Back side',
+                          ? AppLocalizations.of(context).documentsFrontSide
+                          : AppLocalizations.of(context).documentsBackSide,
                       style: TextStyle(
                         color: Colors.white,
                         fontWeight: FontWeight.bold,
@@ -523,7 +526,9 @@ class _GovernmentIdCameraViewState extends State<GovernmentIdCameraView>
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
-                                  "Your ID isn't fully visible",
+                                  AppLocalizations.of(
+                                    context,
+                                  ).documentsIdNotFullyVisible,
                                   textAlign: TextAlign.center,
                                   style: AppTextStyleSU.semiBold16(
                                     AppColors.textBlackColor,
@@ -531,7 +536,9 @@ class _GovernmentIdCameraViewState extends State<GovernmentIdCameraView>
                                 ),
                                 8.verticalSpace,
                                 Text(
-                                  "Try again with your ID centered in the frame",
+                                  AppLocalizations.of(
+                                    context,
+                                  ).documentsIdCenterFrameRetry,
                                   textAlign: TextAlign.center,
                                   style: AppTextStyleSU.regular14(
                                     AppColors.textBlackColor,
@@ -560,7 +567,9 @@ class _GovernmentIdCameraViewState extends State<GovernmentIdCameraView>
                                         MainAxisAlignment.spaceBetween,
                                     children: [
                                       Text(
-                                        "Tips For Better Photo",
+                                        AppLocalizations.of(
+                                          context,
+                                        ).documentsTipsForBetterPhoto,
                                         textAlign: TextAlign.center,
                                         style: AppTextStyleSU.semiBold16(
                                           AppColors.primaryText,
@@ -584,9 +593,15 @@ class _GovernmentIdCameraViewState extends State<GovernmentIdCameraView>
                                   ),
                                   8.verticalSpace,
                                   ...[
-                                    "Use a well lit area and avoid glare - natural light works best. Turn off your flash if possible.",
-                                    "Choose a solid background that contrasts with your ID to ensure clarity and readability.",
-                                    "Place your ID in the center of the frame, ensure good lighting, and tap Capture.",
+                                    AppLocalizations.of(
+                                      context,
+                                    ).documentsPhotoTipLighting,
+                                    AppLocalizations.of(
+                                      context,
+                                    ).documentsPhotoTipBackground,
+                                    AppLocalizations.of(
+                                      context,
+                                    ).documentsPhotoTipCenter,
                                   ].map(
                                     (tip) => Padding(
                                       padding: const EdgeInsets.only(bottom: 8),
@@ -643,8 +658,12 @@ class _GovernmentIdCameraViewState extends State<GovernmentIdCameraView>
                               SizedBox(width: 8),
                               Text(
                                 widget.documentSide == DocumentSide.front
-                                    ? "Front side"
-                                    : "Back side",
+                                    ? AppLocalizations.of(
+                                      context,
+                                    ).documentsFrontSide
+                                    : AppLocalizations.of(
+                                      context,
+                                    ).documentsBackSide,
                                 style: AppTextStyleSU.semiBold16(
                                   AppColors.primaryText,
                                 ),
@@ -653,7 +672,7 @@ class _GovernmentIdCameraViewState extends State<GovernmentIdCameraView>
                           ),
                           SizedBox(height: 8),
                           Text(
-                            "Place your ID in the center of the frame, ensure good lighting, and tap Capture.",
+                            AppLocalizations.of(context).documentsPhotoTipCenter,
                             style: AppTextStyleSU.regular14(
                               AppColors.primaryText,
                             ),
