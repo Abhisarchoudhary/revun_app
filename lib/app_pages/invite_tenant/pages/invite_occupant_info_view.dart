@@ -1,12 +1,15 @@
 import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:revun/api/api_service/account_details.dart';
+import 'package:revun/api/api_service/my_stays_service.dart';
+import 'package:revun/app_pages/auth/cubit/auth_cubit.dart';
 import 'package:revun/app_pages/personal_information/personal_information_view.dart';
-import 'package:revun/models/account_details/personal_information_step1_model.dart';
 import 'package:revun/common_widget/app_common_button.dart';
+import 'package:revun/common_widget/app_dialog_loader.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/keyboard_toolbar.dart';
+import 'package:revun/models/my_stays/invite_occupant_request.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
@@ -14,7 +17,11 @@ import '../cubit/occupants_cubit.dart';
 import 'add_tenants/personal_information_adults.dart';
 
 class InviteOccupantInfoView extends StatefulWidget {
-  const InviteOccupantInfoView({super.key});
+  /// The reserve the invited occupant will be linked to (sent as
+  /// `tenant_stay_id` when the occupant account is created downstream).
+  final String? tenantStayId;
+
+  const InviteOccupantInfoView({super.key, this.tenantStayId});
 
   @override
   State<InviteOccupantInfoView> createState() => _InviteOccupantInfoViewState();
@@ -30,7 +37,6 @@ class _InviteOccupantInfoViewState extends State<InviteOccupantInfoView> {
   RelationshipType? _relationship;
   DateTime? _dateOfBirth;
   String? _incomeSource;
-  bool _isSaving = false;
 
   bool get _isUnder18 {
     if (_dateOfBirth == null) return false;
@@ -142,17 +148,45 @@ class _InviteOccupantInfoViewState extends State<InviteOccupantInfoView> {
                 width: double.infinity,
                 padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 42.h),
                 child: AppCommonButton(
-                  isDisabled: !_isFormValid || _isSaving,
+                  isDisabled: !_isFormValid,
                   text: "Continue",
                   backgroundColor: AppColors.newPrimaryColor,
                   onPressed: () async {
                     final occupant = _buildOccupantResult();
 
-                    final saved = await _savePersonalInformation();
-                    if (!saved || !mounted) return;
-
                     if (_isUnder18) {
-                      Navigator.pop(context, occupant);
+                      final tenantStayId = widget.tenantStayId;
+                      if (tenantStayId == null) {
+                        Navigator.pop(context, occupant);
+                        return;
+                      }
+
+                      AppDialogLoader.show();
+                      final dob = _dateOfBirth!;
+                      final dobStr =
+                          '${dob.year}-${dob.month.toString().padLeft(2, '0')}-${dob.day.toString().padLeft(2, '0')}';
+                      final leadTenantId =
+                          context.read<AuthCubit>().state.userData?.id;
+
+                      final response = await MyStaysService.inviteOccupant(
+                        InviteOccupantRequest(
+                          firstName: _firstNameController.text.trim(),
+                          lastName: _lastNameController.text.trim(),
+                          relationship: _relationship!.label,
+                          dateOfBirth: dobStr,
+                          hasSourceOfIncome: false,
+                          tenantStayId: tenantStayId,
+                          leadTenantId: leadTenantId,
+                        ),
+                      );
+                      await AppDialogLoader.hide();
+
+                      final isSuccess = response != null &&
+                          (response['success'] == true ||
+                              response['status'] == true);
+                      if (isSuccess && mounted) {
+                        Navigator.pop(context, occupant);
+                      }
                       return;
                     }
 
@@ -162,6 +196,11 @@ class _InviteOccupantInfoViewState extends State<InviteOccupantInfoView> {
                         builder: (_) => PersonalInformationAdultsView(
                           isFromAddAdult: _incomeSource == "Yes",
                           hasNoIncome: _incomeSource != "Yes",
+                          isInviteFlow: true,
+                          inviteFirstName: _firstNameController.text.trim(),
+                          inviteLastName: _lastNameController.text.trim(),
+                          inviteAge: _dateOfBirth != null ? _calculateAge(_dateOfBirth!) : null,
+                          tenantStayId: widget.tenantStayId,
                         ),
                       ),
                     );
@@ -384,29 +423,6 @@ class _InviteOccupantInfoViewState extends State<InviteOccupantInfoView> {
         padding: EdgeInsets.symmetric(horizontal: 16),
       ),
     );
-  }
-
-  /// Save occupant personal information via `/api/v2/account-information`.
-  Future<bool> _savePersonalInformation() async {
-    setState(() => _isSaving = true);
-    try {
-      final model = PersonalInformationStep1Model(
-        type: "PERSONAL_INFORMATION",
-        data: PersonalInformationData(
-          firstName: _firstNameController.text.trim(),
-          surName: _lastNameController.text.trim(),
-          age: _dateOfBirth != null ? _calculateAge(_dateOfBirth!) : null,
-        ),
-      );
-
-      final response = await AccountDetailsService.getAccountDetails(model);
-      return response?.success == true;
-    } catch (e) {
-      debugPrint('Error saving occupant personal information: $e');
-      return false;
-    } finally {
-      if (mounted) setState(() => _isSaving = false);
-    }
   }
 
   Map<String, dynamic> _buildOccupantResult() {

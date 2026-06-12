@@ -77,6 +77,9 @@ class MaintenanceRequest {
   final String? closingNotes;
   final List<String>? beforePhotos;
   final List<String>? afterPhotos;
+  final String? tenantName;
+  final String? tenantProfilePhoto;
+  final String? propertyAddress;
 
   MaintenanceRequest({
     this.id,
@@ -89,37 +92,109 @@ class MaintenanceRequest {
     this.closingNotes,
     this.beforePhotos,
     this.afterPhotos,
+    this.tenantName,
+    this.tenantProfilePhoto,
+    this.propertyAddress,
   });
 
   factory MaintenanceRequest.fromJson(Map<String, dynamic> json) {
+    final tenant = json['tenant'] as Map<String, dynamic>?;
+    final property = json['property'] as Map<String, dynamic>?;
+
+    String? tenantName;
+    if (tenant != null) {
+      final first = tenant['first_name'] as String? ?? '';
+      final last = tenant['last_name'] as String? ?? '';
+      tenantName = '$first $last'.trim();
+      if (tenantName.isEmpty) tenantName = null;
+    }
+
     return MaintenanceRequest(
       id: json['id'],
-      title: json['title'],
-      timelineStatus: json['timelineStatus'] != null
-          ? MaintenanceTimelineStatus.values.firstWhere(
-              (e) => e.name == json['timelineStatus'],
-              orElse: () => MaintenanceTimelineStatus.submitted,
-            )
-          : null,
-      priority: json['priority'] != null
-          ? MaintenancePriority.values.firstWhere(
-              (e) => e.name == json['priority'],
-              orElse: () => MaintenancePriority.low,
-            )
-          : null,
-      timeAgo: json['timeAgo'],
-      imageUrls: json['imageUrls'] != null
-          ? List<String>.from(json['imageUrls'])
-          : null,
+      title: (json['service_category'] as String?)?.isNotEmpty == true
+          ? json['service_category']
+          : (json['description'] as String?)?.isNotEmpty == true
+              ? json['description']
+              : json['title'],
+      timelineStatus: _statusFromApi(json['status']),
+      priority: _priorityFromApi(json['priority']),
+      timeAgo: json['created_at'] != null
+          ? _timeAgoFromIso(json['created_at'])
+          : json['timeAgo'],
+      imageUrls: _extractPhotos(json),
       description: json['description'],
-      closingNotes: json['closingNotes'],
-      beforePhotos: json['beforePhotos'] != null
-          ? List<String>.from(json['beforePhotos'])
+      closingNotes: json['closing_notes'] ?? json['closingNotes'],
+      beforePhotos: json['before_photos'] != null
+          ? List<String>.from(json['before_photos'])
           : null,
-      afterPhotos: json['afterPhotos'] != null
-          ? List<String>.from(json['afterPhotos'])
+      afterPhotos: json['after_photos'] != null
+          ? List<String>.from(json['after_photos'])
           : null,
+      tenantName: tenantName,
+      tenantProfilePhoto: tenant?['profile_photo'] as String?,
+      propertyAddress: property?['address'] as String?,
     );
+  }
+
+  static MaintenanceTimelineStatus? _statusFromApi(dynamic status) {
+    switch ((status as String?)?.toUpperCase()) {
+      case 'PENDING':
+        return MaintenanceTimelineStatus.submitted;
+      case 'AUTHORIZED':
+        return MaintenanceTimelineStatus.authorized;
+      case 'DECLINED':
+      case 'REJECTED':
+        return MaintenanceTimelineStatus.declined;
+      case 'IN_PROGRESS':
+      case 'INPROGRESS':
+        return MaintenanceTimelineStatus.inProgress;
+      case 'COMPLETED':
+      case 'CLOSED':
+        return MaintenanceTimelineStatus.completed;
+      default:
+        return status != null ? MaintenanceTimelineStatus.submitted : null;
+    }
+  }
+
+  static MaintenancePriority? _priorityFromApi(dynamic priority) {
+    switch ((priority as String?)?.toUpperCase()) {
+      case 'HIGH':
+        return MaintenancePriority.high;
+      case 'MEDIUM':
+        return MaintenancePriority.medium;
+      case 'LOW':
+        return MaintenancePriority.low;
+      default:
+        return null;
+    }
+  }
+
+  static List<String>? _extractPhotos(Map<String, dynamic> json) {
+    for (final key in ['photos', 'attachments', 'images', 'imageUrls', 'uploads']) {
+      final val = json[key];
+      if (val is List && val.isNotEmpty) {
+        final urls = val
+            .map((e) => e is Map ? (e['url'] ?? e['path'] ?? '') : e.toString())
+            .where((s) => s.isNotEmpty)
+            .cast<String>()
+            .toList();
+        if (urls.isNotEmpty) return urls;
+      }
+    }
+    return null;
+  }
+
+  static String _timeAgoFromIso(String iso) {
+    try {
+      final dt = DateTime.parse(iso).toLocal();
+      final diff = DateTime.now().difference(dt);
+      if (diff.inMinutes < 60) return '${diff.inMinutes} min. ago';
+      if (diff.inHours < 24) return '${diff.inHours} hr. ago';
+      if (diff.inDays == 1) return '1 day ago';
+      return '${diff.inDays} days ago';
+    } catch (_) {
+      return iso;
+    }
   }
 
   Map<String, dynamic> toJson() => {
@@ -133,5 +208,8 @@ class MaintenanceRequest {
         'closingNotes': closingNotes,
         'beforePhotos': beforePhotos,
         'afterPhotos': afterPhotos,
+        'tenantName': tenantName,
+        'tenantProfilePhoto': tenantProfilePhoto,
+        'propertyAddress': propertyAddress,
       };
 }

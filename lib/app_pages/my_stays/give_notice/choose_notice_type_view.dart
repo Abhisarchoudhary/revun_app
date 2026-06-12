@@ -3,13 +3,16 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:revun/app_pages/my_stays/give_notice/notice_date_view.dart';
 import 'package:revun/common_widget/app_common_button.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/models/offer/offer.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
-enum NoticeType { n9, n11 }
+enum NoticeType { n8, n11 }
 
 class ChooseNoticeTypeView extends StatefulWidget {
-  const ChooseNoticeTypeView({super.key});
+  final Offer offer;
+
+  const ChooseNoticeTypeView({super.key, required this.offer});
 
   @override
   State<ChooseNoticeTypeView> createState() => _ChooseNoticeTypeViewState();
@@ -36,7 +39,10 @@ class _ChooseNoticeTypeViewState extends State<ChooseNoticeTypeView> {
                   context,
                   MaterialPageRoute(
                     builder:
-                        (context) => NoticeDateView(noticeType: _selectedType!),
+                        (context) => NoticeDateView(
+                          noticeType: _selectedType!,
+                          offer: widget.offer,
+                        ),
                   ),
                 );
               }
@@ -75,8 +81,8 @@ class _ChooseNoticeTypeViewState extends State<ChooseNoticeTypeView> {
               ),
               24.verticalSpace,
               _buildNoticeCard(
-                type: NoticeType.n9,
-                title: "Standard Notice (Form N9)",
+                type: NoticeType.n8,
+                title: "Standard Notice (Form N8)",
                 description:
                     "Use this if you want to move out with the normal legal notice. You must usually give at least 60 days’ notice. Your move-out date will be automatically set to the earliest date allowed by law.",
               ),

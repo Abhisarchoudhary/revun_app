@@ -44,6 +44,7 @@ class DocumentSigner {
   final String? signatureUrl;
   final String? signatureType; // SIGNATURE | INITIALS
   final DateTime? signedAt;
+  final SignaturePosition? signaturePosition;
 
   const DocumentSigner({
     this.userId,
@@ -55,6 +56,7 @@ class DocumentSigner {
     this.signatureUrl,
     this.signatureType,
     this.signedAt,
+    this.signaturePosition,
   });
 
   bool get isSigned => status?.toUpperCase() == 'SIGNED';
@@ -72,6 +74,38 @@ class DocumentSigner {
       signedAt: json['signed_at'] != null
           ? DateTime.tryParse(json['signed_at'].toString())
           : null,
+      signaturePosition: json['signature_position'] is Map<String, dynamic>
+          ? SignaturePosition.fromJson(
+              json['signature_position'] as Map<String, dynamic>,
+            )
+          : null,
+    );
+  }
+}
+
+/// Where the signer's signature is placed inside the document.
+class SignaturePosition {
+  final int page;
+  final double x;
+  final double y;
+  final double width;
+  final double height;
+
+  const SignaturePosition({
+    this.page = 0,
+    this.x = 0,
+    this.y = 0,
+    this.width = 0,
+    this.height = 0,
+  });
+
+  factory SignaturePosition.fromJson(Map<String, dynamic> json) {
+    return SignaturePosition(
+      page: (json['page'] as num?)?.toInt() ?? 0,
+      x: (json['x'] as num?)?.toDouble() ?? 0,
+      y: (json['y'] as num?)?.toDouble() ?? 0,
+      width: (json['width'] as num?)?.toDouble() ?? 0,
+      height: (json['height'] as num?)?.toDouble() ?? 0,
     );
   }
 }

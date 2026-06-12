@@ -1,19 +1,24 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:intl/intl.dart';
+import 'package:revun/api/api_service/my_stays_service.dart';
 import 'package:revun/app_pages/invite_tenant/pages/offer_sign_agreement_page.dart';
 import 'package:revun/app_pages/invite_tenant/pages/signed_document_viewer.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/models/my_stays/document_signatures.dart';
+import 'package:revun/models/my_stays/signing_document.dart';
 import 'package:revun/models/offer/offer.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
-import 'package:revun/utils/image_path.dart';
-import 'package:revun/utils/svg_icon.dart';
 
 class LeaseAgreementsDetailView extends StatefulWidget {
   final String? status;
 
-  const LeaseAgreementsDetailView({super.key, this.status});
+  /// Scopes the for-signing lookup to a single property.
+  final String? propertyId;
+
+  const LeaseAgreementsDetailView({super.key, this.status, this.propertyId});
 
   @override
   State<LeaseAgreementsDetailView> createState() =>
@@ -21,58 +26,51 @@ class LeaseAgreementsDetailView extends StatefulWidget {
 }
 
 class _LeaseAgreementsDetailViewState extends State<LeaseAgreementsDetailView> {
-  final List<Map<String, dynamic>> _signers = [
-    {
-      "name": "John D",
-      "image": "assets/my_stays/profile1.png",
-      "status": "Signed",
-      "verified": true,
-      "details": {
-        "Name": "John D",
-        "Lease No.": "14851652",
-        "Device used": "Mobile - Web",
-        "Device/IP Address": "18.7.70.93",
-        "Received": "Mar 3, 2025 10:29 EST",
-        "Viewed": "Mar 3, 2025 10:29 EST",
-        "Signed": "Mar 3, 2025 10:29 EST",
-      },
-    },
-    {
-      "name": "Monica S",
-      "image": "assets/my_stays/profile5.png",
-      "status": "Viewed",
-      "verified": true,
-      "details": {
-        "Name": "Monica S",
-        "Lease No.": "14851652",
-        "Device used": "Desktop",
-        "Device/IP Address": "18.7.70.93",
-        "Received": "Mar 3, 2025 10:29 EST",
-      },
-    },
-    {
-      "name": "Emily C",
-      "image": "assets/my_stays/name.png",
-      "status": "Received",
-      "verified": false,
-      "details": {
-        "Name": "Emily C",
-        "Lease No.": "14851652",
-        "Device used": "Mobile - Web",
-        "Device/IP Address": "18.7.70.93",
-        "Received": "Mar 3, 2025 10:29 EST",
-        "Viewed": "Mar 3, 2025 10:29 EST",
-      },
-    },
-  ];
+  SigningDocument? _document;
+  DocumentSignatures? _signaturesData;
+  bool _isLoading = true;
 
   final Map<int, bool> _expandedSigners = {};
+
+  static final _dateFmt = DateFormat('MMM d, yyyy h:mm a');
 
   bool get _isApproved =>
       widget.status == OfferStatus.approved.getFormattedStatus();
 
   @override
+  void initState() {
+    super.initState();
+    _loadData();
+  }
+
+  Future<void> _loadData() async {
+    try {
+      final docs = await MyStaysService.getDocumentsForSigning(
+        documentType: 'LEASE_AGREEMENT',
+        propertyId: widget.propertyId,
+      );
+      if (docs.isNotEmpty && docs.first.id != null) {
+        final doc = docs.first;
+        final sigs = await MyStaysService.getDocumentSignatures(doc.id!);
+        if (mounted) {
+          setState(() {
+            _document = doc;
+            _signaturesData = sigs;
+          });
+        }
+      }
+    } finally {
+      if (mounted) setState(() => _isLoading = false);
+    }
+  }
+
+  String _formatDate(DateTime? dt) =>
+      dt != null ? _dateFmt.format(dt.toLocal()) : '-';
+
+  @override
   Widget build(BuildContext context) {
+    final signers = _signaturesData?.signatures ?? [];
+
     return Scaffold(
       appBar: CommonAppbar(title: "Lease Agreements"),
       bottomNavigationBar:
@@ -142,125 +140,158 @@ class _LeaseAgreementsDetailViewState extends State<LeaseAgreementsDetailView> {
                   ),
                 ),
               ),
-      body: SingleChildScrollView(
-        padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 20.h),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            if (_isApproved)
-              _buildSignedDocuments()
-            else
-              _buildPreviewDocument(),
+      body: _isLoading
+          ? const Center(child: CircularProgressIndicator())
+          : SingleChildScrollView(
+            padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 20.h),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                if (_isApproved)
+                  _buildSignedDocuments()
+                else
+                  _buildPreviewDocument(),
 
-            // Document Overview
-            32.verticalSpace,
-            Text(
-              "Document Overview",
-              style: AppTextStyleSU.semiBold20(AppColors.primaryText),
-            ),
-            26.verticalSpace,
-            _buildInfoRow("Document name", "Lease Agreements"),
-            26.verticalSpace,
-            _buildInfoRow("Document ID", "2906D29B-ACD82-ER_JM"),
-            26.verticalSpace,
-            _buildInfoRow("No. of signers", "4"),
-            26.verticalSpace,
-            _buildInfoRow("Created", "Mar 3, 2025 10:29 EST"),
-            26.verticalSpace,
-            _buildInfoRow("Completed", "Mar 3, 2025 10:29 EST"),
-            // Signers
-            42.verticalSpace,
-            Text(
-              "Signers",
-              style: AppTextStyleSU.semiBold20(AppColors.primaryText),
-            ),
-            24.verticalSpace,
-            ...List.generate(_signers.length, (index) {
-              final signer = _signers[index];
-              final isExpanded = _expandedSigners[index] ?? false;
-              final isSigned = signer["status"] == "Signed";
-              return Padding(
-                padding: EdgeInsets.only(bottom: 24.h),
-                child: Column(
-                  children: [
-                    Row(
+                // Document Overview
+                32.verticalSpace,
+                Text(
+                  "Document Overview",
+                  style: AppTextStyleSU.semiBold20(AppColors.primaryText),
+                ),
+                26.verticalSpace,
+                _buildInfoRow("Document name", "Lease Agreements"),
+                26.verticalSpace,
+                _buildInfoRow("Document ID", _document?.id ?? '-'),
+                26.verticalSpace,
+                _buildInfoRow(
+                  "No. of signers",
+                  _signaturesData != null
+                      ? _signaturesData!.totalSigners.toString()
+                      : '-',
+                ),
+                26.verticalSpace,
+                _buildInfoRow("Created", _formatDate(_document?.createdAt)),
+                26.verticalSpace,
+                _buildInfoRow("Completed", _formatDate(_document?.updatedAt)),
+
+                // Signers
+                42.verticalSpace,
+                Text(
+                  "Signers",
+                  style: AppTextStyleSU.semiBold20(AppColors.primaryText),
+                ),
+                24.verticalSpace,
+                ...List.generate(signers.length, (index) {
+                  final signer = signers[index];
+                  final isExpanded = _expandedSigners[index] ?? false;
+                  final isSigned = signer.isSigned;
+                  final hasPhoto =
+                      signer.profilePhoto != null &&
+                      signer.profilePhoto!.isNotEmpty;
+
+                  return Padding(
+                    padding: EdgeInsets.only(bottom: 24.h),
+                    child: Column(
                       children: [
-                        Stack(
-                          alignment: AlignmentGeometry.xy(.8, .9),
+                        Row(
                           children: [
                             ClipRRect(
                               borderRadius: BorderRadius.circular(44.r),
-                              child: Image.asset(
-                                signer["image"],
-                                height: 88.h,
-                                width: 88.w,
-                                fit: BoxFit.cover,
+                              child: hasPhoto
+                                  ? Image.network(
+                                    signer.profilePhoto!,
+                                    height: 88.h,
+                                    width: 88.w,
+                                    fit: BoxFit.cover,
+                                    errorBuilder: (_, __, ___) =>
+                                        _buildInitialsAvatar(signer.name),
+                                  )
+                                  : _buildInitialsAvatar(signer.name),
+                            ),
+                            10.horizontalSpace,
+                            Text(
+                              signer.name ?? '-',
+                              style: AppTextStyleSU.regular18(
+                                AppColors.primaryText,
                               ),
                             ),
-                            if (signer["verified"] == true)
-                              SvgIcon(assetPath: ImagePath.blueVerifyTickIcon),
-                          ],
-                        ),
-                        10.horizontalSpace,
-                        Text(
-                          signer["name"],
-                          style: AppTextStyleSU.regular18(
-                            AppColors.primaryText,
-                          ),
-                        ),
-                        const Spacer(),
-                        Text(
-                          signer["status"],
-                          style: AppTextStyleSU.regular16(
-                            isSigned
-                                ? AppColors.newPrimaryColor
-                                : AppColors.subTextColor,
-                          ),
-                        ),
-                        8.horizontalSpace,
-                        GestureDetector(
-                          onTap: () {
-                            setState(() {
-                              _expandedSigners[index] = !isExpanded;
-                            });
-                          },
-                          child: Container(
-                            height: 40.h,
-                            width: 40.w,
-                            decoration: BoxDecoration(
-                              color:
-                                  isExpanded
+                            const Spacer(),
+                            Text(
+                              signer.status ?? '-',
+                              style: AppTextStyleSU.regular16(
+                                isSigned
+                                    ? AppColors.newPrimaryColor
+                                    : AppColors.subTextColor,
+                              ),
+                            ),
+                            8.horizontalSpace,
+                            GestureDetector(
+                              onTap: () {
+                                setState(() {
+                                  _expandedSigners[index] = !isExpanded;
+                                });
+                              },
+                              child: Container(
+                                height: 40.h,
+                                width: 40.w,
+                                decoration: BoxDecoration(
+                                  color: isExpanded
                                       ? AppColors.dividerColor
                                       : Colors.white,
-                              borderRadius: BorderRadius.circular(8.r),
-                            ),
-                            child: Center(
-                              child: Icon(
-                                isExpanded
-                                    ? Icons.keyboard_arrow_up
-                                    : Icons.keyboard_arrow_down,
-                                color: AppColors.primaryText,
-                                size: 24,
+                                  borderRadius: BorderRadius.circular(8.r),
+                                ),
+                                child: Center(
+                                  child: Icon(
+                                    isExpanded
+                                        ? Icons.keyboard_arrow_up
+                                        : Icons.keyboard_arrow_down,
+                                    color: AppColors.primaryText,
+                                    size: 24,
+                                  ),
+                                ),
                               ),
                             ),
-                          ),
+                          ],
                         ),
+                        if (isExpanded) ...[
+                          26.verticalSpace,
+                          Padding(
+                            padding: EdgeInsets.only(bottom: 26.h),
+                            child: _buildInfoRow(
+                              "Name",
+                              signer.name ?? '-',
+                            ),
+                          ),
+                          if (signer.signedAt != null)
+                            Padding(
+                              padding: EdgeInsets.only(bottom: 26.h),
+                              child: _buildInfoRow(
+                                "Signed",
+                                _formatDate(signer.signedAt),
+                              ),
+                            ),
+                        ],
                       ],
                     ),
-                    if (isExpanded) ...[
-                      26.verticalSpace,
-                      ...(signer["details"] as Map<String, String>).entries.map(
-                        (entry) => Padding(
-                          padding: EdgeInsets.only(bottom: 26.h),
-                          child: _buildInfoRow(entry.key, entry.value),
-                        ),
-                      ),
-                    ],
-                  ],
-                ),
-              );
-            }),
-          ],
+                  );
+                }),
+              ],
+            ),
+          ),
+    );
+  }
+
+  Widget _buildInitialsAvatar(String? name) {
+    final initial =
+        name != null && name.isNotEmpty ? name[0].toUpperCase() : '?';
+    return Container(
+      height: 88.h,
+      width: 88.w,
+      color: AppColors.dividerColor,
+      child: Center(
+        child: Text(
+          initial,
+          style: AppTextStyleSU.semiBold20(AppColors.primaryText),
         ),
       ),
     );
@@ -282,7 +313,16 @@ class _LeaseAgreementsDetailViewState extends State<LeaseAgreementsDetailView> {
               await Navigator.push(
                 context,
                 MaterialPageRoute(
-                  builder: (context) => OfferSignAgreementPage(),
+                  builder:
+                      (context) => OfferSignAgreementPage(
+                        documentId: _document?.id ?? '',
+                        propertyId:
+                            widget.propertyId ??
+                            _document?.propertyId ??
+                            '',
+                        documentType:
+                            _document?.documentType ?? 'LEASE_AGREEMENT',
+                      ),
                 ),
               );
             },
@@ -410,12 +450,17 @@ class _LeaseAgreementsDetailViewState extends State<LeaseAgreementsDetailView> {
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         Text(label, style: AppTextStyleSU.regular18(AppColors.subTextColor)),
-        Text(
-          value,
-          style: AppTextStyleSU.regular16(
-            AppColors.primaryText,
-          ).copyWith(letterSpacing: 0.32),
-          textAlign: TextAlign.right,
+        SizedBox(
+          width: 200.w,
+          child: Text(
+            value,
+            style: AppTextStyleSU.regular16(
+              AppColors.primaryText,
+            ).copyWith(letterSpacing: 0.32),
+            textAlign: TextAlign.right,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+          ),
         ),
       ],
     );

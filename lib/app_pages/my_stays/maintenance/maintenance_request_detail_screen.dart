@@ -19,11 +19,21 @@ import 'maintenance_request_submitted_sheet.dart';
 class MaintenanceRequestDetailScreen extends StatefulWidget {
   final String description;
   final List<File> images;
+  final String? maintenanceRequestId;
+  final String? tenantId;
+  final String? propertyId;
+  final String? ownerId;
+  final String? buildingId;
 
   const MaintenanceRequestDetailScreen({
     super.key,
     required this.description,
     required this.images,
+    this.maintenanceRequestId,
+    this.tenantId,
+    this.propertyId,
+    this.ownerId,
+    this.buildingId,
   });
 
   @override
@@ -72,7 +82,15 @@ class _MaintenanceRequestDetailScreenState
     context.read<EventSchedulingCubit>().initializeMaintenanceFlow();
     final result = await Navigator.push<bool>(
       context,
-      MaterialPageRoute(builder: (_) => const MaintenanceStartDateScreen()),
+      MaterialPageRoute(
+        builder: (_) => MaintenanceStartDateScreen(
+          maintenanceRequestId: widget.maintenanceRequestId,
+          tenantId: widget.tenantId,
+          propertyId: widget.propertyId,
+          ownerId: widget.ownerId,
+          buildingId: widget.buildingId,
+        ),
+      ),
     );
     if (result == true && context.mounted) {
       final response = await Navigator.push<bool>(

@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:intl/intl.dart';
+import 'package:revun/api/api_service/maintenance_service.dart';
 import 'package:revun/app_pages/event_scheduling/cubit/event_scheduling_cubit.dart';
 import 'package:revun/app_pages/event_scheduling/cubit/event_scheduling_state.dart';
 import 'package:revun/common_widget/common_appbar.dart';
@@ -11,7 +12,26 @@ import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
 
 class MaintenanceScheduleReviewScreen extends StatelessWidget {
-  const MaintenanceScheduleReviewScreen({super.key});
+  final String? maintenanceRequestId;
+  final String? tenantId;
+  final String? propertyId;
+  final String? ownerId;
+  final String? buildingId;
+  final String isPresent;
+  final String? keyLocation;
+  final String? lockBoxCode;
+
+  const MaintenanceScheduleReviewScreen({
+    super.key,
+    this.maintenanceRequestId,
+    this.tenantId,
+    this.propertyId,
+    this.ownerId,
+    this.buildingId,
+    this.isPresent = 'NO',
+    this.keyLocation,
+    this.lockBoxCode,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -249,9 +269,7 @@ class MaintenanceScheduleReviewScreen extends StatelessWidget {
         width: double.infinity,
         height: 50.h,
         child: ElevatedButton(
-          onPressed: () async {
-            Navigator.of(context).pop(true);
-          },
+          onPressed: () => _onConfirm(context),
           style: ElevatedButton.styleFrom(
             backgroundColor: const Color(0xFF176FEB),
             elevation: 0,
@@ -267,5 +285,36 @@ class MaintenanceScheduleReviewScreen extends StatelessWidget {
         ),
       ),
     );
+  }
+
+  Future<void> _onConfirm(BuildContext context) async {
+    final state = context.read<EventSchedulingCubit>().state;
+    final selectedDate = state.selectedDateTime;
+    final selectedTime = state.selectedTimeSlot;
+
+    if (maintenanceRequestId != null && selectedDate != null) {
+      final dateStr = DateFormat('yyyy-MM-dd').format(selectedDate);
+      final timeStr =
+          selectedTime != null
+              ? selectedTime.toUtc().toIso8601String()
+              : selectedDate.toUtc().toIso8601String();
+
+      await MaintenanceService.scheduleRequest(
+        maintenanceRequestId: maintenanceRequestId!,
+        date: dateStr,
+        time: timeStr,
+        isPresent: isPresent,
+        tenantId: tenantId,
+        propertyId: propertyId,
+        ownerId: ownerId,
+        buildingId: buildingId,
+        keyLocation: keyLocation,
+        lockBoxCode: lockBoxCode,
+      );
+    }
+
+    if (context.mounted) {
+      Navigator.of(context).pop(true);
+    }
   }
 }

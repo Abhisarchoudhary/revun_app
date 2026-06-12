@@ -18,7 +18,7 @@ class NoticeSubmittedDialog {
     required DateTime terminationDate,
   }) {
     final dateStr = DateFormat('MMMM dd, yyyy').format(terminationDate);
-    final isN9 = noticeType == NoticeType.n9;
+    final isN8 = noticeType == NoticeType.n8;
 
     showDialog(
       context: context,
@@ -45,7 +45,7 @@ class NoticeSubmittedDialog {
                   ),
                 ),
                 24.verticalSpace,
-                if (isN9) _buildN9Body(dateStr) else _buildN11Body(dateStr),
+                if (isN8) _buildN8Body(dateStr) else _buildN11Body(dateStr),
                 24.verticalSpace,
                 SizedBox(
                   width: double.infinity,
@@ -100,7 +100,7 @@ class NoticeSubmittedDialog {
     );
   }
 
-  static Widget _buildN9Body(String dateStr) {
+  static Widget _buildN8Body(String dateStr) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -112,7 +112,7 @@ class NoticeSubmittedDialog {
             children: [
               const TextSpan(
                 text:
-                    "Your Form N9 has been sent to the property owner. Your official tenancy termination date is set for ",
+                    "Your Form N8 has been sent to the property owner. Your official tenancy termination date is set for ",
               ),
               TextSpan(
                 text: dateStr,

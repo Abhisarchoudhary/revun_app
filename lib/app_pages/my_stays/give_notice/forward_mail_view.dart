@@ -4,11 +4,15 @@ import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:google_places_flutter/google_places_flutter.dart';
 import 'package:google_places_flutter/model/place_type.dart';
 import 'package:google_places_flutter/model/prediction.dart';
+import 'package:intl/intl.dart';
+import 'package:revun/api/api_service/my_stays_service.dart';
 import 'package:revun/app_pages/my_stays/give_notice/choose_notice_type_view.dart';
 import 'package:revun/app_pages/my_stays/give_notice/notice_submitted_dialog.dart';
 import 'package:revun/common_widget/app_common_button.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/keyboard_toolbar.dart';
+import 'package:revun/models/my_stays/leave_notice_request.dart';
+import 'package:revun/models/offer/offer.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/constants.dart' show googleApiKey;
@@ -19,11 +23,17 @@ import 'package:widget_to_marker/widget_to_marker.dart';
 class ForwardMailView extends StatefulWidget {
   final NoticeType noticeType;
   final DateTime terminationDate;
+  final Offer? offer;
+  final String? reasonForLeaving;
+  final String? writeReason;
 
   const ForwardMailView({
     super.key,
     required this.noticeType,
     required this.terminationDate,
+    this.offer,
+    this.reasonForLeaving,
+    this.writeReason,
   });
 
   @override
@@ -42,6 +52,7 @@ class _ForwardMailViewState extends State<ForwardMailView> {
   late LatLng _selectedLatLng;
   final Set<Marker> _markers = {};
   bool _hasSelectedLocation = false;
+  bool _isSubmitting = false;
 
   bool get _hasAddress =>
       _hasSelectedLocation && _addressController.text.trim().isNotEmpty;
@@ -154,12 +165,39 @@ class _ForwardMailViewState extends State<ForwardMailView> {
     }
   }
 
-  void _onSubmit() {
-    NoticeSubmittedDialog.show(
-      context,
-      noticeType: widget.noticeType,
-      terminationDate: widget.terminationDate,
+  Future<void> _onSubmit() async {
+    if (_isSubmitting) return;
+    setState(() => _isSubmitting = true);
+
+    final offer = widget.offer;
+    final isN8 = widget.noticeType == NoticeType.n8;
+
+    final request = LeaveNoticeRequest(
+      tenantId: offer?.tenantId ?? '',
+      propertyId: offer?.propertyId ?? '',
+      ownerId: offer?.ownerId,
+      address: _hasAddress ? _addressController.text.trim() : null,
+      aptUnit: _hasAddress ? _unitController.text.trim() : null,
+      moveOutDate: DateFormat('yyyy-MM-dd').format(widget.terminationDate),
+      reasonForLeaving: widget.reasonForLeaving ?? '',
+      writeReason: widget.writeReason,
+      noticeType: isN8 ? 'N8' : 'N11',
+      isN8FormSigned: isN8,
+      isN11FormSigned: !isN8,
     );
+
+    try {
+      await MyStaysService.submitLeaveNotice(request);
+    } finally {
+      if (mounted) {
+        setState(() => _isSubmitting = false);
+        NoticeSubmittedDialog.show(
+          context,
+          noticeType: widget.noticeType,
+          terminationDate: widget.terminationDate,
+        );
+      }
+    }
   }
 
   @override
@@ -190,11 +228,11 @@ class _ForwardMailViewState extends State<ForwardMailView> {
                       height: 50.h,
                       child: Center(
                         child: GestureDetector(
-                          onTap: _hasAddress ? null : _onSubmit,
+                          onTap: (_hasAddress || _isSubmitting) ? null : _onSubmit,
                           child: Text(
                             "Skip",
                             style: AppTextStyleSU.regular18(
-                              _hasAddress
+                              (_hasAddress || _isSubmitting)
                                   ? const Color(0xFFE5E7EB)
                                   : AppColors.newPrimaryColor,
                             ),
@@ -207,7 +245,8 @@ class _ForwardMailViewState extends State<ForwardMailView> {
                       child: AppCommonButton(
                         text: "Continue",
                         backgroundColor: AppColors.newPrimaryColor,
-                        onPressed: _onSubmit,
+                        isDisabled: _isSubmitting,
+                        onPressed: () { if (!_isSubmitting) _onSubmit(); },
                       ),
                     ),
                   ],

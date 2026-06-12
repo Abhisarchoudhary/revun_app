@@ -9,7 +9,20 @@ import 'package:revun/utils/app_textstyle_su.dart';
 import 'maintenance_schedule_review_screen.dart';
 
 class MaintenancePropertyAssessScreen extends StatefulWidget {
-  const MaintenancePropertyAssessScreen({super.key});
+  final String? maintenanceRequestId;
+  final String? tenantId;
+  final String? propertyId;
+  final String? ownerId;
+  final String? buildingId;
+
+  const MaintenancePropertyAssessScreen({
+    super.key,
+    this.maintenanceRequestId,
+    this.tenantId,
+    this.propertyId,
+    this.ownerId,
+    this.buildingId,
+  });
 
   @override
   State<MaintenancePropertyAssessScreen> createState() =>
@@ -51,7 +64,16 @@ class _MaintenancePropertyAssessScreenState
     final result = await Navigator.push<bool>(
       context,
       MaterialPageRoute(
-        builder: (_) => const MaintenanceScheduleReviewScreen(),
+        builder: (_) => MaintenanceScheduleReviewScreen(
+          maintenanceRequestId: widget.maintenanceRequestId,
+          tenantId: widget.tenantId,
+          propertyId: widget.propertyId,
+          ownerId: widget.ownerId,
+          buildingId: widget.buildingId,
+          isPresent: _presence.value == 'Yes' ? 'YES' : 'NO',
+          keyLocation: _keyLocation.value,
+          lockBoxCode: _codeController.text,
+        ),
       ),
     );
     if (result == true && mounted) {

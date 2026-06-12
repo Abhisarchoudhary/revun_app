@@ -18,19 +18,24 @@ import 'package:revun/utils/image_path.dart';
 import 'package:revun/utils/navigation.dart';
 
 class AddExistingView extends StatelessWidget {
-  const AddExistingView({super.key});
+  /// The reserve this occupant is being added to (sent as `tenant_stay_id`).
+  final String? tenantStayId;
+
+  const AddExistingView({super.key, this.tenantStayId});
 
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (_) => AddOccupantCubit(),
-      child: const _AddExistingBody(),
+      child: _AddExistingBody(tenantStayId: tenantStayId),
     );
   }
 }
 
 class _AddExistingBody extends StatefulWidget {
-  const _AddExistingBody();
+  final String? tenantStayId;
+
+  const _AddExistingBody({this.tenantStayId});
 
   @override
   State<_AddExistingBody> createState() => _AddExistingBodyState();
@@ -55,12 +60,11 @@ class _AddExistingBodyState extends State<_AddExistingBody> {
   }
 
   Future<void> _addOccupant(TenantSearchItem user) async {
-    final tenantId = context.read<AuthCubit>().state.userData?.id;
-
     AppDialogLoader.show();
     final success = await context.read<AddOccupantCubit>().addOccupant(
           occupantId: user.id,
-          tenantId: tenantId,
+          tenantId: context.read<AuthCubit>().state.userData?.id,
+          tenantStayId: widget.tenantStayId,
         );
     await AppDialogLoader.hide();
 

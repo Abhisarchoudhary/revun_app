@@ -22,6 +22,8 @@ class Offer {
   dynamic property2Id;
   String? tenantId;
   String? agentId;
+  String? ownerId;
+  String? buildingId;
   DateTime? date;
   DateTime? moveInDate;
   int? offerAmount;
@@ -35,6 +37,12 @@ class Offer {
   Property? property;
 
   String expiresIn;
+  DateTime? offerDeadline;
+  num? depositAmount;
+  num? additionalMonthlyRent;
+  String? additionalNotes;
+  String? contingencies;
+  int? noOfOccupants;
 
   Offer({
     this.id,
@@ -42,6 +50,8 @@ class Offer {
     this.property2Id,
     this.tenantId,
     this.agentId,
+    this.ownerId,
+    this.buildingId,
     this.date,
     this.moveInDate,
     this.offerAmount,
@@ -54,6 +64,12 @@ class Offer {
     this.updatedAt,
     this.property,
     required this.expiresIn,
+    this.offerDeadline,
+    this.depositAmount,
+    this.additionalMonthlyRent,
+    this.additionalNotes,
+    this.contingencies,
+    this.noOfOccupants,
   });
 
   factory Offer.fromJson(Map<String, dynamic> json) => Offer(

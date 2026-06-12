@@ -45,7 +45,8 @@ class AddOccupantCubit extends Cubit<AddOccupantState> {
   /// Returns `true` on success. [BaseService] surfaces error toasts.
   Future<bool> addOccupant({
     required String occupantId,
-    required String? tenantId,
+    String? tenantId,
+    String? tenantStayId,
   }) async {
     emit(
       state.copyWith(
@@ -58,6 +59,7 @@ class AddOccupantCubit extends Cubit<AddOccupantState> {
     final request = AddOccupantRequest(
       occupantId: occupantId,
       tenantId: tenantId,
+      tenantStayId: tenantStayId,
     );
 
     log("Adding occupant: ${request.toJson()}");

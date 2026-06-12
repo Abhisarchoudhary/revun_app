@@ -163,7 +163,13 @@ class ApiUrl {
 
   /// -------------------------  My Stays / Reserve -------------------------
   static String get reserveUrl => '/my-stays/reserve';
+  static String get updateReserveUrl => '/my-stays/reserves';
   static String get addOccupantUrl => '/my-stays/add-occupant';
+  static String get inviteOccupantUrl => '/my-stays/invite-occupant';
+  static String get respondOccupantUrl => '/my-stays/occupants/respond';
+  static String get myOccupantsUrl => '/my-stays/my-occupants';
+  static String deleteOccupantUrl(String occupantId) =>
+      '/my-stays/occupants/$occupantId';
 
   /// List the current tenant's reservations / offers (My Stays → Offers tab).
   static String get reservesUrl => '/my-stays/reserves';
@@ -181,4 +187,26 @@ class ApiUrl {
 
   /// -------------------------  Users (agents search / listing) -------------------------
   static String get usersUrl => '/users';
+  static String userByIdUrl(String userId) => '/users/$userId';
+
+  /// -------------------------  Maintenance -------------------------
+  static String get maintenanceRequestUrl => '/maintenance/request';
+  static String get maintenanceRequestsUrl => '/maintenance/request';
+  static String maintenanceRequestByIdUrl(String id) => '/maintenance/request/$id';
+  static String get maintenanceScheduleUrl => '/maintenance/schedule';
+  static String get maintenanceRequestUploadUrl => '/maintenance/request/upload';
+
+  /// -------------------------  Leases -------------------------
+  static String leaseByPropertyUrl(String propertyId) =>
+      '/leases/property/$propertyId';
+
+  /// -------------------------  My Stays / Documents -------------------------
+  static String get myStaysDocumentsUrl => '/my-stays/documents';
+  static String get myStaysDocumentUploadUrl => '/my-stays/documents/upload';
+
+  /// -------------------------  My Stays / Details -------------------------
+  static String get myStaysDetailsUrl => '/my-stays/details';
+
+  /// -------------------------  My Stays / Leave Notices -------------------------
+  static String get leaveNoticesUrl => '/my-stays/leave-notices';
 }

@@ -283,28 +283,79 @@ class _MyStaysViewState extends State<MyStaysView>
     );
   }
 
-  Widget _currentStayView() => ListView.separated(
-    itemCount: activeOffers.length,
-    shrinkWrap: false,
-    primary: false,
-    physics: const AlwaysScrollableScrollPhysics(),
-    separatorBuilder: (context, index) => 24.verticalSpace,
-    itemBuilder: (context, index) {
-      return InkResponse(
-        onTap: () {
-          Navigator.push(context, CurrentStayView.route(activeOffers[index]));
-        },
-        child: _offerView(activeOffers[index]),
+  List<Reserve> get _currentStayReserves {
+    final today = DateTime.now();
+    final todayDate = DateTime(today.year, today.month, today.day);
+    return _reserves.where((r) {
+      if (r.moveInDate == null) return false;
+      final moveIn = DateTime(r.moveInDate!.year, r.moveInDate!.month, r.moveInDate!.day);
+      return !moveIn.isBefore(todayDate) && r.status?.toUpperCase() == 'ACCEPTED';
+    }).toList();
+  }
+
+  Widget _currentStayView() {
+    if (_reservesState == ApiResponseState.loading) {
+      return const Center(child: CircularProgressIndicator());
+    }
+
+    final currentStays = _currentStayReserves;
+
+    if (currentStays.isEmpty) {
+      return RefreshIndicator(
+        onRefresh: _fetchReserves,
+        child: ListView(
+          physics: const AlwaysScrollableScrollPhysics(),
+          children: [
+            SizedBox(height: 120.h),
+            Center(
+              child: Text(
+                _reservesState == ApiResponseState.error
+                    ? "Couldn't load your stays."
+                    : "No current stay.",
+                style: AppTextStyleSU.regular16(AppColors.secondaryText),
+              ),
+            ),
+          ],
+        ),
       );
-    },
-  );
+    }
+
+    return RefreshIndicator(
+      onRefresh: _fetchReserves,
+      child: ListView.separated(
+        itemCount: currentStays.length,
+        shrinkWrap: false,
+        primary: false,
+        physics: const AlwaysScrollableScrollPhysics(),
+        separatorBuilder: (context, index) => 24.verticalSpace,
+        itemBuilder: (context, index) {
+          final reserve = currentStays[index];
+          final offer = reserve.toOffer()..status = OfferStatus.active.getFormattedStatus();
+          return InkResponse(
+            onTap: () {
+              Navigator.push(context, CurrentStayView.route(offer));
+            },
+            child: _offerView(
+              offer,
+              bedrooms: reserve.property?.bedrooms,
+              bathrooms: reserve.property?.bathrooms,
+            ),
+          );
+        },
+      ),
+    );
+  }
+
+  List<Reserve> get _offerReserves => _reserves;
 
   Widget _offersView() {
     if (_reservesState == ApiResponseState.loading) {
       return const Center(child: CircularProgressIndicator());
     }
 
-    if (_reserves.isEmpty) {
+    final offers = _offerReserves;
+
+    if (offers.isEmpty) {
       return RefreshIndicator(
         onRefresh: _fetchReserves,
         child: ListView(
@@ -327,18 +378,18 @@ class _MyStaysViewState extends State<MyStaysView>
     return RefreshIndicator(
       onRefresh: _fetchReserves,
       child: ListView.separated(
-        itemCount: _reserves.length,
+        itemCount: offers.length,
         shrinkWrap: false,
         primary: false,
         physics: const AlwaysScrollableScrollPhysics(),
         separatorBuilder: (context, index) => 24.verticalSpace,
         itemBuilder: (context, index) {
-          final reserve = _reserves[index];
+          final reserve = offers[index];
           return InkResponse(
             onTap: () {
               Navigator.push(
                 context,
-                OfferReservationView.route(reserve.toOffer()),
+                OfferReservationView.route(reserve.tenantId ?? '', reserve.propertyId ?? ''),
               );
             },
             child: _offerView(
@@ -362,7 +413,7 @@ class _MyStaysViewState extends State<MyStaysView>
     itemBuilder: (context, index) {
       return InkResponse(
         onTap: () {
-          Navigator.push(context, OfferReservationView.route(offers[index]));
+          Navigator.push(context, OfferReservationView.route(offers[index].tenantId ?? '', offers[index].propertyId ?? ''));
         },
         child: Container(
           decoration: BoxDecoration(borderRadius: BorderRadius.circular(16.r)),

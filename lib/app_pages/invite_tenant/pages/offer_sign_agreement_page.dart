@@ -1,20 +1,33 @@
 import 'dart:io';
-import 'dart:ui' as ui;
+import 'dart:typed_data';
 
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:path_provider/path_provider.dart';
+import 'package:revun/api/api_service/my_stays_service.dart';
 import 'package:revun/app_pages/add_property/pages/signature/signature_page.dart';
 import 'package:revun/common_widget/app_common_button.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/common_widget/show_app_message.dart';
+import 'package:revun/models/my_stays/document_signatures.dart';
+import 'package:revun/models/my_stays/sign_document_request.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:syncfusion_flutter_pdf/pdf.dart';
 import 'package:syncfusion_flutter_pdfviewer/pdfviewer.dart';
-import 'package:syncfusion_flutter_signaturepad/signaturepad.dart';
 
 class OfferSignAgreementPage extends StatefulWidget {
-  const OfferSignAgreementPage({super.key});
+  final String documentId;
+  final String propertyId;
+  final String documentType;
+
+  const OfferSignAgreementPage({
+    super.key,
+    required this.documentId,
+    required this.propertyId,
+    required this.documentType,
+  });
 
   @override
   State<OfferSignAgreementPage> createState() => _OfferSignAgreementPageState();
@@ -23,129 +36,122 @@ class OfferSignAgreementPage extends StatefulWidget {
 class _OfferSignAgreementPageState extends State<OfferSignAgreementPage> {
   final GlobalKey<SfPdfViewerState> _pdfViewerKey = GlobalKey();
 
-  final GlobalKey<SfSignaturePadState> _signatureKey = GlobalKey();
-  String? signedPdfPath;
   Uint8List? _pdfBytes;
   bool _isLoading = true;
+  bool _isSigning = false;
 
   @override
   void initState() {
     super.initState();
-    _loadPdf();
+    _loadPdfWithSignatures();
   }
 
-  Future<void> _loadPdf() async {
-    final data = await rootBundle.load(
-      'assets/legal/ontario_agreement_to_lease_res.pdf',
-    );
-    setState(() {
-      _pdfBytes = data.buffer.asUint8List();
-      _isLoading = false;
-    });
-  }
-
-  void _openSignaturePad(BuildContext context) {
-    showModalBottomSheet(
-      context: context,
-      isScrollControlled: true,
-      builder: (_) {
-        return SafeArea(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Container(
-                margin: EdgeInsets.all(8),
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(16),
-                  border: Border.all(),
-                ),
-                child: SfSignaturePad(
-                  key: _signatureKey,
-                  backgroundColor: Colors.white,
-                ),
-              ),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceAround,
-                children: [
-                  TextButton(
-                    onPressed: () => _signatureKey.currentState?.clear(),
-                    child: Text("Clear"),
-                  ),
-                  ElevatedButton(
-                    onPressed: () async {
-                      final image = await _signatureKey.currentState!.toImage(
-                        pixelRatio: 3.0,
-                      );
-                      Navigator.pop(context, image);
-                    },
-                    child: Text("Done"),
-                  ),
-                ],
-              ),
-            ],
-          ),
-        );
-      },
-    ).then((signatureImage) {
-      if (signatureImage != null) {
-        _addSignatureToPdf(signatureImage);
-      }
-    });
-  }
-
-  // Future<void> _addSignatureToPdf(ui.Image signature) async {
-  //   final document = PdfDocument(
-  //     inputBytes: await File('assets/legal/offer_sign_agreement.pdf').readAsBytes(),
-  //   );
-  //
-  //   final page = document.pages[0];
-  //
-  //   final bytes = await signature.toByteData(
-  //     format: ui.ImageByteFormat.png,
-  //   );
-  //
-  //   final PdfBitmap bitmap = PdfBitmap(bytes!.buffer.asUint8List());
-  //
-  //   page.graphics.drawImage(
-  //     bitmap,
-  //     Rect.fromLTWH(100, 400, 150, 60), // X, Y, Width, Height
-  //   );
-  //
-  //   final signedBytes = await document.save();
-  //   document.dispose();
-  //
-  //   final file = File('assets/legal/offer_sign_agreement.pdf');
-  //   await file.writeAsBytes(signedBytes);
-  // }
-
-  Future<List<int>> loadPdfFromAssets() async {
+  Future<Uint8List> _loadRawPdf() async {
     final data = await rootBundle.load(
       'assets/legal/ontario_agreement_to_lease_res.pdf',
     );
     return data.buffer.asUint8List();
   }
 
-  Future<void> _addSignatureToPdf(ui.Image signature) async {
-    final document = PdfDocument(inputBytes: await loadPdfFromAssets());
+  Future<void> _loadPdfWithSignatures() async {
+    final rawBytes = await _loadRawPdf();
 
-    final page = document.pages[0];
+    final signatures = await MyStaysService.getDocumentSignatures(
+      widget.documentId,
+    );
 
-    final bytes = await signature.toByteData(format: ui.ImageByteFormat.png);
+    final signedSigners = signatures?.signatures
+        .where((s) => s.isSigned && s.signatureUrl != null && s.signaturePosition != null)
+        .toList();
 
-    final PdfBitmap bitmap = PdfBitmap(bytes!.buffer.asUint8List());
+    if (signedSigners == null || signedSigners.isEmpty) {
+      setState(() {
+        _pdfBytes = rawBytes;
+        _isLoading = false;
+      });
+      return;
+    }
 
-    page.graphics.drawImage(bitmap, Rect.fromLTWH(100, 400, 150, 60));
-
-    final signedBytes = await document.save();
-    document.dispose();
-
-    final dir = await getApplicationDocumentsDirectory();
-    final file = File('${dir.path}/signed.pdf');
-    await file.writeAsBytes(signedBytes);
-
+    final overlaid = await _overlaySignatures(rawBytes, signedSigners);
     setState(() {
-      signedPdfPath = file.path;
+      _pdfBytes = overlaid;
+      _isLoading = false;
     });
+  }
+
+  Future<Uint8List> _overlaySignatures(
+    Uint8List pdfBytes,
+    List<DocumentSigner> signers,
+  ) async {
+    final document = PdfDocument(inputBytes: pdfBytes);
+    final dio = Dio();
+
+    for (final signer in signers) {
+      final pos = signer.signaturePosition!;
+      // API uses 1-based page index
+      final pageIndex = pos.page - 1;
+      if (pageIndex < 0 || pageIndex >= document.pages.count) continue;
+
+      Uint8List? imageBytes;
+      try {
+        final response = await dio.get<List<int>>(
+          signer.signatureUrl!,
+          options: Options(responseType: ResponseType.bytes),
+        );
+        imageBytes = Uint8List.fromList(response.data!);
+      } catch (_) {
+        continue;
+      }
+
+      final page = document.pages[pageIndex];
+      final pageHeight = page.size.height;
+
+      // PDF origin is bottom-left; Syncfusion graphics uses top-left
+      final topY = pageHeight - pos.y - pos.height;
+
+      final bitmap = PdfBitmap(imageBytes);
+      page.graphics.drawImage(
+        bitmap,
+        Rect.fromLTWH(pos.x, topY, pos.width, pos.height),
+      );
+    }
+
+    final result = Uint8List.fromList(await document.save());
+    document.dispose();
+    return result;
+  }
+
+  Future<void> _submitSignature(
+    String signatureData,
+    String signatureType,
+  ) async {
+    setState(() => _isSigning = true);
+
+    final request = SignDocumentRequest(
+      documentId: widget.documentId,
+      documentType: widget.documentType,
+      propertyId: widget.propertyId,
+      signatureType: signatureType,
+      signatureData: signatureData,
+      isLegallyConfirmed: true,
+    );
+
+    final response = await MyStaysService.signDocument(request);
+    final success =
+        response != null &&
+        (response['success'] == true || response['status'] == true);
+
+    if (!mounted) return;
+    setState(() => _isSigning = false);
+
+    if (success) {
+      Navigator.pop(context, true);
+    } else {
+      ShowAppMessage.showToast(
+        response?['message']?.toString() ?? 'Failed to submit signature.',
+        type: ToastType.error,
+      );
+    }
   }
 
   @override
@@ -160,6 +166,8 @@ class _OfferSignAgreementPageState extends State<OfferSignAgreementPage> {
               width: double.infinity,
               text: "Click to sign",
               backgroundColor: AppColors.newPrimaryColor,
+              isLoading: _isSigning,
+              isDisabled: _isSigning,
               onPressed: () {
                 Navigator.push(
                   context,
@@ -167,11 +175,10 @@ class _OfferSignAgreementPageState extends State<OfferSignAgreementPage> {
                     builder:
                         (context) => SignatureScreen(
                           submitText: "Submit",
-                          onSubmit: (String signature, String signatureType) {},
+                          onSubmit: _submitSignature,
                         ),
                   ),
                 );
-                // _openSignaturePad(context);
               },
             ),
           ),
@@ -180,9 +187,7 @@ class _OfferSignAgreementPageState extends State<OfferSignAgreementPage> {
       ),
       appBar: CommonAppbar(title: "Lease Agreement", actions: []),
       body:
-          signedPdfPath != null
-              ? SfPdfViewer.file(File(signedPdfPath!), key: _pdfViewerKey)
-              : _isLoading || _pdfBytes == null
+          _isLoading || _pdfBytes == null
               ? Center(
                 child: CircularProgressIndicator(
                   color: AppColors.newPrimaryColor,

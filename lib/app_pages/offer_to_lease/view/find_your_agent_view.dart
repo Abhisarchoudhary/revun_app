@@ -6,6 +6,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:revun/app_pages/offer_to_lease/cubit/find_agent_cubit.dart';
 import 'package:revun/app_pages/offer_to_lease/cubit/find_agent_state.dart';
+import 'package:revun/app_pages/offer_to_lease/cubit/reserve_cubit.dart';
 import 'package:revun/common_widget/app_bar_common.dart';
 import 'package:revun/common_widget/app_common_button_container.dart';
 import 'package:revun/models/agent_search/agent_search_response.dart';
@@ -86,16 +87,23 @@ class _FindYourAgentBodyState extends State<_FindYourAgentBody> {
   }
 
   void _continue(AgentItem agent) {
-    NavigationService.navigateTo(
-      AppRoutes.representationStatusView,
-      arguments: {
-        'userRole': widget.userRole,
-        'agentId': agent.id,
-        'agentName': agent.displayName,
-        'agentCompany': agent.brokerageName ?? '',
-        'agentPhone': agent.phoneNumber.isEmpty ? null : agent.phoneNumber,
-      },
-    );
+    context.read<ReserveCubit>().setAgentId(agent.id);
+    if (agent.isRevunBrokerage) {
+      NavigationService.navigateTo(
+        AppRoutes.offerMoveInSelectionView,
+        arguments: {'userRole': widget.userRole},
+      );
+    } else {
+      NavigationService.navigateTo(
+        AppRoutes.representationStatusView,
+        arguments: {
+          'userRole': widget.userRole,
+          'agentName': agent.displayName,
+          'agentCompany': agent.brokerageName ?? '',
+          'agentPhone': agent.phoneNumber.isEmpty ? null : agent.phoneNumber,
+        },
+      );
+    }
   }
 
   @override

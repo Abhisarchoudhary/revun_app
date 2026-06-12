@@ -720,7 +720,10 @@ class _MaintenanceRequestStatusScreenState
             ),
           ),
           18.verticalSpace,
-          _buildPhotoRow(beforePhotos),
+          _buildPhotoRow(
+              widget.request.imageUrls?.isNotEmpty == true
+                  ? widget.request.imageUrls!
+                  : beforePhotos),
           32.verticalSpace,
         ],
         Padding(
@@ -925,14 +928,14 @@ class _MaintenanceRequestStatusScreenState
               ),
               if (isExpanded) ...[
                 16.verticalSpace,
-                if (images.isNotEmpty) ...[
+                if ((widget.request.imageUrls?.isNotEmpty == true) || images.isNotEmpty) ...[
                   _buildIssuePhotosGrid(),
                   24.verticalSpace,
                 ],
                 _buildIssueAddressRow(),
                 24.verticalSpace,
                 Text(
-                  "The toilet in the bathroom is severely clogged and overflowing, creating a messy situation that requires immediate attention. Additionally, the screen door leading to the patio is damaged and needs to be replaced to ensure proper functionality and security. Both issues need to be addressed promptly to maintain a safe and comfortable living environment.",
+                  widget.request.description ?? '',
                   style: AppTextStyleSU.regular16(
                     AppColors.subTextColor,
                     textHeight: 20 / 16,
@@ -963,62 +966,58 @@ class _MaintenanceRequestStatusScreenState
   }
 
   Widget _buildIssuePhotosGrid() {
+    final photos = widget.request.imageUrls?.isNotEmpty == true
+        ? widget.request.imageUrls!
+        : images;
+    if (photos.isEmpty) return const SizedBox.shrink();
+
+    Widget photoWidget(String url, double height, double? width) {
+      final isNetwork = url.startsWith('http');
+      return ClipRRect(
+        borderRadius: BorderRadius.circular(4.r),
+        child: SizedBox(
+          height: height,
+          width: width,
+          child: isNetwork
+              ? Image.network(url, fit: BoxFit.cover,
+                  errorBuilder: (_, __, ___) =>
+                      Container(color: AppColors.fieldBorderColor))
+              : Image.asset(url, fit: BoxFit.cover),
+        ),
+      );
+    }
+
     return Row(
       children: [
-        Expanded(
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(4.r),
-            child: SizedBox(
-              height: 140.h,
-              child: Image.asset(images.first, fit: BoxFit.cover),
-            ),
-          ),
-        ),
-        if (images.length > 1) ...[
+        Expanded(child: photoWidget(photos.first, 140.h, null)),
+        if (photos.length > 1) ...[
           4.horizontalSpace,
           SizedBox(
             width: 80.w,
             height: 140.h,
             child: Column(
               children: [
-                Expanded(
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(4.r),
-                    child: SizedBox(
-                      width: 80.w,
-                      child: Image.asset(images[1], fit: BoxFit.cover),
-                    ),
-                  ),
-                ),
-                if (images.length > 2) ...[
+                Expanded(child: photoWidget(photos[1], double.infinity, 80.w)),
+                if (photos.length > 2) ...[
                   4.verticalSpace,
-                  ClipRRect(
-                    borderRadius: BorderRadius.circular(4.r),
-                    child: Stack(
-                      children: [
-                        SizedBox(
+                  Stack(
+                    children: [
+                      photoWidget(photos[2], 54.h, 80.w),
+                      if (photos.length > 3)
+                        Container(
                           height: 54.h,
                           width: 80.w,
-                          child: Image.asset(images[2], fit: BoxFit.cover),
-                        ),
-                        if (images.length > 3)
-                          Container(
-                            height: 54.h,
-                            width: 80.w,
-                            decoration: BoxDecoration(
-                              color: AppColors.primaryText.withValues(
-                                alpha: 0.3,
-                              ),
-                              borderRadius: BorderRadius.circular(4.r),
-                            ),
-                            alignment: Alignment.center,
-                            child: Text(
-                              "+${images.length - 3}",
-                              style: AppTextStyleSU.regular18(Colors.white),
-                            ),
+                          decoration: BoxDecoration(
+                            color: AppColors.primaryText.withValues(alpha: 0.3),
+                            borderRadius: BorderRadius.circular(4.r),
                           ),
-                      ],
-                    ),
+                          alignment: Alignment.center,
+                          child: Text(
+                            "+${photos.length - 3}",
+                            style: AppTextStyleSU.regular18(Colors.white),
+                          ),
+                        ),
+                    ],
                   ),
                 ],
               ],
@@ -1030,11 +1029,12 @@ class _MaintenanceRequestStatusScreenState
   }
 
   Widget _buildIssueAddressRow() {
+    final address = widget.request.propertyAddress ?? '';
     return Row(
       children: [
         Expanded(
           child: Text(
-            "704-90 King St E,\nKitchener, ON N2H 2V5, Canada",
+            address,
             style: AppTextStyleSU.regular16(
               AppColors.primaryText,
               textHeight: 22 / 16,
@@ -1070,6 +1070,10 @@ class _MaintenanceRequestStatusScreenState
   }
 
   Widget _buildRequesterInfo() {
+    final photoUrl = widget.request.tenantProfilePhoto;
+    final name = widget.request.tenantName ?? 'Tenant';
+    final timeAgo = widget.request.timeAgo ?? '';
+
     return Row(
       children: [
         CircleAvatar(
@@ -1083,7 +1087,9 @@ class _MaintenanceRequestStatusScreenState
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
                   image: DecorationImage(
-                    image: AssetImage(ImagePath.profileImage2),
+                    image: photoUrl != null && photoUrl.isNotEmpty
+                        ? NetworkImage(photoUrl) as ImageProvider
+                        : AssetImage(ImagePath.profileImage2),
                     fit: BoxFit.cover,
                   ),
                 ),
@@ -1106,7 +1112,7 @@ class _MaintenanceRequestStatusScreenState
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'John D',
+                name,
                 style: AppTextStyleSU.semiBold20(AppColors.primaryText),
               ),
               SizedBox(height: 2.h),
@@ -1135,7 +1141,7 @@ class _MaintenanceRequestStatusScreenState
                 ),
                 SizedBox(width: 4.w),
                 Text(
-                  '1 hr. ago',
+                  timeAgo,
                   style: AppTextStyleSU.regular14(AppColors.subTextColor),
                 ),
               ],
@@ -1167,7 +1173,10 @@ class _MaintenanceRequestStatusScreenState
           ),
         ),
         12.verticalSpace,
-        _buildPhotoRow(beforePhotos),
+        _buildPhotoRow(
+            widget.request.beforePhotos?.isNotEmpty == true
+                ? widget.request.beforePhotos!
+                : beforePhotos),
         24.verticalSpace,
         Padding(
           padding: EdgeInsets.symmetric(horizontal: 16.w),
@@ -1177,7 +1186,10 @@ class _MaintenanceRequestStatusScreenState
           ),
         ),
         12.verticalSpace,
-        _buildPhotoRow(afterPhotos),
+        _buildPhotoRow(
+            widget.request.afterPhotos?.isNotEmpty == true
+                ? widget.request.afterPhotos!
+                : afterPhotos),
       ],
     );
   }
@@ -1192,24 +1204,26 @@ class _MaintenanceRequestStatusScreenState
         itemCount: photos.length,
         separatorBuilder: (_, __) => 8.horizontalSpace,
         itemBuilder: (_, index) {
+          final url = photos[index];
+          final isNetwork = url.startsWith('http');
           return ClipRRect(
             borderRadius: BorderRadius.circular(16.r),
             child: SizedBox(
               width: 112.w,
               height: 112.w,
-              child: Image.asset(
-                photos[index],
-                fit: BoxFit.cover,
-                errorBuilder:
-                    (_, __, ___) => Container(
-                      color: AppColors.fieldBorderColor,
-                      child: Icon(
-                        Icons.image_outlined,
-                        color: AppColors.activeBorderColor,
-                        size: 32.w,
-                      ),
-                    ),
-              ),
+              child: isNetwork
+                  ? Image.network(url, fit: BoxFit.cover,
+                      errorBuilder: (_, __, ___) => Container(
+                        color: AppColors.fieldBorderColor,
+                        child: Icon(Icons.image_outlined,
+                            color: AppColors.activeBorderColor, size: 32.w),
+                      ))
+                  : Image.asset(url, fit: BoxFit.cover,
+                      errorBuilder: (_, __, ___) => Container(
+                        color: AppColors.fieldBorderColor,
+                        child: Icon(Icons.image_outlined,
+                            color: AppColors.activeBorderColor, size: 32.w),
+                      )),
             ),
           );
         },

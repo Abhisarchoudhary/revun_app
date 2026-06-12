@@ -5,6 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:revun/api/api_service/account_details.dart';
+import 'package:revun/api/api_service/my_stays_service.dart';
 import 'package:revun/app_pages/auth/cubit/auth_cubit.dart';
 import 'package:revun/app_pages/offer_to_lease/cubit/reserve_cubit.dart';
 import 'package:revun/common_widget/app_dialog_loader.dart';
@@ -38,6 +39,10 @@ class InviteTenantView extends StatefulWidget {
 class _InviteTenantViewState extends State<InviteTenantView> {
   bool isAddedDetails = false;
 
+  /// The reserve (tenant_stay_id) the occupants on this screen belong to.
+  /// Captured from the fetched occupants and forwarded to every add flow.
+  String? _tenantStayId;
+
   // Holds the logged-in user's account information fetched on page load so we
   // can validate that the required sections are filled before navigating to
   // the account detail flow.
@@ -61,6 +66,7 @@ class _InviteTenantViewState extends State<InviteTenantView> {
     // Fetch the logged-in user's account information on page load.
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _fetchAccountInformation();
+      _fetchOccupants();
     });
   }
 
@@ -85,6 +91,42 @@ class _InviteTenantViewState extends State<InviteTenantView> {
       );
     }
     if (mounted) setState(() {});
+  }
+
+  Future<void> _fetchOccupants() async {
+    final apiOccupants = await MyStaysService.getMyOccupants(
+      tenantId: context.read<AuthCubit>().state.userData?.id,
+      tenantStayId:
+          _tenantStayId ?? context.read<ReserveCubit>().state.tenantStayId,
+      propertyId: context.read<ReserveCubit>().state.propertyId,
+    );
+    if (!mounted) return;
+
+    setState(() {
+      _tenantStayId = apiOccupants
+          .map((o) => o.tenantStayId)
+          .firstWhere(
+            (id) => id != null && id.isNotEmpty,
+            orElse: () =>
+                _tenantStayId ??
+                context.read<ReserveCubit>().state.tenantStayId,
+          );
+      occupants = [
+        {"name": "Add details"},
+        ...apiOccupants.map(
+          (o) => {
+            'id': o.id,
+            'name': o.displayName,
+            'imageUrl': o.profilePhoto,
+            'isCompleted': o.isVerified,
+            'isPrimary': o.isPrimary,
+            'canDelete': o.canDelete,
+            'tenantStayId': o.tenantStayId,
+            'status': o.status,
+          },
+        ),
+      ];
+    });
   }
 
   // Load the isAddedDetails status from SharedPreferences
@@ -123,17 +165,8 @@ class _InviteTenantViewState extends State<InviteTenantView> {
     }
   }
 
-  final List<Map<String, String>> userData = [
-    {"image": "assets/my_stays/profile1.png", "name": "John D"},
-  ];
-
   List<Map<String, dynamic>> occupants = [
     {"name": "Add details"},
-    {
-      "name": "John D",
-      "imagePath": "assets/my_stays/profile1.png",
-      "isCompleted": true,
-    },
   ];
 
   @override
@@ -258,6 +291,7 @@ class _InviteTenantViewState extends State<InviteTenantView> {
                 onTap: () async {
                   final result = await NavigationService.navigateTo(
                     AppRoutes.inviteOptionPage,
+                    arguments: {'tenantStayId': _tenantStayId},
                   );
                   if (result is Map<String, dynamic>) {
                     setState(() {
@@ -284,7 +318,10 @@ class _InviteTenantViewState extends State<InviteTenantView> {
           return;
         }
         // Incomplete occupant — go to invite option
-        NavigationService.navigateTo(AppRoutes.inviteOptionPage).then((
+        NavigationService.navigateTo(
+          AppRoutes.inviteOptionPage,
+          arguments: {'tenantStayId': _tenantStayId},
+        ).then((
           value,
         ) async {
           final prefs = await SharedPreferences.getInstance();
@@ -311,7 +348,16 @@ class _InviteTenantViewState extends State<InviteTenantView> {
                           : AppColors.lightText.withOpacity(0.1),
                 ),
                 child:
-                    occupant["imagePath"] != null
+                    occupant["imageUrl"] != null
+                        ? ClipOval(
+                          child: Image.network(
+                            occupant["imageUrl"],
+                            fit: BoxFit.cover,
+                            errorBuilder: (_, __, ___) =>
+                                SvgIcon(assetPath: ImagePath.addDetails),
+                          ),
+                        )
+                        : occupant["imagePath"] != null
                         ? ClipOval(
                           child: Image.asset(
                             occupant["imagePath"],
@@ -322,7 +368,7 @@ class _InviteTenantViewState extends State<InviteTenantView> {
               ),
 
               // Status badge
-              if (occupant["isCompleted"])
+              if (occupant["isCompleted"] == true)
                 Positioned(
                   bottom: 5,
                   right: 5,
@@ -346,12 +392,22 @@ class _InviteTenantViewState extends State<InviteTenantView> {
                     ),
                   ),
                 ),
-              if (index != 1)
+              if (occupant["canDelete"] == true)
                 Positioned(
                   top: 0,
                   right: 0,
                   child: GestureDetector(
-                    onTap: () {
+                    onTap: () async {
+                      final occupantId = occupant['id'] as String?;
+                      if (occupantId != null) {
+                        AppDialogLoader.show();
+                        final res = await MyStaysService.deleteOccupant(
+                          occupantId,
+                          tenantStayId: occupant['tenantStayId'] as String?,
+                        );
+                        await AppDialogLoader.hide();
+                        if (res?['success'] != true) return;
+                      }
                       setState(() {
                         occupants.removeAt(index);
                       });

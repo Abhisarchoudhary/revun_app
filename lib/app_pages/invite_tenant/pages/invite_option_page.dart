@@ -9,7 +9,11 @@ import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/navigation.dart';
 
 class InviteOptionPage extends StatefulWidget {
-  const InviteOptionPage({super.key});
+  /// The reserve the new occupant will be linked to (sent as `tenant_stay_id`
+  /// by every downstream add-occupant flow).
+  final String? tenantStayId;
+
+  const InviteOptionPage({super.key, this.tenantStayId});
 
   @override
   State<InviteOptionPage> createState() => _InviteOptionPageState();
@@ -116,15 +120,25 @@ class _InviteOptionPageState extends State<InviteOptionPage> {
           text: "Continue",
           onPressed: () async {
             dynamic result;
+            final args = {'tenantStayId': widget.tenantStayId};
             switch (selectedOption) {
               case 0:
-                result = await NavigationService.navigateTo(AppRoutes.inviteOccupantInfoView);
+                result = await NavigationService.navigateTo(
+                  AppRoutes.inviteOccupantInfoView,
+                  arguments: args,
+                );
                 break;
               case 1:
-                result = await NavigationService.navigateTo(AppRoutes.addExistingView);
+                result = await NavigationService.navigateTo(
+                  AppRoutes.addExistingView,
+                  arguments: args,
+                );
                 break;
               case 2:
-                result = await NavigationService.navigateTo(AppRoutes.contactsListView);
+                result = await NavigationService.navigateTo(
+                  AppRoutes.contactsListView,
+                  arguments: args,
+                );
                 break;
             }
             if (result is Map<String, dynamic> && mounted) {

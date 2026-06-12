@@ -57,6 +57,9 @@ class AgentItem {
   final String? brokerageName;
   final double? rating;
   final bool isVerified;
+  final bool isRevunBrokerage;
+  final int? toursCount;
+  final int? listingsCount;
 
   AgentItem({
     required this.id,
@@ -70,6 +73,9 @@ class AgentItem {
     this.brokerageName,
     this.rating,
     this.isVerified = false,
+    this.isRevunBrokerage = false,
+    this.toursCount,
+    this.listingsCount,
   });
 
   String get displayName {
@@ -91,11 +97,21 @@ class AgentItem {
       phoneNumber: (json['phone_number'] ?? '').toString(),
       role: (json['role'] ?? '').toString(),
       isActive: json['is_active'] == true,
-      avatar: profile?['avatar']?.toString(),
+      // `profile_photo` is returned by GET /users/{id}; `profile.avatar` by the list endpoint
+      avatar: profile?['avatar']?.toString() ?? json['profile_photo']?.toString(),
       brokerageName: profile?['brokerage_name']?.toString(),
       rating: _toDouble(profile?['rating']),
       isVerified: profile?['is_verified'] == true,
+      isRevunBrokerage: profile?['is_revun_brokerage'] == true,
+      toursCount: _toInt(json['tours_count']),
+      listingsCount: _toInt(json['listings_count']),
     );
+  }
+
+  static int? _toInt(dynamic value) {
+    if (value is int) return value;
+    if (value is num) return value.toInt();
+    return int.tryParse(value?.toString() ?? '');
   }
 
   static double? _toDouble(dynamic value) {

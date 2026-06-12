@@ -10,7 +10,18 @@ import 'package:revun/utils/app_textstyle_su.dart';
 import 'maintenance_upload_photos_screen.dart';
 
 class MaintenanceIssueDetailsScreen extends StatefulWidget {
-  const MaintenanceIssueDetailsScreen({super.key});
+  final String? tenantId;
+  final String? propertyId;
+  final String? ownerId;
+  final String? buildingId;
+
+  const MaintenanceIssueDetailsScreen({
+    super.key,
+    this.tenantId,
+    this.propertyId,
+    this.ownerId,
+    this.buildingId,
+  });
 
   @override
   State<MaintenanceIssueDetailsScreen> createState() =>
@@ -91,10 +102,13 @@ class _MaintenanceIssueDetailsScreenState
                       Navigator.push(
                         context,
                         MaterialPageRoute(
-                          builder:
-                              (_) => MaintenanceUploadPhotosScreen(
-                                description: _descriptionController.text,
-                              ),
+                          builder: (_) => MaintenanceUploadPhotosScreen(
+                            description: _descriptionController.text,
+                            tenantId: widget.tenantId,
+                            propertyId: widget.propertyId,
+                            ownerId: widget.ownerId,
+                            buildingId: widget.buildingId,
+                          ),
                         ),
                       );
                     },

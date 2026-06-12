@@ -31,10 +31,13 @@ class _ReserveRoleSelectionViewState extends State<ReserveRoleSelectionView> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       final property =
           context.read<PropertyDetailCubit>().state.propertyDetailsModel?.data;
+      final existingTenantStayId =
+          context.read<ReserveCubit>().state.tenantStayId;
       context.read<ReserveCubit>().start(
             tenantId: context.read<AuthCubit>().state.userData?.id,
             propertyId: property?.id,
             ownerId: property?.ownerId,
+            tenantStayId: existingTenantStayId,
           );
     });
   }
