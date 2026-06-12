@@ -40,6 +40,7 @@ import 'package:revun/common_widget/voice_search_button.dart';
 import 'package:revun/config/preferences_manager.dart';
 import 'package:revun/firebase_options.dart';
 import 'package:revun/routes/app_pages.dart';
+import 'package:revun/services/branch_service.dart';
 import 'package:revun/services/push_notification_service.dart';
 import 'package:revun/services/secure_storage_service.dart';
 import 'package:revun/theme/app_theme.dart';
@@ -140,6 +141,10 @@ Future<void> main() async {
       // 🔔 Register FCM channels + foreground/background/tap listeners.
       // Token + permission are requested on the home screen after login.
       await PushNotificationService.init();
+
+      // 🔗 Branch.io: init SDK + listen for property deep links.
+      await BranchService.init();
+      BranchService.listenDeepLinks();
 
       PreferencesManager.init().then((value) {
         // PreferencesManager.clear();
