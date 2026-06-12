@@ -1,6 +1,6 @@
 class ApiUrl {
   const ApiUrl._();
-  static String domain = 'https://apis.royalyorkpropertymanagement.ca';
+  static String domain = 'https://api.revun.com';
   // static String imageBaseUrl = 'https://tenantportal.royalyorkpropertymanagement.ca/';
   static String midUrl = '/api/v2';
 
