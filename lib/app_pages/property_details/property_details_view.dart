@@ -12,6 +12,7 @@ import 'package:intl/intl.dart' as intl;
 import 'package:revun/api/api_service/auth_services.dart';
 import 'package:revun/app_pages/profile_view/profile_screen.dart';
 import 'package:revun/app_pages/agreement_dialog/agreement_dialog.dart';
+import 'package:revun/services/branch_service.dart';
 import 'package:revun/app_pages/auth/cubit/auth_cubit.dart';
 import 'package:revun/app_pages/auth/cubit/auth_state.dart';
 import 'package:revun/app_pages/auth/model/request_models/signup_model.dart';
@@ -32,6 +33,7 @@ import 'package:revun/common_widget/cancel_showing_dialog.dart';
 import 'package:revun/common_widget/compare_bottom_selection.dart';
 import 'package:revun/config/preferences_manager.dart';
 import 'package:revun/config/static_function.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/extensions/screen_dimensions.dart';
 import 'package:revun/models/properties_list_model.dart';
 import 'package:revun/models/property_details_model.dart';
@@ -285,12 +287,23 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
                                     ),
                                     8.horizontalSpace,
                                     InkWell(
-                                      onTap:
-                                          () => SharePlus.instance.share(
-                                            ShareParams(
-                                              text: "http://google.com",
-                                            ),
-                                          ),
+                                      onTap: () async {
+                                        final data =
+                                            state.propertyDetailsModel?.data;
+                                        final images = data?.imageUrls ?? [];
+                                        final link = await BranchService
+                                            .createPropertyLink(
+                                          propertyId: widget.propertyId,
+                                          title: data?.address,
+                                          imageUrl: images.isNotEmpty
+                                              ? images.first
+                                              : null,
+                                          price: data?.price?.toString(),
+                                        );
+                                        await SharePlus.instance.share(
+                                          ShareParams(text: link),
+                                        );
+                                      },
                                       child: SvgIcon(
                                         assetPath: ImagePath.msgIcon,
                                         height: 44,
@@ -454,7 +467,7 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
                       style: AppTextStyleSU.semiBold28(AppColors.primaryText),
                     ),
                     TextSpan(
-                      text: '/month',
+                      text: AppLocalizations.of(context).propertyDetailsPerMonth,
                       style: AppTextStyleSU.regular20(
                         AppColors.primaryText,
                       ), // Smaller font size
@@ -473,9 +486,9 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
                     final days = difference.inDays;
 
                     if (days <= 0) {
-                      label = 'Listed today';
+                      label = AppLocalizations.of(context).propertyDetailsListedToday;
                     } else if (days == 1) {
-                      label = 'Listed 1 day ago';
+                      label = AppLocalizations.of(context).propertyDetailsListedOneDayAgo;
                     } else {
                       label = 'Listed $days days ago';
                     }
@@ -639,59 +652,59 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
   Widget _propertyDetailView(BuildContext context, PropertyDetailsData? data) {
     final buildingFeatureList = [
       SectionItem(
-        title: "Parking & Transportation",
+        title: AppLocalizations.of(context).propertyDetailsParkingTransportation,
         // isShowImage: true,
         imagePath: ImagePath.tempParkingIcon,
         features: [
           FeatureItem(
-            title: "Remote garage",
+            title: AppLocalizations.of(context).propertyFeatureRemoteGarage,
             subTitle: (data?.propertyDetails2?.remoteGarage ?? '').toString(),
             iconPath: ImagePath.buildingRemoteGarageIcon,
           ),
           FeatureItem(
-            title: "Visitors parking",
+            title: AppLocalizations.of(context).propertyFeatureVisitorsParking,
             subTitle: (data?.propertyDetails2?.visitorParking ?? '').toString(),
             iconPath: ImagePath.buildingVisitorsParkingIcon,
           ),
           FeatureItem(
-            title: "Parking garage",
+            title: AppLocalizations.of(context).propertyFeatureParkingGarage,
             subTitle: (data?.propertyDetails2?.parkingGarage ?? '').toString(),
             iconPath: ImagePath.buildingParkingGarageIcon,
           ),
           FeatureItem(
-            title: "Subway access",
+            title: AppLocalizations.of(context).propertyFeatureSubwayAccess,
             subTitle: (data?.propertyDetails2?.subwayAccess ?? '').toString(),
             iconPath: ImagePath.buildingSubwayAccessIcon,
           ),
           FeatureItem(
-            title: "Bus transit",
+            title: AppLocalizations.of(context).propertyFeatureBusTransit,
             subTitle: (data?.propertyDetails2?.busTransit ?? '').toString(),
             iconPath: ImagePath.buildingBusTransitIcon,
           ),
           FeatureItem(
-            title: "Car wash",
+            title: AppLocalizations.of(context).propertyFeatureCarWash,
             subTitle: (data?.propertyDetails2?.carWash ?? '').toString(),
             iconPath: ImagePath.buildingCarWashIcon,
           ),
           FeatureItem(
-            title: "EV charging station",
+            title: AppLocalizations.of(context).propertyFeatureEvChargingStation,
             subTitle:
                 (data?.propertyDetails2?.evChargingStation ?? '').toString(),
             iconPath: ImagePath.buildingEVChargingPointIcon,
           ),
           FeatureItem(
-            title: "Bike storage",
+            title: AppLocalizations.of(context).propertyFeatureBikeStorage,
             subTitle: (data?.propertyDetails2?.bikeStorage ?? '').toString(),
             iconPath: ImagePath.buildingBikeStorageIcon,
           ),
           FeatureItem(
-            title: "Parking security",
+            title: AppLocalizations.of(context).propertyFeatureParkingSecurity,
             subTitle:
                 (data?.propertyDetails2?.parkingSecurity ?? '').toString(),
             iconPath: ImagePath.buildingParkingSecurityIcon,
           ),
           FeatureItem(
-            title: "Wheelchair Access",
+            title: AppLocalizations.of(context).propertyFeatureWheelchairAccess,
             subTitle:
                 (data?.propertyDetails2?.wheelchairAccess ?? '').toString(),
             iconPath: ImagePath.wheelchairAccessIcon,
@@ -699,187 +712,187 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
         ],
       ),
       SectionItem(
-        title: "Outdoor Amenities",
+        title: AppLocalizations.of(context).propertyDetailsOutdoorAmenities,
         // isShowImage: true,
         imagePath: ImagePath.tempOutdoorAmenitiesIcon,
         features: [
           FeatureItem(
-            title: "Barbecue area",
+            title: AppLocalizations.of(context).propertyFeatureBarbecueArea,
             subTitle: (data?.propertyDetails2?.barbecueArea ?? '').toString(),
             iconPath: ImagePath.barbecueAreaIcon,
           ),
           FeatureItem(
-            title: "Rooftop Patio ",
+            title: AppLocalizations.of(context).propertyFeatureRooftopPatio,
             subTitle: (data?.propertyDetails2?.rooftopPatio ?? '').toString(),
             iconPath: ImagePath.rooftopPatioIcon,
           ),
           FeatureItem(
-            title: "Outdoor Pool",
+            title: AppLocalizations.of(context).propertyFeatureOutdoorPool,
             subTitle: (data?.propertyDetails2?.outdoorPool ?? '').toString(),
             iconPath: ImagePath.outdoorPoolAmenitiesIcon,
           ),
           FeatureItem(
-            title: "Outdoor Games",
+            title: AppLocalizations.of(context).propertyFeatureOutdoorGames,
             subTitle: (data?.propertyDetails2?.outdoorGames ?? '').toString(),
             iconPath: ImagePath.outdoorGames,
           ),
           FeatureItem(
-            title: "Patio",
+            title: AppLocalizations.of(context).propertyFeaturePatio,
             subTitle: (data?.propertyDetails2?.patio ?? '').toString(),
             iconPath: ImagePath.patioIcon,
           ),
           FeatureItem(
-            title: "Child Play Area",
+            title: AppLocalizations.of(context).propertyFeatureChildPlayArea,
             subTitle: (data?.propertyDetails2?.childPlayArea ?? '').toString(),
             iconPath: ImagePath.childPlayAreaAmenitiesIcon,
           ),
           FeatureItem(
-            title: "Cabanas",
+            title: AppLocalizations.of(context).propertyFeatureCabanas,
             subTitle: (data?.propertyDetails2?.cabanas ?? '').toString(),
             iconPath: ImagePath.cabanasIcon,
           ),
           FeatureItem(
-            title: "Fire pit",
+            title: AppLocalizations.of(context).propertyFeatureFirePit,
             subTitle: (data?.propertyDetails2?.firePit ?? '').toString(),
             iconPath: ImagePath.buildingFirePitIcon,
           ),
           FeatureItem(
-            title: "Jacuzzi",
+            title: AppLocalizations.of(context).propertyFeatureJacuzzi,
             subTitle: (data?.propertyDetails2?.jacuzzi ?? '').toString(),
             iconPath: ImagePath.buildingJacuzziIcon,
           ),
           FeatureItem(
-            title: "Garden/Lawn",
+            title: AppLocalizations.of(context).propertyFeatureGardenLawn,
             subTitle: (data?.propertyDetails2?.gardenLawn ?? '').toString(),
             iconPath: ImagePath.buildingGardenIcon,
           ),
           FeatureItem(
-            title: "Sports Facilities",
+            title: AppLocalizations.of(context).propertyFeatureSportsFacilities,
             subTitle: (data?.propertyDetails2?.sportsFacility ?? '').toString(),
             iconPath: ImagePath.buildingSportsFacilitiesIcon,
           ),
           FeatureItem(
-            title: "Outdoor light",
+            title: AppLocalizations.of(context).propertyFeatureOutdoorLight,
             subTitle: (data?.propertyDetails2?.outdoorLight ?? '').toString(),
             iconPath: ImagePath.buildingOutdoorLightIcon,
           ),
           FeatureItem(
-            title: "Fencing",
+            title: AppLocalizations.of(context).propertyFeatureFencing,
             subTitle: (data?.propertyDetails2?.fencing ?? '').toString(),
             iconPath: ImagePath.buildingFencingIcon,
           ),
         ],
       ),
       SectionItem(
-        title: "Recreational Amenities",
+        title: AppLocalizations.of(context).propertyDetailsRecreationalAmenities,
         // isShowImage: true,
         imagePath: ImagePath.temprRecreationalAmenitiesIcon,
         features: [
           FeatureItem(
-            title: "Meeting room",
+            title: AppLocalizations.of(context).propertyFeatureMeetingRoom,
             subTitle: (data?.propertyDetails2?.meetingRoom ?? '').toString(),
             iconPath: ImagePath.meetingRoomIcon,
           ),
           FeatureItem(
-            title: "Gym",
+            title: AppLocalizations.of(context).propertyFeatureGym,
             subTitle: (data?.propertyDetails2?.gym ?? '').toString(),
             iconPath: ImagePath.gymIcon,
           ),
           FeatureItem(
-            title: "Games room",
+            title: AppLocalizations.of(context).propertyFeatureGamesRoom,
             subTitle: (data?.propertyDetails2?.gameRoom ?? '').toString(),
             iconPath: ImagePath.gamesRoomIcon,
           ),
           FeatureItem(
-            title: "Library",
+            title: AppLocalizations.of(context).propertyFeatureLibrary,
             subTitle:
                 (data?.propertyDetails2?.propertyDetails2Library ?? '')
                     .toString(),
             iconPath: ImagePath.libraryIcon,
           ),
           FeatureItem(
-            title: "Billiards room",
+            title: AppLocalizations.of(context).propertyFeatureBilliardsRoom,
             subTitle: (data?.propertyDetails2?.billiardsRoom ?? '').toString(),
             iconPath: ImagePath.billiardsRoomIcon,
           ),
           FeatureItem(
-            title: "Steam room",
+            title: AppLocalizations.of(context).propertyFeatureSteamRoom,
             subTitle: (data?.propertyDetails2?.steamRoom ?? '').toString(),
             iconPath: ImagePath.steamRoomIcon,
           ),
           FeatureItem(
-            title: "Basketball",
+            title: AppLocalizations.of(context).propertyFeatureBasketball,
             subTitle: (data?.propertyDetails2?.basketball ?? '').toString(),
             iconPath: ImagePath.basketballIcon,
           ),
           FeatureItem(
-            title: "Indoor pool",
+            title: AppLocalizations.of(context).propertyFeatureIndoorPool,
             subTitle: (data?.propertyDetails2?.indoorPool ?? '').toString(),
             iconPath: ImagePath.indoorPoolIcon,
           ),
           FeatureItem(
-            title: "Piano lounge",
+            title: AppLocalizations.of(context).propertyFeaturePianoLounge,
             subTitle: (data?.propertyDetails2?.pianoLounge ?? '').toString(),
             iconPath: ImagePath.pianoLoungeIcon,
           ),
           FeatureItem(
-            title: "Child play area",
+            title: AppLocalizations.of(context).propertyFeatureChildPlayArea,
             subTitle: (data?.propertyDetails2?.childPlayArea ?? '').toString(),
             iconPath: ImagePath.childPlayAreaAmenitiesIcon,
           ),
           FeatureItem(
-            title: "Golf Range",
+            title: AppLocalizations.of(context).propertyFeatureGolfRange,
             subTitle: (data?.propertyDetails2?.golfRange ?? '').toString(),
             iconPath: ImagePath.golfRangeIcon,
           ),
           FeatureItem(
-            title: "Yoga/Pilates Room",
+            title: AppLocalizations.of(context).propertyFeatureYogaPilatesRoom,
             subTitle:
                 (data?.propertyDetails2?.yogaPilatesRoom ?? '').toString(),
             iconPath: ImagePath.yogaRoomIcon,
           ),
           FeatureItem(
-            title: "Rec Room",
+            title: AppLocalizations.of(context).propertyFeatureRecRoom,
             subTitle: (data?.propertyDetails2?.recRoom ?? '').toString(),
             iconPath: ImagePath.recRoomIcon,
           ),
           FeatureItem(
-            title: "Party room",
+            title: AppLocalizations.of(context).propertyFeaturePartyRoom,
             subTitle: (data?.propertyDetails2?.partyRoom ?? '').toString(),
             iconPath: ImagePath.partyRoomIcon,
           ),
           FeatureItem(
-            title: "Movie room",
+            title: AppLocalizations.of(context).propertyFeatureMovieRoom,
             subTitle: (data?.propertyDetails2?.movieRoom ?? '').toString(),
             iconPath: ImagePath.movieRoomIcon,
           ),
           FeatureItem(
-            title: "Whirlpool",
+            title: AppLocalizations.of(context).propertyFeatureWhirlpool,
             subTitle: (data?.propertyDetails2?.whirlpool ?? '').toString(),
             iconPath: ImagePath.whirlpoolIcon,
           ),
           FeatureItem(
-            title: "Sauna",
+            title: AppLocalizations.of(context).propertyFeatureSauna,
             subTitle: (data?.propertyDetails2?.sauna ?? '').toString(),
             iconPath: ImagePath.saunaIcon,
           ),
           FeatureItem(
-            title: "Outdoor pool",
+            title: AppLocalizations.of(context).propertyFeatureOutdoorPool,
             subTitle: (data?.propertyDetails2?.outdoorPool ?? '').toString(),
             iconPath: ImagePath.outdoorPoolIcon,
           ),
           FeatureItem(
-            title: "Tennis",
+            title: AppLocalizations.of(context).propertyFeatureTennis,
             subTitle: (data?.propertyDetails2?.tennis ?? '').toString(),
             iconPath: ImagePath.tennisCourtIcon,
           ),
           FeatureItem(
-            title: "Bowling alley",
+            title: AppLocalizations.of(context).propertyFeatureBowlingAlley,
             subTitle: (data?.propertyDetails2?.bowlingAlley ?? '').toString(),
             iconPath: ImagePath.bowlingAlleyIcon,
           ),
           FeatureItem(
-            title: "Mini Bar",
+            title: AppLocalizations.of(context).propertyFeatureMiniBar,
             subTitle: (data?.propertyDetails2?.miniBar ?? '').toString(),
             iconPath: ImagePath.buildingMiniBarIcon,
           ),
@@ -893,7 +906,7 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
         Padding(
           padding: EdgeInsets.symmetric(horizontal: 16.w),
           child: Text(
-            "Unit Features",
+            AppLocalizations.of(context).propertyDetailsUnitFeatures,
             style: AppTextStyleSU.semiBold20(AppColors.primaryText),
           ),
         ),
@@ -906,7 +919,7 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
         Padding(
           padding: EdgeInsets.symmetric(horizontal: 16.w),
           child: Text(
-            "Building Features",
+            AppLocalizations.of(context).propertyDetailsBuildingFeatures,
             style: AppTextStyleSU.semiBold20(AppColors.primaryText),
           ),
         ),
@@ -1374,7 +1387,7 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            "Meet The Agent",
+            AppLocalizations.of(context).propertyDetailsMeetTheAgent,
             style: AppTextStyleSU.semiBold20(AppColors.primaryColor),
           ),
           24.verticalSpace,
@@ -1457,7 +1470,7 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
                             Padding(
                               padding: const EdgeInsets.only(top: 3.0),
                               child: Text(
-                                "Rating",
+                                AppLocalizations.of(context).propertyDetailsRating,
                                 style: AppTextStyleSU.regular16(
                                   AppColors.subTextColor,
                                 ),
@@ -1498,7 +1511,7 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
                           Padding(
                             padding: const EdgeInsets.only(top: 3.0),
                             child: Text(
-                              "Tours",
+                              AppLocalizations.of(context).propertyDetailsTours,
                               style: AppTextStyleSU.regular16(
                                 AppColors.subTextColor,
                               ),
@@ -1554,7 +1567,7 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
                             Padding(
                               padding: const EdgeInsets.only(top: 3.0),
                               child: Text(
-                                "Listings",
+                                AppLocalizations.of(context).propertyDetailsListings,
                                 style: AppTextStyleSU.regular16(
                                   AppColors.subTextColor,
                                 ),
@@ -1615,7 +1628,7 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
             child: Container(
               padding: const EdgeInsets.only(bottom: 12),
               child: Text(
-                'Show More',
+                AppLocalizations.of(context).propertyDetailsShowMore,
                 style: AppTextStyleSU.semiBold16(AppColors.primaryText),
               ),
             ),
@@ -1938,8 +1951,8 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
                         height: 50.h,
                         text:
                             widget.isShowReserveDetails != null
-                                ? 'Cancel'
-                                : 'Reserve',
+                                ? AppLocalizations.of(context).cancel
+                                : AppLocalizations.of(context).propertyDetailsReserve,
                         backgroundColor: Colors.transparent,
                         borderRadius: const BorderRadius.all(
                           Radius.circular(16),
@@ -2146,8 +2159,8 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
                         height: 50.h,
                         text:
                             widget.isShowReserveDetails != null
-                                ? 'Reserve'
-                                : 'Schedule Tour',
+                                ? AppLocalizations.of(context).propertyDetailsReserve
+                                : AppLocalizations.of(context).propertyDetailsScheduleTour,
                         backgroundColor: AppColors.newPrimaryColor,
                         borderRadius: const BorderRadius.all(
                           Radius.circular(16),
