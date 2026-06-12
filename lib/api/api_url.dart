@@ -166,6 +166,13 @@ class ApiUrl {
   static String get screeningsListUrl => '/singlekey/screenings';
   static String screeningReportUrl(String screeningId) =>
       '/singlekey/screening/$screeningId/report-url';
+
+  /// -------------------------  Persona Identity Verification -------------------------
+  /// Starts a Persona inquiry on the backend and returns the [inquiry_id] +
+  /// [session_token] used to launch the native Persona SDK.
+  static String get personaStartUrl =>
+      '/account-information/identity-verification/persona/start';
+
   /// -------------------------  My Stays / Reserve -------------------------
   static String get reserveUrl => '/my-stays/reserve';
   static String get addOccupantUrl => '/my-stays/add-occupant';
