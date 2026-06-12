@@ -89,10 +89,20 @@ class BranchService {
     const maxAttempts = 20; // ~10s at 500ms
     for (var i = 0; i < maxAttempts; i++) {
       if (NavigationService.navigatorKey.currentState != null) {
-        NavigationService.navigateTo(
-          AppRoutes.propertyDetailsView,
-          arguments: {'id': propertyId},
-        );
+        // If a property page is already on top, replace it so a freshly
+        // tapped link switches properties instead of stacking duplicates.
+        if (NavigationService.currentRouteName ==
+            AppRoutes.propertyDetailsView) {
+          NavigationService.navigateToReplacement(
+            AppRoutes.propertyDetailsView,
+            argument: {'id': propertyId},
+          );
+        } else {
+          NavigationService.navigateTo(
+            AppRoutes.propertyDetailsView,
+            arguments: {'id': propertyId},
+          );
+        }
         return;
       }
       await Future<void>.delayed(const Duration(milliseconds: 500));
