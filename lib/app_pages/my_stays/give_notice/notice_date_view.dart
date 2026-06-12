@@ -7,13 +7,15 @@ import 'package:revun/app_pages/my_stays/give_notice/move_out_reason_view.dart';
 import 'package:revun/common_widget/app_common_button.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/l10n/gen/app_localizations.dart';
+import 'package:revun/models/offer/offer.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
 class NoticeDateView extends StatefulWidget {
   final NoticeType noticeType;
+  final Offer offer;
 
-  const NoticeDateView({super.key, required this.noticeType});
+  const NoticeDateView({super.key, required this.noticeType, required this.offer});
 
   @override
   State<NoticeDateView> createState() => _NoticeDateViewState();
@@ -25,14 +27,14 @@ class _NoticeDateViewState extends State<NoticeDateView> {
   @override
   void initState() {
     super.initState();
-    if (widget.noticeType == NoticeType.n9) {
-      _selectedDate = _n9Dates.first;
+    if (widget.noticeType == NoticeType.n8) {
+      _selectedDate = _n8Dates.first;
     } else {
       _selectedDate = DateTime.now().add(const Duration(days: 60));
     }
   }
 
-  List<DateTime> get _n9Dates {
+  List<DateTime> get _n8Dates {
     final now = DateTime.now();
     return List.generate(3, (i) {
       final month = DateTime(now.year, now.month + i + 2, 1);
@@ -53,7 +55,7 @@ class _NoticeDateViewState extends State<NoticeDateView> {
     return DateFormat('EEE, MMMM dd, yyyy').format(date);
   }
 
-  void _showN9BottomSheet() {
+  void _showN8BottomSheet() {
     showModalBottomSheet(
       context: context,
       backgroundColor: Colors.white,
@@ -73,7 +75,7 @@ class _NoticeDateViewState extends State<NoticeDateView> {
                   style: AppTextStyleSU.semiBold18(AppColors.primaryText),
                 ),
                 16.verticalSpace,
-                ..._n9Dates.map(
+                ..._n8Dates.map(
                   (date) => InkWell(
                     onTap: () {
                       setState(() {
@@ -145,8 +147,8 @@ class _NoticeDateViewState extends State<NoticeDateView> {
   }
 
   void _onDateTap() {
-    if (widget.noticeType == NoticeType.n9) {
-      _showN9BottomSheet();
+    if (widget.noticeType == NoticeType.n8) {
+      _showN8BottomSheet();
     } else {
       _showN11DatePicker();
     }
@@ -161,7 +163,7 @@ class _NoticeDateViewState extends State<NoticeDateView> {
 
   @override
   Widget build(BuildContext context) {
-    final bool isN9 = widget.noticeType == NoticeType.n9;
+    final bool isN8 = widget.noticeType == NoticeType.n8;
 
     return Scaffold(
       backgroundColor: Colors.white,
@@ -182,6 +184,7 @@ class _NoticeDateViewState extends State<NoticeDateView> {
                         (context) => MoveOutReasonView(
                           noticeType: widget.noticeType,
                           terminationDate: _selectedDate!,
+                          offer: widget.offer,
                         ),
                   ),
                 );
@@ -200,14 +203,14 @@ class _NoticeDateViewState extends State<NoticeDateView> {
                 padding: EdgeInsets.only(top: 24.h),
                 child: RichText(
                   text: TextSpan(
-                    text: isN9
+                    text: isN8
                         ? AppLocalizations.of(context).noticeDateStandardNotice
                         : AppLocalizations.of(context)
                             .noticeDateMutualAgreement,
                     style: AppTextStyleSU.semiBold24(AppColors.primaryText),
                     children: [
                       TextSpan(
-                        text: isN9
+                        text: isN8
                             ? AppLocalizations.of(context).noticeDateFormN9
                             : AppLocalizations.of(context).noticeDateFormN11,
                         style: AppTextStyleSU.semiBold24(
@@ -269,7 +272,7 @@ class _NoticeDateViewState extends State<NoticeDateView> {
                                       AppColors.subTextColor,
                                     ),
                           ),
-                          isN9
+                          isN8
                               ? Icon(
                                 Icons.keyboard_arrow_down_rounded,
                                 color: AppColors.subTextColor,
@@ -295,7 +298,7 @@ class _NoticeDateViewState extends State<NoticeDateView> {
                       ),
                     ),
                   ),
-                  if (isN9 && _selectedDate != null) ...[
+                  if (isN8 && _selectedDate != null) ...[
                     24.verticalSpace,
                     _buildLegalDateInfoCard(),
                   ],
@@ -309,9 +312,9 @@ class _NoticeDateViewState extends State<NoticeDateView> {
   }
 
   Widget _buildLegalDateInfoCard() {
-    final bool isN9 = widget.noticeType == NoticeType.n9;
+    final bool isN8 = widget.noticeType == NoticeType.n8;
     final descriptionText =
-        isN9
+        isN8
             ? AppLocalizations.of(context).noticeDateLegalDescriptionN9
             : AppLocalizations.of(context).noticeDateLegalDescriptionN11;
 

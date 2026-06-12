@@ -9,6 +9,7 @@ import 'package:revun/app_pages/my_stays/give_notice/forward_mail_view.dart';
 import 'package:revun/common_widget/app_common_button.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/l10n/gen/app_localizations.dart';
+import 'package:revun/models/offer/offer.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:syncfusion_flutter_pdfviewer/pdfviewer.dart';
@@ -16,12 +17,18 @@ import 'package:syncfusion_flutter_pdfviewer/pdfviewer.dart';
 class NoticeTermsView extends StatefulWidget {
   final NoticeType noticeType;
   final DateTime terminationDate;
+  final Offer? offer;
+  final String? reasonForLeaving;
+  final String? writeReason;
   final void Function(BuildContext)? onSign;
 
   const NoticeTermsView({
     super.key,
     required this.noticeType,
     required this.terminationDate,
+    this.offer,
+    this.reasonForLeaving,
+    this.writeReason,
     this.onSign,
   });
 
@@ -36,12 +43,12 @@ class _NoticeTermsViewState extends State<NoticeTermsView> {
   final GlobalKey<SfPdfViewerState> _pdfViewerKey = GlobalKey();
 
   String get _pdfPath =>
-      widget.noticeType == NoticeType.n9
+      widget.noticeType == NoticeType.n8
           ? 'assets/legal/form_400.pdf'
           : 'assets/legal/form_of_lease.pdf';
 
   String get _noticeLabel =>
-      widget.noticeType == NoticeType.n9 ? 'N9 Notice' : 'N11 Notice';
+      widget.noticeType == NoticeType.n8 ? 'N8 Notice' : 'N11 Notice';
 
   @override
   void initState() {
@@ -98,6 +105,9 @@ class _NoticeTermsViewState extends State<NoticeTermsView> {
                                   (_) => ForwardMailView(
                                     noticeType: widget.noticeType,
                                     terminationDate: widget.terminationDate,
+                                    offer: widget.offer,
+                                    reasonForLeaving: widget.reasonForLeaving,
+                                    writeReason: widget.writeReason,
                                   ),
                             ),
                           );

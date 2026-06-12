@@ -962,18 +962,27 @@ abstract class AppPages {
           settings: settings,
         );
       case AppRoutes.inviteOptionPage:
+        final args = settings.arguments as Map<String, dynamic>?;
         return MaterialPageRoute(
-          builder: (_) => InviteOptionPage(),
+          builder: (_) => InviteOptionPage(
+            tenantStayId: args?['tenantStayId'] as String?,
+          ),
           settings: settings,
         );
       case AppRoutes.addExistingView:
+        final args = settings.arguments as Map<String, dynamic>?;
         return MaterialPageRoute(
-          builder: (_) => AddExistingView(),
+          builder: (_) => AddExistingView(
+            tenantStayId: args?['tenantStayId'] as String?,
+          ),
           settings: settings,
         );
       case AppRoutes.inviteOccupantInfoView:
+        final args = settings.arguments as Map<String, dynamic>?;
         return MaterialPageRoute(
-          builder: (_) => InviteOccupantInfoView(),
+          builder: (_) => InviteOccupantInfoView(
+            tenantStayId: args?['tenantStayId'] as String?,
+          ),
           settings: settings,
         );
       case AppRoutes.userInformationView:
@@ -988,8 +997,11 @@ abstract class AppPages {
           settings: settings,
         );
       case AppRoutes.contactsListView:
+        final args = settings.arguments as Map<String, dynamic>?;
         return MaterialPageRoute(
-          builder: (_) => ContactsListView(),
+          builder: (_) => ContactsListView(
+            tenantStayId: args?['tenantStayId'] as String?,
+          ),
           settings: settings,
         );
       case AppRoutes.occupantScanQrView:

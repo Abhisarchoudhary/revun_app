@@ -11,12 +11,13 @@ class ReserveCubit extends Cubit<ReserveState> {
 
   /// Begins a fresh reservation. Called when the user enters the flow
   /// (Reserve role selection screen). Resets any previous offer data.
-  void start({String? tenantId, String? propertyId, String? ownerId}) {
+  void start({String? tenantId, String? propertyId, String? ownerId, String? tenantStayId}) {
     emit(
       ReserveState.initial().copyWith(
         tenantId: tenantId,
         propertyId: propertyId,
         ownerId: ownerId,
+        tenantStayId: tenantStayId,
       ),
     );
   }
@@ -25,6 +26,8 @@ class ReserveCubit extends Cubit<ReserveState> {
 
   void setWorkingWithAgent(bool value) =>
       emit(state.copyWith(workingWithAgent: value));
+
+  void setAgentId(String? id) => emit(state.copyWith(agentId: id));
 
   void setMoveInDate(DateTime date) =>
       emit(state.copyWith(moveInDate: date));
@@ -67,7 +70,7 @@ class ReserveCubit extends Cubit<ReserveState> {
   void setOfferCancellationPolicy(bool value) =>
       emit(state.copyWith(offerCancellationPolicy: value));
 
-  /// Submits the accumulated offer to `POST /my-stays/reserve`.
+  /// Submits the accumulated offer via `PUT /my-stays/reserve/{id}`.
   /// Returns `true` on success. [BaseService] already surfaces error toasts.
   Future<bool> submit() async {
     emit(state.copyWith(status: ReserveStatus.submitting, errorMessage: null));
@@ -87,11 +90,13 @@ class ReserveCubit extends Cubit<ReserveState> {
       noOfOccupants: state.noOfOccupants,
       howYouAddOccupants: state.howYouAddOccupants,
       offerDeadline: state.offerDeadline,
+      agentId: state.agentId,
+      stayId: state.tenantStayId,
     );
 
     log("Submitting reservation: ${request.toJson()}");
 
-    final response = await MyStaysService.reserve(request);
+    final response = await MyStaysService.updateReserve(request);
 
     final isSuccess = response != null &&
         (response['success'] == true || response['status'] == true);

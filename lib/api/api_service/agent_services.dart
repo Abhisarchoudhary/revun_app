@@ -49,4 +49,17 @@ class AgentServices {
     }
     return null;
   }
+
+  /// Fetch a single user/agent profile directly via `GET /api/v2/users/{agentId}`.
+  ///
+  /// Returns an [AgentItem] populated from the `data` object, including
+  /// `tours_count`, `listings_count`, and `profile_photo`.
+  static Future<AgentItem?> getAgentByIdDirect(String agentId) async {
+    if (agentId.isEmpty) return null;
+    final data = await BaseService().get(ApiUrl.userByIdUrl(agentId));
+    if (data == null) return null;
+    final userData = data['data'];
+    if (userData is! Map<String, dynamic>) return null;
+    return AgentItem.fromJson(userData);
+  }
 }

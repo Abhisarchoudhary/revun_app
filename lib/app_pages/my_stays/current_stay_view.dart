@@ -10,8 +10,14 @@ import 'package:revun/app_pages/my_stays/give_notice/n11_form_view.dart';
 import 'package:revun/app_pages/my_stays/maintenance/maintenance_current_stay_screen.dart';
 import 'package:revun/app_pages/my_stays/services/tenant_services_screen.dart';
 import 'package:revun/app_pages/my_stays/view/tenant_profile_view.dart';
+import 'package:revun/api/api_service/agent_services.dart';
+import 'package:revun/api/api_service/my_stays_service.dart';
+import 'package:revun/models/my_stays/leave_notice.dart';
+import 'package:revun/models/my_stays/occupant.dart';
+import 'package:revun/app_pages/agent_profile_view/agent_profile_view.dart';
 import 'package:revun/app_pages/profile_view/profile_screen.dart';
 import 'package:revun/common_widget/app_cache_image.dart';
+import 'package:revun/models/agent_search/agent_search_response.dart';
 import 'package:revun/extensions/screen_dimensions.dart';
 import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/models/offer/offer.dart';
@@ -43,19 +49,66 @@ class CurrentStayView extends StatefulWidget {
 }
 
 class _CurrentStayViewState extends State<CurrentStayView> {
-  final List<Map<String, String>> userData = [
-    {
-      "image": "assets/my_stays/profile1.png",
-      "name": "John D",
-      "verified": "1",
-    },
-    {
-      "image": "assets/my_stays/profile5.png",
-      "name": "Monica S",
-      "verified": "1",
-    },
-    {"image": "assets/my_stays/name.png", "name": "Emily C", "verified": "0"},
-  ];
+  AgentItem? _agent;
+  bool _isAgentLoading = false;
+
+  List<Occupant> _occupants = [];
+  bool _isOccupantsLoading = false;
+
+  LeaveNotice? _leaveNotice;
+  bool _isLeaveNoticeLoading = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _fetchAgent();
+    _fetchOccupants();
+    _fetchLeaveNotice();
+  }
+
+  Future<void> _fetchAgent() async {
+    final agentId = widget.offer.agentId;
+    if (agentId == null || agentId.isEmpty) return;
+    setState(() => _isAgentLoading = true);
+    final agent = await AgentServices.getAgentByIdDirect(agentId);
+    if (!mounted) return;
+    setState(() {
+      _agent = agent;
+      _isAgentLoading = false;
+    });
+  }
+
+  Future<void> _fetchOccupants() async {
+    setState(() => _isOccupantsLoading = true);
+    final occupants = await MyStaysService.getMyOccupants(
+      tenantId: widget.offer.tenantId,
+      tenantStayId: widget.offer.id,
+      propertyId: widget.offer.propertyId,
+    );
+    if (!mounted) return;
+    setState(() {
+      _occupants = occupants;
+      _isOccupantsLoading = false;
+    });
+  }
+
+  Future<void> _fetchLeaveNotice() async {
+    final tenantId = widget.offer.tenantId;
+    final propertyId = widget.offer.propertyId;
+    if (tenantId == null || tenantId.isEmpty) return;
+    if (propertyId == null || propertyId.isEmpty) return;
+    setState(() => _isLeaveNoticeLoading = true);
+    final notices = await MyStaysService.getLeaveNotices(
+      tenantId: tenantId,
+      propertyId: propertyId,
+      status: 'PENDING',
+    );
+    if (!mounted) return;
+    setState(() {
+      _leaveNotice = notices.isNotEmpty ? notices.first : null;
+      _isLeaveNoticeLoading = false;
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -240,6 +293,8 @@ class _CurrentStayViewState extends State<CurrentStayView> {
                                     OfferInformationView.route(
                                       buttonShow: false,
                                       status: widget.offer.status,
+                                      propertyId: widget.offer.propertyId,
+                                      tenantStayId: widget.offer.id,
                                     ),
                                   );
                                 },
@@ -326,7 +381,12 @@ class _CurrentStayViewState extends State<CurrentStayView> {
                                 onTap: () {
                                   Navigator.push(
                                     context,
-                                    MaintenanceCurrentStayScreen.route(),
+                                    MaintenanceCurrentStayScreen.route(
+                                      tenantId: widget.offer.tenantId,
+                                      propertyId: widget.offer.propertyId,
+                                      ownerId: widget.offer.ownerId,
+                                      buildingId: widget.offer.buildingId,
+                                    ),
                                   );
                                 },
                                 child: Container(
@@ -383,10 +443,9 @@ class _CurrentStayViewState extends State<CurrentStayView> {
                                     ),
                                   ),
                                   TextSpan(
-                                    text:
-                                        AppLocalizations.of(
-                                          context,
-                                        ).currentStayTenantsCount,
+                                    text: _isOccupantsLoading
+                                        ? ""
+                                        : "${_occupants.length} ${_occupants.length == 1 ? 'Tenant' : 'Tenants'}",
                                     style: AppTextStyleSU.regular16(
                                       AppColors.subTextColor,
                                     ).copyWith(fontStyle: FontStyle.italic),
@@ -416,78 +475,97 @@ class _CurrentStayViewState extends State<CurrentStayView> {
                           ],
                         ),
                         16.verticalSpace,
-                        SizedBox(
-                          height: 136.h,
-                          child: ListView.separated(
-                            shrinkWrap: true,
-                            scrollDirection: Axis.horizontal,
-                            itemCount: userData.length,
-                            separatorBuilder:
-                                (context, index) => 8.horizontalSpace,
-                            itemBuilder: (context, index) {
-                              final user = userData[index];
-                              return InkWell(
-                                onTap: () {
-                                  if (index == 0) {
-                                    NavigationService.navigateTo(
-                                      AppRoutes.accountDetailsView,
-                                      arguments: {"initialIndex": 0},
-                                    );
-                                  } else {
-                                    Navigator.push(
-                                      context,
-                                      MaterialPageRoute(
-                                        builder:
-                                            (context) => TenantProfileScreen(
-                                              profileName: user["name"]!,
-                                            ),
-                                      ),
-                                    );
-                                  }
-                                },
-                                child: Column(
-                                  children: [
-                                    Stack(
-                                      alignment: AlignmentGeometry.xy(.8, .9),
-                                      children: [
-                                        Container(
-                                          height: 108.h,
-                                          width: 108.w,
-                                          decoration: BoxDecoration(
-                                            borderRadius: BorderRadius.circular(
-                                              100.r,
-                                            ),
-                                          ),
-                                          child: ClipRRect(
-                                            borderRadius: BorderRadius.circular(
-                                              100.r,
-                                            ),
-                                            child: Image.asset(
-                                              user["image"]!,
-                                              fit: BoxFit.cover,
-                                            ),
-                                          ),
+                        if (_isOccupantsLoading)
+                          SizedBox(
+                            height: 136.h,
+                            child: const Center(
+                              child: CircularProgressIndicator(),
+                            ),
+                          )
+                        else
+                          SizedBox(
+                            height: 136.h,
+                            child: ListView.separated(
+                              shrinkWrap: true,
+                              scrollDirection: Axis.horizontal,
+                              itemCount: _occupants.length,
+                              separatorBuilder:
+                                  (context, index) => 8.horizontalSpace,
+                              itemBuilder: (context, index) {
+                                final occupant = _occupants[index];
+                                return InkWell(
+                                  onTap: () {
+                                    if (occupant.isPrimary) {
+                                      NavigationService.navigateTo(
+                                        AppRoutes.accountDetailsView,
+                                        arguments: {"initialIndex": 0},
+                                      );
+                                    } else {
+                                      Navigator.push(
+                                        context,
+                                        MaterialPageRoute(
+                                          builder:
+                                              (context) => TenantProfileScreen(
+                                                profileName: occupant.displayName,
+                                              ),
                                         ),
-                                        if (user["verified"] == "1")
-                                          SvgIcon(
-                                            assetPath:
-                                                ImagePath.blueVerifyTickIcon,
+                                      );
+                                    }
+                                  },
+                                  child: Column(
+                                    children: [
+                                      Stack(
+                                        alignment: AlignmentGeometry.xy(.8, .9),
+                                        children: [
+                                          Container(
+                                            height: 108.h,
+                                            width: 108.w,
+                                            decoration: BoxDecoration(
+                                              borderRadius: BorderRadius.circular(100.r),
+                                              color: AppColors.fieldBorderColor,
+                                            ),
+                                            child: ClipRRect(
+                                              borderRadius: BorderRadius.circular(100.r),
+                                              child: occupant.profilePhoto != null &&
+                                                      occupant.profilePhoto!.isNotEmpty
+                                                  ? AppCacheImage(
+                                                      url: occupant.profilePhoto!,
+                                                      height: 108.h,
+                                                      width: 108.w,
+                                                      fit: BoxFit.cover,
+                                                    )
+                                                  : Center(
+                                                      child: Text(
+                                                        (occupant.firstName?.isNotEmpty == true
+                                                                ? occupant.firstName![0]
+                                                                : '?')
+                                                            .toUpperCase(),
+                                                        style: AppTextStyleSU.semiBold24(
+                                                          AppColors.subTextColor,
+                                                        ),
+                                                      ),
+                                                    ),
+                                            ),
                                           ),
-                                      ],
-                                    ),
-                                    8.verticalSpace,
-                                    Text(
-                                      user["name"]!,
-                                      style: AppTextStyleSU.regular16(
-                                        AppColors.primaryText,
+                                          if (occupant.isVerified)
+                                            SvgIcon(
+                                              assetPath: ImagePath.blueVerifyTickIcon,
+                                            ),
+                                        ],
                                       ),
-                                    ),
-                                  ],
-                                ),
-                              );
-                            },
+                                      8.verticalSpace,
+                                      Text(
+                                        occupant.displayName,
+                                        style: AppTextStyleSU.regular16(
+                                          AppColors.primaryText,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                );
+                              },
+                            ),
                           ),
-                        ),
                         32.verticalSpace,
                         RichText(
                           text: TextSpan(
@@ -509,15 +587,15 @@ class _CurrentStayViewState extends State<CurrentStayView> {
                           children: [
                             GestureDetector(
                               onTap: () {
+                                final agentId = _agent?.id;
+                                if (agentId == null || agentId.isEmpty) return;
                                 Navigator.push(
                                   context,
                                   MaterialPageRoute(
-                                    builder:
-                                        (context) => ProfileScreen(
-                                          userName: "Mark A",
-                                          userId:
-                                              "41be36a9-4faf-497f-a219-a89e0a78b9d7",
-                                        ),
+                                    builder: (context) => AgentProfileScreen(
+                                      agentId: agentId,
+                                      agentName: _agent?.displayName,
+                                    ),
                                   ),
                                 );
                               },
@@ -526,31 +604,42 @@ class _CurrentStayViewState extends State<CurrentStayView> {
                                   Container(
                                     height: 120.h,
                                     width: 120.w,
-                                    decoration: BoxDecoration(
+                                    clipBehavior: Clip.antiAlias,
+                                    decoration: const BoxDecoration(
                                       shape: BoxShape.circle,
-                                      image: DecorationImage(
-                                        image: AssetImage(
-                                          ImagePath.profileImage1,
-                                        ),
-                                        fit: BoxFit.cover,
+                                    ),
+                                    child: _agent?.hasPhoto == true
+                                        ? AppCacheImage(
+                                            url: _agent!.avatar!,
+                                            height: 120.h,
+                                            width: 120.w,
+                                            fit: BoxFit.cover,
+                                          )
+                                        : Image.asset(
+                                            ImagePath.profileImage1,
+                                            height: 120.h,
+                                            width: 120.w,
+                                            fit: BoxFit.cover,
+                                          ),
+                                  ),
+                                  if (_agent?.isVerified ?? false)
+                                    Positioned(
+                                      bottom: 10,
+                                      right: 4,
+                                      child: SvgIcon(
+                                        assetPath: ImagePath.verifiedBlueIcon,
+                                        height: 24.h,
+                                        width: 24.w,
                                       ),
                                     ),
-                                  ),
-                                  Positioned(
-                                    bottom: 10,
-                                    right: 4,
-                                    child: SvgIcon(
-                                      assetPath: ImagePath.verifiedBlueIcon,
-                                      height: 24.h,
-                                      width: 24.w,
-                                    ),
-                                  ),
                                 ],
                               ),
                             ),
                             16.horizontalSpace,
                             Text(
-                              "Mark A",
+                              _isAgentLoading && _agent == null
+                                  ? "Loading..."
+                                  : (_agent?.displayName ?? "Monica S"),
                               style: AppTextStyleSU.semiBold20(
                                 AppColors.primaryColor,
                               ),
@@ -765,7 +854,9 @@ class _CurrentStayViewState extends State<CurrentStayView> {
                               width: 40.w,
                               height: 40.h,
                               child: CircularProgressIndicator(
-                                value: 0.33,
+                                value: _isLeaveNoticeLoading
+                                    ? null
+                                    : (_leaveNotice?.signedRatio ?? 0),
                                 strokeWidth: 3.5,
                                 backgroundColor: AppColors.fieldBorderColor,
                                 valueColor: AlwaysStoppedAnimation<Color>(
@@ -774,12 +865,13 @@ class _CurrentStayViewState extends State<CurrentStayView> {
                                 strokeCap: StrokeCap.round,
                               ),
                             ),
-                            Text(
-                              "33%",
-                              style: AppTextStyleSU.semiBold10(
-                                AppColors.primaryText,
+                            if (!_isLeaveNoticeLoading)
+                              Text(
+                                "${_leaveNotice?.signedPercent ?? 0}%",
+                                style: AppTextStyleSU.semiBold10(
+                                  AppColors.primaryText,
+                                ),
                               ),
-                            ),
                           ],
                         ),
                       ),
@@ -799,7 +891,7 @@ class _CurrentStayViewState extends State<CurrentStayView> {
                             ),
                             10.verticalSpace,
                             Text(
-                              AppLocalizations.of(context).currentStayN9Form,
+                              _leaveNotice?.noticeTypeLabel ?? 'Form',
                               style: AppTextStyleSU.regular14(
                                 AppColors.newPrimaryColor,
                               ),
@@ -859,7 +951,7 @@ class _CurrentStayViewState extends State<CurrentStayView> {
                             ),
                             10.verticalSpace,
                             Text(
-                              "September 31, 2026",
+                              _leaveNotice?.counterNoticeDateFormatted ?? '—',
                               style: AppTextStyleSU.regular14(
                                 AppColors.newPrimaryColor,
                               ),
@@ -983,7 +1075,7 @@ class _CurrentStayViewState extends State<CurrentStayView> {
                         Navigator.push(
                           context,
                           MaterialPageRoute(
-                            builder: (context) => MoveOutNoteScreen(),
+                            builder: (context) => MoveOutNoteScreen(offer: widget.offer),
                           ),
                         );
                       },

@@ -14,6 +14,8 @@ class ReserveRequest {
   final int? noOfOccupants;
   final String? howYouAddOccupants;
   final DateTime? offerDeadline;
+  final String? agentId;
+  final String? stayId;
 
   const ReserveRequest({
     this.tenantId,
@@ -30,6 +32,8 @@ class ReserveRequest {
     this.noOfOccupants,
     this.howYouAddOccupants,
     this.offerDeadline,
+    this.agentId,
+    this.stayId,
   });
 
   Map<String, dynamic> toJson() => {
@@ -47,5 +51,23 @@ class ReserveRequest {
     "no_of_occupants": noOfOccupants,
     "how_you_add_occupants": howYouAddOccupants,
     "offer_deadline": offerDeadline?.toUtc().toIso8601String(),
+    if (agentId != null) "agent_id": agentId,
+    if (stayId != null) "stay_id": stayId,
+  };
+
+  /// Payload for `PUT /my-stays/reserve/{id}` — only the fields the endpoint accepts.
+  Map<String, dynamic> toUpdateJson() => {
+    "stay_id": stayId,
+    "monthly_rent": monthlyRent,
+    "move_in_date": moveInDate?.toUtc().toIso8601String(),
+    "additional_monthly_rent": additionalMonthlyRent,
+    "additional_notes": additionalNotes,
+    "contingencies": contingencies,
+    "no_of_occupants": noOfOccupants,
+    "terms_and_conditions": termsAndConditions,
+    "how_you_add_occupants": howYouAddOccupants,
+    "offer_cancellation_policy": offerCancellationPolicy,
+    "offer_deadline": offerDeadline?.toUtc().toIso8601String(),
+    if (agentId != null) "agent_id": agentId,
   };
 }

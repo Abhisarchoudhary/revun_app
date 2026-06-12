@@ -19,7 +19,7 @@ class NoticeSubmittedDialog {
     required DateTime terminationDate,
   }) {
     final dateStr = DateFormat('MMMM dd, yyyy').format(terminationDate);
-    final isN9 = noticeType == NoticeType.n9;
+    final isN8 = noticeType == NoticeType.n8;
 
     showDialog(
       context: context,
@@ -46,10 +46,7 @@ class NoticeSubmittedDialog {
                   ),
                 ),
                 24.verticalSpace,
-                if (isN9)
-                  _buildN9Body(context, dateStr)
-                else
-                  _buildN11Body(context, dateStr),
+                if (isN8) _buildN8Body(context, dateStr) else _buildN11Body(context, dateStr),
                 24.verticalSpace,
                 SizedBox(
                   width: double.infinity,
@@ -104,7 +101,7 @@ class NoticeSubmittedDialog {
     );
   }
 
-  static Widget _buildN9Body(BuildContext context, String dateStr) {
+  static Widget _buildN8Body(BuildContext context, String dateStr) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [

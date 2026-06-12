@@ -4,6 +4,7 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:revun/api/api_service/maintenance_service.dart';
 import 'package:revun/app_pages/my_stays/current_stay_view.dart';
 import 'package:revun/common_widget/app_common_button.dart';
 import 'package:revun/common_widget/common_appbar.dart';
@@ -17,8 +18,19 @@ import 'maintenance_request_detail_screen.dart';
 
 class MaintenanceUploadPhotosScreen extends StatefulWidget {
   final String description;
+  final String? tenantId;
+  final String? propertyId;
+  final String? ownerId;
+  final String? buildingId;
 
-  const MaintenanceUploadPhotosScreen({super.key, required this.description});
+  const MaintenanceUploadPhotosScreen({
+    super.key,
+    required this.description,
+    this.tenantId,
+    this.propertyId,
+    this.ownerId,
+    this.buildingId,
+  });
 
   @override
   State<MaintenanceUploadPhotosScreen> createState() =>
@@ -27,15 +39,8 @@ class MaintenanceUploadPhotosScreen extends StatefulWidget {
 
 class _MaintenanceUploadPhotosScreenState
     extends State<MaintenanceUploadPhotosScreen> {
-  final ValueNotifier<List<File>> _selectedImages = ValueNotifier<List<File>>(
-    [],
-  );
-
-  @override
-  void dispose() {
-    _selectedImages.dispose();
-    super.dispose();
-  }
+  final ValueNotifier<List<File>> _selectedImages = ValueNotifier<List<File>>([]);
+  final ValueNotifier<bool> _isLoading = ValueNotifier<bool>(false);
 
   void _showPickerScreen() {
     Navigator.push(
@@ -58,15 +63,68 @@ class _MaintenanceUploadPhotosScreenState
     _selectedImages.value = updated;
   }
 
-  void _onSubmit() {
+  @override
+  void dispose() {
+    _selectedImages.dispose();
+    _isLoading.dispose();
+    super.dispose();
+  }
+
+  Future<void> _onSubmit() async {
+    if (_isLoading.value) return;
+
+    String? maintenanceRequestId;
+
+    final hasIds = widget.tenantId != null ||
+        widget.propertyId != null ||
+        widget.ownerId != null ||
+        widget.buildingId != null;
+
+    if (hasIds) {
+      _isLoading.value = true;
+      try {
+        final createResponse = await MaintenanceService.createRequest(
+          description: widget.description,
+          tenantId: widget.tenantId,
+          propertyId: widget.propertyId,
+          ownerId: widget.ownerId,
+          buildingId: widget.buildingId,
+        );
+
+        if (createResponse != null) {
+          maintenanceRequestId =
+              createResponse['data']?['id']?.toString() ??
+              createResponse['data']?['_id']?.toString();
+
+          if (maintenanceRequestId != null && _selectedImages.value.isNotEmpty) {
+            await MaintenanceService.uploadFiles(
+              referenceId: maintenanceRequestId,
+              files: _selectedImages.value,
+              tenantId: widget.tenantId,
+              propertyId: widget.propertyId,
+              ownerId: widget.ownerId,
+              buildingId: widget.buildingId,
+            );
+          }
+        }
+      } finally {
+        _isLoading.value = false;
+      }
+    }
+
+    if (!mounted) return;
     Navigator.pushAndRemoveUntil(
       context,
       MaterialPageRoute(
-        builder:
-            (_) => MaintenanceRequestDetailScreen(
-              description: widget.description,
-              images: _selectedImages.value,
-            ),
+        builder: (_) => MaintenanceRequestDetailScreen(
+          description: widget.description,
+          images: _selectedImages.value,
+          maintenanceRequestId: maintenanceRequestId,
+          tenantId: widget.tenantId,
+          propertyId: widget.propertyId,
+          ownerId: widget.ownerId,
+          buildingId: widget.buildingId,
+        ),
       ),
       (route) => route.settings.name == CurrentStayView.name,
     );
@@ -95,12 +153,15 @@ class _MaintenanceUploadPhotosScreenState
                     ]
                     : null,
           ),
-          bottomNavigationBar: Padding(
-            padding: EdgeInsets.fromLTRB(16.w, 2.h, 16.w, 42.h),
-            child: AppCommonButton(
-              text: AppLocalizations.of(context).maintenanceUploadPhotosSubmit,
-              isDisabled: images.isEmpty,
-              onPressed: _onSubmit,
+          bottomNavigationBar: ValueListenableBuilder<bool>(
+            valueListenable: _isLoading,
+            builder: (context, loading, _) => Padding(
+              padding: EdgeInsets.fromLTRB(16.w, 2.h, 16.w, 42.h),
+              child: AppCommonButton(
+                text: loading ? AppLocalizations.of(context).maintenanceUploadPhotosSubmitting : AppLocalizations.of(context).maintenanceUploadPhotosSubmit,
+                isDisabled: images.isEmpty || loading,
+                onPressed: _onSubmit,
+              ),
             ),
           ),
           body: SingleChildScrollView(

@@ -5,12 +5,15 @@ import 'package:revun/app_pages/my_stays/give_notice/choose_notice_type_view.dar
 import 'package:revun/common_widget/app_common_button.dart';
 import 'package:revun/common_widget/app_common_outline_button.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/models/offer/offer.dart';
 import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
 class MoveOutNoteScreen extends StatelessWidget {
-  const MoveOutNoteScreen({super.key});
+  final Offer offer;
+
+  const MoveOutNoteScreen({super.key, required this.offer});
 
   @override
   Widget build(BuildContext context) {
@@ -26,7 +29,7 @@ class MoveOutNoteScreen extends StatelessWidget {
               Navigator.push(
                 context,
                 MaterialPageRoute(
-                  builder: (context) => const ChooseNoticeTypeView(),
+                  builder: (context) => ChooseNoticeTypeView(offer: offer),
                 ),
               );
             },

@@ -14,6 +14,7 @@ class ReserveState {
 
   // Agent details screen.
   final bool? workingWithAgent;
+  final String? agentId;
 
   // Move-in screen.
   final DateTime? moveInDate;
@@ -39,6 +40,9 @@ class ReserveState {
   final bool termsAndConditions;
   final bool offerCancellationPolicy;
 
+  // Tenant stay id returned by the initial reserve API call.
+  final String? tenantStayId;
+
   // Submission status.
   final ReserveStatus status;
   final String? errorMessage;
@@ -47,8 +51,10 @@ class ReserveState {
     this.tenantId,
     this.propertyId,
     this.ownerId,
+    this.tenantStayId,
     this.userRole,
     this.workingWithAgent,
+    this.agentId,
     this.moveInDate,
     this.offerDeadline,
     this.monthlyRent,
@@ -70,8 +76,10 @@ class ReserveState {
     String? tenantId,
     String? propertyId,
     String? ownerId,
+    String? tenantStayId,
     String? userRole,
     bool? workingWithAgent,
+    String? agentId,
     DateTime? moveInDate,
     DateTime? offerDeadline,
     num? monthlyRent,
@@ -90,8 +98,10 @@ class ReserveState {
       tenantId: tenantId ?? this.tenantId,
       propertyId: propertyId ?? this.propertyId,
       ownerId: ownerId ?? this.ownerId,
+      tenantStayId: tenantStayId ?? this.tenantStayId,
       userRole: userRole ?? this.userRole,
       workingWithAgent: workingWithAgent ?? this.workingWithAgent,
+      agentId: agentId ?? this.agentId,
       moveInDate: moveInDate ?? this.moveInDate,
       offerDeadline: offerDeadline ?? this.offerDeadline,
       monthlyRent: monthlyRent ?? this.monthlyRent,

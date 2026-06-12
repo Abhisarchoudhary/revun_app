@@ -11,7 +11,20 @@ import 'package:revun/utils/app_textstyle_su.dart';
 import 'maintenance_property_assess_screen.dart';
 
 class MaintenanceStartDateScreen extends StatefulWidget {
-  const MaintenanceStartDateScreen({super.key});
+  final String? maintenanceRequestId;
+  final String? tenantId;
+  final String? propertyId;
+  final String? ownerId;
+  final String? buildingId;
+
+  const MaintenanceStartDateScreen({
+    super.key,
+    this.maintenanceRequestId,
+    this.tenantId,
+    this.propertyId,
+    this.ownerId,
+    this.buildingId,
+  });
 
   @override
   State<MaintenanceStartDateScreen> createState() =>
@@ -66,7 +79,13 @@ class _MaintenanceStartDateScreenState
     final result = await Navigator.push<bool>(
       context,
       MaterialPageRoute(
-        builder: (_) => const MaintenancePropertyAssessScreen(),
+        builder: (_) => MaintenancePropertyAssessScreen(
+          maintenanceRequestId: widget.maintenanceRequestId,
+          tenantId: widget.tenantId,
+          propertyId: widget.propertyId,
+          ownerId: widget.ownerId,
+          buildingId: widget.buildingId,
+        ),
       ),
     );
     if (result == true && mounted) {

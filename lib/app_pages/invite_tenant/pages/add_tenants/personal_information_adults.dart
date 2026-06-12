@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'dart:ui';
 
 import 'package:dropdown_button2/dropdown_button2.dart';
@@ -9,10 +10,15 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl_phone_field/intl_phone_field.dart';
 import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
 import 'package:revun/api/api_service/account_details.dart';
+import 'package:revun/api/api_service/auth_services.dart';
+import 'package:revun/api/api_service/my_stays_service.dart';
+import 'package:revun/app_pages/auth/cubit/auth_cubit.dart';
+import 'package:revun/app_pages/auth/model/request_models/signup_model.dart';
 import 'package:revun/app_pages/personal_information/personal_information_view.dart';
 import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/common_widget/app_common_button.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/models/reserve/add_occupant_request.dart';
 import 'package:revun/routes/app_pages.dart';
 import 'package:revun/utils/constants.dart';
 import 'package:revun/utils/navigation.dart';
@@ -234,12 +240,22 @@ class PersonalInformationAdultsView extends StatelessWidget {
   final bool isFromAddAdult;
   final bool hasNoIncome;
   final String? tenantId;
+  final String? tenantStayId;
+  final bool isInviteFlow;
+  final String? inviteFirstName;
+  final String? inviteLastName;
+  final int? inviteAge;
 
   const PersonalInformationAdultsView({
     super.key,
     this.isFromAddAdult = false,
     this.hasNoIncome = false,
     this.tenantId,
+    this.tenantStayId,
+    this.isInviteFlow = false,
+    this.inviteFirstName,
+    this.inviteLastName,
+    this.inviteAge,
   });
 
   @override
@@ -255,6 +271,11 @@ class PersonalInformationAdultsView extends StatelessWidget {
           isFromAddAdult: isFromAddAdult,
           hasNoIncome: hasNoIncome,
           tenantId: tenantId,
+          tenantStayId: tenantStayId,
+          isInviteFlow: isInviteFlow,
+          inviteFirstName: inviteFirstName,
+          inviteLastName: inviteLastName,
+          inviteAge: inviteAge,
         ),
       ),
     );
@@ -265,12 +286,22 @@ class PersonalInformationAdultsForm extends StatefulWidget {
   final bool isFromAddAdult;
   final bool hasNoIncome;
   final String? tenantId;
+  final String? tenantStayId;
+  final bool isInviteFlow;
+  final String? inviteFirstName;
+  final String? inviteLastName;
+  final int? inviteAge;
 
   const PersonalInformationAdultsForm({
     super.key,
     required this.isFromAddAdult,
     this.hasNoIncome = false,
     this.tenantId,
+    this.tenantStayId,
+    this.isInviteFlow = false,
+    this.inviteFirstName,
+    this.inviteLastName,
+    this.inviteAge,
   });
 
   @override
@@ -806,6 +837,54 @@ class _PersonalInformationAdultsFormState
     PersonalInformationAdultsState state,
   ) async {
     try {
+      String? resolvedTenantId = widget.tenantId;
+
+      // Logged-in tenant adding the occupant; read before the async gaps below.
+      final currentTenantId = context.read<AuthCubit>().state.userData?.id;
+
+      if (widget.isInviteFlow) {
+        final createResponse = await AuthServices.createUser(
+          SignUpModel(
+            firstName: widget.inviteFirstName,
+            lastName: widget.inviteLastName,
+            email: state.email?.isNotEmpty == true ? state.email : null,
+            phoneNumber: state.phone,
+            countryCode: state.countryCode,
+            countryISOCode: 'CA',
+            platform: Platform.isAndroid ? 'android' : 'ios',
+            termsAccepted: true,
+            preferredLanguage: 'en',
+          ),
+        );
+
+        if (createResponse?.status != true && createResponse?.success != true) {
+          return false;
+        }
+        resolvedTenantId = createResponse?.data?.tenant?.id;
+
+        if (resolvedTenantId != null) {
+          await MyStaysService.addOccupant(
+            AddOccupantRequest(
+              occupantId: resolvedTenantId,
+              tenantId: currentTenantId,
+              tenantStayId: widget.tenantStayId,
+            ),
+          );
+        }
+
+        // Step 1: basic info (name + age) with tenant_id
+        await AccountDetailsService.postAccountInfo({
+          'type': 'PERSONAL_INFORMATION',
+          if (resolvedTenantId != null) 'tenant_id': resolvedTenantId,
+          'data': {
+            'first_name': widget.inviteFirstName,
+            'last_name': widget.inviteLastName,
+            if (widget.inviteAge != null) 'age': widget.inviteAge,
+          },
+        }, isShowMessage: false);
+      }
+
+      // Step 2: adult info (gender, marital status, email, phone, income/credit)
       final data = <String, dynamic>{
         'gender': state.gender?.label,
         'marital_status': state.maritalStatus?.label,
@@ -826,7 +905,7 @@ class _PersonalInformationAdultsFormState
 
       final response = await AccountDetailsService.postAccountInfo({
         'type': 'PERSONAL_INFORMATION',
-        if (widget.tenantId != null) 'tenant_id': widget.tenantId,
+        if (resolvedTenantId != null) 'tenant_id': resolvedTenantId,
         'data': data,
       }, isShowMessage: false);
       return response?['success'] == true;

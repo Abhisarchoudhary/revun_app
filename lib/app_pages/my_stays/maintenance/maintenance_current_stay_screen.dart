@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:revun/api/api_service/maintenance_service.dart';
 import 'package:revun/app_pages/my_investments/multi_status_request_indicator.dart';
 import 'package:revun/app_pages/my_stays/maintenance/maintenance_issue_details_screen.dart';
 import 'package:revun/common_widget/common_appbar.dart';
@@ -13,13 +14,34 @@ import 'package:revun/utils/image_path.dart';
 import 'maintenance_request_status_screen.dart';
 
 class MaintenanceCurrentStayScreen extends StatefulWidget {
-  const MaintenanceCurrentStayScreen({super.key});
+  final String? tenantId;
+  final String? propertyId;
+  final String? ownerId;
+  final String? buildingId;
+
+  const MaintenanceCurrentStayScreen({
+    super.key,
+    this.tenantId,
+    this.propertyId,
+    this.ownerId,
+    this.buildingId,
+  });
 
   static String name = "maintenance_current_stay_screen";
 
-  static Route route() {
+  static Route route({
+    String? tenantId,
+    String? propertyId,
+    String? ownerId,
+    String? buildingId,
+  }) {
     return MaterialPageRoute(
-      builder: (context) => const MaintenanceCurrentStayScreen(),
+      builder: (context) => MaintenanceCurrentStayScreen(
+        tenantId: tenantId,
+        propertyId: propertyId,
+        ownerId: ownerId,
+        buildingId: buildingId,
+      ),
       settings: RouteSettings(name: MaintenanceCurrentStayScreen.name),
     );
   }
@@ -31,95 +53,86 @@ class MaintenanceCurrentStayScreen extends StatefulWidget {
 
 class _MaintenanceCurrentStayScreenState
     extends State<MaintenanceCurrentStayScreen> {
-  final List<MaintenanceRequest> _dummyRequests = [
-    MaintenanceRequest(
-      id: '1',
-      title: 'Plumbing',
-      timelineStatus: MaintenanceTimelineStatus.submitted,
-      priority: MaintenancePriority.high,
-      timeAgo: '1 hr. ago',
-      imageUrls: [
-        'assets/images/maintenance2.png',
-        'assets/images/maintenance2.png',
-        'assets/images/maintenance2.png',
-        'assets/images/maintenance2.png',
-      ],
-    ),
-    MaintenanceRequest(
-      id: '2',
-      title: 'Plumbing',
-      timelineStatus: MaintenanceTimelineStatus.authorized,
-      priority: MaintenancePriority.medium,
-      timeAgo: '2 hrs. ago',
-      imageUrls: [
-        'assets/images/maintenance2.png',
-        'assets/images/maintenance2.png',
-        'assets/images/maintenance2.png',
-      ],
-    ),
-    MaintenanceRequest(
-      id: '3',
-      title: 'Plumbing',
-      timelineStatus: MaintenanceTimelineStatus.declined,
-      priority: MaintenancePriority.low,
-      timeAgo: '1 day ago',
-      imageUrls: [
-        'assets/images/maintenance2.png',
-        'assets/images/maintenance2.png',
-      ],
-    ),
-    MaintenanceRequest(
-      id: '4',
-      title: 'PLUMBING',
-      timelineStatus: MaintenanceTimelineStatus.inProgress,
-      priority: MaintenancePriority.high,
-      timeAgo: '1 day ago',
-      imageUrls: [
-        'assets/images/maintenance2.png',
-        'assets/images/maintenance2.png',
-      ],
-    ),
-    MaintenanceRequest(
-      id: '5',
-      title: 'PLUMBING',
-      timelineStatus: MaintenanceTimelineStatus.completed,
-      priority: MaintenancePriority.high,
-      timeAgo: '1 day ago',
-      imageUrls: [
-        'assets/images/maintenance2.png',
-        'assets/images/maintenance2.png',
-      ],
-    ),
-  ];
+  List<MaintenanceRequest> _requests = [];
+  bool _isLoading = true;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadRequests();
+  }
+
+  Future<void> _loadRequests() async {
+    setState(() => _isLoading = true);
+    try {
+      final response = await MaintenanceService.getRequests(
+        tenantId: widget.tenantId,
+        propertyId: widget.propertyId,
+        ownerId: widget.ownerId,
+        buildingId: widget.buildingId,
+      );
+      final data = response?['data'];
+      if (data is List) {
+        _requests = data
+            .whereType<Map<String, dynamic>>()
+            .map(MaintenanceRequest.fromJson)
+            .toList();
+      }
+    } catch (_) {
+      _requests = [];
+    }
+    if (mounted) setState(() => _isLoading = false);
+  }
+
+  int get _completedCount => _requests
+      .where((r) => r.timelineStatus == MaintenanceTimelineStatus.completed)
+      .length;
+
+  int get _pendingCount => _requests
+      .where((r) =>
+          r.timelineStatus == MaintenanceTimelineStatus.submitted ||
+          r.timelineStatus == MaintenanceTimelineStatus.authorized ||
+          r.timelineStatus == MaintenanceTimelineStatus.inProgress)
+      .length;
+
+  int get _canceledCount => _requests
+      .where((r) => r.timelineStatus == MaintenanceTimelineStatus.declined)
+      .length;
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: CommonAppbar(title: AppLocalizations.of(context).maintenanceTitle),
-      body: SingleChildScrollView(
-        padding: EdgeInsets.symmetric(horizontal: 16.w),
-        child: Column(
-          children: [
-            24.verticalSpace,
-            _buildRequestStatsSection(),
-            32.verticalSpace,
-            if (_dummyRequests.isNotEmpty) ...[
-              _buildCreateRequestButton(context),
-              _buildFilterBar(),
-              16.verticalSpace,
-              ..._dummyRequests.map(
-                (r) => Padding(
-                  padding: EdgeInsets.only(bottom: 16.h),
-                  child: _buildRequestCard(context, r),
+      body: _isLoading
+          ? const Center(child: CircularProgressIndicator())
+          : RefreshIndicator(
+              onRefresh: _loadRequests,
+              child: SingleChildScrollView(
+                physics: const AlwaysScrollableScrollPhysics(),
+                padding: EdgeInsets.symmetric(horizontal: 16.w),
+                child: Column(
+                  children: [
+                    24.verticalSpace,
+                    _buildRequestStatsSection(),
+                    32.verticalSpace,
+                    if (_requests.isNotEmpty) ...[
+                      _buildCreateRequestButton(context),
+                      _buildFilterBar(),
+                      16.verticalSpace,
+                      ..._requests.map(
+                        (r) => Padding(
+                          padding: EdgeInsets.only(bottom: 16.h),
+                          child: _buildRequestCard(context, r),
+                        ),
+                      ),
+                    ] else
+                      _buildEmptyState(context),
+                    32.verticalSpace,
+                  ],
                 ),
               ),
-            ] else
-              _buildEmptyState(context),
-            32.verticalSpace,
-          ],
-        ),
-      ),
+            ),
     );
   }
 
@@ -139,13 +152,13 @@ class _MaintenanceCurrentStayScreenState
       height: 160.h,
       child: MultiStatusRequestIndicator(
         size: 160,
-        data: const [
-          MultiStatusData(value: 0, color: Color(0xFF0C3A7B)),
-          MultiStatusData(value: 0, color: AppColors.activeBorderColor),
-          MultiStatusData(value: 0, color: Color(0xFFFB2C36)),
+        data: [
+          MultiStatusData(value: _completedCount.toDouble(), color: const Color(0xFF0C3A7B)),
+          MultiStatusData(value: _pendingCount.toDouble(), color: AppColors.activeBorderColor),
+          MultiStatusData(value: _canceledCount.toDouble(), color: const Color(0xFFFB2C36)),
         ],
         labelValue: Text(
-          "0",
+          "${_requests.length}",
           style: AppTextStyleSU.semiBold28(AppColors.primaryText),
         ),
         label: AppLocalizations.of(context).maintenanceRequests,
@@ -158,19 +171,19 @@ class _MaintenanceCurrentStayScreenState
       children: [
         _statusChip(
           label: AppLocalizations.of(context).maintenanceCompleted,
-          count: 0,
+          count: _completedCount,
           badgeColor: const Color(0xFF0C3A7B),
         ),
         12.verticalSpace,
         _statusChip(
           label: AppLocalizations.of(context).maintenancePending,
-          count: 0,
+          count: _pendingCount,
           badgeColor: AppColors.activeBorderColor,
         ),
         12.verticalSpace,
         _statusChip(
           label: AppLocalizations.of(context).maintenanceCanceled,
-          count: 0,
+          count: _canceledCount,
           badgeColor: const Color(0xFFFB2C36),
         ),
       ],
@@ -272,7 +285,12 @@ class _MaintenanceCurrentStayScreenState
           Navigator.push(
             context,
             MaterialPageRoute(
-              builder: (_) => const MaintenanceIssueDetailsScreen(),
+              builder: (_) => MaintenanceIssueDetailsScreen(
+                tenantId: widget.tenantId,
+                propertyId: widget.propertyId,
+                ownerId: widget.ownerId,
+                buildingId: widget.buildingId,
+              ),
             ),
           );
         },
@@ -458,16 +476,26 @@ class _MaintenanceCurrentStayScreenState
     final sideImages = imageUrls.length > 1 ? imageUrls.sublist(1) : <String>[];
     final extraCount = imageUrls.length > 3 ? imageUrls.length - 3 : 0;
 
+    Widget imgWidget(String url, double height, double? width) {
+      final isNetwork = url.startsWith('http');
+      return ClipRRect(
+        borderRadius: BorderRadius.circular(4.r),
+        child: isNetwork
+            ? Image.network(url,
+                height: height, width: width, fit: BoxFit.cover,
+                errorBuilder: (_, __, ___) =>
+                    Container(height: height, width: width, color: AppColors.fieldBorderColor))
+            : Image.asset(url, height: height, width: width, fit: BoxFit.cover),
+      );
+    }
+
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
       child: Row(
         children: [
           Expanded(
             flex: 3,
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(4.r),
-              child: Image.asset(mainImage, height: 112.h, fit: BoxFit.cover),
-            ),
+            child: imgWidget(mainImage, 112.h, null),
           ),
           if (sideImages.isNotEmpty) ...[
             4.horizontalSpace,
@@ -475,44 +503,24 @@ class _MaintenanceCurrentStayScreenState
               width: 80.w,
               child: Column(
                 children: [
-                  ClipRRect(
-                    borderRadius: BorderRadius.circular(4.r),
-                    child: Image.asset(
-                      sideImages.first,
-                      height: 54.h,
-                      width: 80.w,
-                      fit: BoxFit.cover,
-                    ),
-                  ),
+                  imgWidget(sideImages.first, 54.h, 80.w),
                   4.verticalSpace,
                   if (sideImages.length > 1)
                     Stack(
                       children: [
-                        ClipRRect(
-                          borderRadius: BorderRadius.circular(4.r),
-                          child: Image.asset(
-                            sideImages[1],
-                            height: 54.h,
-                            width: 80.w,
-                            fit: BoxFit.cover,
-                          ),
-                        ),
+                        imgWidget(sideImages[1], 54.h, 80.w),
                         if (extraCount > 0)
                           Container(
                             height: 54.h,
                             width: 80.w,
                             decoration: BoxDecoration(
-                              color: AppColors.primaryText.withValues(
-                                alpha: 0.3,
-                              ),
+                              color: AppColors.primaryText.withValues(alpha: 0.3),
                               borderRadius: BorderRadius.circular(4.r),
                             ),
                             child: Center(
                               child: Text(
                                 '+$extraCount',
-                                style: AppTextStyleSU.regular18(
-                                  AppColors.textWhiteColor,
-                                ),
+                                style: AppTextStyleSU.regular18(AppColors.textWhiteColor),
                               ),
                             ),
                           ),
@@ -711,7 +719,12 @@ class _MaintenanceCurrentStayScreenState
               Navigator.push(
                 context,
                 MaterialPageRoute(
-                  builder: (_) => const MaintenanceIssueDetailsScreen(),
+                  builder: (_) => MaintenanceIssueDetailsScreen(
+                    tenantId: widget.tenantId,
+                    propertyId: widget.propertyId,
+                    ownerId: widget.ownerId,
+                    buildingId: widget.buildingId,
+                  ),
                 ),
               );
             },

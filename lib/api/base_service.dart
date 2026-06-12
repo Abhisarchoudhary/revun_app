@@ -35,11 +35,18 @@ class BaseService {
     return dio;
   }
 
-  Future<Map<String, dynamic>?> get(String url, {Map<String, dynamic>? queryParameters}) async {
+  Future<Map<String, dynamic>?> get(
+    String url, {
+    Map<String, dynamic>? queryParameters,
+    bool skipEnvelopeCheck = false,
+  }) async {
     Dio dio = getDio();
     try {
       final Response response = await dio.get(url, queryParameters: queryParameters);
-      return _handleResponse(response,isShowMessage: false);
+      if (skipEnvelopeCheck) {
+        return response.data as Map<String, dynamic>?;
+      }
+      return _handleResponse(response, isShowMessage: false);
     } on DioException catch(ex) {
       return _handleError(ex);
     }
@@ -125,10 +132,18 @@ class BaseService {
     }
   }
 
-  Future<Map<String, dynamic>?> delete(String url, {dynamic data}) async {
+  Future<Map<String, dynamic>?> delete(
+    String url, {
+    dynamic data,
+    Map<String, dynamic>? queryParameters,
+  }) async {
     Dio dio = getDio();
     try {
-      final Response response = await dio.delete(url, data: data);
+      final Response response = await dio.delete(
+        url,
+        data: data,
+        queryParameters: queryParameters,
+      );
       return _handleResponse(response);
     } on DioException catch(ex) {
       return _handleError(ex);

@@ -3,6 +3,8 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:intl/intl.dart';
+import 'package:revun/models/my_stays/reserve.dart';
 import 'package:revun/app_pages/invite_tenant/pages/keys_access/key_retrieval_checklist_view.dart';
 import 'package:revun/app_pages/invite_tenant/pages/keys_access/keys_list_view.dart';
 import 'package:revun/app_pages/invite_tenant/pages/keys_access/keys_photos_view.dart';
@@ -22,14 +24,18 @@ enum KeysAccessState { locked, blurredCode, revealedCode, retrieved }
 
 class KeysAccessView extends StatefulWidget {
   final KeysAccessState initialState;
+  final Reserve? reserve;
 
-  const KeysAccessView(this.initialState, {super.key});
+  const KeysAccessView(this.initialState, {this.reserve, super.key});
 
   static final name = "KeysAccessView";
 
-  static Route route({KeysAccessState initialState = KeysAccessState.locked}) =>
+  static Route route({
+    KeysAccessState initialState = KeysAccessState.locked,
+    Reserve? reserve,
+  }) =>
       MaterialPageRoute(
-        builder: (_) => KeysAccessView(initialState),
+        builder: (_) => KeysAccessView(initialState, reserve: reserve),
         settings: RouteSettings(name: KeysAccessView.name),
       );
 
@@ -51,7 +57,57 @@ class _KeysAccessViewState extends State<KeysAccessView> {
   static const Color _redBg = Color(0x0AEB1C26);
   static const Color _red = Color(0xFFEB1C26);
 
-  static const List<String> _lockboxCode = ['4', '9', '2', '1'];
+  ReservePropertyKeys? get _propertyKeys =>
+      widget.reserve?.property?.propertyKeysEnhanced;
+
+  /// Lockbox code from the reserve's property keys, falling back to the
+  /// design placeholder when the backend hasn't provided one.
+  List<String> get _lockboxCode {
+    final code = _propertyKeys?.lockboxCode;
+    if (code != null && code.isNotEmpty) return code.split('');
+    return const ['4', '9', '2', '1'];
+  }
+
+  int get _keysCount {
+    final count = _propertyKeys?.totalKeysCount ?? 0;
+    if (count > 0) return count;
+    return _propertyKeys?.totalKeySets ?? 12;
+  }
+
+  String? get _accessDateLabel {
+    final date = widget.reserve?.property?.availableDate ??
+        widget.reserve?.moveInDate;
+    if (date == null) return null;
+    return "After ${DateFormat('MMMM d, yyyy').format(date)}";
+  }
+
+  String? get _propertyAddress {
+    final property = widget.reserve?.property;
+    if (property == null) return null;
+    final parts = [
+      property.streetAddress ?? property.address,
+      property.city,
+      property.province,
+    ].whereType<String>().where((s) => s.isNotEmpty).toList();
+    if (parts.isEmpty) return null;
+    return parts.join(', ');
+  }
+
+  num get _keyDepositAmount => widget.reserve?.lease?.keyDeposit ?? 250;
+
+  num get _firstMonthAmount =>
+      widget.reserve?.lease?.firstMonthRent ??
+      widget.reserve?.lease?.monthlyRent ??
+      widget.reserve?.monthlyRent ??
+      2400;
+
+  num get _lastMonthAmount =>
+      widget.reserve?.lease?.lastMonthRent ??
+      widget.reserve?.lease?.monthlyRent ??
+      widget.reserve?.monthlyRent ??
+      2400;
+
+  String _money(num value) => "\$${NumberFormat('#,##0.00').format(value)}";
 
   @override
   void initState() {
@@ -190,7 +246,7 @@ class _KeysAccessViewState extends State<KeysAccessView> {
           ] else
             _kvRow(
               AppLocalizations.of(context).keysAccessAccessTimeLabel,
-              "After 9:00 AM April 1, 2026",
+              _accessDateLabel ?? "After 9:00 AM April 1, 2026",
             ),
           if (granted) ...[
             12.verticalSpace,
@@ -199,7 +255,7 @@ class _KeysAccessViewState extends State<KeysAccessView> {
                   _state == KeysAccessState.retrieved
                       ? AppLocalizations.of(context).keysAccessKeysRetrievedPill
                       : AppLocalizations.of(context).keysAccessKeysIncludedPill,
-              count: 12,
+              count: _keysCount,
               showBg: true,
               onTap: _openKeysList,
             ),
@@ -318,18 +374,18 @@ class _KeysAccessViewState extends State<KeysAccessView> {
     final items = [
       _PaymentReqItem(
         title: AppLocalizations.of(context).keysAccessFirstMonthRent,
-        amount: "\$2,400.00",
+        amount: _money(_firstMonthAmount),
         status: _PaymentReqStatus.paid,
       ),
       _PaymentReqItem(
         title: AppLocalizations.of(context).keysAccessLastMonthRent,
-        amount: "\$2,400.00",
+        amount: _money(_lastMonthAmount),
         status: _PaymentReqStatus.paid,
         isCurrent: true,
       ),
       _PaymentReqItem(
         title: AppLocalizations.of(context).keysAccessKeyDeposit,
-        amount: "\$250.00",
+        amount: _money(_keyDepositAmount),
         status: _PaymentReqStatus.pending,
       ),
     ];
@@ -626,7 +682,7 @@ class _KeysAccessViewState extends State<KeysAccessView> {
                     ),
                     4.verticalSpace,
                     Text(
-                      "234 Portland St, Mississauga, ON",
+                      _propertyAddress ?? "234 Portland St, Mississauga, ON",
                       style: AppTextStyleSU.regular16(_subtext),
                     ),
                   ],
@@ -906,7 +962,7 @@ class _KeysAccessViewState extends State<KeysAccessView> {
                     ),
                   ),
                   Text(
-                    "\$250.00",
+                    _money(_keyDepositAmount),
                     style: TextStyle(
                       fontFamily: 'Helvetica',
                       fontWeight: FontWeight.w700,
@@ -939,7 +995,7 @@ class _KeysAccessViewState extends State<KeysAccessView> {
                     settings: const RouteSettings(name: 'payment_flow'),
                     builder:
                         (_) => PaymentMethodScreen(
-                          payableAmount: 250,
+                          payableAmount: _keyDepositAmount.toDouble(),
                           breakdown: [],
                           onComplete: ({
                             required double paidAmount,

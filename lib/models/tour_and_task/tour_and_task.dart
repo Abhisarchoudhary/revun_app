@@ -377,11 +377,22 @@ class Property {
   String? name;
   String? address;
   String? city;
+  String? province;
+  String? postalCode;
   String? thumbnailImage;
   String? latitude;
   String? longitude;
   String? bedrooms;
   num? bathrooms;
+  int? kitchen;
+  int? squareFeet;
+  int? parkingGarage;
+  int? lockerStorage;
+  String? propertyType;
+  String? houseType;
+  String? description;
+  DateTime? availableDate;
+  String? community;
   bool isTaskScheduled;
 
   Property({
@@ -389,11 +400,22 @@ class Property {
     this.name,
     this.address,
     this.city,
+    this.province,
+    this.postalCode,
     this.thumbnailImage,
     this.latitude,
     this.longitude,
     this.bedrooms,
     this.bathrooms,
+    this.kitchen,
+    this.squareFeet,
+    this.parkingGarage,
+    this.lockerStorage,
+    this.propertyType,
+    this.houseType,
+    this.description,
+    this.availableDate,
+    this.community,
     this.isTaskScheduled = false,
   });
 
@@ -402,11 +424,24 @@ class Property {
     name: json["name"],
     address: json["address"],
     city: json["city"],
+    province: json["province"],
+    postalCode: json["postal_code"],
     thumbnailImage: json["thumbnail_image"],
     latitude: json["latitude"],
     longitude: json["longitude"],
     bedrooms: json["bedrooms"]?.toString(),
     bathrooms: json["bathrooms"] as num?,
+    kitchen: (json["kitchen"] as num?)?.toInt(),
+    squareFeet: (json["square_feet"] as num?)?.toInt(),
+    parkingGarage: (json["parking_garage"] as num?)?.toInt(),
+    lockerStorage: (json["locker_storage"] as num?)?.toInt(),
+    propertyType: json["property_type"],
+    houseType: json["house_type"],
+    description: json["description"],
+    availableDate: json["available_date"] == null
+        ? null
+        : DateTime.tryParse(json["available_date"].toString())?.toLocal(),
+    community: json["community"],
   );
 
   Map<String, dynamic> toJson() => {
@@ -414,11 +449,22 @@ class Property {
     "name": name,
     "address": address,
     "city": city,
+    "province": province,
+    "postal_code": postalCode,
     "thumbnail_image": thumbnailImage,
     "latitude": latitude,
     "longitude": longitude,
     "bedrooms": bedrooms,
     "bathrooms": bathrooms,
+    "kitchen": kitchen,
+    "square_feet": squareFeet,
+    "parking_garage": parkingGarage,
+    "locker_storage": lockerStorage,
+    "property_type": propertyType,
+    "house_type": houseType,
+    "description": description,
+    "available_date": availableDate?.toIso8601String(),
+    "community": community,
   };
 }
 

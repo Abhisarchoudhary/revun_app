@@ -3,8 +3,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/app_pages/invite_tenant/pages/offer_reservation_view.dart';
 import 'package:revun/common_widget/app_common_button.dart';
-import 'package:revun/models/offer/offer.dart';
-import 'package:revun/models/tour_and_task/tour_and_task.dart';
 import 'package:revun/routes/app_pages.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
@@ -69,27 +67,8 @@ class LeaseAgreementDetails extends StatelessWidget {
                 Navigator.pushAndRemoveUntil(
                   context,
                   OfferReservationView.route(
-                    Offer(
-                      id: "e0fb8cbb-b471-4c3b-8054-19f6c1c79bb2",
-                      createdAt: DateTime.parse("2026-01-16T13:06:41.298Z"),
-                      moveInDate: DateTime.parse("2026-01-16T13:06:41.298Z"),
-                      expiresIn: "19h 59m",
-                      status: OfferStatus.pending.getFormattedStatus(),
-                      agentId: "e0fb8cbb-b471-4c3b-8054-19f6c1c79bb2",
-                      propertyId: "e0fb8cbb-b471-4c3b-8054-19f6c1c79bb2",
-                      offerAmount: 1650,
-                      property: Property(
-                        id: "e0fb8cbb-b471-4c3b-8054-19f6c1c79bb2",
-                        name: "422 Cherry Street, Toronto, ON M5A 4T3",
-                        address: "422 Cherry Street, Toronto, ON M5A 4T3",
-                        latitude: "43.6494",
-                        longitude: "-79.3551",
-                        thumbnailImage:
-                            "https://res.cloudinary.com/triconresidential/images/f_auto,q_auto/v1744060380/website_uploads/cherry-house-banner/cherry-house-banner.jpg",
-                        city: "Toronto",
-                        isTaskScheduled: false,
-                      ),
-                    ),
+                    '',
+                    'e0fb8cbb-b471-4c3b-8054-19f6c1c79bb2',
                   ),
                   (route) =>
                       route.settings.name == AppRoutes.bottomNavigationBarView,

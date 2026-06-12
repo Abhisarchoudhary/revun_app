@@ -23,8 +23,11 @@ import 'package:revun/app_pages/property_details/owner_properties_page.dart';
 import 'package:revun/app_pages/property_details/property_detail_calculator.dart';
 import 'package:revun/app_pages/property_details/widgets/building_feature_widget.dart';
 import 'package:revun/app_pages/property_details/widgets/unit_feature_widget.dart';
+import 'package:revun/api/api_service/my_stays_service.dart';
+import 'package:revun/app_pages/offer_to_lease/cubit/reserve_cubit.dart';
 import 'package:revun/app_pages/schedule_tour/schedule_tour_view.dart';
 import 'package:revun/app_pages/wishlist/cubit/wishlist_cubit.dart';
+import 'package:revun/models/reserve/reserve_request.dart';
 import 'package:revun/app_pages/wishlist/widgets/wishlist_bottom_sheet.dart';
 import 'package:revun/app_pages/your_tour/widgets/verify_identity_dialog_widget.dart';
 import 'package:revun/common_widget/app_cache_image.dart';
@@ -77,6 +80,7 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
   final double _currentZoom = 15.0;
 
   bool isCompareActive = false;
+  bool _isReserving = false;
 
   final ValueNotifier<int> _selectedIndex = ValueNotifier<int>(0);
 
@@ -1912,6 +1916,34 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
     );
   }
 
+  Future<void> _callReserveAndNavigate(BuildContext context) async {
+    if (_isReserving) return;
+    setState(() => _isReserving = true);
+    try {
+      final tenantId = context.read<AuthCubit>().state.userData?.id;
+      final response = await MyStaysService.reserve(
+        ReserveRequest(tenantId: tenantId, propertyId: widget.propertyId),
+      );
+      if (!mounted) return;
+      final tenantStayId = response?['data']?['id'] as String?;
+      final ownerId = context
+          .read<PropertyDetailCubit>()
+          .state
+          .propertyDetailsModel
+          ?.data
+          ?.ownerId;
+      context.read<ReserveCubit>().start(
+            tenantId: tenantId,
+            propertyId: widget.propertyId,
+            ownerId: ownerId,
+            tenantStayId: tenantStayId,
+          );
+      NavigationService.navigateTo(AppRoutes.reserveRoleSelectionView);
+    } finally {
+      if (mounted) setState(() => _isReserving = false);
+    }
+  }
+
   Widget _buildBottomBar(BuildContext context) {
     final double screenWidth = MediaQuery.of(context).size.width;
     final bool showReserveOnly =
@@ -2158,9 +2190,7 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
                                     },
                                   );
                                 } else {
-                                  NavigationService.navigateTo(
-                                    AppRoutes.reserveRoleSelectionView,
-                                  );
+                                  _callReserveAndNavigate(context);
                                 }
                               }
                             }

@@ -9,6 +9,9 @@ class SigningDocument {
   final String? signatureStatus; // PENDING | SIGNED
   final bool hasSignature;
   final DateTime? signedAt;
+  final DateTime? createdAt;
+  final DateTime? updatedAt;
+  final String? imageUrl;
 
   const SigningDocument({
     this.id,
@@ -19,6 +22,9 @@ class SigningDocument {
     this.signatureStatus,
     this.hasSignature = false,
     this.signedAt,
+    this.createdAt,
+    this.updatedAt,
+    this.imageUrl,
   });
 
   bool get isSigned => signatureStatus?.toUpperCase() == 'SIGNED';
@@ -37,6 +43,13 @@ class SigningDocument {
       signedAt: json['signed_at'] != null
           ? DateTime.tryParse(json['signed_at'].toString())
           : null,
+      createdAt: json['created_at'] != null
+          ? DateTime.tryParse(json['created_at'].toString())
+          : null,
+      updatedAt: json['updated_at'] != null
+          ? DateTime.tryParse(json['updated_at'].toString())
+          : null,
+      imageUrl: json['image_url']?.toString(),
     );
   }
 }

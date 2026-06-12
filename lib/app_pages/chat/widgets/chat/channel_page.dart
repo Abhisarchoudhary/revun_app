@@ -16,6 +16,9 @@ import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:stream_chat_flutter/stream_chat_flutter.dart';
 import 'package:stream_video_flutter/stream_video_flutter.dart' as stream_video;
 
+import 'package:revun/api/api_service/tour_and_task_services.dart';
+import 'package:revun/models/tour_and_task/agent_report_model.dart';
+
 import '../video_call/video_call_screen.dart';
 import 'custom_message_input.dart';
 import 'custom_message_widget.dart';
@@ -286,7 +289,18 @@ class _ChannelPageState extends State<ChannelPage> {
     final client = StreamChat.of(context).client;
 
     try {
-      await client.flagUser(userId);
+      await Future.wait([
+        client.flagUser(userId),
+        TourAndTaskServices.submitAgentReport(
+          AgentReportModel(
+            agentId: userId,
+            tourId: null,
+            type: "AGENT",
+            reason: result.reason,
+            description: result.additionalInfo,
+          ),
+        ),
+      ]);
 
       if (result.blockUser) {
         setState(() => _isBlocked = true);

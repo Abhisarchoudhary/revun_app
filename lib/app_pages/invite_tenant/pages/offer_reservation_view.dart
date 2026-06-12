@@ -1,12 +1,20 @@
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:intl/intl.dart';
 import 'package:revun/api/api_service/agent_services.dart';
 import 'package:revun/api/api_service/chat_services.dart';
+import 'package:revun/api/api_service/my_stays_service.dart';
+import 'package:revun/models/my_stays/document_signatures.dart';
+import 'package:revun/models/my_stays/occupant_respond_request.dart';
+import 'package:revun/app_pages/auth/cubit/auth_cubit.dart';
+import 'package:revun/models/my_stays/occupant.dart';
+import 'package:revun/models/my_stays/reserve.dart';
+import 'package:revun/app_pages/agent_profile_view/agent_profile_view.dart';
 import 'package:revun/app_pages/profile_view/profile_screen.dart';
 import 'package:revun/app_pages/chat/cubit/chat/chat_cubit.dart';
 import 'package:revun/app_pages/chat/widgets/chat/channel_page.dart';
@@ -23,7 +31,9 @@ import 'package:revun/common_widget/show_app_message.dart';
 import 'package:revun/config/static_function.dart';
 import 'package:revun/models/agent_search/agent_search_response.dart';
 import 'package:revun/models/offer/offer.dart';
+import 'package:revun/models/tour_and_task/tour_and_task.dart' as tt;
 import 'package:revun/routes/app_pages.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
@@ -32,14 +42,22 @@ import 'package:revun/utils/svg_icon.dart';
 import 'package:stream_chat_flutter/stream_chat_flutter.dart';
 
 class OfferReservationView extends StatefulWidget {
-  final Offer offer;
+  final String tenantId;
+  final String propertyId;
 
-  const OfferReservationView(this.offer, {super.key});
+  const OfferReservationView({
+    required this.tenantId,
+    required this.propertyId,
+    super.key,
+  });
 
   static final String name = "OfferReservationView";
 
-  static route(Offer offer) => MaterialPageRoute(
-    builder: (context) => OfferReservationView(offer),
+  static route(String tenantId, String propertyId) => MaterialPageRoute(
+    builder: (context) => OfferReservationView(
+      tenantId: tenantId,
+      propertyId: propertyId,
+    ),
     settings: RouteSettings(name: OfferReservationView.name),
   );
 
@@ -48,64 +66,133 @@ class OfferReservationView extends StatefulWidget {
 }
 
 class _OfferReservationViewState extends State<OfferReservationView> {
-  final List<Map<String, String>> userData = [
-    {"image": "assets/my_stays/profile1.png", "name": "John D"},
-    {"image": "assets/my_stays/name.png", "name": "Emily C"},
-  ];
   bool isSigned = false;
 
-  /// Tenant's agent. Resolved from the offer's [Offer.agentId] when present,
-  /// otherwise from the tenant's assigned agent (`/chat/my-agents`). Full
-  /// details (photo/rating/verified) come from `GET /users?role=LEASING_AGENT`.
-  /// Null while loading or when no agent can be resolved.
+  Reserve? _reserve;
+  bool _isReservesLoading = false;
+
+  Offer? get _offer => _reserve?.toOffer();
+
+  Offer get _displayOffer => _offer ?? _kSkeletonOffer;
+
+  static final _kSkeletonOffer = Offer(
+    status: 'Pending',
+    offerAmount: 2500,
+    propertyId: '',
+    expiresIn: '',
+    property: tt.Property(
+      name: '422 Cherry Street, Toronto, ON M5A 4T3',
+      address: '422 Cherry Street, Toronto, ON M5A 4T3',
+      bedrooms: '3',
+      bathrooms: 2,
+      isTaskScheduled: false,
+    ),
+  );
+
+  List<Occupant> _occupants = [];
+  bool _isOccupantsLoading = false;
+  Occupant? _pendingInvite;
+  bool _isResponding = false;
+
+  DocumentSignatures? _signatures;
+
   AgentItem? _agent;
   bool _isAgentLoading = false;
 
-  /// The id we should chat with / open the profile for. Only a *resolved*
-  /// agent is used — we deliberately do NOT fall back to the raw
-  /// [Offer.agentId], because that id can point to a non-existent user
-  /// (e.g. the property owner), which makes chat 404.
   String? get _resolvedAgentId => _agent?.id;
 
   @override
   void initState() {
     super.initState();
+    _fetchReserve();
+    _fetchSignatures();
+  }
+
+  Future<void> _fetchSignatures() async {
+    final propertyId = widget.propertyId;
+    if (propertyId.isEmpty) return;
+    final docs = await MyStaysService.getDocumentsForSigning(
+      propertyId: propertyId,
+    );
+    if (docs.isEmpty || docs.first.id == null) return;
+    final sigs = await MyStaysService.getDocumentSignatures(docs.first.id!);
+    if (!mounted) return;
+    setState(() => _signatures = sigs);
+  }
+
+  Future<void> _fetchReserve() async {
+    final tenantId = widget.tenantId.isNotEmpty
+        ? widget.tenantId
+        : context.read<AuthCubit>().state.userData?.id ?? '';
+    if (tenantId.isEmpty) {
+      _fetchOccupants();
+      return;
+    }
+    setState(() => _isReservesLoading = true);
+    final reserves = await MyStaysService.getReserves(
+      tenantId: tenantId,
+      propertyId: widget.propertyId,
+    );
+    if (!mounted) return;
+    setState(() {
+      _reserve = reserves.isNotEmpty ? reserves.first : null;
+      _isReservesLoading = false;
+    });
     _fetchAgent();
+    // Fetched after the reserve so the call can be scoped to this stay.
+    _fetchOccupants();
+  }
+
+  Future<void> _fetchOccupants() async {
+    setState(() => _isOccupantsLoading = true);
+    final tenantId = widget.tenantId.isNotEmpty
+        ? widget.tenantId
+        : context.read<AuthCubit>().state.userData?.id ?? '';
+    final occupants = await MyStaysService.getMyOccupants(
+      tenantId: tenantId,
+      tenantStayId: _reserve?.id,
+      propertyId: widget.propertyId,
+    );
+    if (!mounted) return;
+
+    Occupant? pendingInvite;
+    for (final o in occupants) {
+      if (o.id == tenantId && o.status == 'PENDING') {
+        pendingInvite = o;
+        break;
+      }
+    }
+
+    setState(() {
+      _occupants = occupants.where((o) => o.isPrimary).toList();
+      _pendingInvite = pendingInvite;
+      _isOccupantsLoading = false;
+    });
+  }
+
+  Future<void> _respondToInvite(String status) async {
+    final invite = _pendingInvite;
+    if (invite == null || invite.tenantStayId == null) return;
+    setState(() => _isResponding = true);
+    await MyStaysService.respondToOccupantInvite(
+      OccupantRespondRequest(
+        status: status,
+        tenantStayId: invite.tenantStayId!,
+      ),
+    );
+    if (!mounted) return;
+    setState(() => _isResponding = false);
+    _fetchOccupants();
   }
 
   Future<void> _fetchAgent() async {
     setState(() => _isAgentLoading = true);
     AgentItem? agent;
 
-    // 1) Prefer the agent id carried on the offer/reserve.
-    final offerAgentId = widget.offer.agentId;
-    debugPrint("Agent fetch ===> offer.agentId: $offerAgentId");
+    final offerAgentId = _reserve?.agentId;
+    debugPrint("Agent fetch ===> reserve.agentId: $offerAgentId");
     if (offerAgentId != null && offerAgentId.isNotEmpty) {
-      agent = await AgentServices.getAgentById(offerAgentId);
-    }
-
-    // 2) Fallback: the tenant's assigned agent from /chat/my-agents.
-    if (agent == null) {
-      final myAgents = await ChatService.getMyAgents();
-      final assigned =
-          (myAgents?.data.isNotEmpty ?? false) ? myAgents!.data.first : null;
-      debugPrint("Agent fetch ===> my-agents first: ${assigned?.id}");
-      if (assigned != null && assigned.id.isNotEmpty) {
-        // Enrich with the full /users record (photo/rating/verified); if that
-        // lookup misses, fall back to the basic my-agents data so the name and
-        // chat still work.
-        agent =
-            await AgentServices.getAgentById(assigned.id) ??
-            AgentItem(
-              id: assigned.id,
-              firstName: assigned.firstName ?? '',
-              lastName: assigned.lastName ?? '',
-              email: assigned.email ?? '',
-              phoneNumber: assigned.phoneNumber ?? '',
-              role: 'LEASING_AGENT',
-              isActive: true,
-            );
-      }
+      agent = await AgentServices.getAgentByIdDirect(offerAgentId);
     }
 
     debugPrint("Agent fetch result ===> ${agent?.displayName ?? "not found"}");
@@ -118,12 +205,16 @@ class _OfferReservationViewState extends State<OfferReservationView> {
 
   @override
   Widget build(BuildContext context) {
-    print("offer status ===> ${widget.offer.status}");
+    print("offer status ===> ${_offer?.status}");
     return Scaffold(
       appBar: CommonAppbar(title: "Offer to Lease"),
       extendBody: true,
-      bottomNavigationBar: _bottomNavigationBar(),
-      body: SingleChildScrollView(
+      bottomNavigationBar: _isReservesLoading
+          ? _skeletonBottomBar()
+          : _bottomNavigationBar(),
+      body: Skeletonizer(
+        enabled: _isReservesLoading,
+        child: SingleChildScrollView(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -141,7 +232,7 @@ class _OfferReservationViewState extends State<OfferReservationView> {
                     ClipRRect(
                       borderRadius: BorderRadius.circular(0.r),
                       child:
-                          widget.offer.property?.thumbnailImage == null
+                          _displayOffer.property?.thumbnailImage == null
                               ? Image.asset(
                                 ImagePath.propertyTempImage2,
                                 height: 288.h,
@@ -149,7 +240,7 @@ class _OfferReservationViewState extends State<OfferReservationView> {
                                 fit: BoxFit.cover,
                               )
                               : AppCacheImage(
-                                url: widget.offer.property!.thumbnailImage!,
+                                url: _displayOffer.property!.thumbnailImage!,
                                 height: 288.h,
                                 width: double.infinity,
                                 fit: BoxFit.cover,
@@ -170,20 +261,23 @@ class _OfferReservationViewState extends State<OfferReservationView> {
                             ),
                             alignment: Alignment.center,
                             decoration: BoxDecoration(
-                              color: labelBGColor(widget.offer.status ?? ""),
+                              color: labelBGColor(_displayOffer.status ?? ""),
                               borderRadius: BorderRadius.circular(16.r),
                             ),
                             child: RichText(
                               text: TextSpan(
-                                text: widget.offer.status ?? "",
+                                text: _displayOffer.status ?? "",
                                 style: AppTextStyleSU.semiBold16(
                                   AppColors.textWhiteColor,
                                 ),
                                 children: [
-                                  if (widget.offer.expiresIn.isNotEmpty)
+                                  if (_displayOffer.offerDeadline != null &&
+                                      _displayOffer.status ==
+                                          OfferStatus.pending
+                                              .getFormattedStatus())
                                     TextSpan(
                                       text:
-                                          " · Expires in ${widget.offer.expiresIn}",
+                                          " · Expires in ${_formatTimeRemaining(_displayOffer.offerDeadline!)}",
                                       style: AppTextStyleSU.regular16(
                                         AppColors.textWhiteColor,
                                       ),
@@ -220,7 +314,7 @@ class _OfferReservationViewState extends State<OfferReservationView> {
                                     RichText(
                                       text: TextSpan(
                                         text:
-                                            "\$${NumberFormat('#,###').format(widget.offer.offerAmount)}",
+                                            "\$${NumberFormat('#,###').format(_displayOffer.offerAmount ?? 0)}",
                                         style: AppTextStyleSU.semiBold18(
                                           AppColors.textWhiteColor,
                                         ),
@@ -245,7 +339,7 @@ class _OfferReservationViewState extends State<OfferReservationView> {
                                         4.horizontalSpace,
                                         Text(
                                           removeTrailingZeros(
-                                            widget.offer.property?.bedrooms ?? 1,
+                                            _displayOffer.property?.bedrooms ?? 1,
                                           ),
                                           style: AppTextStyleSU.regular18(
                                             AppColors.textWhiteColor,
@@ -260,8 +354,7 @@ class _OfferReservationViewState extends State<OfferReservationView> {
                                         16.horizontalSpace,
                                         Text(
                                           removeTrailingZeros(
-                                            widget.offer.property?.bathrooms ??
-                                                1,
+                                            _displayOffer.property?.bathrooms ?? 1,
                                           ),
                                           style: AppTextStyleSU.regular18(
                                             AppColors.textWhiteColor,
@@ -285,8 +378,8 @@ class _OfferReservationViewState extends State<OfferReservationView> {
                                     4.horizontalSpace,
                                     Expanded(
                                       child: Text(
-                                        widget.offer.property?.name ??
-                                            widget.offer.property?.address ??
+                                        _displayOffer.property?.name ??
+                                            _displayOffer.property?.address ??
                                             "",
                                         style: AppTextStyleSU.regular16(
                                           AppColors.textWhiteColor,
@@ -323,10 +416,12 @@ class _OfferReservationViewState extends State<OfferReservationView> {
                               context,
                               OfferInformationView.route(
                                 buttonShow:
-                                    widget.offer.status ==
+                                    _offer?.status ==
                                     OfferStatus.counterOffer
                                         .getFormattedStatus(),
-                                status: widget.offer.status,
+                                status: _offer?.status,
+                                propertyId: widget.propertyId,
+                                tenantStayId: _reserve?.id,
                               ),
                             );
                           },
@@ -463,61 +558,75 @@ class _OfferReservationViewState extends State<OfferReservationView> {
                       ),
                     ],
                   ),
+                  // 32.verticalSpace,
+                  // _buildReservationDetailsSection(),
                   32.verticalSpace,
                   _buildStatusSection(),
                   24.verticalSpace,
-                  Row(
-                    children: [
-                      RichText(
-                        text: TextSpan(
-                          children: [
-                            TextSpan(
-                              text: "Tenants ",
-                              style: AppTextStyleSU.semiBold18(
-                                AppColors.primaryText,
-                              ),
-                            ),
-                            TextSpan(
-                              text: "2 Tenants",
-                              style: AppTextStyleSU.regular16(
-                                AppColors.subTextColor,
-                              ).copyWith(fontStyle: FontStyle.italic),
-                            ),
-                          ],
+                  GestureDetector(
+                    onTap: () {
+                      Navigator.push(
+                        context,
+                        OfferInformationView.route(
+                          buttonShow: _offer?.status ==
+                              OfferStatus.counterOffer.getFormattedStatus(),
+                          status: _offer?.status,
+                          index: 2,
+                          propertyId: widget.propertyId,
+                          tenantStayId: _reserve?.id,
                         ),
-                      ),
-                      Spacer(),
-                      GestureDetector(
-                        onTap: () {
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(
-                              content: Text(
-                                "This will be working after Api Integration",
+                      );
+                    },
+                    child: Row(
+                      children: [
+                        RichText(
+                          text: TextSpan(
+                            children: [
+                              TextSpan(
+                                text: "Tenants ",
+                                style: AppTextStyleSU.semiBold18(
+                                  AppColors.primaryText,
+                                ),
                               ),
-                            ),
-                          );
-                        },
-                        child: SvgPicture.asset(
+                              TextSpan(
+                                text: _isOccupantsLoading
+                                    ? "Loading..."
+                                    : "${_occupants.length} ${_occupants.length == 1 ? 'Tenant' : 'Tenants'}",
+                                style: AppTextStyleSU.regular16(
+                                  AppColors.subTextColor,
+                                ).copyWith(fontStyle: FontStyle.italic),
+                              ),
+                            ],
+                          ),
+                        ),
+                        const Spacer(),
+                        SvgPicture.asset(
                           ImagePath.arrowRightIcon,
                           height: 12.h,
                           width: 12.w,
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                   32.verticalSpace,
+                  if (_isOccupantsLoading)
+                    SizedBox(
+                      height: 136.h,
+                      child: const Center(child: CircularProgressIndicator()),
+                    )
+                  else
                   SizedBox(
                     height: 136.h,
                     child: ListView.separated(
                       shrinkWrap: true,
                       scrollDirection: Axis.horizontal,
-                      itemCount: userData.length,
+                      itemCount: _occupants.length,
                       separatorBuilder: (context, index) => 8.horizontalSpace,
                       itemBuilder: (context, index) {
-                        final user = userData[index];
+                        final occupant = _occupants[index];
                         return GestureDetector(
                           onTap: () {
-                            if (index == 0) {
+                            if (occupant.isPrimary) {
                               NavigationService.navigateTo(
                                 AppRoutes.accountDetailsView,
                               );
@@ -525,10 +634,10 @@ class _OfferReservationViewState extends State<OfferReservationView> {
                               Navigator.push(
                                 context,
                                 MaterialPageRoute(
-                                  builder:
-                                      (context) => TenantProfileScreen(
-                                        profileName: user["name"]!,
-                                      ),
+                                  builder: (context) => TenantProfileScreen(
+                                    profileName: occupant.displayName,
+                                    image: occupant.profilePhoto,
+                                  ),
                                 ),
                               );
                             }
@@ -538,25 +647,36 @@ class _OfferReservationViewState extends State<OfferReservationView> {
                               Stack(
                                 alignment: AlignmentGeometry.xy(.8, .9),
                                 children: [
-                                  Container(
-                                    height: 108.h,
-                                    width: 108.w,
-                                    decoration: BoxDecoration(
-                                      borderRadius: BorderRadius.circular(
-                                        100.r,
+                                  if (occupant.profilePhoto != null &&
+                                      occupant.profilePhoto!.isNotEmpty)
+                                    Container(
+                                      height: 108.h,
+                                      width: 108.w,
+                                      decoration: BoxDecoration(
+                                        borderRadius: BorderRadius.circular(100.r),
                                       ),
+                                      child: ClipRRect(
+                                        borderRadius: BorderRadius.circular(100.r),
+                                        child: AppCacheImage(
+                                          url: occupant.profilePhoto!,
+                                          height: 108.h,
+                                          width: 108.w,
+                                          fit: BoxFit.cover,
+                                        ),
+                                      ),
+                                    )
+                                  else
+                                    SvgPicture.string(
+                                      '''<svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="48" height="48" rx="24" fill="#F6F7F8"/>
+<path d="M31 21C31 20.0807 30.8189 19.1705 30.4672 18.3212C30.1154 17.4719 29.5998 16.7003 28.9497 16.0503C28.2997 15.4002 27.5281 14.8846 26.6788 14.5328C25.8295 14.1811 24.9193 14 24 14C23.0807 14 22.1705 14.1811 21.3212 14.5328C20.4719 14.8846 19.7003 15.4002 19.0503 16.0503C18.4002 16.7003 17.8846 17.4719 17.5328 18.3212C17.1811 19.1705 17 20.0807 17 21C17 22.8565 17.7375 24.637 19.0503 25.9497C20.363 27.2625 22.1435 28 24 28C25.8565 28 27.637 27.2625 28.9497 25.9497C30.2625 24.637 31 22.8565 31 21Z" stroke="#99A1AF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M44 24C44 12.954 35.046 4 24 4C12.954 4 4 12.954 4 24C4 35.046 12.954 44 24 44C35.046 44 44 35.046 44 24Z" stroke="#99A1AF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M36 40C36 36.8174 34.7357 33.7652 32.4853 31.5147C30.2348 29.2643 27.1826 28 24 28C20.8174 28 17.7652 29.2643 15.5147 31.5147C13.2643 33.7652 12 36.8174 12 40" stroke="#99A1AF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>''',
+                                      height: 108.h,
+                                      width: 108.w,
                                     ),
-                                    child: ClipRRect(
-                                      borderRadius: BorderRadius.circular(
-                                        100.r,
-                                      ),
-                                      child: Image.asset(
-                                        user["image"]!,
-                                        fit: BoxFit.cover,
-                                      ),
-                                    ),
-                                  ),
-                                  if (index == 0)
+                                  if (occupant.isVerified)
                                     SvgIcon(
                                       assetPath: ImagePath.blueVerifyTickIcon,
                                     ),
@@ -564,7 +684,7 @@ class _OfferReservationViewState extends State<OfferReservationView> {
                               ),
                               8.verticalSpace,
                               Text(
-                                user["name"]!,
+                                occupant.displayName,
                                 style: AppTextStyleSU.regular16(
                                   AppColors.primaryText,
                                 ),
@@ -643,7 +763,7 @@ class _OfferReservationViewState extends State<OfferReservationView> {
                           Text(
                             _isAgentLoading && _agent == null
                                 ? "Loading..."
-                                : (_agent?.displayName ?? "Agent unavailable"),
+                                : (_agent?.displayName ?? "Monica Smith"),
                             style: AppTextStyleSU.semiBold20(
                               AppColors.primaryColor,
                             ),
@@ -756,7 +876,9 @@ class _OfferReservationViewState extends State<OfferReservationView> {
                           child: Column(
                             children: [
                               Text(
-                                "1358",
+                                _agent?.toursCount != null
+                                    ? '${_agent!.toursCount}'
+                                    : '--',
                                 style: AppTextStyleSU.regular18(
                                   AppColors.primaryText,
                                 ),
@@ -800,7 +922,9 @@ class _OfferReservationViewState extends State<OfferReservationView> {
                           child: Column(
                             children: [
                               Text(
-                                "6",
+                                _agent?.listingsCount != null
+                                    ? '${_agent!.listingsCount}'
+                                    : '--',
                                 style: AppTextStyleSU.regular18(
                                   AppColors.primaryText,
                                 ),
@@ -842,17 +966,63 @@ class _OfferReservationViewState extends State<OfferReservationView> {
                     ),
                   ),
                   36.verticalSpace,
-                  if (widget.offer.status == "Declined")
+                  if (_offer?.status == "Declined")
                     SizedBox(height: 100.h),
                 ],
               ),
             ),
-            widget.offer.status == "Pending" ||
-                    widget.offer.status == "Declined" ||
-                    widget.offer.status == "Counter-Offer Received"
+            _offer?.status == "Pending" ||
+                    _offer?.status == "Declined" ||
+                    _offer?.status == "Counter-Offer Received"
                 ? 110.verticalSpace
                 : 0.verticalSpace,
           ],
+        ),
+      ),
+    ),   // Skeletonizer
+    );
+  }
+
+  Widget _skeletonBottomBar() {
+    return Skeletonizer(
+      enabled: true,
+      child: Container(
+        padding: EdgeInsets.fromLTRB(16.w, 16.h, 16.w, 16.h),
+        decoration: BoxDecoration(
+          color: AppColors.textWhiteColor,
+          borderRadius: BorderRadius.vertical(top: Radius.circular(8.r)),
+          boxShadow: [
+            BoxShadow(
+              color: AppColors.lightGrayBorderColor,
+              blurRadius: 10,
+              offset: const Offset(0, -2),
+            ),
+          ],
+        ),
+        child: SafeArea(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Container(
+                height: 16.h,
+                width: 220.w,
+                decoration: BoxDecoration(
+                  color: Colors.grey,
+                  borderRadius: BorderRadius.circular(4.r),
+                ),
+              ),
+              26.verticalSpace,
+              Container(
+                height: 50.h,
+                width: double.infinity,
+                decoration: BoxDecoration(
+                  color: Colors.grey,
+                  borderRadius: BorderRadius.circular(16.r),
+                ),
+              ),
+              32.verticalSpace,
+            ],
+          ),
         ),
       ),
     );
@@ -861,7 +1031,7 @@ class _OfferReservationViewState extends State<OfferReservationView> {
   _openPropertyPage() {
     NavigationService.navigateTo(
       AppRoutes.propertyDetailsView,
-      arguments: {"id": widget.offer.propertyId, "showBottomBar": false},
+      arguments: {"id": widget.propertyId, "showBottomBar": false},
     );
   }
 
@@ -929,7 +1099,10 @@ class _OfferReservationViewState extends State<OfferReservationView> {
   }
 
   Widget? _bottomNavigationBar() {
-    if (widget.offer.status == "Pending") {
+    if (_pendingInvite != null) {
+      return _buildAcceptDeclineBar();
+    }
+    if (_offer?.status == "Pending") {
       return Container(
         padding: EdgeInsets.fromLTRB(16.w, 16.h, 16.w, 16.h),
         decoration: BoxDecoration(
@@ -996,8 +1169,8 @@ class _OfferReservationViewState extends State<OfferReservationView> {
         ),
       );
     }
-    return widget.offer.status == "Declined" ||
-            widget.offer.status == "Counter-Offer Received"
+    return _offer?.status == "Declined" ||
+            _offer?.status == "Counter-Offer Received"
         ? ClipRRect(
           borderRadius: BorderRadius.vertical(top: Radius.circular(8.r)),
           child: BackdropFilter(
@@ -1011,7 +1184,7 @@ class _OfferReservationViewState extends State<OfferReservationView> {
               child: SafeArea(
                 child: AppCommonButton(
                   text:
-                      widget.offer.status ==
+                      _offer?.status ==
                               OfferStatus.counterOffer.getFormattedStatus()
                           ? "View Offer"
                           : "Reserve",
@@ -1020,13 +1193,15 @@ class _OfferReservationViewState extends State<OfferReservationView> {
                   backgroundColor: AppColors.newPrimaryColor,
                   borderColor: AppColors.newPrimaryColor,
                   onPressed: () {
-                    if (widget.offer.status ==
+                    if (_offer?.status ==
                         OfferStatus.counterOffer.getFormattedStatus()) {
                       Navigator.push(
                         context,
                         OfferInformationView.route(
                           buttonShow: true,
-                          status: widget.offer.status,
+                          status: _offer?.status,
+                          propertyId: widget.propertyId,
+                          tenantStayId: _reserve?.id,
                         ),
                       );
                     } else {
@@ -1046,7 +1221,7 @@ class _OfferReservationViewState extends State<OfferReservationView> {
   }
 
   Widget _buildStatusSection() {
-    final status = widget.offer.status;
+    final status = _offer?.status;
     if (status == OfferStatus.counterOffer.getFormattedStatus()) {
       return Container(
         padding: EdgeInsets.fromLTRB(16, 24, 16, 16),
@@ -1074,7 +1249,7 @@ class _OfferReservationViewState extends State<OfferReservationView> {
                           children: [
                             TextSpan(
                               text:
-                                  "\$${NumberFormat('#,###').format(widget.offer.offerAmount)}",
+                                  "\$${NumberFormat('#,###').format(_displayOffer.offerAmount ?? 0)}",
                               style: AppTextStyleSU.semiBold16(
                                 AppColors.primaryText,
                               ),
@@ -1149,7 +1324,9 @@ class _OfferReservationViewState extends State<OfferReservationView> {
                               height: 40.h,
                               width: 40.w,
                               child: CircularProgressIndicator(
-                                value: 0.33,
+                                value: _signatures != null && _signatures!.totalSigners > 0
+                                    ? _signatures!.signedCount / _signatures!.totalSigners
+                                    : 0.0,
                                 strokeWidth: 3.5,
                                 backgroundColor: AppColors.fieldBorderColor,
                                 valueColor: AlwaysStoppedAnimation<Color>(
@@ -1159,7 +1336,9 @@ class _OfferReservationViewState extends State<OfferReservationView> {
                               ),
                             ),
                             Text(
-                              "33%",
+                              _signatures != null && _signatures!.totalSigners > 0
+                                  ? "${((_signatures!.signedCount / _signatures!.totalSigners) * 100).round()}%"
+                                  : "0%",
                               style: AppTextStyleSU.semiBold10(
                                 AppColors.primaryText,
                               ),
@@ -1220,7 +1399,7 @@ class _OfferReservationViewState extends State<OfferReservationView> {
         8.verticalSpace,
         GestureDetector(
           onTap: () {
-            Navigator.push(context, KeysAccessView.route());
+            Navigator.push(context, KeysAccessView.route(reserve: _reserve));
           },
           child: _buildActionItemRow(
             icon:
@@ -1229,7 +1408,7 @@ class _OfferReservationViewState extends State<OfferReservationView> {
 <path d="M9.33325 9.3335H9.34525" stroke="#001D3D" stroke-width="2.66667" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M17.3333 18.6667H25.3333C26.5759 18.6667 27.1973 18.6667 27.6866 18.8694C28.0103 19.0034 28.3045 19.1999 28.5523 19.4477C28.8001 19.6955 28.9966 19.9897 29.1306 20.3134C29.3333 20.8027 29.3333 21.4241 29.3333 22.6667C29.3333 23.9094 29.3333 24.5307 29.1306 25.0201C28.9966 25.3438 28.8001 25.638 28.5523 25.8858C28.3045 26.1336 28.0103 26.3301 27.6866 26.4641C27.1973 26.6667 26.5759 26.6667 25.3333 26.6667H17.3333M19.9999 6.66675H25.3333C26.5759 6.66675 27.1973 6.66675 27.6866 6.86941C28.0103 7.00343 28.3045 7.19994 28.5523 7.44771C28.8001 7.69548 28.9966 7.98966 29.1306 8.31341C29.3333 8.80275 29.3333 9.42408 29.3333 10.6667C29.3333 11.9094 29.3333 12.5307 29.1306 13.0201C28.9966 13.3438 28.8001 13.638 28.5523 13.8858C28.3045 14.1336 28.0103 14.3301 27.6866 14.4641C27.1973 14.6667 26.5759 14.6667 25.3333 14.6667H19.9999" stroke="#001D3D" stroke-width="1.5" stroke-linecap="round"/>
 </svg>''',
-            title: "Keys Access",
+            title: AppLocalizations.of(context).currentStayMenuKeysAccess,
           ),
         ),
         8.verticalSpace,
@@ -1239,7 +1418,7 @@ class _OfferReservationViewState extends State<OfferReservationView> {
 <path d="M26 23.3333C26 24.2174 25.6488 25.0652 25.0237 25.6904C24.3986 26.3155 23.5507 26.6667 22.6667 26.6667C21.7826 26.6667 20.9348 26.3155 20.3096 25.6904C19.6845 25.0652 19.3333 24.2174 19.3333 23.3333C19.3333 22.4493 19.6845 21.6014 20.3096 20.9763C20.9348 20.3512 21.7826 20 22.6667 20C23.5507 20 24.3986 20.3512 25.0237 20.9763C25.6488 21.6014 26 22.4493 26 23.3333ZM12.6667 23.3333C12.6667 24.2174 12.3155 25.0652 11.6904 25.6904C11.0652 26.3155 10.2174 26.6667 9.33333 26.6667C8.44928 26.6667 7.60143 26.3155 6.97631 25.6904C6.35119 25.0652 6 24.2174 6 23.3333C6 22.4493 6.35119 21.6014 6.97631 20.9763C7.60143 20.3512 8.44928 20 9.33333 20C10.2174 20 11.0652 20.3512 11.6904 20.9763C12.3155 21.6014 12.6667 22.4493 12.6667 23.3333Z" stroke="#001D3D" stroke-width="1.5"/>
 <path d="M19.3334 23.3333H12.6667M20.0001 20.6666V9.33325C20.0001 7.44792 20.0001 6.50525 19.4134 5.91992C18.8294 5.33325 17.8867 5.33325 16.0001 5.33325H6.66675C4.78141 5.33325 3.83875 5.33325 3.25341 5.91992C2.66675 6.50392 2.66675 7.44659 2.66675 9.33325V19.9999C2.66675 21.2466 2.66675 21.8693 2.93475 22.3333C3.11028 22.6373 3.36273 22.8897 3.66675 23.0653C4.13075 23.3333 4.75341 23.3333 6.00008 23.3333M20.6667 8.66659H23.0681C24.1747 8.66659 24.7281 8.66659 25.1867 8.92659C25.6454 9.18525 25.9294 9.65992 26.4987 10.6093L28.7641 14.3826C29.0467 14.8546 29.1881 15.0919 29.2614 15.3533C29.3334 15.6159 29.3334 15.8906 29.3334 16.4413V19.9999C29.3334 21.2466 29.3334 21.8693 29.0654 22.3333C28.8899 22.6373 28.6374 22.8897 28.3334 23.0653C27.8694 23.3333 27.2467 23.3333 26.0001 23.3333M8.66675 9.33325V14.6666M14.0001 9.33325V14.6666" stroke="#001D3D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>''',
-          title: "Move-In Help & Services",
+          title: AppLocalizations.of(context).offerReservationMoveInServices,
         ),
         16.verticalSpace,
         GestureDetector(
@@ -1248,10 +1427,12 @@ class _OfferReservationViewState extends State<OfferReservationView> {
               context,
               OfferInformationView.route(
                 buttonShow:
-                    widget.offer.status ==
+                    _offer?.status ==
                     OfferStatus.counterOffer.getFormattedStatus(),
-                status: widget.offer.status,
+                status: _offer?.status,
                 index: 1,
+                propertyId: widget.propertyId,
+                tenantStayId: _reserve?.id,
               ),
             );
           },
@@ -1297,7 +1478,7 @@ class _OfferReservationViewState extends State<OfferReservationView> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  "Document Upload progress",
+                  AppLocalizations.of(context).offerReservationDocumentUploadProgress,
                   style: AppTextStyleSU.semiBold18(AppColors.primaryText),
                 ),
                 12.verticalSpace,
@@ -1336,14 +1517,14 @@ class _OfferReservationViewState extends State<OfferReservationView> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          "Pending",
+                          AppLocalizations.of(context).myStaysPending,
                           style: AppTextStyleSU.regular16(
                             AppColors.subTextColor,
                           ),
                         ),
                         8.verticalSpace,
                         Text(
-                          "Utilities Documents",
+                          AppLocalizations.of(context).offerReservationUtilitiesDocuments,
                           style: AppTextStyleSU.regular14(
                             AppColors.newPrimaryColor,
                           ),
@@ -1368,15 +1549,163 @@ class _OfferReservationViewState extends State<OfferReservationView> {
     );
   }
 
+  // Widget _buildReservationDetailsSection() {
+  //   final offer = widget.offer;
+  //   final prop = offer.property;
+  //   final fmt = NumberFormat('#,###');
+
+  //   final items = <_DetailItem>[
+  //     if (offer.moveInDate != null)
+  //       _DetailItem('Move-in Date', DateFormat('MMM d, yyyy').format(offer.moveInDate!)),
+  //     if (offer.depositAmount != null)
+  //       _DetailItem('Deposit', '\$${fmt.format(offer.depositAmount)}'),
+  //     if (offer.additionalMonthlyRent != null && offer.additionalMonthlyRent != 0)
+  //       _DetailItem('Additional Rent', '\$${fmt.format(offer.additionalMonthlyRent)}/mo'),
+  //     if (offer.noOfOccupants != null)
+  //       _DetailItem('Occupants', '${offer.noOfOccupants}'),
+  //     if (offer.offerDeadline != null)
+  //       _DetailItem('Offer Deadline', DateFormat('MMM d, yyyy').format(offer.offerDeadline!)),
+  //     if (offer.contingencies != null && offer.contingencies!.isNotEmpty && offer.contingencies != 'None')
+  //       _DetailItem('Contingencies', offer.contingencies!),
+  //     if (offer.additionalNotes != null && offer.additionalNotes!.isNotEmpty)
+  //       _DetailItem('Notes', offer.additionalNotes!),
+  //     if (prop?.propertyType != null)
+  //       _DetailItem('Property Type', prop!.propertyType!),
+  //     if (prop?.squareFeet != null)
+  //       _DetailItem('Area', '${prop!.squareFeet} sq ft'),
+  //     if (prop?.parkingGarage != null)
+  //       _DetailItem('Parking', '${prop!.parkingGarage}'),
+  //     if (prop?.lockerStorage != null)
+  //       _DetailItem('Locker/Storage', '${prop!.lockerStorage}'),
+  //     if (prop?.kitchen != null)
+  //       _DetailItem('Kitchen', '${prop!.kitchen}'),
+  //     if (prop?.availableDate != null)
+  //       _DetailItem('Available From', DateFormat('MMM d, yyyy').format(prop!.availableDate!)),
+  //     if (prop?.community != null && prop!.community!.isNotEmpty)
+  //       _DetailItem('Community', prop.community!),
+  //     if (prop?.description != null && prop!.description!.isNotEmpty)
+  //       _DetailItem('Description', prop.description!),
+  //   ];
+
+  //   if (items.isEmpty) return const SizedBox.shrink();
+
+  //   return Column(
+  //     crossAxisAlignment: CrossAxisAlignment.start,
+  //     children: [
+  //       Text('Reservation Details', style: AppTextStyleSU.semiBold18(AppColors.primaryText)),
+  //       12.verticalSpace,
+  //       Container(
+  //         padding: EdgeInsets.all(16.w),
+  //         decoration: BoxDecoration(
+  //           color: AppColors.dividerColor,
+  //           borderRadius: BorderRadius.circular(16.r),
+  //         ),
+  //         child: Column(
+  //           children: List.generate(items.length, (i) {
+  //             final item = items[i];
+  //             final isLast = i == items.length - 1;
+  //             return Column(
+  //               children: [
+  //                 Row(
+  //                   crossAxisAlignment: CrossAxisAlignment.start,
+  //                   children: [
+  //                     Expanded(
+  //                       flex: 4,
+  //                       child: Text(item.label, style: AppTextStyleSU.regular14(AppColors.subTextColor)),
+  //                     ),
+  //                     Expanded(
+  //                       flex: 6,
+  //                       child: Text(item.value, style: AppTextStyleSU.semiBold14(AppColors.primaryText), textAlign: TextAlign.end),
+  //                     ),
+  //                   ],
+  //                 ),
+  //                 if (!isLast) ...[
+  //                   8.verticalSpace,
+  //                   Divider(height: 1, color: AppColors.lightGrayBorderColor),
+  //                   8.verticalSpace,
+  //                 ],
+  //               ],
+  //             );
+  //           }),
+  //         ),
+  //       ),
+  //     ],
+  //   );
+  // }
+
+  Widget _buildAcceptDeclineBar() {
+    return Container(
+      padding: EdgeInsets.fromLTRB(16.w, 16.h, 16.w, 16.h),
+      decoration: BoxDecoration(
+        color: AppColors.textWhiteColor,
+        borderRadius: BorderRadius.vertical(top: Radius.circular(8.r)),
+        boxShadow: [
+          BoxShadow(
+            color: AppColors.lightGrayBorderColor,
+            blurRadius: 10,
+            offset: const Offset(0, -2),
+          ),
+        ],
+      ),
+      child: SafeArea(
+        top: false,
+        child: Row(
+          children: [
+            Expanded(
+              child: AppCommonOutlineButton(
+                text: AppLocalizations.of(context).offerInfoDecline,
+                height: 50.h,
+                borderRadius: BorderRadius.circular(16.r),
+                borderWidth: 1.5,
+                borderColor: AppColors.fieldBorderColor,
+                textColor: AppColors.primaryText,
+                isDisabled: _isResponding,
+                onPressed: () => _respondToInvite('DECLINED'),
+              ),
+            ),
+            12.horizontalSpace,
+            Expanded(
+              child: AppCommonButton(
+                text: AppLocalizations.of(context).offerReservationSignNow,
+                height: 50.h,
+                width: double.infinity,
+                backgroundColor: AppColors.newPrimaryColor,
+                borderColor: AppColors.newPrimaryColor,
+                isLoading: _isResponding,
+                onPressed: () => _respondToInvite('ACCEPTED'),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  String _formatTimeRemaining(DateTime deadline) {
+    final diff = deadline.difference(DateTime.now());
+    if (diff.isNegative) return 'Expired';
+    final hours = diff.inHours;
+    final minutes = diff.inMinutes % 60;
+    if (hours > 0) return '${hours}h ${minutes}m';
+    return '${minutes}m';
+  }
+
   Color labelBGColor(String status) {
     switch (status) {
       case "Pending":
       case "Counter-Offer Received":
         return AppColors.newSurfaceColor.withValues(alpha: 0.3);
       case "Approved":
+      case "Accepted":
         return AppColors.verifyColor.withValues(alpha: 0.5);
       default:
         return AppColors.errorTextColor.withValues(alpha: 0.64);
     }
   }
+}
+
+class _DetailItem {
+  final String label;
+  final String value;
+  const _DetailItem(this.label, this.value);
 }

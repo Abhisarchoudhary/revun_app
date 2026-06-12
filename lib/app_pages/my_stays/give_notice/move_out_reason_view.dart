@@ -6,6 +6,7 @@ import 'package:revun/common_widget/app_common_button.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/common_dropdown.dart';
 import 'package:revun/common_widget/keyboard_toolbar.dart';
+import 'package:revun/models/offer/offer.dart';
 import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
@@ -13,11 +14,13 @@ import 'package:revun/utils/app_textstyle_su.dart';
 class MoveOutReasonView extends StatefulWidget {
   final NoticeType noticeType;
   final DateTime terminationDate;
+  final Offer offer;
 
   const MoveOutReasonView({
     super.key,
     required this.noticeType,
     required this.terminationDate,
+    required this.offer,
   });
 
   @override
@@ -91,6 +94,9 @@ class _MoveOutReasonViewState extends State<MoveOutReasonView> {
                             (context) => NoticeTermsView(
                               noticeType: widget.noticeType,
                               terminationDate: widget.terminationDate,
+                              offer: widget.offer,
+                              reasonForLeaving: _selectedReason!,
+                              writeReason: _otherController.text.trim(),
                             ),
                       ),
                     );

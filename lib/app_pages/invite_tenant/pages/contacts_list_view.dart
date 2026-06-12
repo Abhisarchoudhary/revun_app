@@ -2,14 +2,18 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_contacts/flutter_contacts.dart';
 import 'package:flutter_multi_formatter/flutter_multi_formatter.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:revun/api/api_service/auth_services.dart';
+import 'package:revun/api/api_service/my_stays_service.dart';
+import 'package:revun/app_pages/auth/cubit/auth_cubit.dart';
 import 'package:revun/app_pages/auth/model/request_models/signup_model.dart';
 import 'package:revun/common_widget/app_common_button.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/l10n/gen/app_localizations.dart';
+import 'package:revun/models/reserve/add_occupant_request.dart';
 import 'package:revun/routes/app_pages.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
@@ -31,7 +35,9 @@ class _ContactItem {
 }
 
 class ContactsListView extends StatefulWidget {
-  const ContactsListView({super.key});
+  final String? tenantStayId;
+
+  const ContactsListView({super.key, this.tenantStayId});
 
   @override
   State<ContactsListView> createState() => _ContactsListViewState();
@@ -202,7 +208,10 @@ class _ContactsListViewState extends State<ContactsListView> {
 
     setState(() => _isSubmitting = true);
 
-    String? tenantId;
+    // Logged-in tenant adding the occupant; read before the async gaps below.
+    final currentTenantId = context.read<AuthCubit>().state.userData?.id;
+
+    String? newTenantId;
     try {
       final nameParts = contact.name.trim().split(RegExp(r'\s+'));
       final firstName = nameParts.first;
@@ -227,7 +236,17 @@ class _ContactsListViewState extends State<ContactsListView> {
         // BaseService already surfaces the error toast.
         return;
       }
-      tenantId = response?.data?.tenant?.id;
+      newTenantId = response?.data?.tenant?.id;
+
+      if (newTenantId != null) {
+        await MyStaysService.addOccupant(
+          AddOccupantRequest(
+            occupantId: newTenantId,
+            tenantId: currentTenantId,
+            tenantStayId: widget.tenantStayId,
+          ),
+        );
+      }
     } finally {
       if (mounted) setState(() => _isSubmitting = false);
     }
@@ -239,7 +258,7 @@ class _ContactsListViewState extends State<ContactsListView> {
       arguments: {
         "userName": contact.name,
         "userPhone": contact.phone,
-        if (tenantId != null) "tenantId": tenantId,
+        if (newTenantId != null) "tenantId": newTenantId,
       },
     );
     if (result is Map<String, dynamic> && mounted) {
