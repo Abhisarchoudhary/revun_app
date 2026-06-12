@@ -89,6 +89,7 @@ dependencies:
   dropdown_button2: ^2.3.9
   google_places_flutter: ^2.1.0
   share_plus: ^11.1.0
+  flutter_branch_sdk: ^9.3.1
   public_ip_address: ^1.2.1
   path_provider: ^2.1.5
   flutter_secure_storage: ^9.2.2
