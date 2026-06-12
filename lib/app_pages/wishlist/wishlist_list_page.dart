@@ -14,6 +14,7 @@ import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/compare_bottom_selection.dart';
 import 'package:revun/common_widget/property_list_widget.dart';
 import 'package:revun/extensions/screen_dimensions.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/models/properties_list_model.dart';
 import 'package:revun/routes/app_pages.dart';
 import 'package:revun/theme/app_colors.dart';
@@ -180,6 +181,7 @@ class _WishlistListPageState extends State<WishlistListPage> {
                                             .wishlistDetailsModel
                                             ?.properties?[index]);
                                 return PropertyListWidget(
+                                  propertyId: property?.id,
                                   price: (property?.price ?? 0).toDouble(),
                                   onTap: () {
                                     NavigationService.navigateTo(
@@ -310,7 +312,9 @@ class _WishlistListPageState extends State<WishlistListPage> {
                                               Text(
                                                 state.currentMenuOption ==
                                                         "delete liked"
-                                                    ? "Delete"
+                                                    ? AppLocalizations.of(
+                                                      context,
+                                                    ).wishlistDelete
                                                     : (state.currentMenuOption ??
                                                             '')
                                                         .capitalize(),
@@ -346,9 +350,9 @@ class _WishlistListPageState extends State<WishlistListPage> {
                                         mainAxisSize: MainAxisSize.min,
                                         children: [
                                           Text(
-                                            "Start saving properties to see them in All saved.\n"
-                                            "Once you've saved some, you can create wishlists\n"
-                                            "to keep them organized.",
+                                            AppLocalizations.of(
+                                              context,
+                                            ).wishlistEmptyAllSavedHint,
                                             style: AppTextStyleSU.regular16(
                                               AppColors.subTextColor,
                                             ),
@@ -379,7 +383,9 @@ class _WishlistListPageState extends State<WishlistListPage> {
                                                     BorderRadius.circular(16),
                                               ),
                                               child: Text(
-                                                "Browse Properties",
+                                                AppLocalizations.of(
+                                                  context,
+                                                ).wishlistBrowseProperties,
                                                 style:
                                                     AppTextStyleSU.semiBold18(
                                                       AppColors.textWhiteColor,
@@ -422,19 +428,19 @@ class _WishlistListPageState extends State<WishlistListPage> {
           widget.wishListIndex == 0
               ? [
                 _buildPopupMenuItem(
-                  title: "Add to wishlist",
+                  title: AppLocalizations.of(context).wishlistAddToWishlist,
                   icon: ImagePath.addIcon,
                   value: 'add to wishlist',
                   isSelected: currentSelection == 'add to wishlist',
                 ),
                 _buildPopupMenuItem(
-                  title: "Compare",
+                  title: AppLocalizations.of(context).wishlistCompare,
                   icon: ImagePath.compareIcon,
                   value: 'compare',
                   isSelected: currentSelection == 'compare',
                 ),
                 _buildPopupMenuItem(
-                  title: "Delete",
+                  title: AppLocalizations.of(context).wishlistDelete,
                   icon: ImagePath.wishlistDeleteIcon,
                   value: 'delete liked',
                   isSelected: currentSelection == 'delete liked',
@@ -443,25 +449,25 @@ class _WishlistListPageState extends State<WishlistListPage> {
               ]
               : [
                 _buildPopupMenuItem(
-                  title: "Move",
+                  title: AppLocalizations.of(context).wishlistMove,
                   icon: ImagePath.moveIcon,
                   value: 'move',
                   isSelected: currentSelection == 'move',
                 ),
                 _buildPopupMenuItem(
-                  title: "Compare",
+                  title: AppLocalizations.of(context).wishlistCompare,
                   icon: ImagePath.compareIcon,
                   value: 'compare',
                   isSelected: currentSelection == 'compare',
                 ),
                 _buildPopupMenuItem(
-                  title: "Rename",
+                  title: AppLocalizations.of(context).wishlistRename,
                   icon: ImagePath.renameIcon,
                   value: 'rename',
                   isSelected: currentSelection == 'rename',
                 ),
                 _buildPopupMenuItem(
-                  title: "Delete",
+                  title: AppLocalizations.of(context).wishlistDelete,
                   icon: ImagePath.wishlistDeleteIcon,
                   value: 'delete',
                   isSelected: currentSelection == 'delete',
