@@ -4,6 +4,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:revun/app_pages/my_investments/properties_listing/property_listing_detail.dart';
 import 'package:revun/common_widget/property_list_widget.dart';
 import 'package:revun/extensions/screen_dimensions.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/models/properties_list_model.dart';
 import 'package:revun/routes/app_pages.dart';
 import 'package:revun/theme/app_colors.dart';
@@ -70,7 +71,7 @@ class _PropertiesListState extends State<PropertiesList> {
               Expanded(
                 child: TextField(
                   decoration: InputDecoration(
-                    hintText: "Search Property",
+                    hintText: AppLocalizations.of(context).propertiesListSearchProperty,
                     hintStyle: AppTextStyleSU.regular16(
                       AppColors.activeBorderColor,
                     ),
@@ -110,11 +111,11 @@ class _PropertiesListState extends State<PropertiesList> {
       body: SafeArea(
         child: Column(
           children: [
-            _tabBars(),
+            _tabBars(context),
             ValueListenableBuilder(
               valueListenable: _selectedIndex,
               builder: (context, value, child) {
-                return _body();
+                return _body(context);
               },
             ),
           ],
@@ -123,8 +124,14 @@ class _PropertiesListState extends State<PropertiesList> {
     );
   }
 
-  Widget _tabBars() {
-    final tabs = [" All", " Condos", " Houses", " Apartments"];
+  Widget _tabBars(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final tabs = [
+      " ${l10n.propertiesTabAll}",
+      " ${l10n.propertiesTabCondos}",
+      " ${l10n.propertiesTabHouses}",
+      " ${l10n.propertiesTabApartments}",
+    ];
     final tabValues = [properties.length, 0, 0, 0];
 
     return Padding(
@@ -199,14 +206,14 @@ class _PropertiesListState extends State<PropertiesList> {
     );
   }
 
-  Widget _body() {
+  Widget _body(BuildContext context) {
     if (_selectedIndex.value > 0) {
       return Container(
         alignment: Alignment.center,
         width: getScreenWidth(),
         margin: const EdgeInsets.only(top: 100),
         child: Text(
-          "No properties found",
+          AppLocalizations.of(context).propertiesListNoPropertiesFound,
           style: AppTextStyleSU.semiBold16(AppColors.secondaryText),
         ),
       );
@@ -222,6 +229,7 @@ class _PropertiesListState extends State<PropertiesList> {
           final property = properties[index];
           return PropertyListWidget(
             key: PageStorageKey(index),
+            propertyId: property.id,
             price: (property.price ?? 0).toDouble(),
             onTap: () {
               Navigator.of(
