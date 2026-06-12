@@ -1,6 +1,7 @@
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
@@ -1407,7 +1408,7 @@ class _OfferReservationViewState extends State<OfferReservationView> {
 <path d="M9.33325 9.3335H9.34525" stroke="#001D3D" stroke-width="2.66667" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M17.3333 18.6667H25.3333C26.5759 18.6667 27.1973 18.6667 27.6866 18.8694C28.0103 19.0034 28.3045 19.1999 28.5523 19.4477C28.8001 19.6955 28.9966 19.9897 29.1306 20.3134C29.3333 20.8027 29.3333 21.4241 29.3333 22.6667C29.3333 23.9094 29.3333 24.5307 29.1306 25.0201C28.9966 25.3438 28.8001 25.638 28.5523 25.8858C28.3045 26.1336 28.0103 26.3301 27.6866 26.4641C27.1973 26.6667 26.5759 26.6667 25.3333 26.6667H17.3333M19.9999 6.66675H25.3333C26.5759 6.66675 27.1973 6.66675 27.6866 6.86941C28.0103 7.00343 28.3045 7.19994 28.5523 7.44771C28.8001 7.69548 28.9966 7.98966 29.1306 8.31341C29.3333 8.80275 29.3333 9.42408 29.3333 10.6667C29.3333 11.9094 29.3333 12.5307 29.1306 13.0201C28.9966 13.3438 28.8001 13.638 28.5523 13.8858C28.3045 14.1336 28.0103 14.3301 27.6866 14.4641C27.1973 14.6667 26.5759 14.6667 25.3333 14.6667H19.9999" stroke="#001D3D" stroke-width="1.5" stroke-linecap="round"/>
 </svg>''',
-            title: "Keys Access",
+            title: AppLocalizations.of(context).currentStayMenuKeysAccess,
           ),
         ),
         8.verticalSpace,
@@ -1417,7 +1418,7 @@ class _OfferReservationViewState extends State<OfferReservationView> {
 <path d="M26 23.3333C26 24.2174 25.6488 25.0652 25.0237 25.6904C24.3986 26.3155 23.5507 26.6667 22.6667 26.6667C21.7826 26.6667 20.9348 26.3155 20.3096 25.6904C19.6845 25.0652 19.3333 24.2174 19.3333 23.3333C19.3333 22.4493 19.6845 21.6014 20.3096 20.9763C20.9348 20.3512 21.7826 20 22.6667 20C23.5507 20 24.3986 20.3512 25.0237 20.9763C25.6488 21.6014 26 22.4493 26 23.3333ZM12.6667 23.3333C12.6667 24.2174 12.3155 25.0652 11.6904 25.6904C11.0652 26.3155 10.2174 26.6667 9.33333 26.6667C8.44928 26.6667 7.60143 26.3155 6.97631 25.6904C6.35119 25.0652 6 24.2174 6 23.3333C6 22.4493 6.35119 21.6014 6.97631 20.9763C7.60143 20.3512 8.44928 20 9.33333 20C10.2174 20 11.0652 20.3512 11.6904 20.9763C12.3155 21.6014 12.6667 22.4493 12.6667 23.3333Z" stroke="#001D3D" stroke-width="1.5"/>
 <path d="M19.3334 23.3333H12.6667M20.0001 20.6666V9.33325C20.0001 7.44792 20.0001 6.50525 19.4134 5.91992C18.8294 5.33325 17.8867 5.33325 16.0001 5.33325H6.66675C4.78141 5.33325 3.83875 5.33325 3.25341 5.91992C2.66675 6.50392 2.66675 7.44659 2.66675 9.33325V19.9999C2.66675 21.2466 2.66675 21.8693 2.93475 22.3333C3.11028 22.6373 3.36273 22.8897 3.66675 23.0653C4.13075 23.3333 4.75341 23.3333 6.00008 23.3333M20.6667 8.66659H23.0681C24.1747 8.66659 24.7281 8.66659 25.1867 8.92659C25.6454 9.18525 25.9294 9.65992 26.4987 10.6093L28.7641 14.3826C29.0467 14.8546 29.1881 15.0919 29.2614 15.3533C29.3334 15.6159 29.3334 15.8906 29.3334 16.4413V19.9999C29.3334 21.2466 29.3334 21.8693 29.0654 22.3333C28.8899 22.6373 28.6374 22.8897 28.3334 23.0653C27.8694 23.3333 27.2467 23.3333 26.0001 23.3333M8.66675 9.33325V14.6666M14.0001 9.33325V14.6666" stroke="#001D3D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>''',
-          title: "Move-In Help & Services",
+          title: AppLocalizations.of(context).offerReservationMoveInServices,
         ),
         16.verticalSpace,
         GestureDetector(
@@ -1477,7 +1478,7 @@ class _OfferReservationViewState extends State<OfferReservationView> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  "Document Upload progress",
+                  AppLocalizations.of(context).offerReservationDocumentUploadProgress,
                   style: AppTextStyleSU.semiBold18(AppColors.primaryText),
                 ),
                 12.verticalSpace,
@@ -1516,14 +1517,14 @@ class _OfferReservationViewState extends State<OfferReservationView> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          "Pending",
+                          AppLocalizations.of(context).myStaysPending,
                           style: AppTextStyleSU.regular16(
                             AppColors.subTextColor,
                           ),
                         ),
                         8.verticalSpace,
                         Text(
-                          "Utilities Documents",
+                          AppLocalizations.of(context).offerReservationUtilitiesDocuments,
                           style: AppTextStyleSU.regular14(
                             AppColors.newPrimaryColor,
                           ),
@@ -1652,7 +1653,7 @@ class _OfferReservationViewState extends State<OfferReservationView> {
           children: [
             Expanded(
               child: AppCommonOutlineButton(
-                text: "Decline",
+                text: AppLocalizations.of(context).offerInfoDecline,
                 height: 50.h,
                 borderRadius: BorderRadius.circular(16.r),
                 borderWidth: 1.5,
@@ -1665,7 +1666,7 @@ class _OfferReservationViewState extends State<OfferReservationView> {
             12.horizontalSpace,
             Expanded(
               child: AppCommonButton(
-                text: "Sign Now",
+                text: AppLocalizations.of(context).offerReservationSignNow,
                 height: 50.h,
                 width: double.infinity,
                 backgroundColor: AppColors.newPrimaryColor,

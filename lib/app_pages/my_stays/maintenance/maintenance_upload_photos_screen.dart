@@ -158,7 +158,7 @@ class _MaintenanceUploadPhotosScreenState
             builder: (context, loading, _) => Padding(
               padding: EdgeInsets.fromLTRB(16.w, 2.h, 16.w, 42.h),
               child: AppCommonButton(
-                text: loading ? "Submitting..." : AppLocalizations.of(context).maintenanceUploadPhotosSubmit,
+                text: loading ? AppLocalizations.of(context).maintenanceUploadPhotosSubmitting : AppLocalizations.of(context).maintenanceUploadPhotosSubmit,
                 isDisabled: images.isEmpty || loading,
                 onPressed: _onSubmit,
               ),
