@@ -42,6 +42,16 @@
 				<string>com.googleusercontent.apps.1056605900496-9o7jvs5t4cf6ed0meqc453egtkuv5637</string>
 			</array>
 		</dict>
+		<dict>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>CFBundleURLName</key>
+			<string>com.tenantapp.rypm</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>revun</string>
+			</array>
+		</dict>
 	</array>
 	<key>FacebookAppID</key>
 	<string>702033506069145</string>
@@ -105,5 +115,12 @@
 	<true/>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
+	<key>branch_key</key>
+	<string>key_live_lxsQmv1HTO8wH0FVuQgDUedgzriiDQEi</string>
+	<key>branch_universal_link_domains</key>
+	<array>
+		<string>18xvs.app.link</string>
+		<string>18xvs-alternate.app.link</string>
+	</array>
 </dict>
 </plist>
