@@ -304,6 +304,10 @@ PODS:
     - FlutterMacOS
   - permission_handler_apple (9.4.8):
     - Flutter
+  - persona_flutter (4.0.1):
+    - Flutter
+    - PersonaInquirySDK2 (= 2.41.1)
+  - PersonaInquirySDK2 (2.41.1)
   - photo_manager (3.9.0):
     - Flutter
     - FlutterMacOS
@@ -391,6 +395,7 @@ DEPENDENCIES:
   - package_info_plus (from `.symlinks/plugins/package_info_plus/ios`)
   - path_provider_foundation (from `.symlinks/plugins/path_provider_foundation/darwin`)
   - permission_handler_apple (from `.symlinks/plugins/permission_handler_apple/ios`)
+  - persona_flutter (from `.symlinks/plugins/persona_flutter/ios`)
   - photo_manager (from `.symlinks/plugins/photo_manager/darwin`)
   - record_ios (from `.symlinks/plugins/record_ios/ios`)
   - saver_gallery (from `.symlinks/plugins/saver_gallery/ios`)
@@ -452,6 +457,7 @@ SPEC REPOS:
     - MLKitVision
     - MLKitVisionKit
     - nanopb
+    - PersonaInquirySDK2
     - PromisesObjC
     - RecaptchaInterop
     - SDWebImage
@@ -524,6 +530,8 @@ EXTERNAL SOURCES:
     :path: ".symlinks/plugins/path_provider_foundation/darwin"
   permission_handler_apple:
     :path: ".symlinks/plugins/permission_handler_apple/ios"
+  persona_flutter:
+    :path: ".symlinks/plugins/persona_flutter/ios"
   photo_manager:
     :path: ".symlinks/plugins/photo_manager/darwin"
   record_ios:
@@ -633,6 +641,8 @@ SPEC CHECKSUMS:
   package_info_plus: af8e2ca6888548050f16fa2f1938db7b5a5df499
   path_provider_foundation: bb55f6dbba17d0dccd6737fe6f7f34fbd0376880
   permission_handler_apple: 92d754bbaa7361d436db2d6c3c1c2a0fdcec462e
+  persona_flutter: 6df050d4b6776284b0568415cb52d55924361af2
+  PersonaInquirySDK2: 202826b52cbc0b42d1dc7873bbcf545713cc8534
   photo_manager: 25fd77df14f4f0ba5ef99e2c61814dde77e2bceb
   PromisesObjC: f5707f49cb48b9636751c5b2e7d227e43fba9f47
   RecaptchaInterop: 11e0b637842dfb48308d242afc3f448062325aba
