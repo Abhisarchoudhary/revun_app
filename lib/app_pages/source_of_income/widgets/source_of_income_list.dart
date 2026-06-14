@@ -577,13 +577,18 @@ class _SourceOfIncomeListViewState extends State<SourceOfIncomeListView> {
                     ),
                     child: AppCommonButtonContainer(
                       onPressed: () {
-                        // Clear any existing form data and navigate to step 2
+                        // Clear any existing form data and open the add-income
+                        // FORM directly (startInForm) — without it the view would
+                        // show the summary again because incomes already exist.
                         context
                             .read<SourceOfIncomeCubit>()
                             .clearSelectedSource();
                         NavigationService.navigateTo(
                           AppRoutes.sourceOfIncomeView,
-                          arguments: true, // showStepIndicator = false
+                          arguments: {
+                            'showStepIndicator': true,
+                            'startInForm': true,
+                          },
                         );
                       },
                       borderRadius: BorderRadius.circular(50.r),

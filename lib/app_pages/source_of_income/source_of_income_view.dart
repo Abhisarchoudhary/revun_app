@@ -36,10 +36,16 @@ class SourceOfIncomeView extends StatefulWidget {
   final bool? showStepIndicator;
   final bool hideContinueButton;
 
+  /// When true, open directly on the add-income FORM instead of the summary,
+  /// even though saved incomes already exist (used by the "Additional Income"
+  /// button on the income list).
+  final bool startInForm;
+
   const SourceOfIncomeView({
     super.key,
     this.showStepIndicator,
     this.hideContinueButton = false,
+    this.startInForm = false,
   });
 
   @override
@@ -91,6 +97,8 @@ class _SourceOfIncomeViewState extends State<SourceOfIncomeView> {
   @override
   void initState() {
     super.initState();
+    // Opened explicitly to add another income: show the form, not the summary.
+    _showForm = widget.startInForm;
     final cubit = context.read<SourceOfIncomeCubit>();
     cubit.init();
     cubit.loadAllIncomeData();
@@ -112,6 +120,15 @@ class _SourceOfIncomeViewState extends State<SourceOfIncomeView> {
 
   void _resetFormAndShowList() {
     context.read<SourceOfIncomeCubit>().clearSelectedSource();
+
+    // When opened from the income list purely to add one entry, go back to that
+    // list (it auto-refreshes from the shared cubit) instead of showing THIS
+    // view's own summary — otherwise two list pages stack up.
+    if (widget.startInForm && mounted) {
+      Navigator.of(context).pop();
+      return;
+    }
+
     setState(() {
       _showForm = false;
       _currentStep = 2;

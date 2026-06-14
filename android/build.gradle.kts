@@ -21,6 +21,12 @@ subprojects {
     afterEvaluate {
         extensions.findByName("android")?.let { ext ->
             (ext as com.android.build.gradle.BaseExtension).apply {
+                // Some plugins (e.g. awesome_notifications) still call the
+                // deprecated `compileSdkVersion 34`, which on AGP 8.9+ fails to
+                // populate the compileSdk provider — the Java compile task then
+                // throws "Cannot query the value of this provider...". Forcing it
+                // to the app's level repopulates the provider.
+                compileSdkVersion(36)
                 compileOptions {
                     sourceCompatibility = JavaVersion.VERSION_17
                     targetCompatibility = JavaVersion.VERSION_17
