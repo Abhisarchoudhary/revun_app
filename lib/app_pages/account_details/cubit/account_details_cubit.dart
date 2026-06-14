@@ -2,6 +2,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:revun/api/api_service/account_details.dart';
 import 'package:revun/app_pages/account_details/cubit/account_details_state.dart';
 import 'package:revun/models/account_details/account_information_model.dart';
+import 'package:revun/models/source_of_income_model.dart';
 import 'package:revun/routes/app_pages.dart';
 import 'package:revun/utils/navigation.dart';
 
@@ -281,23 +282,17 @@ class AccountDetailsCubit extends Cubit<AccountDetailsState> {
     return filledFields / totalFields;
   }
 
-  double _calculateSourceOfIncomeProgress(List<dynamic>? incomes) {
+  double _calculateSourceOfIncomeProgress(List<SourceOfIncomeModel>? incomes) {
     if (incomes == null || incomes.isEmpty) return 0.0;
 
-    // Take only the first income for simplicity
+    // Take only the first income for simplicity. The list holds typed
+    // SourceOfIncomeModel objects (not raw maps), so read the field directly.
     final first = incomes.first;
-    if (first is! Map<String, dynamic>) return 0.0;
 
     int filled = 0;
     int totalFields = 1;
-    // Fields we care about: source_of_income, employer/position_title/occupation, start_date, monthly_income
 
-    if ((first['source_of_income'] as String?)?.isNotEmpty == true) filled++;
-    // if ((first['position_title'] as String?)?.isNotEmpty == true) filled++;
-    // if ((first['occupation'] as String?)?.isNotEmpty == true) filled++;
-    // if ((first['employer'] as String?)?.isNotEmpty == true) filled++;
-    // // if ((first['start_date'] as String?)?.isNotEmpty == true) filled++;
-    // if (first['monthly_income'] != null && first['monthly_income'].toString().isNotEmpty) filled++;
+    if (first.sourceOfIncome?.isNotEmpty == true) filled++;
 
     return filled / totalFields;
   }

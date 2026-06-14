@@ -21,17 +21,39 @@ class _HavePetWidgetState extends State<HavePetWidget> {
   final FocusNode petWeightFocusNode = FocusNode();
   final FocusNode petOtherTypeFocusNode = FocusNode();
 
+  // Tracks which visible-field set is currently registered with the parent's
+  // keyboard toolbar, so we only re-register when it actually changes.
+  String? _registeredKey;
+
+  /// The text-field focus nodes actually visible for [state], in tab order.
+  /// petBreed and petOtherType are mutually exclusive (breed for normal pets,
+  /// other-type description only for "Other"), so registering only the visible
+  /// ones lets the toolbar show "Done" correctly on the last field (petWeight).
+  List<FocusNode> _visibleFocusNodes(PetsState state) {
+    if (state.petType == null) return const [];
+    if (state.petType == PetType.other) {
+      return [petNameFocusNode, petOtherTypeFocusNode, petWeightFocusNode];
+    }
+    return [petNameFocusNode, petBreedFocusNode, petWeightFocusNode];
+  }
+
+  void _registerVisibleFocusNodes(PetsState state) {
+    final key =
+        state.petType == null
+            ? 'none'
+            : (state.petType == PetType.other ? 'other' : 'normal');
+    if (_registeredKey == key) return;
+    _registeredKey = key;
+    widget.onFocusNodesReady?.call(_visibleFocusNodes(state));
+  }
+
   @override
   void initState() {
     // context.read<PetsCubit>().init();
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      widget.onFocusNodesReady?.call([
-        petNameFocusNode,
-        petBreedFocusNode,
-        petOtherTypeFocusNode,
-        petWeightFocusNode,
-      ]);
+      if (!mounted) return;
+      _registerVisibleFocusNodes(context.read<PetsCubit>().state);
     });
   }
 
@@ -95,6 +117,12 @@ class _HavePetWidgetState extends State<HavePetWidget> {
     return BlocBuilder<PetsCubit, PetsState>(
       builder: (context, state) {
         _syncControllersWithState(state);
+
+        // Keep the keyboard toolbar wired to the fields actually shown for the
+        // current pet type, so its "Done" appears on the last visible field.
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (mounted) _registerVisibleFocusNodes(state);
+        });
 
         if (state.havePets == HavePets.no || state.havePets == null) {
           return SizedBox.shrink();

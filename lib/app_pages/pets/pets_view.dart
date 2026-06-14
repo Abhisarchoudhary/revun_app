@@ -12,6 +12,7 @@ import 'package:revun/common_widget/keyboard_toolbar.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
+import 'package:revun/utils/keyboard_scroll.dart';
 import 'package:revun/utils/navigation.dart';
 import 'package:revun/utils/svg_icon.dart';
 
@@ -31,6 +32,18 @@ class _PetsViewState extends State<PetsView> {
   bool _isKeyboardVisible = false;
   List<FocusNode> _havePetFocusNodes = const [];
 
+  // Controls the form ListView so a focused field can be scrolled above the
+  // keyboard (the Scaffold uses resizeToAvoidBottomInset: false).
+  final ScrollController _scrollController = ScrollController();
+
+  /// On focus, wait for the keyboard to animate in, then lift the field above it.
+  void _autoScrollOnFocus(FocusNode node) {
+    Future.delayed(const Duration(milliseconds: 250), () {
+      if (!mounted || !node.hasFocus) return;
+      scrollFocusedAboveKeyboard(node, _scrollController);
+    });
+  }
+
   @override
   void initState() {
     // context.read<PetsCubit>().init();
@@ -42,6 +55,7 @@ class _PetsViewState extends State<PetsView> {
     for (final node in _havePetFocusNodes) {
       node.removeListener(_onFocusChanged);
     }
+    _scrollController.dispose();
     super.dispose();
   }
 
@@ -59,6 +73,13 @@ class _PetsViewState extends State<PetsView> {
     final visible = _havePetFocusNodes.any((n) => n.hasFocus);
     if (visible != _isKeyboardVisible) {
       setState(() => _isKeyboardVisible = visible);
+    }
+    // Auto-scroll the focused field above the keyboard.
+    for (final node in _havePetFocusNodes) {
+      if (node.hasFocus) {
+        _autoScrollOnFocus(node);
+        break;
+      }
     }
   }
 
@@ -243,162 +264,179 @@ class _PetsViewState extends State<PetsView> {
               SafeArea(
                 top: false,
                 child: Column(
-            children: [
-              Expanded(
-                flex: 1,
-                child: ListView(
-                  padding: EdgeInsets.symmetric(
-                    horizontal: 14.w,
-                    // vertical: 20.h,
-                  ),
                   children: [
-                    24.verticalSpace,
-                    Text(
-                      AppLocalizations.of(context).petsDoYouHaveAPetQuestion,
-                      style: AppTextStyleSU.regular16(AppColors.subTextColor2),
-                    ),
-                    8.verticalSpace,
-                    Builder(
-                      builder: (context) {
-                        var border = OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(8.r),
-                          borderSide: BorderSide(
-                            color:
-                                state.havePetsError?.isError == true
-                                    ? AppColors.errorColor
-                                    : AppColors.backButtonBorderColor,
-                            width: 1.5,
-                          ),
-                        );
-                        return DropdownButtonFormField2<HavePets>(
-                          isExpanded: true,
-                          value: state.havePets,
-                          decoration: InputDecoration(
-                            contentPadding: const EdgeInsets.symmetric(
-                              vertical: 16,
-                            ),
-                            border: border,
-                            enabledBorder: border,
-                            focusedBorder: border,
-                            errorBorder: border,
-                            focusedErrorBorder: border,
-                          ),
-                          hint: Text(
-                            AppLocalizations.of(context).petsSelectHint,
-                            style: AppTextStyleSU.regular18(
-                              AppColors.lightText,
+                    Expanded(
+                      flex: 1,
+                      child: ListView(
+                        controller: _scrollController,
+                        // resizeToAvoidBottomInset is false so the list isn't
+                        // shrunk by the keyboard. Add the keyboard inset plus
+                        // extra room so the auto-scroll can lift even the lowest
+                        // field clear of the keyboard and the toolbar.
+                        padding: EdgeInsets.only(
+                          left: 14.w,
+                          right: 14.w,
+                          bottom: MediaQuery.of(context).viewInsets.bottom > 0
+                              ? MediaQuery.of(context).viewInsets.bottom + 80.h
+                              : 0.0,
+                        ),
+                        children: [
+                          24.verticalSpace,
+                          Text(
+                            AppLocalizations.of(
+                              context,
+                            ).petsDoYouHaveAPetQuestion,
+                            style: AppTextStyleSU.regular16(
+                              AppColors.subTextColor2,
                             ),
                           ),
-                          selectedItemBuilder: (context) {
-                            return HavePets.values.map((item) {
-                              final label =
-                                  "${item.name[0].toUpperCase()}${item.name.substring(1)}";
-
-                              return Text(
-                                label,
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: AppTextStyleSU.regular18(
-                                  AppColors.primaryColor,
+                          8.verticalSpace,
+                          Builder(
+                            builder: (context) {
+                              var border = OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(8.r),
+                                borderSide: BorderSide(
+                                  color:
+                                      state.havePetsError?.isError == true
+                                          ? AppColors.errorColor
+                                          : AppColors.backButtonBorderColor,
+                                  width: 1.5,
                                 ),
                               );
-                            }).toList();
-                          },
+                              return DropdownButtonFormField2<HavePets>(
+                                isExpanded: true,
+                                value: state.havePets,
+                                decoration: InputDecoration(
+                                  contentPadding: const EdgeInsets.symmetric(
+                                    vertical: 16,
+                                  ),
+                                  border: border,
+                                  enabledBorder: border,
+                                  focusedBorder: border,
+                                  errorBorder: border,
+                                  focusedErrorBorder: border,
+                                ),
+                                hint: Text(
+                                  AppLocalizations.of(context).petsSelectHint,
+                                  style: AppTextStyleSU.regular18(
+                                    AppColors.lightText,
+                                  ),
+                                ),
+                                selectedItemBuilder: (context) {
+                                  return HavePets.values.map((item) {
+                                    final label =
+                                        "${item.name[0].toUpperCase()}${item.name.substring(1)}";
 
-                          items:
-                              HavePets.values
-                                  .map(
-                                    (item) => DropdownMenuItem<HavePets>(
-                                      value: item,
-                                      child: Text(
-                                        item.label,
-                                        style: AppTextStyleSU.regular16(
-                                          AppColors.primaryText,
-                                        ),
+                                    return Text(
+                                      label,
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: AppTextStyleSU.regular18(
+                                        AppColors.primaryColor,
                                       ),
-                                    ),
-                                  )
-                                  .toList(),
-                          validator: (value) {
-                            if (value == null) {
-                              return AppLocalizations.of(
-                                context,
-                              ).petsSelectWhetherYouHavePets;
-                            }
-                            return null;
-                          },
-                          onChanged: (value) {
-                            context.read<PetsCubit>().selectHavePets(value);
-                          },
-                          buttonStyleData: const ButtonStyleData(
-                            padding: EdgeInsets.only(right: 8),
-                          ),
-                          iconStyleData: const IconStyleData(
-                            icon: Icon(
-                              Icons.keyboard_arrow_down,
-                              color: AppColors.primaryColor,
-                            ),
-                            iconSize: 24,
-                          ),
-                          dropdownStyleData: DropdownStyleData(
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(15),
-                            ),
-                          ),
-                          menuItemStyleData: const MenuItemStyleData(
-                            padding: EdgeInsets.symmetric(horizontal: 16),
-                          ),
-                        );
-                      },
-                    ),
+                                    );
+                                  }).toList();
+                                },
 
-                    24.verticalSpace,
-                    // Show the existing pet details form
-                    HavePetWidget(onFocusNodesReady: _onFocusNodesReady),
-                  ],
-                ),
-              ),
-              Padding(
-                padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
-                child: Column(
-                  children: [
-                    AppCommonButtonContainer(
-                      onPressed: () {
-                        if (context.read<PetsCubit>().isPetDetailsValid) {
-                          if (state.havePets == HavePets.yes) {
-                            NavigationService.navigateTo(
-                              AppRoutes.petsPhotoView,
-                            );
-                          } else {
-                            // "No pets" — persist the selection before exiting.
-                            context.read<PetsCubit>().onNoPets(context);
-                          }
-                        } else {
-                          context.read<PetsCubit>().checkFormValidation();
-                        }
-                      },
-                      backgroundColor:
-                          context.read<PetsCubit>().isPetDetailsValid
-                              ? AppColors.newPrimaryColor
-                              : AppColors.lightWhiteTextColor,
-                      text: "",
-                      borderRadius: BorderRadius.circular(16.r),
-                      child: Text(
-                        AppLocalizations.of(context).petsNextButton,
-                        style: AppTextStyleSU.semiBold16(
-                          context.read<PetsCubit>().isPetDetailsValid
-                              ? AppColors.textWhiteColor
-                              : AppColors.buttonDisabledColor,
-                        ),
+                                items:
+                                    HavePets.values
+                                        .map(
+                                          (item) => DropdownMenuItem<HavePets>(
+                                            value: item,
+                                            child: Text(
+                                              item.label,
+                                              style: AppTextStyleSU.regular16(
+                                                AppColors.primaryText,
+                                              ),
+                                            ),
+                                          ),
+                                        )
+                                        .toList(),
+                                validator: (value) {
+                                  if (value == null) {
+                                    return AppLocalizations.of(
+                                      context,
+                                    ).petsSelectWhetherYouHavePets;
+                                  }
+                                  return null;
+                                },
+                                onChanged: (value) {
+                                  context.read<PetsCubit>().selectHavePets(
+                                    value,
+                                  );
+                                },
+                                buttonStyleData: const ButtonStyleData(
+                                  padding: EdgeInsets.only(right: 8),
+                                ),
+                                iconStyleData: const IconStyleData(
+                                  icon: Icon(
+                                    Icons.keyboard_arrow_down,
+                                    color: AppColors.primaryColor,
+                                  ),
+                                  iconSize: 24,
+                                ),
+                                dropdownStyleData: DropdownStyleData(
+                                  decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(15),
+                                  ),
+                                ),
+                                menuItemStyleData: const MenuItemStyleData(
+                                  padding: EdgeInsets.symmetric(horizontal: 16),
+                                ),
+                              );
+                            },
+                          ),
+
+                          24.verticalSpace,
+                          // Show the existing pet details form
+                          HavePetWidget(onFocusNodesReady: _onFocusNodesReady),
+                        ],
                       ),
                     ),
-                    16.verticalSpace,
-                    // HalfStepIndicator(index: 7, totalSteps: 10),
-                    16.verticalSpace,
+                    Padding(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 16.w,
+                        vertical: 8.h,
+                      ),
+                      child: Column(
+                        children: [
+                          AppCommonButtonContainer(
+                            onPressed: () {
+                              if (context.read<PetsCubit>().isPetDetailsValid) {
+                                if (state.havePets == HavePets.yes) {
+                                  NavigationService.navigateTo(
+                                    AppRoutes.petsPhotoView,
+                                  );
+                                } else {
+                                  // "No pets" — persist the selection before exiting.
+                                  context.read<PetsCubit>().onNoPets(context);
+                                }
+                              } else {
+                                context.read<PetsCubit>().checkFormValidation();
+                              }
+                            },
+                            backgroundColor:
+                                context.read<PetsCubit>().isPetDetailsValid
+                                    ? AppColors.newPrimaryColor
+                                    : AppColors.lightWhiteTextColor,
+                            text: "",
+                            borderRadius: BorderRadius.circular(16.r),
+                            child: Text(
+                              AppLocalizations.of(context).petsNextButton,
+                              style: AppTextStyleSU.semiBold16(
+                                context.read<PetsCubit>().isPetDetailsValid
+                                    ? AppColors.textWhiteColor
+                                    : AppColors.buttonDisabledColor,
+                              ),
+                            ),
+                          ),
+                          16.verticalSpace,
+                          // HalfStepIndicator(index: 7, totalSteps: 10),
+                          16.verticalSpace,
+                        ],
+                      ),
+                    ),
                   ],
-                ),
-              ),
-            ],
                 ),
               ),
               if (_isKeyboardVisible && _havePetFocusNodes.isNotEmpty)

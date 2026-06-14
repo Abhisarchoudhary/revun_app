@@ -45,7 +45,15 @@ class SourceOfIncomeState {
   final String? phoneErrorText;
   final String? schoolName;
   final bool? isEmailValid;
+
+  /// True while a form step is being SUBMITTED (drives the Next/Save button
+  /// spinner). Kept separate from [isListLoading] so loading the saved-income
+  /// list never makes the submit button look busy.
   final bool? isLoading;
+
+  /// True while the saved-income list is being (re)loaded from the API. Drives
+  /// the list view's loader only — not the submit button.
+  final bool? isListLoading;
   final String? errorMessage;
   final bool? isFirstSave;
   final bool? isPhoneButtonEnabled;
@@ -78,6 +86,7 @@ class SourceOfIncomeState {
     this.isEmailValid = false,
     this.sourceOfIncomeList = const [],
     this.isLoading = false,
+    this.isListLoading = false,
     this.errorMessage,
     this.isFirstSave = true,
     this.isPhoneButtonEnabled = false,
@@ -113,6 +122,7 @@ class SourceOfIncomeState {
     bool? isEmailValid,
     List<SourceOfIncomeData>? sourceOfIncomeList,
     bool? isLoading,
+    bool? isListLoading,
     String? errorMessage,
     bool? isFirstSave,
     bool? isPhoneButtonEnabled,
@@ -147,6 +157,7 @@ class SourceOfIncomeState {
       schoolName: schoolName ?? this.schoolName,
       isEmailValid: isEmailValid ?? this.isEmailValid,
       isLoading: isLoading ?? this.isLoading,
+      isListLoading: isListLoading ?? this.isListLoading,
       errorMessage: errorMessage ?? this.errorMessage,
       isFirstSave: isFirstSave ?? this.isFirstSave,
       isPhoneButtonEnabled: isPhoneButtonEnabled ?? this.isPhoneButtonEnabled,

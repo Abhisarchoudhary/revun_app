@@ -247,12 +247,21 @@ class IntroductoryVideoCubit extends Cubit<IntroductoryVideoState> {
         uploadFile,
       );
 
-      if (response != null) {
+      // _handleError returns the error body (e.g. {statusCode: 500, ...}) which
+      // is non-null, so a plain null check treats failures as success. Require an
+      // actual success flag / 2xx status instead.
+      final statusCode = response?['statusCode'];
+      final isSuccess =
+          response != null &&
+          (response['success'] == true ||
+              (statusCode is int && statusCode >= 200 && statusCode < 300));
+
+      if (isSuccess) {
         context.read<AccountDetailsCubit>().fetchAccountInformation();
         log("✅ Introductory video uploaded successfully: $response");
         emit(state.copyWith(isLoading: false, hasError: false));
       } else {
-        log("❌ Failed to upload introductory video");
+        log("❌ Failed to upload introductory video: $response");
         emit(
           state.copyWith(
             isLoading: false,

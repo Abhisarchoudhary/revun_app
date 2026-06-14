@@ -15254,7 +15254,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get petsDeleteSelectedPetsConfirm =>
-      'Are you sure you want to delete selected\nPet?';
+      'Are you sure you want to delete this pet?';
 
   @override
   String get petsCancel => 'Cancel';
@@ -17026,11 +17026,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sourceIncomeSkip => 'Skip';
 
   @override
-  String get sourceIncomeDeleteSelectedTitle => 'Delete selected income?';
+  String get sourceIncomeDeleteSelectedTitle => 'Delete selected Income?';
 
   @override
   String get sourceIncomeDeleteSelectedConfirm =>
-      'Are you sure you want to Delete selected\nIncome?';
+      'Are you sure you want to delete this income\nsource?';
 
   @override
   String get sourceIncomeCancel => 'Cancel';

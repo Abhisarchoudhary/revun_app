@@ -19,6 +19,7 @@ import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
+import 'package:revun/utils/keyboard_scroll.dart';
 import 'package:revun/utils/navigation.dart';
 import 'package:revun/utils/svg_icon.dart';
 
@@ -57,6 +58,10 @@ class _SourceOfIncomeViewState extends State<SourceOfIncomeView> {
 
   bool _isKeyboardVisible = false;
   List<FocusNode> _activeFocusNodes = const [];
+
+  /// Submit handler of the currently shown form step (step2/step3), so the
+  /// keyboard toolbar's "Done" can do the same thing as the bottom button.
+  VoidCallback? _onKeyboardDone;
 
   void _onFocusNodesReady(List<FocusNode> nodes) {
     for (final n in _activeFocusNodes) {
@@ -127,15 +132,21 @@ class _SourceOfIncomeViewState extends State<SourceOfIncomeView> {
                   context,
                 ).sourceIncomeIncludedTaxBenefitsDescription,
             bulletPoints: [
-              AppLocalizations.of(context).sourceIncomeProvincialTerritorialBenefits,
+              AppLocalizations.of(
+                context,
+              ).sourceIncomeProvincialTerritorialBenefits,
               AppLocalizations.of(context).sourceIncomeCanadaChildBenefit,
               AppLocalizations.of(context).sourceIncomeCanadaWorkersBenefit,
-              AppLocalizations.of(context).sourceIncomeClimateActionIncentivePayment,
+              AppLocalizations.of(
+                context,
+              ).sourceIncomeClimateActionIncentivePayment,
               AppLocalizations.of(context).sourceIncomeDisabilityTaxCredit,
               AppLocalizations.of(context).sourceIncomeEmploymentInsurance,
               AppLocalizations.of(context).sourceIncomeGstHstCredit,
               AppLocalizations.of(context).sourceIncomeOldAgeSecurity,
-              AppLocalizations.of(context).sourceIncomeGuaranteedIncomeSupplement,
+              AppLocalizations.of(
+                context,
+              ).sourceIncomeGuaranteedIncomeSupplement,
             ],
             addition: true,
             primaryButtonText:
@@ -190,7 +201,9 @@ class _SourceOfIncomeViewState extends State<SourceOfIncomeView> {
                   children: [
                     8.verticalSpace,
                     Text(
-                      AppLocalizations.of(context).sourceIncomeDeleteSelectedTitle,
+                      AppLocalizations.of(
+                        context,
+                      ).sourceIncomeDeleteSelectedTitle,
                       style: AppTextStyleSU.semiBold20(AppColors.primaryText),
                       textAlign: TextAlign.center,
                     ),
@@ -211,7 +224,8 @@ class _SourceOfIncomeViewState extends State<SourceOfIncomeView> {
                         Expanded(
                           child: AppCommonButton(
                             height: 50,
-                            text: AppLocalizations.of(context).sourceIncomeCancel,
+                            text:
+                                AppLocalizations.of(context).sourceIncomeCancel,
                             onPressed: () {
                               Navigator.of(dialogContext).pop();
                             },
@@ -227,7 +241,8 @@ class _SourceOfIncomeViewState extends State<SourceOfIncomeView> {
                         Expanded(
                           child: AppCommonButton(
                             height: 50,
-                            text: AppLocalizations.of(context).sourceIncomeDelete,
+                            text:
+                                AppLocalizations.of(context).sourceIncomeDelete,
                             backgroundColor: AppColors.textWhiteColor,
                             borderColor: AppColors.textWhiteColor,
                             onPressed: () {
@@ -268,7 +283,9 @@ class _SourceOfIncomeViewState extends State<SourceOfIncomeView> {
       case SourceOfIncomeType.selfEmployed:
         return AppLocalizations.of(context).sourceIncomeTypeSelfEmployed;
       case SourceOfIncomeType.governmentAssistance:
-        return AppLocalizations.of(context).sourceIncomeTypeGovernmentAssistance;
+        return AppLocalizations.of(
+          context,
+        ).sourceIncomeTypeGovernmentAssistance;
       case SourceOfIncomeType.studentNoIncome:
         return AppLocalizations.of(context).sourceIncomeTypeStudentNoIncome;
       case SourceOfIncomeType.studentSupported:
@@ -320,7 +337,11 @@ class _SourceOfIncomeViewState extends State<SourceOfIncomeView> {
                   left: 0,
                   right: 0,
                   bottom: MediaQuery.of(context).viewInsets.bottom,
-                  child: KeyboardToolbar(focusNodes: _activeFocusNodes, showSkip: false),
+                  child: KeyboardToolbar(
+                    focusNodes: _activeFocusNodes,
+                    showSkip: false,
+                    onDone: () => _onKeyboardDone?.call(),
+                  ),
                 ),
             ],
           ),
@@ -472,7 +493,7 @@ class _SourceOfIncomeViewState extends State<SourceOfIncomeView> {
                   }
                 },
                 child: Padding(
-                  padding: EdgeInsets.symmetric(vertical: 12.h),
+                  padding: EdgeInsets.symmetric(vertical: 20.h),
                   child: Row(
                     children: [
                       if (_isDeleteMode) ...[
@@ -554,8 +575,8 @@ class _SourceOfIncomeViewState extends State<SourceOfIncomeView> {
                   backgroundColor: AppColors.textWhiteColor,
                   prefixIcon: SvgIcon(
                     assetPath: ImagePath.deleteIcon2,
-                    height: 18.h,
-                    width: 18.w,
+                    height: 20.h,
+                    width: 20.w,
                     color: AppColors.errorColor,
                   ),
                 ),
@@ -607,12 +628,14 @@ class _SourceOfIncomeViewState extends State<SourceOfIncomeView> {
           onNext: _goToNextStep,
           onComplete: _resetFormAndShowList,
           onFocusNodesReady: _onFocusNodesReady,
+          onSubmitReady: (handler) => _onKeyboardDone = handler,
         );
       case 3:
         return Step3SourceOfIncomeView(
           showStepIndicator: widget.showStepIndicator ?? true,
           onComplete: _resetFormAndShowList,
           onFocusNodesReady: _onFocusNodesReady,
+          onSubmitReady: (handler) => _onKeyboardDone = handler,
         );
       default:
         return Step2SourceOfIncomeView(
@@ -620,6 +643,7 @@ class _SourceOfIncomeViewState extends State<SourceOfIncomeView> {
           onNext: _goToNextStep,
           onComplete: _resetFormAndShowList,
           onFocusNodesReady: _onFocusNodesReady,
+          onSubmitReady: (handler) => _onKeyboardDone = handler,
         );
     }
   }
@@ -717,7 +741,10 @@ class _SourceOfIncomeView2State extends State<SourceOfIncomeView2> {
               left: 0,
               right: 0,
               bottom: MediaQuery.of(context).viewInsets.bottom,
-              child: KeyboardToolbar(focusNodes: _activeFocusNodes, showSkip: false),
+              child: KeyboardToolbar(
+                focusNodes: _activeFocusNodes,
+                showSkip: false,
+              ),
             ),
         ],
       ),
@@ -771,21 +798,11 @@ class _SourceOfIncomeView3State extends State<SourceOfIncomeView3> {
         title: AppLocalizations.of(context).sourceIncomeTitle,
         leading: InkWell(
           onTap: () {
-            // Navigate back to Step 2 of the main flow
-            Navigator.of(context).pushReplacement(
-              MaterialPageRoute(
-                builder: (context) {
-                  final view = SourceOfIncomeView(
-                    showStepIndicator: widget.showStepIndicator,
-                  );
-                  // Set the step to 2 when coming from Step 3
-                  WidgetsBinding.instance.addPostFrameCallback((_) {
-                    (view as dynamic).setCurrentStep(2);
-                  });
-                  return view;
-                },
-              ),
-            );
+            // Just pop back to the existing Step 2 page already sitting below
+            // this route. Pushing a fresh SourceOfIncomeView here would stack a
+            // duplicate Step 2 on top of the original, so repeated forward/back
+            // trips pile up stale Step 2 pages.
+            Navigator.of(context).pop();
           },
           borderRadius: BorderRadius.circular(50),
           child: SizedBox(
@@ -815,7 +832,10 @@ class _SourceOfIncomeView3State extends State<SourceOfIncomeView3> {
               left: 0,
               right: 0,
               bottom: MediaQuery.of(context).viewInsets.bottom,
-              child: KeyboardToolbar(focusNodes: _activeFocusNodes, showSkip: false),
+              child: KeyboardToolbar(
+                focusNodes: _activeFocusNodes,
+                showSkip: false,
+              ),
             ),
         ],
       ),

@@ -13,6 +13,7 @@ import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
+import 'package:revun/utils/keyboard_scroll.dart';
 import 'package:revun/utils/navigation.dart';
 import 'package:revun/utils/svg_icon.dart';
 
@@ -41,6 +42,10 @@ class _ReferencesViewState extends State<ReferencesView> {
   final FocusNode emailFocusNode = FocusNode();
   final FocusNode phoneFocusNode = FocusNode();
 
+  // Controls the form ListView so a focused field can be scrolled above the
+  // keyboard (the Scaffold uses resizeToAvoidBottomInset: false).
+  final ScrollController _scrollController = ScrollController();
+
   bool _isKeyboardVisible = false;
 
   void _updateKeyboardVisibility() {
@@ -52,6 +57,15 @@ class _ReferencesViewState extends State<ReferencesView> {
     if (hasFocus != _isKeyboardVisible) {
       setState(() => _isKeyboardVisible = hasFocus);
     }
+  }
+
+  /// On focus, wait for the keyboard to animate in, then lift the field above it.
+  void _autoScrollOnFocus(FocusNode node) {
+    if (!node.hasFocus) return;
+    Future.delayed(const Duration(milliseconds: 250), () {
+      if (!mounted || !node.hasFocus) return;
+      scrollFocusedAboveKeyboard(node, _scrollController);
+    });
   }
 
   // Time known options for dropdown
@@ -99,6 +113,16 @@ class _ReferencesViewState extends State<ReferencesView> {
     surnameFocusNode.addListener(_updateKeyboardVisibility);
     emailFocusNode.addListener(_updateKeyboardVisibility);
     phoneFocusNode.addListener(_updateKeyboardVisibility);
+
+    // Auto-scroll a tapped field above the keyboard.
+    for (final node in [
+      firstnameFocusNode,
+      surnameFocusNode,
+      emailFocusNode,
+      phoneFocusNode,
+    ]) {
+      node.addListener(() => _autoScrollOnFocus(node));
+    }
 
     super.initState();
   }
@@ -250,6 +274,7 @@ class _ReferencesViewState extends State<ReferencesView> {
     surnameFocusNode.dispose();
     emailFocusNode.dispose();
     phoneFocusNode.dispose();
+    _scrollController.dispose();
 
     super.dispose();
   }
@@ -321,6 +346,16 @@ class _ReferencesViewState extends State<ReferencesView> {
                     children: [
                       Expanded(
                         child: ListView(
+                          controller: _scrollController,
+                          // resizeToAvoidBottomInset is false so the list isn't
+                          // shrunk by the keyboard. Add the keyboard inset plus
+                          // extra room so the auto-scroll can lift even the
+                          // lowest field clear of the keyboard and the toolbar.
+                          padding: EdgeInsets.only(
+                            bottom: MediaQuery.of(context).viewInsets.bottom > 0
+                                ? MediaQuery.of(context).viewInsets.bottom + 80.h
+                                : 0.0,
+                          ),
                           children: [
                             24.verticalSpace,
 

@@ -72,6 +72,12 @@ class _KeyboardToolbarState extends State<KeyboardToolbar> {
     super.initState();
     for (int i = 0; i < widget.focusNodes.length; i++) {
       widget.focusNodes[i].addListener(_onFocusChanged);
+      // Seed the index from whichever field already has focus, in case the
+      // toolbar mounts after the field was focused (e.g. tapping the last
+      // field directly) — otherwise it would wrongly show "Next" on the last.
+      if (widget.focusNodes[i].hasFocus) {
+        _currentIndex = i;
+      }
     }
   }
 

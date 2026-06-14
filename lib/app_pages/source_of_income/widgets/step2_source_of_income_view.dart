@@ -6,6 +6,10 @@ class Step2SourceOfIncomeView extends StatefulWidget {
   final VoidCallback? onPrevious;
   final VoidCallback? onComplete;
   final ValueChanged<List<FocusNode>>? onFocusNodesReady;
+
+  /// Registers this step's submit handler with the parent so the keyboard
+  /// toolbar's "Done" can trigger the same action as the bottom button.
+  final ValueChanged<VoidCallback>? onSubmitReady;
   const Step2SourceOfIncomeView({
     super.key,
     this.showStepIndicator = true,
@@ -13,6 +17,7 @@ class Step2SourceOfIncomeView extends StatefulWidget {
     this.onPrevious,
     this.onComplete,
     this.onFocusNodesReady,
+    this.onSubmitReady,
   });
 
   @override
@@ -34,8 +39,51 @@ class _Step2SourceOfIncomeViewState extends State<Step2SourceOfIncomeView> {
   final FocusNode schoolNameFocusNode = FocusNode();
   final FocusNode currentRoleFocusNode = FocusNode();
 
+  // Controls the form ListView so a focused field can be scrolled above the
+  // keyboard (the Scaffold uses resizeToAvoidBottomInset: false).
+  final ScrollController _scrollController = ScrollController();
+
   // Add flag to track if submit was attempted
   bool hasAttemptedSubmit = false;
+
+  /// On focus, wait for the keyboard to animate in, then lift the field above it.
+  void _autoScrollOnFocus(FocusNode node) {
+    if (!node.hasFocus) return;
+    Future.delayed(const Duration(milliseconds: 250), () {
+      if (!mounted || !node.hasFocus) return;
+      scrollFocusedAboveKeyboard(node, _scrollController);
+    });
+  }
+
+  // Tracks which income type's focus nodes are currently registered with the
+  // parent's keyboard toolbar, so we only re-register when it actually changes.
+  SourceOfIncomeType? _registeredType;
+
+  /// The text-field focus nodes that are actually visible for [type], in tab
+  /// order. The toolbar uses the LAST of these to decide when to show "Done"
+  /// (and fire onDone) — so registering only the visible ones is what makes the
+  /// toolbar's "Done" submit correctly instead of getting stuck on "Next".
+  List<FocusNode> _visibleFocusNodes(SourceOfIncomeType? type) {
+    switch (type) {
+      case SourceOfIncomeType.employed:
+        return [currentRoleFocusNode, monthlyIncomeFocusNode];
+      case SourceOfIncomeType.selfEmployed:
+      case SourceOfIncomeType.governmentAssistance:
+        return [monthlyIncomeFocusNode];
+      case SourceOfIncomeType.studentSupported:
+        return [schoolNameFocusNode, monthlyIncomeFocusNode];
+      case SourceOfIncomeType.studentNoIncome:
+        return [schoolNameFocusNode];
+      default:
+        return const [];
+    }
+  }
+
+  void _registerVisibleFocusNodes(SourceOfIncomeType? type) {
+    if (_registeredType == type) return;
+    _registeredType = type;
+    widget.onFocusNodesReady?.call(_visibleFocusNodes(type));
+  }
 
   void clearControllers() {
     monthlyIncomeController.clear();
@@ -49,11 +97,22 @@ class _Step2SourceOfIncomeViewState extends State<Step2SourceOfIncomeView> {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      widget.onFocusNodesReady?.call([
-        monthlyIncomeFocusNode,
-        schoolNameFocusNode,
-        currentRoleFocusNode,
-      ]);
+      if (!mounted) return;
+      _registerVisibleFocusNodes(
+        context.read<SourceOfIncomeCubit>().state.sourceOfIncomeType,
+      );
+    });
+    // Auto-scroll a tapped field above the keyboard.
+    for (final node in [
+      monthlyIncomeFocusNode,
+      schoolNameFocusNode,
+      currentRoleFocusNode,
+    ]) {
+      node.addListener(() => _autoScrollOnFocus(node));
+    }
+    // Let the keyboard toolbar's "Done" run the same submit as the bottom button.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      widget.onSubmitReady?.call(_handleFormSubmit);
     });
     // Delay the initialization to avoid conflicts
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -176,6 +235,7 @@ class _Step2SourceOfIncomeViewState extends State<Step2SourceOfIncomeView> {
     monthlyIncomeFocusNode.dispose();
     schoolNameFocusNode.dispose();
     currentRoleFocusNode.dispose();
+    _scrollController.dispose();
 
     super.dispose();
   }
@@ -184,6 +244,10 @@ class _Step2SourceOfIncomeViewState extends State<Step2SourceOfIncomeView> {
   Widget build(BuildContext context) {
     return BlocListener<SourceOfIncomeCubit, SourceOfIncomeState>(
       listener: (context, state) {
+        // Keep the keyboard toolbar wired to the fields actually shown for the
+        // current income type, so its "Done" submits on the last visible field.
+        _registerVisibleFocusNodes(state.sourceOfIncomeType);
+
         // Update controllers when state changes (for prefilled data)
         if (state.monthlyIncome != null &&
             monthlyIncomeController.text != state.monthlyIncome) {
@@ -218,6 +282,16 @@ class _Step2SourceOfIncomeViewState extends State<Step2SourceOfIncomeView> {
             children: [
               Expanded(
                 child: ListView(
+                  controller: _scrollController,
+                  // resizeToAvoidBottomInset is false so the list isn't shrunk by
+                  // the keyboard. Add the keyboard inset plus extra room so the
+                  // auto-scroll can lift even the lowest field clear of the
+                  // keyboard and the floating toolbar.
+                  padding: EdgeInsets.only(
+                    bottom: MediaQuery.of(context).viewInsets.bottom > 0
+                        ? MediaQuery.of(context).viewInsets.bottom + 80.h
+                        : 0.0,
+                  ),
                   children: [
                     20.verticalSpace,
 

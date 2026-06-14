@@ -23,6 +23,7 @@ import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/constants.dart';
+import 'package:revun/utils/keyboard_scroll.dart';
 
 import '../../../common_widget/loading_indicator.dart';
 import 'package:flutter_image_compress/flutter_image_compress.dart';
@@ -57,7 +58,20 @@ class _BankDetailsViewState extends State<BankDetailsView> {
   final FocusNode transitNumberFocusNode = FocusNode();
   final FocusNode accountNumberFocusNode = FocusNode();
 
+  // Controls the form ListView so a focused field can be scrolled above the
+  // keyboard (the Scaffold uses resizeToAvoidBottomInset: false).
+  final ScrollController _scrollController = ScrollController();
+
   bool _isKeyboardVisible = false;
+
+  /// On focus, wait for the keyboard to animate in, then lift the field above it.
+  void _autoScrollOnFocus(FocusNode node) {
+    if (!node.hasFocus) return;
+    Future.delayed(const Duration(milliseconds: 250), () {
+      if (!mounted || !node.hasFocus) return;
+      scrollFocusedAboveKeyboard(node, _scrollController);
+    });
+  }
 
   void _updateKeyboardVisibility() {
     final hasFocus =
@@ -77,6 +91,16 @@ class _BankDetailsViewState extends State<BankDetailsView> {
     institutionNumberFocusNode.addListener(_updateKeyboardVisibility);
     transitNumberFocusNode.addListener(_updateKeyboardVisibility);
     accountNumberFocusNode.addListener(_updateKeyboardVisibility);
+
+    // Auto-scroll a tapped field above the keyboard.
+    for (final node in [
+      accountHolderNameFocusNode,
+      institutionNumberFocusNode,
+      transitNumberFocusNode,
+      accountNumberFocusNode,
+    ]) {
+      node.addListener(() => _autoScrollOnFocus(node));
+    }
 
     super.initState();
   }
@@ -222,6 +246,7 @@ class _BankDetailsViewState extends State<BankDetailsView> {
     transitNumberFocusNode.dispose();
     accountNumberFocusNode.dispose();
     bankSearchController.dispose();
+    _scrollController.dispose();
 
     super.dispose();
   }
@@ -264,6 +289,18 @@ class _BankDetailsViewState extends State<BankDetailsView> {
                       children: [
                         Expanded(
                           child: ListView(
+                            controller: _scrollController,
+                            // resizeToAvoidBottomInset is false so the list isn't
+                            // shrunk by the keyboard. Add the keyboard inset plus
+                            // extra room so the auto-scroll can lift even the
+                            // lowest field clear of the keyboard and the toolbar.
+                            padding: EdgeInsets.only(
+                              bottom:
+                                  MediaQuery.of(context).viewInsets.bottom > 0
+                                      ? MediaQuery.of(context).viewInsets.bottom +
+                                          80.h
+                                      : 0.0,
+                            ),
                             children: [
                               20.verticalSpace,
                               // Text(

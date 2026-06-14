@@ -81,7 +81,9 @@ class _PetListViewState extends State<PetListView> {
                     ),
                     24.verticalSpace,
                     Text(
-                      AppLocalizations.of(context).petsDeleteSelectedPetsConfirm,
+                      AppLocalizations.of(
+                        context,
+                      ).petsDeleteSelectedPetsConfirm,
                       style: AppTextStyleSU.regular16(
                         AppColors.primaryText,
                         textHeight: 1.25,
@@ -439,8 +441,8 @@ class _PetListViewState extends State<PetListView> {
                       backgroundColor: AppColors.textWhiteColor,
                       prefixIcon: SvgIcon(
                         assetPath: ImagePath.deleteIcon,
-                        height: 18.h,
-                        width: 18.w,
+                        height: 20.h,
+                        width: 20.w,
                         color: AppColors.errorTextColor,
                       ),
                     ),
