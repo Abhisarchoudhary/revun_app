@@ -14,6 +14,7 @@ import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
+import 'package:revun/utils/keyboard_scroll.dart';
 import 'package:revun/utils/svg_icon.dart';
 
 class VehiclesView extends StatefulWidget {
@@ -34,6 +35,10 @@ class _VehiclesViewState extends State<VehiclesView> {
   final FocusNode vehicleModelFocusNode = FocusNode();
   final FocusNode vehicleLicensePlateFocusNode = FocusNode();
 
+  // Controls the form ListView so a focused field can be scrolled above the
+  // keyboard (the Scaffold uses resizeToAvoidBottomInset: false).
+  final ScrollController _scrollController = ScrollController();
+
   bool _isKeyboardVisible = false;
 
   void _updateKeyboardVisibility() {
@@ -42,6 +47,15 @@ class _VehiclesViewState extends State<VehiclesView> {
     if (hasFocus != _isKeyboardVisible) {
       setState(() => _isKeyboardVisible = hasFocus);
     }
+  }
+
+  /// On focus, wait for the keyboard to animate in, then lift the field above it.
+  void _autoScrollOnFocus(FocusNode node) {
+    if (!node.hasFocus) return;
+    Future.delayed(const Duration(milliseconds: 250), () {
+      if (!mounted || !node.hasFocus) return;
+      scrollFocusedAboveKeyboard(node, _scrollController);
+    });
   }
 
   final MaskTextInputFormatter licensePlateFormatter = MaskTextInputFormatter(
@@ -56,6 +70,11 @@ class _VehiclesViewState extends State<VehiclesView> {
     _applyLicensePlateFormatting();
     vehicleModelFocusNode.addListener(_updateKeyboardVisibility);
     vehicleLicensePlateFocusNode.addListener(_updateKeyboardVisibility);
+
+    // Auto-scroll a tapped field above the keyboard.
+    for (final node in [vehicleModelFocusNode, vehicleLicensePlateFocusNode]) {
+      node.addListener(() => _autoScrollOnFocus(node));
+    }
   }
 
   void _goToNextStep() {
@@ -142,6 +161,7 @@ class _VehiclesViewState extends State<VehiclesView> {
     vehicleLicensePlateFocusNode.removeListener(_updateKeyboardVisibility);
     vehicleModelFocusNode.dispose();
     vehicleLicensePlateFocusNode.dispose();
+    _scrollController.dispose();
 
     super.dispose();
   }
@@ -187,9 +207,17 @@ class _VehiclesViewState extends State<VehiclesView> {
                   children: [
                     Expanded(
                       child: ListView(
-                        padding: EdgeInsets.symmetric(
-                          horizontal: 14.w,
-                          // vertical: 10.h,
+                        controller: _scrollController,
+                        // resizeToAvoidBottomInset is false so the list isn't
+                        // shrunk by the keyboard. Add the keyboard inset plus
+                        // extra room so the auto-scroll can lift even the lowest
+                        // field clear of the keyboard and the toolbar.
+                        padding: EdgeInsets.only(
+                          left: 14.w,
+                          right: 14.w,
+                          bottom: MediaQuery.of(context).viewInsets.bottom > 0
+                              ? MediaQuery.of(context).viewInsets.bottom + 80.h
+                              : 0.0,
                         ),
                         children: [
                           24.verticalSpace,
@@ -928,7 +956,9 @@ class _VehiclesViewState extends State<VehiclesView> {
                                     state.isLoading
                                         ? const LoadingIndicator()
                                         : Text(
-                                          AppLocalizations.of(context).vehiclesSave,
+                                          AppLocalizations.of(
+                                            context,
+                                          ).vehiclesSave,
                                           style: AppTextStyleSU.semiBold16(
                                             context
                                                     .read<VehiclesCubit>()

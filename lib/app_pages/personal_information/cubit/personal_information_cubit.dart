@@ -355,14 +355,18 @@ class PersonalInformationCubit extends Cubit<PersonalInformationState> {
     );
   }
 
-  void onNextButton1Pressed(BuildContext context, bool showStepIndicator) {
+  void onNextButton1Pressed(
+    BuildContext context,
+    bool showStepIndicator, {
+    bool runNameVerification = true,
+  }) {
     // Set loading state to true
     emit(state.copyWith(isLoading: true));
 
     // Detect whether the name changed BEFORE saving — saving refreshes the
     // cached account data, after which the "original" name would already match
     // the new values. If the name changed, identity verification must run.
-    final nameChanged = _isNameChanged(context);
+    final nameChanged = runNameVerification && _isNameChanged(context);
 
     // First save the data via API
     _savePersonalInformationStep1(context).then((_) async {

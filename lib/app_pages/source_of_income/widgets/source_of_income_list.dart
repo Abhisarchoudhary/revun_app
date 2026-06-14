@@ -78,7 +78,9 @@ class _SourceOfIncomeListViewState extends State<SourceOfIncomeListView> {
                   children: [
                     8.verticalSpace,
                     Text(
-                      AppLocalizations.of(context).sourceIncomeDeleteSelectedTitle,
+                      AppLocalizations.of(
+                        context,
+                      ).sourceIncomeDeleteSelectedTitle,
                       style: AppTextStyleSU.semiBold20(AppColors.primaryText),
                       textAlign: TextAlign.center,
                     ),
@@ -99,7 +101,8 @@ class _SourceOfIncomeListViewState extends State<SourceOfIncomeListView> {
                         Expanded(
                           child: AppCommonButton(
                             height: 50,
-                            text: AppLocalizations.of(context).sourceIncomeCancel,
+                            text:
+                                AppLocalizations.of(context).sourceIncomeCancel,
                             onPressed: () {
                               Navigator.of(context).pop();
                             },
@@ -116,7 +119,8 @@ class _SourceOfIncomeListViewState extends State<SourceOfIncomeListView> {
                         Expanded(
                           child: AppCommonButton(
                             height: 50,
-                            text: AppLocalizations.of(context).sourceIncomeDelete,
+                            text:
+                                AppLocalizations.of(context).sourceIncomeDelete,
                             backgroundColor: AppColors.textWhiteColor,
                             borderColor: AppColors.textWhiteColor,
                             onPressed: () {
@@ -158,7 +162,9 @@ class _SourceOfIncomeListViewState extends State<SourceOfIncomeListView> {
       case SourceOfIncomeType.selfEmployed:
         return AppLocalizations.of(context).sourceIncomeTypeSelfEmployed;
       case SourceOfIncomeType.governmentAssistance:
-        return AppLocalizations.of(context).sourceIncomeTypeGovernmentAssistance;
+        return AppLocalizations.of(
+          context,
+        ).sourceIncomeTypeGovernmentAssistance;
       case SourceOfIncomeType.studentNoIncome:
         return AppLocalizations.of(context).sourceIncomeTypeStudentNoIncome;
       case SourceOfIncomeType.studentSupported:
@@ -357,7 +363,7 @@ class _SourceOfIncomeListViewState extends State<SourceOfIncomeListView> {
         builder: (context, state) {
           final incomeList = state.sourceOfIncomeList ?? [];
 
-          if (state.isLoading == true) {
+          if (state.isListLoading == true) {
             return Center(child: AppLoader());
           }
 
@@ -547,7 +553,8 @@ class _SourceOfIncomeListViewState extends State<SourceOfIncomeListView> {
                         // );
                       },
                       borderRadius: BorderRadius.circular(16.r),
-                      text: AppLocalizations.of(context).sourceIncomeDeleteIncome,
+                      text:
+                          AppLocalizations.of(context).sourceIncomeDeleteIncome,
                       borderWidth: 1.5,
                       fontStyle: AppTextStyleSU.semiBold14(
                         AppColors.primaryColor,
@@ -570,17 +577,25 @@ class _SourceOfIncomeListViewState extends State<SourceOfIncomeListView> {
                     ),
                     child: AppCommonButtonContainer(
                       onPressed: () {
-                        // Clear any existing form data and navigate to step 2
+                        // Clear any existing form data and open the add-income
+                        // FORM directly (startInForm) — without it the view would
+                        // show the summary again because incomes already exist.
                         context
                             .read<SourceOfIncomeCubit>()
                             .clearSelectedSource();
                         NavigationService.navigateTo(
                           AppRoutes.sourceOfIncomeView,
-                          arguments: true, // showStepIndicator = false
+                          arguments: {
+                            'showStepIndicator': true,
+                            'startInForm': true,
+                          },
                         );
                       },
                       borderRadius: BorderRadius.circular(50.r),
-                      text: AppLocalizations.of(context).sourceIncomeAdditionalIncome,
+                      text:
+                          AppLocalizations.of(
+                            context,
+                          ).sourceIncomeAdditionalIncome,
                       height: 40.h,
                       width: 188.w,
                       // width: 211.w,

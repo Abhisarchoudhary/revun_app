@@ -200,8 +200,9 @@ class CustomPrettyDioLogger extends Interceptor {
           });
           final fileData = Map.fromEntries(options.data.files);
           fileData.forEach((key, value) {
-            // can show file name only
-            components.add('--form =@"${(value as MultipartFile).filename}"');
+            // can show file name only — include the field key so the multipart
+            // field name is visible (was printing an empty name).
+            components.add('--form $key=@"${(value as MultipartFile).filename}"');
           });
         }
       } else if (options.headers['content-type'] ==

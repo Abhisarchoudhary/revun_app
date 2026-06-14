@@ -14,6 +14,19 @@ class _OwnedWithMortgageWidgetState extends State<OwnedWithMortgageWidget> {
   final FocusNode rentAmountFocusNode = FocusNode();
   bool _isUserTyping = false;
 
+  /// Adds thousands separators to a digits-only string, e.g. "2000" -> "2,000".
+  static String _formatWithCommas(String digits) {
+    if (digits.isEmpty) return '';
+    final buffer = StringBuffer();
+    for (int i = 0; i < digits.length; i++) {
+      if (i != 0 && (digits.length - i) % 3 == 0) {
+        buffer.write(',');
+      }
+      buffer.write(digits[i]);
+    }
+    return buffer.toString();
+  }
+
   @override
   void initState() {
     super.initState();
@@ -38,7 +51,8 @@ class _OwnedWithMortgageWidgetState extends State<OwnedWithMortgageWidget> {
         double? amount = double.tryParse(rentAmount);
         if (amount != null && amount > 0) {
           // Format as currency for display
-          rentAmountController.text = '\$${amount.toStringAsFixed(0)}';
+          rentAmountController.text =
+              '\$${_formatWithCommas(amount.toStringAsFixed(0))}';
           print(
             'Rent amount controller initialized with: ${rentAmountController.text}',
           );
@@ -155,7 +169,8 @@ class _OwnedWithMortgageWidgetState extends State<OwnedWithMortgageWidget> {
             MyAccountTextField(
               controller: rentAmountController,
               focusNode: rentAmountFocusNode,
-              labelText: AppLocalizations.of(context).currentResidenceCurrentRent,
+              labelText:
+                  AppLocalizations.of(context).currentResidenceCurrentRent,
               hintText: '\$0',
               labelTextSize: 16.sp,
               keyboardType: TextInputType.number,
@@ -166,8 +181,9 @@ class _OwnedWithMortgageWidgetState extends State<OwnedWithMortgageWidget> {
                     return const TextEditingValue(text: '');
                   }
 
-                  // Format with dollar sign
-                  String newText = '\$${newValue.text}';
+                  // Group digits with thousands separators, e.g. $2,000
+                  final digits = newValue.text.replaceAll(RegExp(r'[^\d]'), '');
+                  final newText = '\$${_formatWithCommas(digits)}';
 
                   return TextEditingValue(
                     text: newText,
@@ -313,8 +329,8 @@ class _OwnedWithMortgageWidgetState extends State<OwnedWithMortgageWidget> {
               ).currentResidenceMortgageAfterTenancyQuestion,
 
               style: AppTextStyleSU.regular14(
-                AppColors.subTextColor2,
-                textHeight: 18 / 14,
+                AppColors.textSecondary,
+                textHeight: 20 / 14,
               ),
             ),
           ],

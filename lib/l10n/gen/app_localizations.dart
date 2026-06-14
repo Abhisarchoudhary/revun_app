@@ -28744,7 +28744,7 @@ abstract class AppLocalizations {
   /// No description provided for @petsDeleteSelectedPetsConfirm.
   ///
   /// In en, this message translates to:
-  /// **'Are you sure you want to delete selected\nPet?'**
+  /// **'Are you sure you want to delete this pet?'**
   String get petsDeleteSelectedPetsConfirm;
 
   /// No description provided for @petsCancel.
@@ -32074,13 +32074,13 @@ abstract class AppLocalizations {
   /// No description provided for @sourceIncomeDeleteSelectedTitle.
   ///
   /// In en, this message translates to:
-  /// **'Delete selected income?'**
+  /// **'Delete selected Income?'**
   String get sourceIncomeDeleteSelectedTitle;
 
   /// No description provided for @sourceIncomeDeleteSelectedConfirm.
   ///
   /// In en, this message translates to:
-  /// **'Are you sure you want to Delete selected\nIncome?'**
+  /// **'Are you sure you want to delete this income\nsource?'**
   String get sourceIncomeDeleteSelectedConfirm;
 
   /// No description provided for @sourceIncomeCancel.

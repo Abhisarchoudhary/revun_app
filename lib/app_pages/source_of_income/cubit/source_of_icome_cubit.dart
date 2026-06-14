@@ -433,7 +433,9 @@ class SourceOfIncomeCubit extends Cubit<SourceOfIncomeState> {
   // Load all income data from API
   Future<void> loadAllIncomeData() async {
     try {
-      emit(state.copyWith(isLoading: true));
+      // Use isListLoading (not isLoading) so loading the saved-income list does
+      // not make the form's Next/Save button show a spinner.
+      emit(state.copyWith(isListLoading: true));
 
       final response = await _apiService.get(
         '/account-information?type=SOURCE_OF_INCOME',
@@ -453,20 +455,20 @@ class SourceOfIncomeCubit extends Cubit<SourceOfIncomeState> {
           }
 
           emit(
-            state.copyWith(sourceOfIncomeList: incomeList, isLoading: false),
+            state.copyWith(sourceOfIncomeList: incomeList, isListLoading: false),
           );
           log('Loaded ${incomeList.length} income sources');
         } else {
-          emit(state.copyWith(sourceOfIncomeList: [], isLoading: false));
+          emit(state.copyWith(sourceOfIncomeList: [], isListLoading: false));
         }
       } else {
-        emit(state.copyWith(sourceOfIncomeList: [], isLoading: false));
+        emit(state.copyWith(sourceOfIncomeList: [], isListLoading: false));
       }
     } catch (e) {
       log('Error loading all income data: $e');
       emit(
         state.copyWith(
-          isLoading: false,
+          isListLoading: false,
           errorMessage: 'Failed to load income data',
         ),
       );
@@ -1091,7 +1093,6 @@ class SourceOfIncomeCubit extends Cubit<SourceOfIncomeState> {
                 // Navigator.pop(context);
               }
               // Skip: pop back to the "My Details" page.
-              Navigator.of(context).pop();
               Navigator.of(context).pop();
               Navigator.of(context).pop();
               Navigator.of(context).pop();

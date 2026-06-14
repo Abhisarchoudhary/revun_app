@@ -187,8 +187,12 @@ class _Step1PersonalInformationState extends State<Step1PersonalInformation> {
     return isValid;
   }
 
-  // Helper method to handle form submission
-  void _handleFormSubmit() {
+  // Helper method to handle form submission.
+  //
+  // [runNameVerification] controls whether changing the name kicks off the
+  // SingleKey identity-verification flow. Submitting from this page only saves
+  // and advances to step 2, so the SingleKey flow is never triggered here.
+  void _handleFormSubmit({bool runNameVerification = false}) {
     // Sync all form data with cubit state first
     _syncFormDataWithCubit(context);
 
@@ -215,7 +219,11 @@ class _Step1PersonalInformationState extends State<Step1PersonalInformation> {
 
     if (_isFormValid(state) && !state.isLoading) {
       // Call the cubit method which will handle API call and navigation
-      cubit.onNextButton1Pressed(context, widget.showStepIndicator);
+      cubit.onNextButton1Pressed(
+        context,
+        widget.showStepIndicator,
+        runNameVerification: runNameVerification,
+      );
     } else if (!state.isLoading) {
       cubit.checkFirstFormValidation();
     }
@@ -448,8 +456,9 @@ class _Step1PersonalInformationState extends State<Step1PersonalInformation> {
                         initialCountryCode: 'CA',
                         textInputAction: TextInputAction.done,
                         onSubmitted: (_) {
-                          // When phone field is submitted (last field), submit the form
-                          _handleFormSubmit();
+                          // When phone field is submitted (last field), save and
+                          // advance to step 2 without the SingleKey flow.
+                          _handleFormSubmit(runNameVerification: false);
                         },
                         onTap:
                             phoneHasApi
@@ -519,7 +528,7 @@ class _Step1PersonalInformationState extends State<Step1PersonalInformation> {
                   emailFocusNode,
                   phoneFocusNode,
                 ],
-                onDone: _handleFormSubmit,
+                onDone: () => _handleFormSubmit(runNameVerification: false),
               )
             else ...[
               16.verticalSpace,

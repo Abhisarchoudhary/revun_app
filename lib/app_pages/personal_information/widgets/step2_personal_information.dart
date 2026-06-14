@@ -975,7 +975,9 @@ class _Step2PersonalInformationState extends State<Step2PersonalInformation> {
                       state.isLoading
                           ? LoadingIndicator()
                           : Text(
-                            AppLocalizations.of(context).personalInformationSaveButton,
+                            AppLocalizations.of(
+                              context,
+                            ).personalInformationSaveButton,
                             style: AppTextStyleSU.semiBold18(
                               isFormValid
                                   ? AppColors.textWhiteColor
@@ -1084,8 +1086,8 @@ class _Step2PersonalInformationState extends State<Step2PersonalInformation> {
                   if (hasValue == false)
                     SvgIcon(
                       assetPath: ImagePath.calenderIcon,
-                      width: 15.w,
-                      height: 16.h,
+                      width: 20.w,
+                      height: 20.h,
                     ),
                   if (hasValue)
                     Container(

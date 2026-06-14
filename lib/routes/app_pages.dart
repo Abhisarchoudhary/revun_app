@@ -765,8 +765,9 @@ abstract class AppPages {
         final args = settings.arguments;
         final showStepIndicator = args is bool ? args : (args is Map ? args['showStepIndicator'] as bool? : null);
         final hideContinueButton = args is Map ? (args['hideContinueButton'] as bool? ?? false) : false;
+        final startInForm = args is Map ? (args['startInForm'] as bool? ?? false) : false;
         return MaterialPageRoute(
-          builder: (_) => SourceOfIncomeView(showStepIndicator: showStepIndicator, hideContinueButton: hideContinueButton),
+          builder: (_) => SourceOfIncomeView(showStepIndicator: showStepIndicator, hideContinueButton: hideContinueButton, startInForm: startInForm),
           settings: settings,
         );
       case AppRoutes.AddtetantssourceOfIncomeView:

@@ -237,15 +237,19 @@ class AccountDetailsService {
   }
 
   static Future<Map<String, dynamic>?> uploadIntroductoryVideo(
-    File videoFile,
-  ) async {
-    // Prepare form data
+    File videoFile, {
+    String name = 'Introductory Video',
+  }) async {
+    // Backend expects the multipart field name 'file' plus a text 'name' field.
+    // Use a clean, short filename — the raw image_picker temp name is very long
+    // and can break server-side file handling.
     final formData = {
-      'video': await MultipartFile.fromFile(
+      'file': await MultipartFile.fromFile(
         videoFile.path,
-        filename: videoFile.path.split('/').last,
+        filename: 'introductory_video.mp4',
         contentType: DioMediaType('video', 'mp4'),
       ),
+      'name': name,
     };
 
     return await BaseService().postWithFormData(
