@@ -739,34 +739,32 @@ class _TourDetailsViewState extends State<TourDetailsView> {
                             top: Radius.circular(16.r),
                           ),
                         ),
-                        child: Expanded(
-                          child: SingleChildScrollView(
-                            controller: scrollController,
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                10.verticalSpace,
-                                Center(
-                                  child: Container(
-                                    height: 3.h,
-                                    width: 70.w,
-                                    decoration: BoxDecoration(
-                                      color: AppColors.textClayColor,
-                                      borderRadius: BorderRadius.circular(8.r),
-                                    ),
+                        child: SingleChildScrollView(
+                          controller: scrollController,
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              10.verticalSpace,
+                              Center(
+                                child: Container(
+                                  height: 3.h,
+                                  width: 70.w,
+                                  decoration: BoxDecoration(
+                                    color: AppColors.textClayColor,
+                                    borderRadius: BorderRadius.circular(8.r),
                                   ),
                                 ),
-                                24.verticalSpace,
-                                Padding(
-                                  padding: const EdgeInsets.symmetric(
-                                    horizontal: 16.0,
-                                  ),
-                                  child: _actionItems(),
+                              ),
+                              24.verticalSpace,
+                              Padding(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 16.0,
                                 ),
-                                24.verticalSpace,
-                                _commonDetailView(),
-                              ],
-                            ),
+                                child: _actionItems(),
+                              ),
+                              24.verticalSpace,
+                              _commonDetailView(),
+                            ],
                           ),
                         ),
                       );
