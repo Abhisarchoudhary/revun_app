@@ -15928,7 +15928,7 @@ class AppLocalizationsPa extends AppLocalizations {
   String get scheduleTourApplicationHighlight => 'ਅਰਜ਼ੀ';
 
   @override
-  String get scheduleTourCreditReportPrice => '\\\$29 • ਇੱਕ-ਵਾਰੀ ਫੀਸ';
+  String get scheduleTourCreditReportPrice => '\$29 • ਇੱਕ-ਵਾਰੀ ਫੀਸ';
 
   @override
   String get scheduleTourReusableReportTitle => 'ਮੁੜ-ਵਰਤੋਂਯੋਗ ਰਿਪੋਰਟ';

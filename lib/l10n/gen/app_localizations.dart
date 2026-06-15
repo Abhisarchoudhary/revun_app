@@ -29914,7 +29914,7 @@ abstract class AppLocalizations {
   /// No description provided for @scheduleTourCreditReportPrice.
   ///
   /// In en, this message translates to:
-  /// **'\\\$29 • One-time Fee'**
+  /// **'\$29 • One-time Fee'**
   String get scheduleTourCreditReportPrice;
 
   /// No description provided for @scheduleTourReusableReportTitle.
