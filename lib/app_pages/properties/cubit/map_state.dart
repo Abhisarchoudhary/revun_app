@@ -22,6 +22,10 @@ class MapState {
   final bool showNearBySheet;
   final bool showMapTypeSelection;
   final bool isLoadingMore;
+  // True while the list is being (re)fetched. Kept separate from
+  // [propertiesModel] so the bottom "Show N Homes" button can keep showing the
+  // last known count during a reload instead of flashing 0.
+  final bool isPropertiesLoading;
   final MapType mapType;
   final List<dynamic> citySuggestions;
   final String? selectedMarkerId;
@@ -60,6 +64,7 @@ class MapState {
     this.locationEnable = false,
     this.showNearBySheet = false,
     this.isLoadingMore = false,
+    this.isPropertiesLoading = false,
     this.mapType = MapType.hybrid,
     this.showMapTypeSelection = false,
     this.citySuggestions = const [],
@@ -97,6 +102,7 @@ class MapState {
       locationEnable: false,
       showNearBySheet: false,
       isLoadingMore: false,
+      isPropertiesLoading: false,
       mapType: MapType.normal,
       showMapTypeSelection: false,
       citySuggestions: const [],
@@ -134,6 +140,7 @@ class MapState {
     bool? locationEnable,
     bool? showNearBySheet,
     bool? isLoadingMore,
+    bool? isPropertiesLoading,
     bool? showMapTypeSelection,
     // Set<Marker>? currentMarkers,
     bool? isMapLoading,
@@ -170,6 +177,7 @@ class MapState {
       locationEnable: locationEnable ?? this.locationEnable,
       showNearBySheet: showNearBySheet ?? this.showNearBySheet,
       isLoadingMore: isLoadingMore ?? this.isLoadingMore,
+      isPropertiesLoading: isPropertiesLoading ?? this.isPropertiesLoading,
       showMapTypeSelection: showMapTypeSelection ?? this.showMapTypeSelection,
       mapType: mapType ?? this.mapType,
       citySuggestions: citySuggestions ?? this.citySuggestions,

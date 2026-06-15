@@ -15874,7 +15874,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get scheduleTourApplicationHighlight => 'Application';
 
   @override
-  String get scheduleTourCreditReportPrice => '\\\$29 • One-time Fee';
+  String get scheduleTourCreditReportPrice => '\$29 • One-time Fee';
 
   @override
   String get scheduleTourReusableReportTitle => 'Reusable Report';

@@ -174,38 +174,49 @@ class _YourTourViewState extends State<YourTourView> {
                       ),
                     ),
                     16.horizontalSpace,
-                    InkResponse(
-                      onTap: () {
-                        context.read<YourTourCubit>().fetchTour(
-                          status:
-                              context
-                                  .read<YourTourCubit>()
-                                  .state
-                                  .selectedFilter
-                                  .displayName,
-                          startDate: fromDateController.text,
-                          endDate: toDateController.text,
+                    BlocBuilder<YourTourCubit, YourTourState>(
+                      builder: (context, state) {
+                        // Enable Apply once a date range is chosen or a filter
+                        // tab other than the default (All) is selected.
+                        final bool canApply =
+                            (fromDateController.text.isNotEmpty &&
+                                    toDateController.text.isNotEmpty) ||
+                                state.selectedFilter != TourAndTaskFilter.all;
+                        return InkResponse(
+                          onTap: () {
+                            if (!canApply) return;
+                            context.read<YourTourCubit>().fetchTour(
+                              status: state.selectedFilter.displayName,
+                              startDate: fromDateController.text,
+                              endDate: toDateController.text,
+                            );
+                            setState(() => isShowFilter = false);
+                          },
+                          child: Row(
+                            crossAxisAlignment: CrossAxisAlignment.center,
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Icon(
+                                Icons.check,
+                                color:
+                                    canApply
+                                        ? AppColors.primaryColor
+                                        : AppColors.activeBorderColor,
+                                size: 20,
+                              ),
+                              8.horizontalSpace,
+                              Text(
+                                AppLocalizations.of(context).yourTourApply,
+                                style: AppTextStyleSU.semiBold18(
+                                  canApply
+                                      ? AppColors.newPrimaryColor
+                                      : AppColors.activeBorderColor,
+                                ),
+                              ),
+                            ],
+                          ),
                         );
-                        setState(() => isShowFilter = false);
                       },
-                      child: Row(
-                        crossAxisAlignment: CrossAxisAlignment.center,
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Icon(
-                            Icons.check,
-                            color: AppColors.primaryColor,
-                            size: 20,
-                          ),
-                          8.horizontalSpace,
-                          Text(
-                            AppLocalizations.of(context).yourTourApply,
-                            style: AppTextStyleSU.semiBold18(
-                              AppColors.newPrimaryColor,
-                            ),
-                          ),
-                        ],
-                      ),
                     ),
                     16.horizontalSpace,
                   ]
@@ -526,7 +537,7 @@ class _YourTourViewState extends State<YourTourView> {
                                     physics:
                                         const AlwaysScrollableScrollPhysics(),
                                     padding: EdgeInsets.only(
-                                      bottom: 24,
+                                      bottom: 90.h,
                                       top: 12,
                                     ),
                                     controller: _sheetScrollController,
@@ -660,21 +671,24 @@ class _YourTourViewState extends State<YourTourView> {
     // 🧮 Apply filter to both lists
     switch (state.selectedFilter) {
       case TourAndTaskFilter.scheduled:
+        // Scheduled = everything still active: anything not completed/cancelled.
         tourList =
             tourList
                 .where(
                   (t) =>
-                      t.propertyScheduleStatus ==
-                      PropertyScheduleStatus.pending,
+                      t.propertyScheduleStatus !=
+                          PropertyScheduleStatus.completed &&
+                      t.propertyScheduleStatus !=
+                          PropertyScheduleStatus.cancelled,
                 )
                 .toList();
         taskList =
             taskList
-                .where(
-                  (t) =>
-                      t.status?.toLowerCase() ==
-                      PropertyScheduleStatus.pending.name,
-                )
+                .where((t) {
+                  final status = t.status?.toLowerCase();
+                  return status != PropertyScheduleStatus.completed.name &&
+                      status != PropertyScheduleStatus.cancelled.name;
+                })
                 .toList();
         break;
       case TourAndTaskFilter.canceled:

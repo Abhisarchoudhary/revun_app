@@ -27,12 +27,14 @@ class WishlistListPage extends StatefulWidget {
   final String title;
   final String id;
   final int wishListIndex;
+
   const WishlistListPage({
     super.key,
     required this.title,
     required this.id,
     required this.wishListIndex,
   });
+
   // const WishlistListPage({super.key, required this.wishListIndex});
 
   @override
@@ -141,7 +143,7 @@ class _WishlistListPageState extends State<WishlistListPage> {
               state.isLoading
                   ? AppLoader()
                   : SizedBox(
-                height: getScreenHeight() - 143,
+                    height: getScreenHeight() - 143,
                     child: Stack(
                       alignment: Alignment.topCenter,
                       children: [
@@ -347,54 +349,51 @@ class _WishlistListPageState extends State<WishlistListPage> {
                                           true)
                                   ? SafeArea(
                                     child: Column(
-                                        mainAxisSize: MainAxisSize.min,
-                                        children: [
-                                          Text(
-                                            AppLocalizations.of(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        Text(
+                                          AppLocalizations.of(
+                                            context,
+                                          ).wishlistEmptyAllSavedHint,
+                                          style: AppTextStyleSU.regular16(
+                                            AppColors.subTextColor,
+                                          ).copyWith(height: 1.2),
+                                        ),
+                                        16.verticalSpace,
+                                        GestureDetector(
+                                          onTap: () {
+                                            Navigator.popUntil(
                                               context,
-                                            ).wishlistEmptyAllSavedHint,
-                                            style: AppTextStyleSU.regular16(
-                                              AppColors.subTextColor,
+                                              (route) =>
+                                                  route.settings.name ==
+                                                  AppRoutes
+                                                      .bottomNavigationBarView,
+                                            );
+                                          },
+                                          child: Container(
+                                            margin: const EdgeInsets.symmetric(
+                                              horizontal: 16,
                                             ),
-                                          ),
-                                          16.verticalSpace,
-                                          GestureDetector(
-                                            onTap: () {
-                                              Navigator.popUntil(
+                                            alignment: Alignment.center,
+                                            height: 50.h,
+                                            width: getScreenWidth() - 32,
+                                            decoration: BoxDecoration(
+                                              color: AppColors.newPrimaryColor,
+                                              borderRadius:
+                                                  BorderRadius.circular(16),
+                                            ),
+                                            child: Text(
+                                              AppLocalizations.of(
                                                 context,
-                                                (route) =>
-                                                    route.settings.name ==
-                                                    AppRoutes
-                                                        .bottomNavigationBarView,
-                                              );
-                                            },
-                                            child: Container(
-                                              margin:
-                                                  const EdgeInsets.symmetric(
-                                                    horizontal: 16,
-                                                  ),
-                                              alignment: Alignment.center,
-                                              height: 50.h,
-                                              width: getScreenWidth() - 32,
-                                              decoration: BoxDecoration(
-                                                color:
-                                                    AppColors.newPrimaryColor,
-                                                borderRadius:
-                                                    BorderRadius.circular(16),
-                                              ),
-                                              child: Text(
-                                                AppLocalizations.of(
-                                                  context,
-                                                ).wishlistBrowseProperties,
-                                                style:
-                                                    AppTextStyleSU.semiBold18(
-                                                      AppColors.textWhiteColor,
-                                                    ),
+                                              ).wishlistBrowseProperties,
+                                              style: AppTextStyleSU.semiBold18(
+                                                AppColors.textWhiteColor,
                                               ),
                                             ),
                                           ),
-                                        ],
-                                      ),
+                                        ),
+                                      ],
+                                    ),
                                   )
                                   : SizedBox.shrink(),
                         ),

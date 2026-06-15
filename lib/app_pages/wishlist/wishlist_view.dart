@@ -629,8 +629,8 @@ class _WishlistViewState extends State<WishlistView> {
                                         child: Row(
                                           children: [
                                             SvgPicture.asset(
-                                              height: 16.h,
-                                              width: 14.w,
+                                              height: 18.h,
+                                              width: 18.w,
                                               ImagePath.wishlistDeleteIcon,
                                               colorFilter:
                                                   const ColorFilter.mode(

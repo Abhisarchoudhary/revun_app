@@ -10,24 +10,22 @@ import 'package:flutter_svg/svg.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:intl/intl.dart' as intl;
 import 'package:revun/api/api_service/auth_services.dart';
-import 'package:revun/app_pages/profile_view/profile_screen.dart';
+import 'package:revun/api/api_service/my_stays_service.dart';
 import 'package:revun/app_pages/agreement_dialog/agreement_dialog.dart';
-import 'package:revun/services/branch_service.dart';
 import 'package:revun/app_pages/auth/cubit/auth_cubit.dart';
 import 'package:revun/app_pages/auth/cubit/auth_state.dart';
 import 'package:revun/app_pages/auth/model/request_models/signup_model.dart';
 import 'package:revun/app_pages/identity_verification/widgets/tour_confirm_dialog_widget.dart';
+import 'package:revun/app_pages/offer_to_lease/cubit/reserve_cubit.dart';
 import 'package:revun/app_pages/photos_and_videos/photos_and_videos_view.dart';
+import 'package:revun/app_pages/profile_view/profile_screen.dart';
 import 'package:revun/app_pages/properties/widgets/auth_verification.dart';
 import 'package:revun/app_pages/property_details/owner_properties_page.dart';
 import 'package:revun/app_pages/property_details/property_detail_calculator.dart';
 import 'package:revun/app_pages/property_details/widgets/building_feature_widget.dart';
 import 'package:revun/app_pages/property_details/widgets/unit_feature_widget.dart';
-import 'package:revun/api/api_service/my_stays_service.dart';
-import 'package:revun/app_pages/offer_to_lease/cubit/reserve_cubit.dart';
 import 'package:revun/app_pages/schedule_tour/schedule_tour_view.dart';
 import 'package:revun/app_pages/wishlist/cubit/wishlist_cubit.dart';
-import 'package:revun/models/reserve/reserve_request.dart';
 import 'package:revun/app_pages/wishlist/widgets/wishlist_bottom_sheet.dart';
 import 'package:revun/app_pages/your_tour/widgets/verify_identity_dialog_widget.dart';
 import 'package:revun/common_widget/app_cache_image.dart';
@@ -36,11 +34,13 @@ import 'package:revun/common_widget/cancel_showing_dialog.dart';
 import 'package:revun/common_widget/compare_bottom_selection.dart';
 import 'package:revun/config/preferences_manager.dart';
 import 'package:revun/config/static_function.dart';
-import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/extensions/screen_dimensions.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/models/properties_list_model.dart';
 import 'package:revun/models/property_details_model.dart';
+import 'package:revun/models/reserve/reserve_request.dart';
 import 'package:revun/models/tour_and_task/tour_and_task.dart';
+import 'package:revun/services/branch_service.dart';
 import 'package:revun/utils/app_enums.dart';
 import 'package:revun/utils/constants.dart';
 import 'package:share_plus/share_plus.dart';
@@ -260,7 +260,6 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
                                               .removeLikedApiCall([
                                                 widget.propertyId,
                                               ]);
-                                          print("Hellooooooo");
                                           // isPropertyLiked = false;
                                         }
                                         cubit.toggleLiked();
@@ -295,41 +294,48 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
                                     // anchor the iOS/iPad share popover (share_plus
                                     // requires sharePositionOrigin there).
                                     Builder(
-                                      builder: (context) => InkWell(
-                                        onTap: () async {
-                                          final data =
-                                              state.propertyDetailsModel?.data;
-                                          final images =
-                                              data?.imageUrls ?? [];
-                                          final link = await BranchService
-                                              .createPropertyLink(
-                                            propertyId: widget.propertyId,
-                                            title: data?.address,
-                                            imageUrl: images.isNotEmpty
-                                                ? images.first
-                                                : null,
-                                            price: data?.price?.toString(),
-                                          );
-                                          final box =
-                                              context.findRenderObject()
-                                                  as RenderBox?;
-                                          await SharePlus.instance.share(
-                                            ShareParams(
-                                              text: link,
-                                              sharePositionOrigin: box != null
-                                                  ? box.localToGlobal(
-                                                          Offset.zero,
-                                                        ) &
-                                                      box.size
-                                                  : null,
+                                      builder:
+                                          (context) => InkWell(
+                                            onTap: () async {
+                                              final data =
+                                                  state
+                                                      .propertyDetailsModel
+                                                      ?.data;
+                                              final images =
+                                                  data?.imageUrls ?? [];
+                                              final link =
+                                                  await BranchService.createPropertyLink(
+                                                    propertyId:
+                                                        widget.propertyId,
+                                                    title: data?.address,
+                                                    imageUrl:
+                                                        images.isNotEmpty
+                                                            ? images.first
+                                                            : null,
+                                                    price:
+                                                        data?.price?.toString(),
+                                                  );
+                                              final box =
+                                                  context.findRenderObject()
+                                                      as RenderBox?;
+                                              await SharePlus.instance.share(
+                                                ShareParams(
+                                                  text: link,
+                                                  sharePositionOrigin:
+                                                      box != null
+                                                          ? box.localToGlobal(
+                                                                Offset.zero,
+                                                              ) &
+                                                              box.size
+                                                          : null,
+                                                ),
+                                              );
+                                            },
+                                            child: SvgIcon(
+                                              assetPath: ImagePath.msgIcon,
+                                              height: 44,
                                             ),
-                                          );
-                                        },
-                                        child: SvgIcon(
-                                          assetPath: ImagePath.msgIcon,
-                                          height: 44,
-                                        ),
-                                      ),
+                                          ),
                                     ),
                                     16.horizontalSpace,
                                   ],
@@ -489,7 +495,8 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
                       style: AppTextStyleSU.semiBold28(AppColors.primaryText),
                     ),
                     TextSpan(
-                      text: AppLocalizations.of(context).propertyDetailsPerMonth,
+                      text:
+                          AppLocalizations.of(context).propertyDetailsPerMonth,
                       style: AppTextStyleSU.regular20(
                         AppColors.primaryText,
                       ), // Smaller font size
@@ -508,9 +515,15 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
                     final days = difference.inDays;
 
                     if (days <= 0) {
-                      label = AppLocalizations.of(context).propertyDetailsListedToday;
+                      label =
+                          AppLocalizations.of(
+                            context,
+                          ).propertyDetailsListedToday;
                     } else if (days == 1) {
-                      label = AppLocalizations.of(context).propertyDetailsListedOneDayAgo;
+                      label =
+                          AppLocalizations.of(
+                            context,
+                          ).propertyDetailsListedOneDayAgo;
                     } else {
                       label = 'Listed $days days ago';
                     }
@@ -674,7 +687,8 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
   Widget _propertyDetailView(BuildContext context, PropertyDetailsData? data) {
     final buildingFeatureList = [
       SectionItem(
-        title: AppLocalizations.of(context).propertyDetailsParkingTransportation,
+        title:
+            AppLocalizations.of(context).propertyDetailsParkingTransportation,
         // isShowImage: true,
         imagePath: ImagePath.tempParkingIcon,
         features: [
@@ -709,7 +723,8 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
             iconPath: ImagePath.buildingCarWashIcon,
           ),
           FeatureItem(
-            title: AppLocalizations.of(context).propertyFeatureEvChargingStation,
+            title:
+                AppLocalizations.of(context).propertyFeatureEvChargingStation,
             subTitle:
                 (data?.propertyDetails2?.evChargingStation ?? '').toString(),
             iconPath: ImagePath.buildingEVChargingPointIcon,
@@ -806,7 +821,8 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
         ],
       ),
       SectionItem(
-        title: AppLocalizations.of(context).propertyDetailsRecreationalAmenities,
+        title:
+            AppLocalizations.of(context).propertyDetailsRecreationalAmenities,
         // isShowImage: true,
         imagePath: ImagePath.temprRecreationalAmenitiesIcon,
         features: [
@@ -1463,8 +1479,7 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
                       Navigator.push(
                         context,
                         MaterialPageRoute(
-                          builder:
-                              (context) => ProfileScreen(isReviews: true),
+                          builder: (context) => ProfileScreen(isReviews: true),
                         ),
                       );
                     },
@@ -1492,7 +1507,9 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
                             Padding(
                               padding: const EdgeInsets.only(top: 3.0),
                               child: Text(
-                                AppLocalizations.of(context).propertyDetailsRating,
+                                AppLocalizations.of(
+                                  context,
+                                ).propertyDetailsRating,
                                 style: AppTextStyleSU.regular16(
                                   AppColors.subTextColor,
                                 ),
@@ -1589,7 +1606,9 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
                             Padding(
                               padding: const EdgeInsets.only(top: 3.0),
                               child: Text(
-                                AppLocalizations.of(context).propertyDetailsListings,
+                                AppLocalizations.of(
+                                  context,
+                                ).propertyDetailsListings,
                                 style: AppTextStyleSU.regular16(
                                   AppColors.subTextColor,
                                 ),
@@ -1926,18 +1945,19 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
       );
       if (!mounted) return;
       final tenantStayId = response?['data']?['id'] as String?;
-      final ownerId = context
-          .read<PropertyDetailCubit>()
-          .state
-          .propertyDetailsModel
-          ?.data
-          ?.ownerId;
+      final ownerId =
+          context
+              .read<PropertyDetailCubit>()
+              .state
+              .propertyDetailsModel
+              ?.data
+              ?.ownerId;
       context.read<ReserveCubit>().start(
-            tenantId: tenantId,
-            propertyId: widget.propertyId,
-            ownerId: ownerId,
-            tenantStayId: tenantStayId,
-          );
+        tenantId: tenantId,
+        propertyId: widget.propertyId,
+        ownerId: ownerId,
+        tenantStayId: tenantStayId,
+      );
       NavigationService.navigateTo(AppRoutes.reserveRoleSelectionView);
     } finally {
       if (mounted) setState(() => _isReserving = false);
@@ -2002,7 +2022,9 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
                         text:
                             widget.isShowReserveDetails != null
                                 ? AppLocalizations.of(context).cancel
-                                : AppLocalizations.of(context).propertyDetailsReserve,
+                                : AppLocalizations.of(
+                                  context,
+                                ).propertyDetailsReserve,
                         backgroundColor: Colors.transparent,
                         borderRadius: const BorderRadius.all(
                           Radius.circular(16),
@@ -2207,8 +2229,12 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
                         height: 50.h,
                         text:
                             widget.isShowReserveDetails != null
-                                ? AppLocalizations.of(context).propertyDetailsReserve
-                                : AppLocalizations.of(context).propertyDetailsScheduleTour,
+                                ? AppLocalizations.of(
+                                  context,
+                                ).propertyDetailsReserve
+                                : AppLocalizations.of(
+                                  context,
+                                ).propertyDetailsScheduleTour,
                         backgroundColor: AppColors.newPrimaryColor,
                         borderRadius: const BorderRadius.all(
                           Radius.circular(16),
