@@ -854,6 +854,7 @@ class _EmergencyContactViewState extends State<EmergencyContactView> {
                   emailFocusNode,
                   phoneFocusNode,
                 ],
+                doneLabel: AppLocalizations.of(context).emergencyContactSave,
               ),
             ),
         ],

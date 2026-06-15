@@ -25702,7 +25702,7 @@ abstract class AppLocalizations {
   /// No description provided for @accountDetailsCurrentResidenceTitleCase.
   ///
   /// In en, this message translates to:
-  /// **'Current Residence'**
+  /// **'Residence'**
   String get accountDetailsCurrentResidenceTitleCase;
 
   /// No description provided for @accountDetailsSourceOfIncomeTitleCase.

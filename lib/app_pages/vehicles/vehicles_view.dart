@@ -993,6 +993,7 @@ class _VehiclesViewState extends State<VehiclesView> {
                       vehicleModelFocusNode,
                       vehicleLicensePlateFocusNode,
                     ],
+                    doneLabel: AppLocalizations.of(context).vehiclesSave,
                   ),
                 ),
             ],

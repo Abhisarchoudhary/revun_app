@@ -338,6 +338,7 @@ class _ReferencesViewState extends State<ReferencesView> {
                       previous.phoneNumber != current.phoneNumber ||
                       previous.isEmailValid != current.isEmailValid ||
                       previous.isPhoneValid != current.isPhoneValid ||
+                      previous.isLoading != current.isLoading ||
                       previous.showRelationshipError !=
                           current.showRelationshipError;
                 },
@@ -352,15 +353,17 @@ class _ReferencesViewState extends State<ReferencesView> {
                           // extra room so the auto-scroll can lift even the
                           // lowest field clear of the keyboard and the toolbar.
                           padding: EdgeInsets.only(
-                            bottom: MediaQuery.of(context).viewInsets.bottom > 0
-                                ? MediaQuery.of(context).viewInsets.bottom + 80.h
-                                : 0.0,
+                            bottom:
+                                (MediaQuery.of(context).viewInsets.bottom - 60.h)
+                                    .clamp(0.0, double.infinity),
                           ),
                           children: [
                             24.verticalSpace,
 
                             Text(
-                              AppLocalizations.of(context).referencesRelationshipLabel,
+                              AppLocalizations.of(
+                                context,
+                              ).referencesRelationshipLabel,
                               style: AppTextStyleSU.regular16(
                                 AppColors.subTextColor2,
                               ),
@@ -401,7 +404,9 @@ class _ReferencesViewState extends State<ReferencesView> {
                                             ? state.relationship
                                             : null,
                                     hint: Text(
-                                      AppLocalizations.of(context).referencesSelectHint,
+                                      AppLocalizations.of(
+                                        context,
+                                      ).referencesSelectHint,
                                       style: AppTextStyleSU.regular16(
                                         AppColors.lightText,
                                       ),
@@ -447,7 +452,9 @@ class _ReferencesViewState extends State<ReferencesView> {
                                             .toList(),
                                     validator: (value) {
                                       if (value == null) {
-                                        return AppLocalizations.of(context).referencesSelectRelationshipError;
+                                        return AppLocalizations.of(
+                                          context,
+                                        ).referencesSelectRelationshipError;
                                       }
                                       return null;
                                     },
@@ -496,7 +503,10 @@ class _ReferencesViewState extends State<ReferencesView> {
                             MyAccountTextField(
                               controller: firstnameController,
                               focusNode: firstnameFocusNode,
-                              labelText: AppLocalizations.of(context).referencesFirstNameLabel,
+                              labelText:
+                                  AppLocalizations.of(
+                                    context,
+                                  ).referencesFirstNameLabel,
                               labelTextSize: 16.sp,
                               hasError: state.showFirstNameError,
                               textInputAction: TextInputAction.next,
@@ -523,7 +533,10 @@ class _ReferencesViewState extends State<ReferencesView> {
                             MyAccountTextField(
                               controller: surnameController,
                               focusNode: surnameFocusNode,
-                              labelText: AppLocalizations.of(context).referencesLastNameLabel,
+                              labelText:
+                                  AppLocalizations.of(
+                                    context,
+                                  ).referencesLastNameLabel,
                               labelTextSize: 16.sp,
                               hasError: state.showSurnameError,
                               textInputAction: TextInputAction.next,
@@ -560,7 +573,10 @@ class _ReferencesViewState extends State<ReferencesView> {
                               },
                               labelWidget: RichText(
                                 text: TextSpan(
-                                  text: AppLocalizations.of(context).referencesEmailLabel,
+                                  text:
+                                      AppLocalizations.of(
+                                        context,
+                                      ).referencesEmailLabel,
                                   style: AppTextStyleSU.regular16(
                                     AppColors.subTextColor2,
                                   ),
@@ -585,7 +601,10 @@ class _ReferencesViewState extends State<ReferencesView> {
                                 ),
                                 children: [
                                   TextSpan(
-                                    text: AppLocalizations.of(context).referencesPhoneNumberLabel,
+                                    text:
+                                        AppLocalizations.of(
+                                          context,
+                                        ).referencesPhoneNumberLabel,
                                     style: AppTextStyleSU.regular16(
                                       AppColors.subTextColor2,
                                     ),
@@ -633,7 +652,9 @@ class _ReferencesViewState extends State<ReferencesView> {
                                   isButtonEnabled: isTenDigits && isValid,
                                   showError:
                                       isTenDigits && !isValid
-                                          ? AppLocalizations.of(context).referencesInvalidMobileNumber
+                                          ? AppLocalizations.of(
+                                            context,
+                                          ).referencesInvalidMobileNumber
                                           : null,
                                 );
                               },
@@ -698,7 +719,9 @@ class _ReferencesViewState extends State<ReferencesView> {
                             24.verticalSpace,
 
                             Text(
-                              AppLocalizations.of(context).referencesTimeKnownLabel,
+                              AppLocalizations.of(
+                                context,
+                              ).referencesTimeKnownLabel,
                               style: AppTextStyleSU.regular16(
                                 AppColors.subTextColor2,
                               ),
@@ -736,7 +759,9 @@ class _ReferencesViewState extends State<ReferencesView> {
                                             ? state.timeKnown
                                             : null,
                                     hint: Text(
-                                      AppLocalizations.of(context).referencesSelectHint,
+                                      AppLocalizations.of(
+                                        context,
+                                      ).referencesSelectHint,
                                       style: AppTextStyleSU.regular16(
                                         AppColors.lightText,
                                       ),
@@ -853,7 +878,9 @@ class _ReferencesViewState extends State<ReferencesView> {
                             state.isLoading
                                 ? LoadingIndicator()
                                 : Text(
-                                  AppLocalizations.of(context).referencesSaveButton,
+                                  AppLocalizations.of(
+                                    context,
+                                  ).referencesSaveButton,
                                   style: AppTextStyleSU.semiBold18(
                                     (state.firstName?.isNotEmpty ?? false) &&
                                             (state.surname?.isNotEmpty ??
@@ -894,6 +921,7 @@ class _ReferencesViewState extends State<ReferencesView> {
                   emailFocusNode,
                   phoneFocusNode,
                 ],
+                doneLabel: AppLocalizations.of(context).referencesSaveButton,
               ),
             ),
         ],

@@ -1142,6 +1142,7 @@ class _BankDetailsViewState extends State<BankDetailsView> {
                         transitNumberFocusNode,
                         accountNumberFocusNode,
                       ],
+                      doneLabel: AppLocalizations.of(context).bankDetailsSave,
                     ),
                   ),
               ],

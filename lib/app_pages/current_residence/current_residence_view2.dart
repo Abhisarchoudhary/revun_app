@@ -253,9 +253,18 @@ class _CurrentResidenceView2State extends State<CurrentResidenceView2> {
                     builder: (context, state) {
                       return Expanded(
                         child: ListView(
-                          padding: EdgeInsets.symmetric(
-                            horizontal: 16.w,
-                            vertical: 8.h,
+                          // resizeToAvoidBottomInset is false so the list isn't
+                          // shrunk by the keyboard. Add the keyboard inset (minus
+                          // a little) to the bottom so a focused field can scroll
+                          // clear of the keyboard and the toolbar.
+                          padding: EdgeInsets.only(
+                            left: 16.w,
+                            right: 16.w,
+                            top: 8.h,
+                            bottom:
+                                8.h +
+                                (MediaQuery.of(context).viewInsets.bottom - 40.h)
+                                    .clamp(0.0, double.infinity),
                           ),
                           children: [
                             // Text(
@@ -566,6 +575,8 @@ class _CurrentResidenceView2State extends State<CurrentResidenceView2> {
                       emailFocusNode,
                     ],
                     onDone: _handleFormSubmit,
+                    doneLabel:
+                        AppLocalizations.of(context).currentResidenceSave,
                   ),
                 ),
             ],

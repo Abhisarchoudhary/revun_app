@@ -185,6 +185,31 @@ class CurrentResidenceCubit extends Cubit<CurrentResidenceState> {
     );
   }
 
+  /// The canonical housing status values used by the dropdown items and the
+  /// `isForm3Valid` / widget switch statements. Keep this in sync with the
+  /// `housingStatusList` set in [init3] / [initHousingStatus].
+  static const List<String> housingStatusOptions = [
+    'Rented',
+    'Owned – With Mortgage',
+    'Owned – Mortgage-free',
+    'Living with Family/ friends',
+    'Shelter',
+  ];
+
+  /// Maps a housing status coming from the API back to one of the canonical
+  /// [housingStatusOptions]. The backend may return the value with different
+  /// casing (e.g. "rented"), which would otherwise not match any dropdown item
+  /// and crash `DropdownButtonFormField2`. Returns null for unknown values so
+  /// the dropdown falls back to its hint instead of asserting.
+  String? _normalizeHousingStatus(String? apiStatus) {
+    if (apiStatus == null || apiStatus.trim().isEmpty) return null;
+    final normalized = apiStatus.trim();
+    for (final option in housingStatusOptions) {
+      if (option.toLowerCase() == normalized.toLowerCase()) return option;
+    }
+    return null;
+  }
+
   /// Auto-fill current residence data from API response
   /// Only fills fields when current state values are null or empty
   void autoFillCurrentResidence(CurrentResidence? currentResidence) {
@@ -279,15 +304,18 @@ class CurrentResidenceCubit extends Cubit<CurrentResidenceState> {
             'API housingStatus: "${currentResidence.housingStatus ?? "null"}"',
           );
 
-          // Always use API data if available, otherwise use current state
-          if (currentResidence.housingStatus?.isNotEmpty == true) {
-            print(
-              'Using API housing status: "${currentResidence.housingStatus}"',
-            );
-            return currentResidence.housingStatus;
+          // Always use API data if available, otherwise use current state.
+          // Normalize so the value matches a dropdown item (the backend may
+          // return different casing, e.g. "rented" vs "Rented").
+          final normalizedStatus = _normalizeHousingStatus(
+            currentResidence.housingStatus,
+          );
+          if (normalizedStatus != null) {
+            print('Using API housing status: "$normalizedStatus"');
+            return normalizedStatus;
           } else {
             print(
-              'No API housing status, using current state: "${state.selectedHousingStatus ?? "null"}"',
+              'No (valid) API housing status, using current state: "${state.selectedHousingStatus ?? "null"}"',
             );
             return state.selectedHousingStatus;
           }
@@ -545,7 +573,6 @@ class CurrentResidenceCubit extends Cubit<CurrentResidenceState> {
     ).then((_) {
       // Set loading state to false
       emit(state.copyWith(isLoading: false));
-      Navigator.of(context).pop();
       Navigator.of(context).pop();
       Navigator.of(context).pop();
       Navigator.of(context).pop();
