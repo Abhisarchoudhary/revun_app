@@ -323,9 +323,8 @@ class _Step3SourceOfIncomeViewState extends State<Step3SourceOfIncomeView> {
                   // auto-scroll can lift even the lowest field clear of the
                   // keyboard and the floating toolbar.
                   padding: EdgeInsets.only(
-                    bottom: MediaQuery.of(context).viewInsets.bottom > 0
-                        ? MediaQuery.of(context).viewInsets.bottom + 80.h
-                        : 0.0,
+                    bottom: (MediaQuery.of(context).viewInsets.bottom - 60.h)
+                        .clamp(0.0, double.infinity),
                   ),
                   children: [
                     24.verticalSpace,

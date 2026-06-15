@@ -358,6 +358,13 @@ class _SourceOfIncomeViewState extends State<SourceOfIncomeView> {
                     focusNodes: _activeFocusNodes,
                     showSkip: false,
                     onDone: () => _onKeyboardDone?.call(),
+                    doneLabel:
+                        _currentStep == 3
+                            ? AppLocalizations.of(context).sourceSave
+                            : (state.sourceOfIncomeType ==
+                                    SourceOfIncomeType.employed
+                                ? AppLocalizations.of(context).sourceNext
+                                : AppLocalizations.of(context).sourceSave),
                   ),
                 ),
             ],
@@ -761,6 +768,11 @@ class _SourceOfIncomeView2State extends State<SourceOfIncomeView2> {
               child: KeyboardToolbar(
                 focusNodes: _activeFocusNodes,
                 showSkip: false,
+                doneLabel:
+                    context.watch<SourceOfIncomeCubit>().state.sourceOfIncomeType ==
+                            SourceOfIncomeType.employed
+                        ? AppLocalizations.of(context).sourceNext
+                        : AppLocalizations.of(context).sourceSave,
               ),
             ),
         ],
@@ -852,6 +864,7 @@ class _SourceOfIncomeView3State extends State<SourceOfIncomeView3> {
               child: KeyboardToolbar(
                 focusNodes: _activeFocusNodes,
                 showSkip: false,
+                doneLabel: AppLocalizations.of(context).sourceSave,
               ),
             ),
         ],

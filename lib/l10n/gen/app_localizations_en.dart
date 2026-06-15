@@ -13607,7 +13607,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Personal Information';
 
   @override
-  String get accountDetailsCurrentResidenceTitleCase => 'Current Residence';
+  String get accountDetailsCurrentResidenceTitleCase => 'Residence';
 
   @override
   String get accountDetailsSourceOfIncomeTitleCase => 'Source of Income';

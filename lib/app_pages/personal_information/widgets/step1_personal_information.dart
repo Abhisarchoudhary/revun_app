@@ -529,6 +529,8 @@ class _Step1PersonalInformationState extends State<Step1PersonalInformation> {
                   phoneFocusNode,
                 ],
                 onDone: () => _handleFormSubmit(runNameVerification: false),
+                doneLabel:
+                    AppLocalizations.of(context).personalInformationNextButton,
               )
             else ...[
               16.verticalSpace,
