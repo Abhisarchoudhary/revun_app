@@ -43,12 +43,12 @@ class _NoticeTermsViewState extends State<NoticeTermsView> {
   final GlobalKey<SfPdfViewerState> _pdfViewerKey = GlobalKey();
 
   String get _pdfPath =>
-      widget.noticeType == NoticeType.n8
+      widget.noticeType == NoticeType.n9
           ? 'assets/legal/form_400.pdf'
           : 'assets/legal/form_of_lease.pdf';
 
   String get _noticeLabel =>
-      widget.noticeType == NoticeType.n8 ? 'N8 Notice' : 'N11 Notice';
+      widget.noticeType == NoticeType.n9 ? 'N9 Notice' : 'N11 Notice';
 
   @override
   void initState() {

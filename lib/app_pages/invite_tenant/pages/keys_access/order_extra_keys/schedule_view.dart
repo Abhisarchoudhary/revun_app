@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:revun/api/api_service/tour_and_task_services.dart';
 import 'package:revun/app_pages/event_scheduling/cubit/event_scheduling_cubit.dart';
 import 'package:revun/app_pages/invite_tenant/pages/keys_access/order_extra_keys/order_keys_models.dart';
 import 'package:revun/app_pages/invite_tenant/pages/keys_access/order_extra_keys/review_event_view.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/l10n/gen/app_localizations.dart';
+import 'package:revun/models/tour_and_task/tour_slots.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
 class ScheduleView extends StatefulWidget {
@@ -29,26 +31,60 @@ class _ScheduleViewState extends State<ScheduleView> {
     'January', 'February', 'March', 'April', 'May', 'June',
     'July', 'August', 'September', 'October', 'November', 'December',
   ];
-  static const List<String> _times = [
-    '9 AM', '9:30 AM', '10 AM', '10:30 AM', '11 AM',
-  ];
 
-  late final List<DateTime> _dates = _buildDates();
+  bool _loading = true;
+  String? _error;
+  List<AvailableDate> _dates = [];
 
-  List<DateTime> _buildDates() {
-    final base = DateTime(2025, 5, 12);
-    return List.generate(4, (i) => base.add(Duration(days: i)));
+  @override
+  void initState() {
+    super.initState();
+    _loadSlots();
   }
 
-  DateTime _parseTimeOnDate(String label, DateTime date) {
-    final parts = label.split(' ');
-    final hm = parts[0].split(':');
-    var hour = int.tryParse(hm[0]) ?? 0;
-    final minute = hm.length > 1 ? (int.tryParse(hm[1]) ?? 0) : 0;
-    final isPm = parts.last.toUpperCase() == 'PM';
-    if (isPm && hour < 12) hour += 12;
-    if (!isPm && hour == 12) hour = 0;
-    return DateTime(date.year, date.month, date.day, hour, minute);
+  Future<void> _loadSlots() async {
+    final propertyId = widget.data.propertyId;
+    if (propertyId == null || propertyId.isEmpty) {
+      setState(() {
+        _loading = false;
+        _error = 'No property selected.';
+      });
+      return;
+    }
+    try {
+      final res = await TourAndTaskServices.fetchTourSlots(propertyId);
+      final list = res?.data?.availableDatesList ?? [];
+      if (!mounted) return;
+      setState(() {
+        _dates = list;
+        _loading = false;
+        _error = res?.success == false
+            ? (res?.error?.message ?? 'Unable to load available slots.')
+            : null;
+      });
+    } catch (e) {
+      if (!mounted) return;
+      setState(() {
+        _loading = false;
+        _error = 'Unable to load available slots.';
+      });
+    }
+  }
+
+  /// The currently selected [AvailableDate] (by calendar day), if any.
+  AvailableDate? get _selectedDate {
+    final sel = widget.data.scheduledDate;
+    if (sel == null) return null;
+    for (final d in _dates) {
+      final date = d.availableDate;
+      if (date != null &&
+          date.year == sel.year &&
+          date.month == sel.month &&
+          date.day == sel.day) {
+        return d;
+      }
+    }
+    return null;
   }
 
   @override
@@ -65,118 +101,169 @@ class _ScheduleViewState extends State<ScheduleView> {
       ),
       body: Column(
         children: [
-          Expanded(
-            child: SingleChildScrollView(
-              padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 24.h),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  RichText(
-                    text: TextSpan(
-                      style: TextStyle(
-                        fontFamily: 'Helvetica',
-                        fontWeight: FontWeight.w700,
-                        fontSize: 24.sp,
-                        height: 32 / 24,
-                      ),
-                      children: [
-                        TextSpan(
-                          text: AppLocalizations.of(context).orderKeysSelectA,
-                          style: TextStyle(color: _primary),
-                        ),
-                        TextSpan(
-                          text: AppLocalizations.of(context).orderKeysDate,
-                          style: TextStyle(color: _blue),
-                        ),
-                      ],
-                    ),
-                  ),
-                  12.verticalSpace,
-                  RichText(
-                    text: TextSpan(
-                      style: AppTextStyleSU.regular16(_subtext)
-                          .copyWith(height: 22 / 16),
-                      children: [
-                        TextSpan(
-                          text: AppLocalizations.of(
-                            context,
-                          ).orderKeysChooseDateTime,
-                        ),
-                        TextSpan(
-                          text: AppLocalizations.of(
-                            context,
-                          ).orderKeysAllTimesLocalZone,
-                          style: AppTextStyleSU.semiBold16(_primary)
-                              .copyWith(height: 22 / 16),
-                        ),
-                      ],
-                    ),
-                  ),
-                  24.verticalSpace,
-                  Center(
-                    child: Text(
-                      "${_months[_dates.first.month - 1]} ${_dates.first.year}",
-                      style: AppTextStyleSU.semiBold16(_primary),
-                    ),
-                  ),
-                  16.verticalSpace,
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: _dates.map((d) => _dateTile(d)).toList(),
-                  ),
-                  if (selDate != null) ...[
-                    32.verticalSpace,
-                    RichText(
-                      text: TextSpan(
-                        style: TextStyle(
-                          fontFamily: 'Helvetica',
-                          fontWeight: FontWeight.w700,
-                          fontSize: 24.sp,
-                          height: 32 / 24,
-                        ),
-                        children: [
-                          TextSpan(
-                            text: AppLocalizations.of(context).orderKeysPickA,
-                            style: TextStyle(color: _primary),
-                          ),
-                          TextSpan(
-                            text: AppLocalizations.of(context).orderKeysTime,
-                            style: TextStyle(color: _blue),
-                          ),
-                        ],
-                      ),
-                    ),
-                    16.verticalSpace,
-                    ..._times.map(
-                      (t) => Padding(
-                        padding: EdgeInsets.only(bottom: 12.h),
-                        child: _timeTile(t),
-                      ),
-                    ),
-                  ],
-                ],
-              ),
-            ),
-          ),
+          Expanded(child: _content(selDate)),
           _bottom(canNext: selDate != null && selTime != null),
         ],
       ),
     );
   }
 
-  Widget _dateTile(DateTime d) {
-    final selected =
-        widget.data.scheduledDate != null &&
-        widget.data.scheduledDate!.day == d.day;
+  Widget _content(DateTime? selDate) {
+    if (_loading) {
+      return const Center(
+        child: CircularProgressIndicator(color: _blue),
+      );
+    }
+    if (_dates.isEmpty) {
+      return Center(
+        child: Padding(
+          padding: EdgeInsets.symmetric(horizontal: 32.w),
+          child: Text(
+            _error ?? 'No available slots at the moment.',
+            textAlign: TextAlign.center,
+            style: AppTextStyleSU.regular16(_subtext),
+          ),
+        ),
+      );
+    }
+
+    final firstDate = _dates.first.availableDate;
+    return SingleChildScrollView(
+      padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 24.h),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          RichText(
+            text: TextSpan(
+              style: TextStyle(
+                fontFamily: 'Helvetica',
+                fontWeight: FontWeight.w700,
+                fontSize: 24.sp,
+                height: 32 / 24,
+              ),
+              children: [
+                TextSpan(
+                  text: AppLocalizations.of(context).orderKeysSelectA,
+                  style: TextStyle(color: _primary),
+                ),
+                TextSpan(
+                  text: AppLocalizations.of(context).orderKeysDate,
+                  style: TextStyle(color: _blue),
+                ),
+              ],
+            ),
+          ),
+          12.verticalSpace,
+          RichText(
+            text: TextSpan(
+              style: AppTextStyleSU.regular16(_subtext).copyWith(height: 22 / 16),
+              children: [
+                TextSpan(
+                  text: AppLocalizations.of(context).orderKeysChooseDateTime,
+                ),
+                TextSpan(
+                  text: AppLocalizations.of(context).orderKeysAllTimesLocalZone,
+                  style: AppTextStyleSU.semiBold16(_primary)
+                      .copyWith(height: 22 / 16),
+                ),
+              ],
+            ),
+          ),
+          24.verticalSpace,
+          if (firstDate != null)
+            Center(
+              child: Text(
+                "${_months[firstDate.month - 1]} ${firstDate.year}",
+                style: AppTextStyleSU.semiBold16(_primary),
+              ),
+            ),
+          16.verticalSpace,
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: Row(
+              children: [
+                for (final d in _dates) ...[
+                  _dateTile(d),
+                  if (d != _dates.last) 12.horizontalSpace,
+                ],
+              ],
+            ),
+          ),
+          if (selDate != null) ...[
+            32.verticalSpace,
+            RichText(
+              text: TextSpan(
+                style: TextStyle(
+                  fontFamily: 'Helvetica',
+                  fontWeight: FontWeight.w700,
+                  fontSize: 24.sp,
+                  height: 32 / 24,
+                ),
+                children: [
+                  TextSpan(
+                    text: AppLocalizations.of(context).orderKeysPickA,
+                    style: TextStyle(color: _primary),
+                  ),
+                  TextSpan(
+                    text: AppLocalizations.of(context).orderKeysTime,
+                    style: TextStyle(color: _blue),
+                  ),
+                ],
+              ),
+            ),
+            16.verticalSpace,
+            ..._buildTimeTiles(),
+          ],
+        ],
+      ),
+    );
+  }
+
+  List<Widget> _buildTimeTiles() {
+    final slots = _selectedDate?.availableTimeSlotsList ?? [];
+    if (slots.isEmpty) {
+      return [
+        Padding(
+          padding: EdgeInsets.only(top: 8.h),
+          child: Text(
+            'No time slots available for this date.',
+            style: AppTextStyleSU.regular16(_subtext),
+          ),
+        ),
+      ];
+    }
+    return slots
+        .map(
+          (s) => Padding(
+            padding: EdgeInsets.only(bottom: 12.h),
+            child: _timeTile(s),
+          ),
+        )
+        .toList();
+  }
+
+  Widget _dateTile(AvailableDate d) {
+    final date = d.availableDate;
+    final sel = widget.data.scheduledDate;
+    final selected = date != null &&
+        sel != null &&
+        date.year == sel.year &&
+        date.month == sel.month &&
+        date.day == sel.day;
+    final weekday = (d.dayNameOfWeek != null && d.dayNameOfWeek!.isNotEmpty)
+        ? d.dayNameOfWeek!
+        : (date != null ? _weekdays[(date.weekday - 1) % 7] : '');
     return GestureDetector(
-      onTap: () {
-        setState(() {
-          widget.data.scheduledDate = d;
-          widget.data.scheduledTime = null;
-        });
-        context.read<EventSchedulingCubit>().selectDate(d);
-        context.read<EventSchedulingCubit>().selectTimeSlot(null);
-      },
+      onTap: date == null
+          ? null
+          : () {
+              setState(() {
+                widget.data.scheduledDate = date;
+                widget.data.scheduledTime = null;
+              });
+              context.read<EventSchedulingCubit>().selectDate(date);
+              context.read<EventSchedulingCubit>().selectTimeSlot(null);
+            },
       child: Container(
         width: 70.w,
         padding: EdgeInsets.symmetric(vertical: 14.h),
@@ -190,13 +277,10 @@ class _ScheduleViewState extends State<ScheduleView> {
         ),
         child: Column(
           children: [
-            Text(
-              _weekdays[(d.weekday - 1) % 7],
-              style: AppTextStyleSU.semiBold16(_primary),
-            ),
+            Text(weekday, style: AppTextStyleSU.semiBold16(_primary)),
             6.verticalSpace,
             Text(
-              "${d.day}",
+              date != null ? "${date.day}" : '',
               style: AppTextStyleSU.semiBold16(_primary),
             ),
           ],
@@ -205,26 +289,26 @@ class _ScheduleViewState extends State<ScheduleView> {
     );
   }
 
-  Widget _timeTile(String time) {
-    final selected = widget.data.scheduledTime == time;
+  Widget _timeTile(AvailableTimeSlot slot) {
+    final label = (slot.formattedTimeDisplay != null &&
+            slot.formattedTimeDisplay!.isNotEmpty)
+        ? slot.formattedTimeDisplay!
+        : (slot.slotStartTime ?? '');
+    final selected = widget.data.scheduledTime == label;
     return GestureDetector(
       onTap: () {
-        setState(() => widget.data.scheduledTime = time);
-        final date = widget.data.scheduledDate;
-        if (date != null) {
-          context.read<EventSchedulingCubit>().selectTimeSlot(
-            _parseTimeOnDate(time, date),
-          );
+        setState(() => widget.data.scheduledTime = label);
+        if (slot.slotDatetime != null) {
+          context
+              .read<EventSchedulingCubit>()
+              .selectTimeSlot(slot.slotDatetime);
         }
       },
       child: Container(
         height: 50.h,
         alignment: Alignment.center,
         decoration: BoxDecoration(
-          color:
-              selected
-                  ? _blue.withValues(alpha: 0.04)
-                  : Colors.white,
+          color: selected ? _blue.withValues(alpha: 0.04) : Colors.white,
           border: Border.all(
             color: selected ? _blue : _border,
             width: selected ? 1.5 : 1,
@@ -232,10 +316,8 @@ class _ScheduleViewState extends State<ScheduleView> {
           borderRadius: BorderRadius.circular(12.r),
         ),
         child: Text(
-          time,
-          style: AppTextStyleSU.semiBold16(
-            selected ? _blue : _primary,
-          ),
+          label,
+          style: AppTextStyleSU.semiBold16(selected ? _blue : _primary),
         ),
       ),
     );
@@ -248,18 +330,16 @@ class _ScheduleViewState extends State<ScheduleView> {
       child: SafeArea(
         top: false,
         child: GestureDetector(
-          onTap:
-              canNext
-                  ? () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder:
-                            (_) => ReviewEventView(data: widget.data),
-                      ),
-                    );
-                  }
-                  : null,
+          onTap: canNext
+              ? () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) => ReviewEventView(data: widget.data),
+                    ),
+                  );
+                }
+              : null,
           child: Container(
             height: 50.h,
             width: double.infinity,

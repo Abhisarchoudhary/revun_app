@@ -37,6 +37,12 @@ class OrderExtraKeysData {
   DateTime? scheduledDate;
   String? scheduledTime;
 
+  /// The stay this order belongs to (`tenant_stay_id` for the work order) and
+  /// its property (for agent/slot lookups). Threaded in from the Keys Access
+  /// screen so the final submit can call `createKeyWorkOrder`.
+  final String? tenantStayId;
+  final String? propertyId;
+
   OrderExtraKeysData({
     required this.selections,
     this.location,
@@ -44,6 +50,8 @@ class OrderExtraKeysData {
     this.addLockboxToOrder = false,
     this.scheduledDate,
     this.scheduledTime,
+    this.tenantStayId,
+    this.propertyId,
   });
 
   int get totalKeys => selections.fold(0, (sum, s) => sum + s.count);
@@ -55,6 +63,34 @@ class OrderExtraKeysData {
   double get tax => (keysSubtotal + serviceFee) * 0.13;
 
   double get total => keysSubtotal + serviceFee + tax;
+
+  /// Backend `requested_keys` map: `{front_door: 2, ...}` for selected keys.
+  Map<String, int> get requestedKeys {
+    final map = <String, int>{};
+    for (final sel in selections) {
+      if (sel.count <= 0) continue;
+      final key = sel.option.label
+          .toLowerCase()
+          .replaceAll(RegExp(r'[^a-z0-9]+'), '_')
+          .replaceAll(RegExp(r'^_+|_+$'), '');
+      if (key.isNotEmpty) map[key] = sel.count;
+    }
+    return map;
+  }
+
+  /// Backend `key_location` value for [location].
+  String? get keyLocationValue {
+    switch (location) {
+      case KeyLocation.tenant:
+        return 'TENANT';
+      case KeyLocation.frontDesk:
+        return 'FRONT_DESK';
+      case KeyLocation.lockbox:
+        return 'LOCKBOX';
+      case null:
+        return null;
+    }
+  }
 }
 
 const List<KeyOption> kKeyOptions = [

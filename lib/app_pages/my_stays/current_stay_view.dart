@@ -5,8 +5,11 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:revun/app_pages/invite_tenant/pages/keys_access/keys_access_view.dart';
 import 'package:revun/app_pages/invite_tenant/pages/offer_information_view.dart';
+import 'package:revun/app_pages/my_investments/offers/offer_action_dialogs/offer_action_bottom_sheet.dart';
+import 'package:revun/app_pages/my_investments/offers/offer_action_dialogs/offer_decline_confirmation_dialog.dart';
+import 'package:revun/app_pages/my_stays/give_notice/counter_notice_view.dart';
+import 'package:revun/app_pages/my_stays/give_notice/leave_notice_signing_view.dart';
 import 'package:revun/app_pages/my_stays/give_notice/move_outnote_screen.dart';
-import 'package:revun/app_pages/my_stays/give_notice/n11_form_view.dart';
 import 'package:revun/app_pages/my_stays/maintenance/maintenance_current_stay_screen.dart';
 import 'package:revun/app_pages/my_stays/services/tenant_services_screen.dart';
 import 'package:revun/app_pages/my_stays/view/tenant_profile_view.dart';
@@ -56,6 +59,7 @@ class _CurrentStayViewState extends State<CurrentStayView> {
 
   LeaveNotice? _leaveNotice;
   bool _isLeaveNoticeLoading = false;
+  bool _isRespondingNotice = false;
 
   @override
   void initState() {
@@ -97,10 +101,11 @@ class _CurrentStayViewState extends State<CurrentStayView> {
     if (tenantId == null || tenantId.isEmpty) return;
     if (propertyId == null || propertyId.isEmpty) return;
     setState(() => _isLeaveNoticeLoading = true);
+    // No status filter: the active notice may be PENDING or COUNTERED, and we
+    // need the latter so the tenant can respond to an owner's counter-notice.
     final notices = await MyStaysService.getLeaveNotices(
       tenantId: tenantId,
       propertyId: propertyId,
-      status: 'PENDING',
     );
     if (!mounted) return;
     setState(() {
@@ -672,13 +677,15 @@ class _CurrentStayViewState extends State<CurrentStayView> {
       return _buildSendReminderBar();
     } else if (widget.offer.status ==
         OfferStatus.counterNoticeGiven.getFormattedStatus()) {
-      return _buildViewOfferBar();
+      return _buildCounterResponseBar();
     } else {
       return null;
     }
   }
 
-  Widget _buildViewOfferBar() {
+  /// Bottom bar shown when the owner has sent a counter-notice. Lets the tenant
+  /// accept the owner's date, or open the decline / counter-back sheet.
+  Widget _buildCounterResponseBar() {
     return ClipRRect(
       borderRadius: BorderRadius.only(
         topLeft: Radius.circular(8.r),
@@ -691,25 +698,149 @@ class _CurrentStayViewState extends State<CurrentStayView> {
           padding: EdgeInsets.fromLTRB(16.w, 16.h, 16.w, 42.h),
           child: SafeArea(
             top: false,
-            child: GestureDetector(
-              onTap: () => Navigator.of(context).push(N11FormView.route()),
-              child: Container(
-                height: 50.h,
-                width: double.infinity,
-                alignment: Alignment.center,
-                decoration: BoxDecoration(
-                  color: AppColors.newPrimaryColor,
-                  borderRadius: BorderRadius.circular(16.r),
+            child: Row(
+              children: [
+                Expanded(
+                  child: GestureDetector(
+                    onTap: _isRespondingNotice ? null : _onDeclineCounter,
+                    child: Container(
+                      height: 50.h,
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(16.r),
+                        border: Border.all(
+                          color: AppColors.newPrimaryColor,
+                          width: 1.5,
+                        ),
+                      ),
+                      child: Text(
+                        AppLocalizations.of(context).n11Decline,
+                        style: AppTextStyleSU.semiBold18(
+                          AppColors.newPrimaryColor,
+                        ),
+                      ),
+                    ),
+                  ),
                 ),
-                child: Text(
-                  AppLocalizations.of(context).currentStayViewNotice,
-                  style: AppTextStyleSU.semiBold18(AppColors.textWhiteColor),
+                12.horizontalSpace,
+                Expanded(
+                  child: GestureDetector(
+                    onTap: _isRespondingNotice ? null : _onAcceptCounter,
+                    child: Container(
+                      height: 50.h,
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        color: AppColors.newPrimaryColor,
+                        borderRadius: BorderRadius.circular(16.r),
+                      ),
+                      child: _isRespondingNotice
+                          ? SizedBox(
+                              width: 22.w,
+                              height: 22.w,
+                              child: const CircularProgressIndicator(
+                                strokeWidth: 2.5,
+                                valueColor: AlwaysStoppedAnimation<Color>(
+                                  AppColors.textWhiteColor,
+                                ),
+                              ),
+                            )
+                          : Text(
+                              AppLocalizations.of(context).n11Accept,
+                              style: AppTextStyleSU.semiBold18(
+                                AppColors.textWhiteColor,
+                              ),
+                            ),
+                    ),
+                  ),
                 ),
-              ),
+              ],
             ),
           ),
         ),
       ),
+    );
+  }
+
+  /// The stay id is the upsert key the leave-notice endpoint keys off.
+  String? get _noticeStayId {
+    final id = _leaveNotice?.tenantStayId ?? widget.offer.id;
+    return (id == null || id.isEmpty) ? null : id;
+  }
+
+  /// Returns to the My Stays list so the reserve (and its status) is reloaded.
+  /// The accept/decline/counter cards on this screen key off the reserve status,
+  /// which only the backend changes — so the cleanest refresh is to pop back.
+  void _popToStays() {
+    Navigator.of(context).popUntil(
+      (route) =>
+          route.settings.name == AppRoutes.myStaysView || route.isFirst,
+    );
+  }
+
+  Future<void> _onAcceptCounter() async {
+    final stayId = _noticeStayId;
+    if (stayId == null) return;
+    setState(() => _isRespondingNotice = true);
+    try {
+      await MyStaysService.respondToLeaveNotice(
+        tenantStayId: stayId,
+        status: 'ACCEPTED',
+      );
+      if (mounted) _popToStays();
+    } finally {
+      if (mounted) setState(() => _isRespondingNotice = false);
+    }
+  }
+
+  void _onDeclineCounter() {
+    final stayId = _noticeStayId;
+    if (stayId == null) return;
+    OfferActionBottomSheet.showSheet(
+      context,
+      title: AppLocalizations.of(context).n11DeclineOrCounterTitle,
+      subtitle: AppLocalizations.of(context).n11DeclineOrCounterSubtitle,
+      declineTitle: AppLocalizations.of(context).n11DeclineNotice,
+      declineSubtitle: AppLocalizations.of(context).n11DeclineNoticeSubtitle,
+      counterTitle: AppLocalizations.of(context).n11CounterNotice,
+      counterSubtitle: AppLocalizations.of(context).n11CounterNoticeSubtitle,
+      declineTitleColor: AppColors.errorTextColor,
+      onDecline: () async {
+        final confirmed = await OfferDeclineConfirmationDialog.show(
+          context,
+          declineOfferFrom: DeclineOfferFrom.owner,
+          title: AppLocalizations.of(context).n11DeclineNotice,
+          description: AppLocalizations.of(context).n11DeclineNoticeDescription,
+          positiveBtn: AppLocalizations.of(context).n11DeclineNotice,
+        );
+        if (confirmed != true) return;
+        await MyStaysService.respondToLeaveNotice(
+          tenantStayId: stayId,
+          status: 'DECLINED',
+        );
+        if (mounted) _popToStays();
+      },
+      onCounter: () {
+        final ownerDate = DateTime.tryParse(
+              _leaveNotice?.latestOwnerCounter?.moveOutDate ?? '',
+            ) ??
+            DateTime.now().add(const Duration(days: 60));
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (_) => CounterNoticeView(
+              tenantStayId: stayId,
+              ownerTerminationDate: ownerDate,
+              onComplete: (ctx) {
+                Navigator.of(ctx).popUntil(
+                  (route) =>
+                      route.settings.name == AppRoutes.myStaysView ||
+                      route.isFirst,
+                );
+              },
+            ),
+          ),
+        );
+      },
     );
   }
 
@@ -822,9 +953,25 @@ class _CurrentStayViewState extends State<CurrentStayView> {
     );
   }
 
+  /// Open the leave-notice document signing / progress screen, then refresh
+  /// the card's progress when it returns.
+  Future<void> _openNoticeSigning() async {
+    await Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => LeaveNoticeSigningView(
+          offer: widget.offer,
+          formLabel: _leaveNotice?.noticeTypeLabel,
+        ),
+      ),
+    );
+    _fetchLeaveNotice();
+  }
+
   Widget _noticeCard() {
     if (widget.offer.status == OfferStatus.noticeGiven.getFormattedStatus()) {
-      return Container(
+      return GestureDetector(
+        onTap: _openNoticeSigning,
+        child: Container(
         padding: EdgeInsets.all(16.w),
         decoration: BoxDecoration(
           color: const Color(0xFFF9FAFB),
@@ -912,6 +1059,7 @@ class _CurrentStayViewState extends State<CurrentStayView> {
               height: 80.h,
             ),
           ],
+        ),
         ),
       );
     } else if (widget.offer.status ==

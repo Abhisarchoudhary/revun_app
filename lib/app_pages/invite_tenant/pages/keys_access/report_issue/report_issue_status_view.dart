@@ -19,10 +19,19 @@ class ReportIssueStatusView extends StatefulWidget {
     required this.label,
     required this.subtitle,
     this.stage = ReportIssueStage.submitted,
+    this.workOrderId,
+    this.tenantStayId,
+    this.propertyId,
   });
 
   final ReportIssueType type;
   final ReportIssueStage stage;
+
+  /// The created work order (for status timeline + rating wiring) and the
+  /// stay/property it belongs to (so "report another issue" keeps context).
+  final String? workOrderId;
+  final String? tenantStayId;
+  final String? propertyId;
 
   static const Color _primary = Color(0xFF001D3D);
   static const Color _subtext = Color(0xFF6A7282);
@@ -418,7 +427,12 @@ class _ReportIssueStatusViewState extends State<ReportIssueStatusView> {
   void _openAnotherIssue(BuildContext context) {
     Navigator.pushReplacement(
       context,
-      MaterialPageRoute(builder: (_) => const ReportIssueView()),
+      MaterialPageRoute(
+        builder: (_) => ReportIssueView(
+          tenantStayId: widget.tenantStayId,
+          propertyId: widget.propertyId,
+        ),
+      ),
     );
   }
 }

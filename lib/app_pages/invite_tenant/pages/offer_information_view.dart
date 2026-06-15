@@ -35,6 +35,7 @@ import 'package:revun/models/property_details_model.dart';
 import 'package:revun/routes/app_pages.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
+import 'package:revun/utils/constants.dart';
 import 'package:revun/utils/navigation.dart';
 
 import '../../../utils/image_path.dart';
@@ -155,12 +156,12 @@ class _OfferInformationViewState extends State<OfferInformationView>
   Future<void> _loadDocuments() async {
     setState(() => _docsLoading = true);
     try {
-      final pid = widget.propertyId;
-      if (pid == null || pid.isEmpty) {
+      final stayId = widget.tenantStayId;
+      if (stayId == null || stayId.isEmpty) {
         setState(() => _docsLoading = false);
         return;
       }
-      final docs = await MyStaysService.getLeaseDocuments(pid);
+      final docs = await MyStaysService.getLeaseDocuments(stayId);
       if (mounted) {
         setState(() {
           _leaseDocuments = docs;
@@ -272,8 +273,8 @@ class _OfferInformationViewState extends State<OfferInformationView>
   }
 
   Future<void> _uploadDocument(String docType) async {
-    final pid = widget.propertyId;
-    if (pid == null || pid.isEmpty) return;
+    final stayId = widget.tenantStayId;
+    if (stayId == null || stayId.isEmpty) return;
 
     final picker = ImagePicker();
     final picked = await picker.pickImage(source: ImageSource.gallery);
@@ -282,7 +283,7 @@ class _OfferInformationViewState extends State<OfferInformationView>
     setState(() => _uploadingDoc = true);
     try {
       await MyStaysService.uploadLeaseDocument(
-        propertyId: pid,
+        tenantStayId: stayId,
         documentType: docType,
         file: File(picked.path),
       );
@@ -290,6 +291,34 @@ class _OfferInformationViewState extends State<OfferInformationView>
     } finally {
       if (mounted) setState(() => _uploadingDoc = false);
     }
+  }
+
+  /// Open the dedicated utility upload screen (electricity/water/gas/hot-water),
+  /// seeding it with any already-uploaded file, then refresh the list when it
+  /// pops so the tile's uploaded/required state stays in sync.
+  Future<void> _openUtilityScreen(
+    UtilityType type,
+    String docType,
+  ) async {
+    String? existingUrl;
+    for (final d in _leaseDocuments) {
+      if (d.documentType == docType &&
+          d.isUploaded &&
+          d.imageUrl != null &&
+          d.imageUrl!.isNotEmpty) {
+        existingUrl = d.imageUrl;
+        break;
+      }
+    }
+    await Navigator.push(
+      context,
+      UtilityDocumentUploadScreen.route(
+        type,
+        tenantStayId: widget.tenantStayId,
+        existingUrl: existingUrl,
+      ),
+    );
+    await _loadDocuments();
   }
 
   @override
@@ -514,18 +543,18 @@ class _OfferInformationViewState extends State<OfferInformationView>
             pd2?.cableTvProvider ?? '',
           ),
 
-          32.verticalSpace,
-          Text("Contingencies",
-              style: AppTextStyleSU.semiBold18(AppColors.primaryText)),
-          24.verticalSpace,
-          Text(
-            lease?.specialConditions?.isNotEmpty == true
-                ? lease!.specialConditions!
-                : '-',
-            style: AppTextStyleSU.regular16(AppColors.subTextColor)
-                .copyWith(height: 1.3),
-          ),
-          24.verticalSpace,
+          if (lease?.specialConditions?.isNotEmpty == true) ...[
+            32.verticalSpace,
+            Text("Contingencies",
+                style: AppTextStyleSU.semiBold18(AppColors.primaryText)),
+            24.verticalSpace,
+            Text(
+              lease!.specialConditions!,
+              style: AppTextStyleSU.regular16(AppColors.subTextColor)
+                  .copyWith(height: 1.3),
+            ),
+            24.verticalSpace,
+          ],
           widget.buttonshow == true ? 100.verticalSpace : 0.verticalSpace,
         ],
       ),
@@ -813,21 +842,16 @@ class _OfferInformationViewState extends State<OfferInformationView>
         );
         break;
       case 'ELECTRICITY':
-        Navigator.push(
-            context, UtilityDocumentUploadScreen.route(UtilityType.electricity));
+        _openUtilityScreen(UtilityType.electricity, docType);
         break;
       case 'WATER_TRANSFER':
-        Navigator.push(
-            context, UtilityDocumentUploadScreen.route(UtilityType.water));
+        _openUtilityScreen(UtilityType.water, docType);
         break;
       case 'GAS_TRANSFER':
-        Navigator.push(
-            context, UtilityDocumentUploadScreen.route(UtilityType.gas));
+        _openUtilityScreen(UtilityType.gas, docType);
         break;
       case 'HOT_WATER_TANK':
-        Navigator.push(
-            context,
-            UtilityDocumentUploadScreen.route(UtilityType.hotWaterTank));
+        _openUtilityScreen(UtilityType.hotWaterTank, docType);
         break;
       default:
         _uploadDocument(docType);
@@ -879,13 +903,10 @@ class _OfferInformationViewState extends State<OfferInformationView>
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             44.verticalSpace,
-            Text("Tenants",
-                style: AppTextStyleSU.semiBold20(AppColors.primaryText)),
-            32.verticalSpace,
-            if (_tenants.isEmpty)
-              Text('-',
-                  style: AppTextStyleSU.regular16(AppColors.subTextColor))
-            else
+            if (_tenants.isNotEmpty) ...[
+              Text("Tenants",
+                  style: AppTextStyleSU.semiBold20(AppColors.primaryText)),
+              32.verticalSpace,
               Column(
                 children: _tenants
                     .map((t) => Padding(
@@ -902,15 +923,13 @@ class _OfferInformationViewState extends State<OfferInformationView>
                         ))
                     .toList(),
               ),
+              32.verticalSpace,
+            ],
 
-            32.verticalSpace,
-            Text("Occupants",
-                style: AppTextStyleSU.semiBold20(AppColors.primaryText)),
-            16.verticalSpace,
-            if (_occupants.isEmpty)
-              Text('-',
-                  style: AppTextStyleSU.regular16(AppColors.subTextColor))
-            else
+            if (_occupants.isNotEmpty) ...[
+              Text("Occupants",
+                  style: AppTextStyleSU.semiBold20(AppColors.primaryText)),
+              16.verticalSpace,
               Column(
                 children: _occupants
                     .map((o) => Padding(
@@ -924,15 +943,13 @@ class _OfferInformationViewState extends State<OfferInformationView>
                         ))
                     .toList(),
               ),
+              32.verticalSpace,
+            ],
 
-            32.verticalSpace,
-            Text("Pets",
-                style: AppTextStyleSU.semiBold20(AppColors.primaryText)),
-            16.verticalSpace,
-            if (_pets.isEmpty)
-              Text('-',
-                  style: AppTextStyleSU.regular16(AppColors.subTextColor))
-            else
+            if (_pets.isNotEmpty) ...[
+              Text("Pets",
+                  style: AppTextStyleSU.semiBold20(AppColors.primaryText)),
+              16.verticalSpace,
               Column(
                 children: _pets
                     .map((pet) => Padding(
@@ -993,8 +1010,9 @@ class _OfferInformationViewState extends State<OfferInformationView>
                         ))
                     .toList(),
               ),
+              32.verticalSpace,
+            ],
 
-            32.verticalSpace,
             widget.buttonshow == true ? 100.verticalSpace : 0.verticalSpace,
           ],
         ),
@@ -1131,7 +1149,8 @@ class _OfferInformationViewState extends State<OfferInformationView>
               ],
             ),
             10.horizontalSpace,
-            Text(name,
+            Text(name.capitalize(),
+                textAlign: TextAlign.right,
                 style: AppTextStyleSU.regular18(AppColors.primaryText)),
           ],
         ),

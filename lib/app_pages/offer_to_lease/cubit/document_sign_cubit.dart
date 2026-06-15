@@ -2,6 +2,8 @@ import 'dart:developer';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:revun/api/api_service/my_stays_service.dart';
+import 'package:revun/models/my_stays/document_signatures.dart';
+import 'package:revun/models/my_stays/my_signature_status.dart';
 import 'package:revun/models/my_stays/sign_document_request.dart';
 import 'package:revun/models/my_stays/signing_document.dart';
 
@@ -61,25 +63,36 @@ class DocumentSignCubit extends Cubit<DocumentSignState> {
       return;
     }
 
-    final signatures = await MyStaysService.getDocumentSignatures(documentId);
+    final results = await Future.wait([
+      MyStaysService.getDocumentSignatures(documentId),
+      MyStaysService.getMySignatureStatus(documentId),
+    ]);
 
     emit(
       state.copyWith(
         status: DocumentSignStatus.loaded,
         document: document,
-        signatures: signatures,
+        signatures: results[0] as DocumentSignatures?,
+        mySignatureStatus: results[1] as MySignatureStatus?,
       ),
     );
   }
 
-  /// Refreshes just the signer list (Endpoint 2) for the current document.
+  /// Refreshes the signer list (Endpoint 2) and the current user's own
+  /// signature status (Endpoint 4) for the current document.
   Future<void> refreshSignatures() async {
     final id = state.documentId;
     if (id == null) return;
-    final signatures = await MyStaysService.getDocumentSignatures(id);
-    if (signatures != null) {
-      emit(state.copyWith(signatures: signatures));
-    }
+    final results = await Future.wait([
+      MyStaysService.getDocumentSignatures(id),
+      MyStaysService.getMySignatureStatus(id),
+    ]);
+    emit(
+      state.copyWith(
+        signatures: results[0] as DocumentSignatures?,
+        mySignatureStatus: results[1] as MySignatureStatus?,
+      ),
+    );
   }
 
   /// Submits the signature (Endpoint 3). Returns `true` on success.

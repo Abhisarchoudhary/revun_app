@@ -8,6 +8,8 @@ import 'package:revun/models/lease/pet_info.dart';
 import 'package:revun/models/lease/stay_non_account_occupant.dart';
 import 'package:revun/models/my_stays/document_signatures.dart';
 import 'package:revun/models/my_stays/invite_occupant_request.dart';
+import 'package:revun/models/my_stays/key_access.dart';
+import 'package:revun/models/my_stays/my_signature_status.dart';
 import 'package:revun/models/my_stays/occupant.dart';
 import 'package:revun/models/my_stays/occupant_respond_request.dart';
 import 'package:revun/models/my_stays/reserve.dart';
@@ -260,14 +262,52 @@ class MyStaysService {
     );
   }
 
-  /// List uploaded lease documents for a property.
-  /// `GET /api/v2/my-stays/documents?property_id=<id>`
-  static Future<List<LeaseDocument>> getLeaseDocuments(
-    String propertyId,
+  /// Fetch the current user's own signature status for a document.
+  /// `GET /my-stays/documents/{documentId}/signature-status`
+  static Future<MySignatureStatus?> getMySignatureStatus(
+    String documentId,
   ) async {
     final response = await BaseService().get(
+      ApiUrl.documentSignatureStatusUrl(documentId),
+    );
+
+    final data = response?['data'];
+    if (data is Map<String, dynamic>) {
+      return MySignatureStatus.fromJson(data);
+    }
+    return null;
+  }
+
+  /// Remind all pending signers of a document to sign.
+  /// `POST /my-stays/documents/{documentId}/notify-signature`
+  ///
+  /// Returns the raw response so callers can read the success flag / message.
+  static Future<Map<String, dynamic>?> notifyPendingSigners(
+    String documentId,
+  ) async {
+    return BaseService().post(
+      ApiUrl.documentNotifySignatureUrl(documentId),
+      data: const {},
+      isShowMessage: false,
+    );
+  }
+
+  /// List uploaded documents for a stay/reservation.
+  /// `GET /api/v2/my-stays/documents?tenant_stay_id=<id>[&document_type=<type>]`
+  ///
+  /// Pass [documentType] (e.g. `ELECTRICITY`, `LEASE_AGREEMENT`) to filter the
+  /// list to a single document type.
+  static Future<List<LeaseDocument>> getLeaseDocuments(
+    String tenantStayId, {
+    String? documentType,
+  }) async {
+    final response = await BaseService().get(
       ApiUrl.myStaysDocumentsUrl,
-      queryParameters: {'property_id': propertyId},
+      queryParameters: {
+        'tenant_stay_id': tenantStayId,
+        if (documentType != null && documentType.isNotEmpty)
+          'document_type': documentType,
+      },
     );
 
     final data = response?['data'];
@@ -280,17 +320,28 @@ class MyStaysService {
     return const [];
   }
 
-  /// Upload a lease document.
+  /// Upload a document for a stay/reservation.
   /// `POST /api/v2/my-stays/documents/upload` (multipart)
+  ///
+  /// [documentType] must be one of the backend's allowed values, e.g.
+  /// `LEASE_AGREEMENT`, `TENANT_INSURANCE`, `ELECTRICITY`, `WATER_TRANSFER`,
+  /// `GAS_TRANSFER`, `HOT_WATER_TANK`, `EMPLOYMENT_LETTER`, `PAY_STUB`,
+  /// `LEAVE_NOTICE`, `OFFER_TO_LEASE`.
+  ///
+  /// [tenantId] is optional — pass an occupant's id to attach the document to
+  /// that occupant; omit it to attach it to the logged-in user. The backend
+  /// derives `property_id` / `owner_id` from the stay, so they aren't sent.
   static Future<Map<String, dynamic>?> uploadLeaseDocument({
-    required String propertyId,
+    required String tenantStayId,
     required String documentType,
     required File file,
+    String? tenantId,
   }) async {
     final formData = FormData.fromMap({
-      'property_id': propertyId,
+      'tenant_stay_id': tenantStayId,
       'document_type': documentType,
-      'files': await MultipartFile.fromFile(
+      if (tenantId != null && tenantId.isNotEmpty) 'tenant_id': tenantId,
+      'file': await MultipartFile.fromFile(
         file.path,
         filename: file.path.split('/').last,
       ),
@@ -361,6 +412,33 @@ class MyStaysService {
     return BaseService().post(ApiUrl.leaveNoticesUrl, data: request.toJson());
   }
 
+  /// Tenant response to an existing leave notice via the same upsert endpoint.
+  /// `POST /api/v2/my-stays/leave-notices`
+  ///
+  /// - Accept / Decline: pass [status] `ACCEPTED` / `DECLINED` only.
+  /// - Counter-back (tenant proposes a new date): pass [status] `COUNTERED`
+  ///   together with [moveOutDate] (and optionally [legalTerminationDate]).
+  ///
+  /// The backend derives `property_id` / `owner_id` from [tenantStayId].
+  static Future<Map<String, dynamic>?> respondToLeaveNotice({
+    required String tenantStayId,
+    required String status,
+    String? moveOutDate,
+    String? legalTerminationDate,
+  }) async {
+    return BaseService().post(
+      ApiUrl.leaveNoticesUrl,
+      data: {
+        'tenant_stay_id': tenantStayId,
+        'status': status,
+        if (moveOutDate != null && moveOutDate.isNotEmpty)
+          'move_out_date': moveOutDate,
+        if (legalTerminationDate != null && legalTerminationDate.isNotEmpty)
+          'legal_termination_date': legalTerminationDate,
+      },
+    );
+  }
+
   /// Fetch pets registered by the logged-in user.
   /// `GET /api/v2/account-information?type=PETS`
   static Future<List<PetInfo>> getMyPets() async {
@@ -377,5 +455,182 @@ class MyStaysService {
           .toList();
     }
     return const [];
+  }
+
+  // -------------------------  Keys & Lockbox -------------------------
+
+  /// Fetch the key access record for a single stay.
+  /// `GET /my-stays/key-access?tenant_stay_id=<id>`
+  ///
+  /// The combined `GET /my-stays/reserves` call already embeds this as
+  /// `key_access`, so prefer reading `Reserve.keyAccess`; use this only when a
+  /// standalone refresh is needed.
+  static Future<KeyAccess?> getKeyAccess(String tenantStayId) async {
+    final response = await BaseService().get(
+      ApiUrl.keyAccessUrl,
+      queryParameters: {'tenant_stay_id': tenantStayId},
+    );
+
+    final data = response?['data'];
+    if (data is Map<String, dynamic>) {
+      return KeyAccess.fromJson(data);
+    }
+    return null;
+  }
+
+  /// Create or update (upsert) a stay's key access record.
+  /// `POST /my-stays/key-access`
+  ///
+  /// Upserts on [tenantStayId]; send only the fields that change.
+  /// - Confirm Retrieval → [status] `RETRIEVED` + [keysRetrieved] +
+  ///   [liabilityAgreed].
+  /// - Confirm Return (End of Lease) → [status] `RETURNED`.
+  ///
+  /// [status] is one of `GRANTED` | `RETRIEVED` | `RETURNED`.
+  static Future<Map<String, dynamic>?> upsertKeyAccess({
+    required String tenantStayId,
+    String? status,
+    String? accessTime,
+    String? returnDeadline,
+    Map<String, int>? keysRetrieved,
+    bool? liabilityAgreed,
+    String? retrievedAt,
+    String? returnedAt,
+  }) async {
+    return BaseService().post(
+      ApiUrl.keyAccessUrl,
+      data: {
+        'tenant_stay_id': tenantStayId,
+        if (status != null) 'status': status,
+        if (accessTime != null) 'access_time': accessTime,
+        if (returnDeadline != null) 'return_deadline': returnDeadline,
+        if (keysRetrieved != null) 'keys_retrieved': keysRetrieved,
+        if (liabilityAgreed != null) 'liability_agreed': liabilityAgreed,
+        if (retrievedAt != null) 'retrieved_at': retrievedAt,
+        if (returnedAt != null) 'returned_at': returnedAt,
+      },
+    );
+  }
+
+  /// Tenant requests early move-in (status starts `PENDING`).
+  /// `POST /my-stays/key-access/early-access`
+  static Future<Map<String, dynamic>?> requestEarlyAccess({
+    required String tenantStayId,
+    required String requestedMoveInDate,
+    String? requestedTime,
+    String? reason,
+  }) async {
+    return BaseService().post(
+      ApiUrl.earlyAccessUrl,
+      data: {
+        'tenant_stay_id': tenantStayId,
+        'requested_move_in_date': requestedMoveInDate,
+        if (requestedTime != null && requestedTime.isNotEmpty)
+          'requested_time': requestedTime,
+        if (reason != null && reason.isNotEmpty) 'reason': reason,
+      },
+    );
+  }
+
+  /// Owner approves / declines an early-access request.
+  /// `POST /my-stays/key-access/early-access/:id/respond`
+  ///
+  /// [status] is `APPROVED` | `DECLINED`; [declineReason] only on decline.
+  static Future<Map<String, dynamic>?> respondToEarlyAccess({
+    required String requestId,
+    required String status,
+    String? declineReason,
+  }) async {
+    return BaseService().post(
+      ApiUrl.earlyAccessRespondUrl(requestId),
+      data: {
+        'status': status,
+        if (declineReason != null && declineReason.isNotEmpty)
+          'decline_reason': declineReason,
+      },
+    );
+  }
+
+  /// Create a key work order — order extra keys or report an issue.
+  /// `POST /my-stays/key-work-orders` (status starts `SUBMITTED`)
+  ///
+  /// [type] is `ORDER_EXTRA_KEYS` | `REPORT_ISSUE`. For `REPORT_ISSUE` pass
+  /// [issueType]. Pass [agentId] + [scheduledDate] (from the picked tour slot)
+  /// so the backend blocks that agent's calendar.
+  static Future<Map<String, dynamic>?> createKeyWorkOrder({
+    required String tenantStayId,
+    required String type,
+    String? issueType,
+    Map<String, int>? requestedKeys,
+    String? keyLocation,
+    bool? needsLockbox,
+    String? agentId,
+    String? scheduledDate,
+    String? scheduledTime,
+    String? scopeOfWork,
+  }) async {
+    return BaseService().post(
+      ApiUrl.keyWorkOrdersUrl,
+      data: {
+        'tenant_stay_id': tenantStayId,
+        'type': type,
+        if (issueType != null) 'issue_type': issueType,
+        if (requestedKeys != null) 'requested_keys': requestedKeys,
+        if (keyLocation != null) 'key_location': keyLocation,
+        if (needsLockbox != null) 'needs_lockbox': needsLockbox,
+        if (agentId != null && agentId.isNotEmpty) 'agent_id': agentId,
+        if (scheduledDate != null) 'scheduled_date': scheduledDate,
+        if (scheduledTime != null) 'scheduled_time': scheduledTime,
+        if (scopeOfWork != null) 'scope_of_work': scopeOfWork,
+      },
+    );
+  }
+
+  /// Update a key work order (status timeline + rating).
+  /// `PATCH /my-stays/key-work-orders/:id`
+  ///
+  /// [status] values — Extra Keys: `SUBMITTED → PICK_UP → DUPLICATION →
+  /// DELIVERED`; Report Issue: `SUBMITTED → INSPECT → IN_PROGRESS → COMPLETE`;
+  /// `CANCELLED` any time. [rating] is 1–5.
+  static Future<Map<String, dynamic>?> updateKeyWorkOrder({
+    required String workOrderId,
+    String? status,
+    int? rating,
+    String? scopeOfWork,
+  }) async {
+    return BaseService().patch(
+      ApiUrl.keyWorkOrderByIdUrl(workOrderId),
+      data: {
+        if (status != null) 'status': status,
+        if (rating != null) 'rating': rating,
+        if (scopeOfWork != null) 'scope_of_work': scopeOfWork,
+      },
+    );
+  }
+
+  /// Upload one key/lockbox photo or video (owner). Call once per file.
+  /// `POST /properties2/keys/upload-photo` (multipart)
+  ///
+  /// [keyType] e.g. `front_door`, `back_door`, `lockbox`, `lockbox_zoomed`.
+  /// [mediaType] is `PHOTO` (default) | `VIDEO`.
+  static Future<Map<String, dynamic>?> uploadKeyMedia({
+    required String propertyId,
+    required String keyType,
+    required File file,
+    String mediaType = 'PHOTO',
+  }) async {
+    final formData = FormData.fromMap({
+      'property_id': propertyId,
+      'key_type': keyType,
+      'media_type': mediaType,
+      'file': await MultipartFile.fromFile(
+        file.path,
+        filename: file.path.split('/').last,
+      ),
+    });
+    return BaseService().postFormData(
+      ApiUrl.keysUploadPhotoUrl,
+      formData: formData,
+    );
   }
 }

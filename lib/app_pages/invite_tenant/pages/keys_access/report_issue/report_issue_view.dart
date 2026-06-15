@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:revun/api/api_service/my_stays_service.dart';
 import 'package:revun/app_pages/invite_tenant/pages/keys_access/report_issue/report_issue_status_view.dart';
+import 'package:revun/common_widget/app_loader.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
@@ -30,7 +32,12 @@ class _IssueOption {
 }
 
 class ReportIssueView extends StatefulWidget {
-  const ReportIssueView({super.key});
+  const ReportIssueView({super.key, this.tenantStayId, this.propertyId});
+
+  /// The stay/property this issue is reported against — used to create the
+  /// REPORT_ISSUE work order.
+  final String? tenantStayId;
+  final String? propertyId;
 
   @override
   State<ReportIssueView> createState() => _ReportIssueViewState();
@@ -70,6 +77,23 @@ class _ReportIssueViewState extends State<ReportIssueView> {
 </svg>''';
 
   late List<_IssueOption> _options;
+  bool _submitting = false;
+
+  /// Backend `issue_type` value for [type].
+  String _issueTypeValue(ReportIssueType type) {
+    switch (type) {
+      case ReportIssueType.lockboxEmpty:
+        return 'LOCKBOX_EMPTY';
+      case ReportIssueType.lockboxMalfunction:
+        return 'LOCKBOX_MALFUNCTION';
+      case ReportIssueType.keyDamaged:
+        return 'KEY_SNAPPED';
+      case ReportIssueType.lostKeys:
+        return 'LOST_KEYS';
+      case ReportIssueType.keysMismatch:
+        return 'KEYS_MISMATCH';
+    }
+  }
 
   String labelFor(ReportIssueType type) =>
       _options.firstWhere((o) => o.type == type).title;
@@ -124,12 +148,14 @@ class _ReportIssueViewState extends State<ReportIssueView> {
           style: AppTextStyleSU.semiBold16(_primary),
         ),
       ),
-      body: SingleChildScrollView(
-        padding: EdgeInsets.symmetric(vertical: 12.h),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Padding(
+      body: Stack(
+        children: [
+          SingleChildScrollView(
+            padding: EdgeInsets.symmetric(vertical: 12.h),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Padding(
               padding: EdgeInsets.symmetric(horizontal: 16.w),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -155,9 +181,24 @@ class _ReportIssueViewState extends State<ReportIssueView> {
               ),
             ),
             16.verticalSpace,
-            ..._options.map((o) => _row(context, o)),
-          ],
-        ),
+                ..._options.map((o) => _row(context, o)),
+              ],
+            ),
+          ),
+          if (_submitting)
+            Positioned.fill(
+              child: ColoredBox(
+                color: const Color(0x0D000000),
+                child: Center(
+                  child: SizedBox(
+                    width: 40.w,
+                    height: 40.w,
+                    child: AppLoader(),
+                  ),
+                ),
+              ),
+            ),
+        ],
       ),
     );
   }
@@ -212,7 +253,32 @@ class _ReportIssueViewState extends State<ReportIssueView> {
     );
   }
 
-  void _open(BuildContext context, ReportIssueType type) {
+  Future<void> _open(BuildContext context, ReportIssueType type) async {
+    if (_submitting) return;
+
+    // Create the REPORT_ISSUE work order (status SUBMITTED) when this stay is
+    // backed by real data; otherwise proceed in placeholder mode.
+    String? workOrderId;
+    final stayId = widget.tenantStayId;
+    if (stayId != null && stayId.isNotEmpty) {
+      setState(() => _submitting = true);
+      final response = await MyStaysService.createKeyWorkOrder(
+        tenantStayId: stayId,
+        type: 'REPORT_ISSUE',
+        issueType: _issueTypeValue(type),
+        scopeOfWork: labelFor(type),
+      );
+      if (!mounted) return;
+      setState(() => _submitting = false);
+      // On failure BaseService shows an error toast; stay on this screen.
+      if (response == null) return;
+      final data = response['data'];
+      workOrderId = data is Map<String, dynamic>
+          ? data['id']?.toString()
+          : response['id']?.toString();
+    }
+
+    if (!context.mounted) return;
     Navigator.pushReplacement(
       context,
       MaterialPageRoute(
@@ -221,6 +287,9 @@ class _ReportIssueViewState extends State<ReportIssueView> {
               type: type,
               label: labelFor(type),
               subtitle: subtitleFor(type),
+              workOrderId: workOrderId,
+              tenantStayId: widget.tenantStayId,
+              propertyId: widget.propertyId,
             ),
       ),
     );

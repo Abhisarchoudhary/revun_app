@@ -4,6 +4,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:revun/api/api_service/my_stays_service.dart';
 import 'package:revun/app_pages/my_stays/services/utility_camera_view.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/show_app_message.dart';
@@ -21,10 +22,31 @@ enum UtilityType { electricity, water, gas, hotWaterTank }
 class UtilityDocumentUploadScreen extends StatefulWidget {
   final UtilityType utilityType;
 
-  const UtilityDocumentUploadScreen({super.key, required this.utilityType});
+  /// Stay this document belongs to. Required to upload/list via the API; when
+  /// null the screen falls back to a local-only preview (no upload).
+  final String? tenantStayId;
 
-  static Route route(UtilityType utilityType) => MaterialPageRoute(
-    builder: (_) => UtilityDocumentUploadScreen(utilityType: utilityType),
+  /// Already-uploaded file URL, used to render the document immediately while
+  /// the latest version is (re)fetched from the API.
+  final String? existingUrl;
+
+  const UtilityDocumentUploadScreen({
+    super.key,
+    required this.utilityType,
+    this.tenantStayId,
+    this.existingUrl,
+  });
+
+  static Route route(
+    UtilityType utilityType, {
+    String? tenantStayId,
+    String? existingUrl,
+  }) => MaterialPageRoute(
+    builder: (_) => UtilityDocumentUploadScreen(
+      utilityType: utilityType,
+      tenantStayId: tenantStayId,
+      existingUrl: existingUrl,
+    ),
     settings: const RouteSettings(name: '/utility_document_upload_screen'),
   );
 
@@ -36,7 +58,65 @@ class UtilityDocumentUploadScreen extends StatefulWidget {
 class _UtilityDocumentUploadScreenState
     extends State<UtilityDocumentUploadScreen> {
   bool _isExpanded = false;
-  String? _documentPath;
+
+  /// Freshly picked local file, shown immediately and while uploading.
+  String? _localPath;
+
+  /// Uploaded document URL returned by the API.
+  String? _remoteUrl;
+
+  bool _isUploading = false;
+
+  /// The `document_type` this screen uploads/lists as.
+  String get _documentType {
+    switch (widget.utilityType) {
+      case UtilityType.electricity:
+        return 'ELECTRICITY';
+      case UtilityType.water:
+        return 'WATER_TRANSFER';
+      case UtilityType.gas:
+        return 'GAS_TRANSFER';
+      case UtilityType.hotWaterTank:
+        return 'HOT_WATER_TANK';
+    }
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    _remoteUrl = widget.existingUrl;
+    _loadExisting();
+  }
+
+  /// Fetch the latest uploaded document for this stay + type so the screen
+  /// reflects the server even if it was opened without [existingUrl].
+  Future<void> _loadExisting() async {
+    final stayId = widget.tenantStayId;
+    if (stayId == null || stayId.isEmpty) return;
+    try {
+      final docs = await MyStaysService.getLeaseDocuments(
+        stayId,
+        documentType: _documentType,
+      );
+      String? url;
+      for (final d in docs) {
+        if (d.isUploaded && d.imageUrl != null && d.imageUrl!.isNotEmpty) {
+          url = d.imageUrl;
+          break;
+        }
+      }
+      if (mounted && url != null) setState(() => _remoteUrl = url);
+    } catch (_) {
+      // Keep whatever we already have (existingUrl) on failure.
+    }
+  }
+
+  /// True for image extensions (handles URLs with query strings).
+  bool _isImageSource(String pathOrUrl) {
+    final clean = pathOrUrl.split('?').first.toLowerCase();
+    final ext = clean.split('.').last;
+    return ext == 'jpg' || ext == 'jpeg' || ext == 'png';
+  }
 
   String get _title {
     final l10n = AppLocalizations.of(context);
@@ -100,7 +180,38 @@ class _UtilityDocumentUploadScreenState
     );
     if (!mounted) return;
     if (path == null || path.isEmpty) return;
-    setState(() => _documentPath = path);
+    setState(() => _localPath = path);
+    await _upload(path);
+  }
+
+  /// Upload the picked file for this stay + document type. On success the
+  /// canonical server URL replaces the local preview.
+  Future<void> _upload(String path) async {
+    final stayId = widget.tenantStayId;
+    // No stay context (e.g. opened standalone) → keep the local preview only.
+    if (stayId == null || stayId.isEmpty) return;
+
+    setState(() => _isUploading = true);
+    try {
+      final res = await MyStaysService.uploadLeaseDocument(
+        tenantStayId: stayId,
+        documentType: _documentType,
+        file: File(path),
+      );
+      if (!mounted) return;
+      if (res != null) {
+        await _loadExisting();
+        if (mounted) {
+          setState(() => _localPath = null);
+          ShowAppMessage.showToast(
+            '$_title document uploaded',
+            type: ToastType.success,
+          );
+        }
+      }
+    } finally {
+      if (mounted) setState(() => _isUploading = false);
+    }
   }
 
   void _handleReplace() {
@@ -227,7 +338,8 @@ class _UtilityDocumentUploadScreenState
 
   @override
   Widget build(BuildContext context) {
-    final hasDocument = _documentPath != null && _documentPath!.isNotEmpty;
+    final hasDocument =
+        _localPath != null || (_remoteUrl != null && _remoteUrl!.isNotEmpty);
 
     return Scaffold(
       backgroundColor: Colors.white,
@@ -401,6 +513,15 @@ class _UtilityDocumentUploadScreenState
             fit: StackFit.expand,
             children: [
               Positioned.fill(child: _buildUploadedContent()),
+              if (_isUploading)
+                Positioned.fill(
+                  child: ColoredBox(
+                    color: Colors.black.withValues(alpha: 0.35),
+                    child: const Center(
+                      child: CircularProgressIndicator(color: Colors.white),
+                    ),
+                  ),
+                ),
               Positioned(
                 top: 10.5.h,
                 right: 10.5.w,
@@ -459,15 +580,29 @@ class _UtilityDocumentUploadScreenState
   }
 
   Widget _buildUploadedContent() {
-    final path = _documentPath!;
-    final ext = path.toLowerCase().split('.').last;
-    final isImage = ext == 'jpg' || ext == 'jpeg' || ext == 'png';
-    if (isImage) {
-      return Image.file(File(path), fit: BoxFit.cover);
+    final local = _localPath;
+    if (local != null) {
+      if (_isImageSource(local)) {
+        return Image.file(File(local), fit: BoxFit.cover);
+      }
+      return AbsorbPointer(
+        child: SfPdfViewer.file(
+          File(local),
+          canShowScrollHead: false,
+          canShowScrollStatus: false,
+          canShowPaginationDialog: false,
+          enableDoubleTapZooming: false,
+          interactionMode: PdfInteractionMode.pan,
+        ),
+      );
+    }
+    final url = _remoteUrl!;
+    if (_isImageSource(url)) {
+      return Image.network(url, fit: BoxFit.cover);
     }
     return AbsorbPointer(
-      child: SfPdfViewer.file(
-        File(path),
+      child: SfPdfViewer.network(
+        url,
         canShowScrollHead: false,
         canShowScrollStatus: false,
         canShowPaginationDialog: false,
@@ -478,17 +613,20 @@ class _UtilityDocumentUploadScreenState
   }
 
   void _showUploadedPreview() {
-    final path = _documentPath;
-    if (path == null) return;
-    final ext = path.toLowerCase().split('.').last;
-    final isImage = ext == 'jpg' || ext == 'jpeg' || ext == 'png';
+    final local = _localPath;
+    final source = local ?? _remoteUrl;
+    if (source == null) return;
+    final isLocal = local != null;
+    final isImage = _isImageSource(source);
     if (!isImage) {
       Navigator.push(
         context,
         MaterialPageRoute(
           builder: (_) => Scaffold(
             appBar: CommonAppbar(title: _title),
-            body: SfPdfViewer.file(File(path)),
+            body: isLocal
+                ? SfPdfViewer.file(File(source))
+                : SfPdfViewer.network(source),
           ),
         ),
       );
@@ -502,29 +640,38 @@ class _UtilityDocumentUploadScreenState
         insetPadding: EdgeInsets.all(16.w),
         child: ClipRRect(
           borderRadius: BorderRadius.circular(16.r),
-          child: Image.file(File(path), fit: BoxFit.contain),
+          child: isLocal
+              ? Image.file(File(source), fit: BoxFit.contain)
+              : Image.network(source, fit: BoxFit.contain),
         ),
       ),
     );
   }
 
   Future<void> _handleDownload() async {
-    final path = _documentPath;
-    if (path == null) return;
-    final ext = path.toLowerCase().split('.').last;
-    final isImage = ext == 'jpg' || ext == 'jpeg' || ext == 'png';
+    final local = _localPath;
+    final url = _remoteUrl;
+    final source = local ?? url;
+    if (source == null) return;
+    final isImage = _isImageSource(source);
     try {
-      if (isImage) {
-        final saved = await DeviceStorage.saveDocumentToGallery(path);
-        if (!mounted) return;
-        ShowAppMessage.showToast(
-          saved
-              ? AppLocalizations.of(context).utilityImageSavedToPhotos
-              : AppLocalizations.of(context).utilityFailedToSaveImage,
-          type: saved ? ToastType.success : ToastType.error,
-        );
+      if (local != null) {
+        // Local file: save images to the gallery, share other file types.
+        if (isImage) {
+          final saved = await DeviceStorage.saveDocumentToGallery(local);
+          if (!mounted) return;
+          ShowAppMessage.showToast(
+            saved
+                ? AppLocalizations.of(context).utilityImageSavedToPhotos
+                : AppLocalizations.of(context).utilityFailedToSaveImage,
+            type: saved ? ToastType.success : ToastType.error,
+          );
+        } else {
+          await Share.shareXFiles([XFile(local)], text: '$_title document');
+        }
       } else {
-        await Share.shareXFiles([XFile(path)], text: '$_title document');
+        // Remote document: share the URL so the user can open or save it.
+        await Share.share(url!, subject: '$_title document');
       }
     } catch (e) {
       if (!mounted) return;

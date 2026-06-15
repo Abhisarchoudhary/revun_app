@@ -24,7 +24,12 @@ class _SelectKeysViewState extends State<SelectKeysView> {
   static const Color _offWhite = Color(0xFFF9FAFB);
   static const Color _muted = Color(0xFF9AA2B0);
 
+  /// A tenant can order at most this many extra keys per request.
+  static const int _maxKeys = 2;
+
   int get _total => widget.data.totalKeys;
+
+  bool get _limitReached => _total >= _maxKeys;
 
   @override
   Widget build(BuildContext context) {
@@ -52,7 +57,7 @@ class _SelectKeysViewState extends State<SelectKeysView> {
                       ),
                     ),
                     Container(
-                      width: 40.w,
+                      width: 52.w,
                       height: 32.h,
                       alignment: Alignment.center,
                       decoration: BoxDecoration(
@@ -60,7 +65,7 @@ class _SelectKeysViewState extends State<SelectKeysView> {
                         borderRadius: BorderRadius.circular(8.r),
                       ),
                       child: Text(
-                        _total.toString().padLeft(2, '0'),
+                        "$_total/$_maxKeys",
                         style: AppTextStyleSU.regular16(_primary),
                       ),
                     ),
@@ -72,6 +77,15 @@ class _SelectKeysViewState extends State<SelectKeysView> {
                   style: AppTextStyleSU.regular16(
                     _subtext,
                   ).copyWith(height: 20 / 14),
+                ),
+                8.verticalSpace,
+                Text(
+                  _limitReached
+                      ? "You've reached the maximum of $_maxKeys extra keys."
+                      : "You can order up to $_maxKeys extra keys.",
+                  style: AppTextStyleSU.regular14(
+                    _limitReached ? _blue : _muted,
+                  ),
                 ),
               ],
             ),
@@ -131,8 +145,12 @@ class _SelectKeysViewState extends State<SelectKeysView> {
                             ),
                             _circleBtn(
                               icon: Icons.add,
-                              enabled: true,
-                              onTap: () => setState(() => sel.count++),
+                              enabled: !_limitReached,
+                              onTap: () {
+                                if (!_limitReached) {
+                                  setState(() => sel.count++);
+                                }
+                              },
                             ),
                           ],
                         ),

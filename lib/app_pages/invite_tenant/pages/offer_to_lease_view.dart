@@ -181,9 +181,10 @@ class _OfferToLeaseViewState extends State<OfferToLeaseView> {
                   ),
                   if (widget._useApi) _buildSignersSection(),
                   24.verticalSpace,
-                  if (isExpanded)
-                    Expanded(child: _buildPdfContainer(isExpanded))
-                  else
+                  if (isExpanded) ...[
+                    Expanded(child: _buildPdfContainer(isExpanded)),
+                    _buildToggleButton(isExpanded),
+                  ] else
                     SizedBox(
                       height: 536.h,
                       child: _buildPdfContainer(isExpanded),
@@ -202,6 +203,11 @@ class _OfferToLeaseViewState extends State<OfferToLeaseView> {
           ),
           child: BlocBuilder<DocumentSignCubit, DocumentSignState>(
             builder: (context, state) {
+              // Once the current user has signed, there is nothing to sign —
+              // hide the button.
+              if (widget._useApi && state.hasSigned) {
+                return const SizedBox.shrink();
+              }
               return AppCommonButton(
                 backgroundColor: AppColors.newPrimaryColor,
                 borderColor: AppColors.newPrimaryColor,
@@ -326,35 +332,56 @@ class _OfferToLeaseViewState extends State<OfferToLeaseView> {
               ),
             ),
           ),
-          Positioned(
-            left: 0,
-            right: 0,
-            bottom: 0,
-            child: GestureDetector(
-              onTap: () => _isExpanded.value = !_isExpanded.value,
-              child: ClipRRect(
-                borderRadius: BorderRadius.only(
-                  bottomLeft: Radius.circular(16.r),
-                  bottomRight: Radius.circular(16.r),
-                ),
-                child: BackdropFilter(
-                  filter: ImageFilter.blur(sigmaX: 2, sigmaY: 2),
-                  child: Container(
-                    height: 48.h,
-                    color: Colors.white,
-                    alignment: Alignment.center,
-                    child: Text(
-                      isExpanded
-                          ? AppLocalizations.of(context).offerToLeaseShowLess
-                          : AppLocalizations.of(context).offerToLeaseShowMore,
-                      style: AppTextStyleSU.regular16(AppColors.primaryText),
+          // Fade "Show More" peek only while collapsed. When expanded the
+          // overlay is removed so it never covers the bottom of the page or
+          // blocks scrolling — the toggle is rendered below the viewer instead.
+          if (!isExpanded)
+            Positioned(
+              left: 0,
+              right: 0,
+              bottom: 0,
+              child: GestureDetector(
+                onTap: () => _isExpanded.value = !_isExpanded.value,
+                child: ClipRRect(
+                  borderRadius: BorderRadius.only(
+                    bottomLeft: Radius.circular(16.r),
+                    bottomRight: Radius.circular(16.r),
+                  ),
+                  child: BackdropFilter(
+                    filter: ImageFilter.blur(sigmaX: 2, sigmaY: 2),
+                    child: Container(
+                      height: 48.h,
+                      color: Colors.white,
+                      alignment: Alignment.center,
+                      child: Text(
+                        AppLocalizations.of(context).offerToLeaseShowMore,
+                        style: AppTextStyleSU.regular16(AppColors.primaryText),
+                      ),
                     ),
                   ),
                 ),
               ),
             ),
-          ),
         ],
+      ),
+    );
+  }
+
+  /// Standalone toggle shown below the viewer in the expanded state so the
+  /// "Show Less" control never overlaps the document content.
+  Widget _buildToggleButton(bool isExpanded) {
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: () => _isExpanded.value = !_isExpanded.value,
+      child: Container(
+        height: 48.h,
+        alignment: Alignment.center,
+        child: Text(
+          isExpanded
+              ? AppLocalizations.of(context).offerToLeaseShowLess
+              : AppLocalizations.of(context).offerToLeaseShowMore,
+          style: AppTextStyleSU.regular16(AppColors.primaryText),
+        ),
       ),
     );
   }

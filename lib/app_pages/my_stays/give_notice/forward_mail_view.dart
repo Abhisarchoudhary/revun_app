@@ -7,6 +7,7 @@ import 'package:google_places_flutter/model/prediction.dart';
 import 'package:intl/intl.dart';
 import 'package:revun/api/api_service/my_stays_service.dart';
 import 'package:revun/app_pages/my_stays/give_notice/choose_notice_type_view.dart';
+import 'package:revun/app_pages/my_stays/give_notice/leave_notice_signing_view.dart';
 import 'package:revun/app_pages/my_stays/give_notice/notice_submitted_dialog.dart';
 import 'package:revun/common_widget/app_common_button.dart';
 import 'package:revun/common_widget/common_appbar.dart';
@@ -171,34 +172,82 @@ class _ForwardMailViewState extends State<ForwardMailView> {
     setState(() => _isSubmitting = true);
 
     final offer = widget.offer;
-    final isN8 = widget.noticeType == NoticeType.n8;
+    final isN9 = widget.noticeType == NoticeType.n9;
 
     final request = LeaveNoticeRequest(
-      tenantId: offer?.tenantId ?? '',
-      propertyId: offer?.propertyId ?? '',
+      // The stay id is the upsert key; the backend derives property/owner from it.
+      tenantStayId: offer?.id ?? '',
+      tenantId: offer?.tenantId,
+      propertyId: offer?.propertyId,
       ownerId: offer?.ownerId,
       address: _hasAddress ? _addressController.text.trim() : null,
       aptUnit: _hasAddress ? _unitController.text.trim() : null,
       moveOutDate: DateFormat('yyyy-MM-dd').format(widget.terminationDate),
       reasonForLeaving: widget.reasonForLeaving ?? '',
       writeReason: widget.writeReason,
-      noticeType: isN8 ? 'N8' : 'N11',
-      isN8FormSigned: isN8,
-      isN11FormSigned: !isN8,
+      noticeType: isN9 ? 'N9' : 'N11',
+      status: 'PENDING',
+      isN9FormSigned: isN9,
+      isN11FormSigned: !isN9,
     );
 
+    Map<String, dynamic>? response;
     try {
-      await MyStaysService.submitLeaveNotice(request);
+      response = await MyStaysService.submitLeaveNotice(request);
     } finally {
-      if (mounted) {
-        setState(() => _isSubmitting = false);
-        NoticeSubmittedDialog.show(
-          context,
-          noticeType: widget.noticeType,
-          terminationDate: widget.terminationDate,
-        );
-      }
+      if (mounted) setState(() => _isSubmitting = false);
     }
+
+    if (!mounted) return;
+
+    final created = response != null &&
+        (response['success'] == true ||
+            response['status'] == true ||
+            response['data'] != null ||
+            (response['statusCode'] is int &&
+                response['statusCode'] >= 200 &&
+                response['statusCode'] < 300));
+
+    // The backend auto-creates a LEAVE_NOTICE signable document — take the
+    // tenant straight into the signing flow. Without a stay (offer) we can't
+    // drive signing, so fall back to the plain confirmation dialog.
+    if (created && offer != null) {
+      Navigator.of(context).pushReplacement(
+        MaterialPageRoute(
+          builder: (_) => LeaveNoticeSigningView(
+            offer: offer,
+            formLabel: isN9 ? 'N9 Form' : 'N11 Form',
+            documentId: _extractSigningDocumentId(response),
+          ),
+        ),
+      );
+    } else {
+      NoticeSubmittedDialog.show(
+        context,
+        noticeType: widget.noticeType,
+        terminationDate: widget.terminationDate,
+      );
+    }
+  }
+
+  /// Pull the freshly-created notice's signing document id out of the create
+  /// response (key name varies), so the signing screen can skip re-resolving it.
+  String? _extractSigningDocumentId(Map<String, dynamic>? response) {
+    if (response == null) return null;
+    final candidates = <dynamic>[
+      response['signing_document_id'],
+      response['document_id'],
+    ];
+    final data = response['data'];
+    if (data is Map<String, dynamic>) {
+      candidates..add(data['signing_document_id'])..add(data['document_id']);
+      final doc = data['signing_document'] ?? data['document'];
+      if (doc is Map<String, dynamic>) candidates.add(doc['id']);
+    }
+    for (final c in candidates) {
+      if (c != null && c.toString().isNotEmpty) return c.toString();
+    }
+    return null;
   }
 
   @override

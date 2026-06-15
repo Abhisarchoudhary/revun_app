@@ -49,7 +49,10 @@ class _OfferPrepaidMonthsState extends State<OfferPrepaidMonths> {
 
   @override
   Widget build(BuildContext context) {
-    final hasValue = amountController.text.isNotEmpty;
+    final amount = num.tryParse(
+      amountController.text.replaceAll(RegExp(r'[^0-9.]'), ''),
+    );
+    final hasValue = amount != null && amount > 0;
 
     return Scaffold(
       appBar: AppBarCommon(
@@ -96,10 +99,6 @@ class _OfferPrepaidMonthsState extends State<OfferPrepaidMonths> {
                       width: 173.w,
                       child: AppCommonButtonContainer(
                         onPressed: () {
-                          final amount = num.tryParse(
-                            amountController.text
-                                .replaceAll(RegExp(r'[^0-9.]'), ''),
-                          );
                           context
                               .read<ReserveCubit>()
                               .setAdditionalMonthlyRent(amount ?? 0);
@@ -209,11 +208,11 @@ class _OfferPrepaidMonthsState extends State<OfferPrepaidMonths> {
                         onChanged: (_) => setState(() {}),
                       ),
                     ),
-                    Icon(
-                      Icons.keyboard_arrow_down,
-                      size: 20.w,
-                      color: AppColors.primaryText,
-                    ),
+                    // Icon(
+                    //   Icons.keyboard_arrow_down,
+                    //   size: 20.w,
+                    //   color: AppColors.primaryText,
+                    // ),
                   ],
                 ),
               ),

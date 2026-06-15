@@ -77,28 +77,35 @@ class _OfferRentSelectionState extends State<OfferRentSelection> {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       12.verticalSpace,
-                      Padding(
-                        padding: EdgeInsets.symmetric(horizontal: 16),
-                        child: AppCommonButtonContainer(
-                          onPressed: () async {
-                            final rent = num.tryParse(
-                              priceController.text
-                                  .replaceAll(RegExp(r'[^0-9.]'), ''),
-                            );
-                            if (rent != null) {
-                              context.read<ReserveCubit>().setMonthlyRent(rent);
-                            }
-                            Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (context) => const OfferPrepaidMonths(),
-                              ),
-                            );
-                          },
-                          text: AppLocalizations.of(context).offerToLeaseConfirm,
-                          isDisabled: priceController.text.isEmpty,
-                          borderRadius: BorderRadius.circular(16.r),
-                        ),
+                      Builder(
+                        builder: (context) {
+                          final rent = num.tryParse(
+                            priceController.text
+                                .replaceAll(RegExp(r'[^0-9.]'), ''),
+                          );
+                          final isRentValid = rent != null && rent > 0;
+                          return Padding(
+                            padding: EdgeInsets.symmetric(horizontal: 16),
+                            child: AppCommonButtonContainer(
+                              onPressed: () async {
+                                context
+                                    .read<ReserveCubit>()
+                                    .setMonthlyRent(rent!);
+                                Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder: (context) =>
+                                        const OfferPrepaidMonths(),
+                                  ),
+                                );
+                              },
+                              text:
+                                  AppLocalizations.of(context).offerToLeaseConfirm,
+                              isDisabled: !isRentValid,
+                              borderRadius: BorderRadius.circular(16.r),
+                            ),
+                          );
+                        },
                       ),
                     ],
                   ),

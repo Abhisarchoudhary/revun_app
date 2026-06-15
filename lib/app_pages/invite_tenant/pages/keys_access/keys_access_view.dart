@@ -4,14 +4,21 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:intl/intl.dart';
+import 'package:revun/api/api_service/my_stays_service.dart';
+import 'package:revun/models/my_stays/early_access_request.dart';
+import 'package:revun/models/my_stays/key_access.dart';
 import 'package:revun/models/my_stays/reserve.dart';
+import 'package:revun/app_pages/invite_tenant/pages/keys_access/early_access/early_access_request_view.dart';
 import 'package:revun/app_pages/invite_tenant/pages/keys_access/key_retrieval_checklist_view.dart';
 import 'package:revun/app_pages/invite_tenant/pages/keys_access/keys_list_view.dart';
 import 'package:revun/app_pages/invite_tenant/pages/keys_access/keys_photos_view.dart';
 import 'package:revun/app_pages/invite_tenant/pages/keys_access/lockbox_detail_view.dart';
+import 'package:revun/app_pages/invite_tenant/pages/keys_access/order_extra_keys/event_scheduled_dialog.dart';
 import 'package:revun/app_pages/invite_tenant/pages/keys_access/order_extra_keys/order_keys_intro_view.dart';
+import 'package:revun/app_pages/invite_tenant/pages/keys_access/order_extra_keys/order_keys_models.dart';
 import 'package:revun/app_pages/invite_tenant/pages/keys_access/order_lockbox/order_lockbox_intro_view.dart';
 import 'package:revun/app_pages/invite_tenant/pages/keys_access/report_issue/report_issue_view.dart';
+import 'package:revun/app_pages/schedule_tour/schedule_tour_view.dart';
 import 'package:revun/app_pages/my_stays/payment/payment_method_screen.dart';
 import 'package:revun/app_pages/my_stays/view/transaction_details.dart';
 import 'package:revun/common_widget/common_appbar.dart';
@@ -46,6 +53,13 @@ class KeysAccessView extends StatefulWidget {
 class _KeysAccessViewState extends State<KeysAccessView> {
   late KeysAccessState _state;
 
+  /// An early-access request submitted in this session (shown immediately as a
+  /// pending card without re-fetching the reserve).
+  EarlyAccessRequest? _localEarlyAccess;
+
+  /// Set when the user dismisses a declined early-access card.
+  bool _earlyAccessDismissed = false;
+
   static const Color _blue = Color(0xFF176FEB);
   static const Color _subtext = Color(0xFF6A7282);
   static const Color _primary = Color(0xFF001D3D);
@@ -60,25 +74,59 @@ class _KeysAccessViewState extends State<KeysAccessView> {
   ReservePropertyKeys? get _propertyKeys =>
       widget.reserve?.property?.propertyKeysEnhanced;
 
-  /// Lockbox code from the reserve's property keys, falling back to the
-  /// design placeholder when the backend hasn't provided one.
+  /// Per-stay key access record (lockbox info, retrieved keys, deadline, media).
+  KeyAccess? get _keyAccess => widget.reserve?.keyAccess;
+
+  KeyLockbox? get _lockbox => _keyAccess?.lockbox;
+
+  /// Lockbox code — prefers the per-stay key access record, then the property
+  /// keys, then the design placeholder when the backend hasn't provided one.
   List<String> get _lockboxCode {
-    final code = _propertyKeys?.lockboxCode;
+    final code = _lockbox?.lockboxCode ?? _propertyKeys?.lockboxCode;
     if (code != null && code.isNotEmpty) return code.split('');
     return const ['4', '9', '2', '1'];
   }
 
+  String get _lockboxNumberLabel {
+    final number = _lockbox?.lockboxNumber;
+    if (number != null && number.isNotEmpty) return "Lockbox Number $number";
+    return "Lockbox Number #13233";
+  }
+
+  String get _lockboxLocationLabel {
+    final location = _lockbox?.lockboxLocation;
+    if (location != null && location.isNotEmpty) return location;
+    return "Building Entrance • East Side Wall";
+  }
+
   int get _keysCount {
+    if (_state == KeysAccessState.retrieved) {
+      final retrieved = _keyAccess?.totalKeysRetrieved ?? 0;
+      if (retrieved > 0) return retrieved;
+    }
     final count = _propertyKeys?.totalKeysCount ?? 0;
     if (count > 0) return count;
     return _propertyKeys?.totalKeySets ?? 12;
   }
 
   String? get _accessDateLabel {
+    final accessTime = _keyAccess?.accessTime;
+    if (accessTime != null) {
+      return "After ${DateFormat('h:mm a').format(accessTime)} "
+          "${DateFormat('MMMM d, yyyy').format(accessTime)}";
+    }
     final date = widget.reserve?.property?.availableDate ??
         widget.reserve?.moveInDate;
     if (date == null) return null;
     return "After ${DateFormat('MMMM d, yyyy').format(date)}";
+  }
+
+  String get _returnDeadlineLabel {
+    final deadline = _keyAccess?.returnDeadline;
+    if (deadline != null) {
+      return DateFormat('h:mm a, MMMM d, yyyy').format(deadline);
+    }
+    return "12:00 PM, April 30, 2027";
   }
 
   String? get _propertyAddress {
@@ -111,8 +159,21 @@ class _KeysAccessViewState extends State<KeysAccessView> {
 
   @override
   void initState() {
-    _state = widget.initialState;
+    _state = _resolveInitialState();
     super.initState();
+  }
+
+  /// Derives the screen state from the per-stay key access record when present
+  /// (so the screen reflects backend state), falling back to the caller-provided
+  /// [KeysAccessView.initialState] when there's no key access data yet.
+  KeysAccessState _resolveInitialState() {
+    final keyAccess = widget.reserve?.keyAccess;
+    if (keyAccess?.status == null) return widget.initialState;
+    if (keyAccess!.isRetrieved || keyAccess.isReturned) {
+      return KeysAccessState.retrieved;
+    }
+    if (keyAccess.isGranted) return KeysAccessState.blurredCode;
+    return widget.initialState;
   }
 
   @override
@@ -146,6 +207,13 @@ class _KeysAccessViewState extends State<KeysAccessView> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   _topSection(),
+                  if (_latestEarlyAccess != null && !_earlyAccessDismissed) ...[
+                    24.verticalSpace,
+                    Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 16.w),
+                      child: _earlyAccessCard(_latestEarlyAccess!),
+                    ),
+                  ],
                   if (_state == KeysAccessState.locked) ...[
                     24.verticalSpace,
                     _paymentRequirements(),
@@ -241,7 +309,7 @@ class _KeysAccessViewState extends State<KeysAccessView> {
             ),
             _kvRow(
               AppLocalizations.of(context).keysAccessReturnDeadlineLabel,
-              "12:00 PM, April 30, 2027",
+              _returnDeadlineLabel,
             ),
           ] else
             _kvRow(
@@ -558,7 +626,7 @@ class _KeysAccessViewState extends State<KeysAccessView> {
           ),
           10.verticalSpace,
           Text(
-            "Lockbox Number #13233",
+            _lockboxNumberLabel,
             style: AppTextStyleSU.regular16(_subtext),
           ),
           16.verticalSpace,
@@ -677,7 +745,7 @@ class _KeysAccessViewState extends State<KeysAccessView> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      "Building Entrance • East Side Wall",
+                      _lockboxLocationLabel,
                       style: AppTextStyleSU.regular16(_primary),
                     ),
                     4.verticalSpace,
@@ -1085,9 +1153,41 @@ class _KeysAccessViewState extends State<KeysAccessView> {
       context,
       MaterialPageRoute(builder: (_) => const KeyRetrievalChecklistView()),
     );
-    if (confirmed == true && mounted) {
-      setState(() => _state = KeysAccessState.retrieved);
+    if (confirmed != true || !mounted) return;
+
+    // Upsert the key access record (status RETRIEVED + liability agreement)
+    // when this stay is backed by real data. Without a stay id we're in
+    // placeholder mode, so just advance the UI.
+    final stayId = widget.reserve?.id;
+    if (stayId != null && stayId.isNotEmpty) {
+      final keysRetrieved = _keysRetrievedPayload;
+      final response = await MyStaysService.upsertKeyAccess(
+        tenantStayId: stayId,
+        status: 'RETRIEVED',
+        keysRetrieved: keysRetrieved.isEmpty ? null : keysRetrieved,
+        liabilityAgreed: true,
+        retrievedAt: DateTime.now().toUtc().toIso8601String(),
+      );
+      if (!mounted) return;
+      // On failure BaseService surfaces an error toast; keep the user on the
+      // current screen so they can retry.
+      if (response == null) return;
     }
+    setState(() => _state = KeysAccessState.retrieved);
+  }
+
+  /// The keys-retrieved checklist payload for the upsert — prefers the property
+  /// key inventory, falling back to any keys already recorded on the stay.
+  Map<String, int> get _keysRetrievedPayload {
+    final propertyKeys = _propertyKeys?.keysData;
+    if (propertyKeys != null && propertyKeys.isNotEmpty) {
+      return Map<String, int>.from(propertyKeys);
+    }
+    final existing = _keyAccess?.keysRetrieved;
+    if (existing != null && existing.isNotEmpty) {
+      return Map<String, int>.from(existing);
+    }
+    return const {};
   }
 
   void _openKeysList() {
@@ -1114,14 +1214,24 @@ class _KeysAccessViewState extends State<KeysAccessView> {
   void _openOrderExtraKeys() {
     Navigator.push(
       context,
-      MaterialPageRoute(builder: (_) => const OrderKeysIntroView()),
+      MaterialPageRoute(
+        builder: (_) => OrderKeysIntroView(
+          tenantStayId: widget.reserve?.id,
+          propertyId: widget.reserve?.propertyId,
+        ),
+      ),
     );
   }
 
   void _openReportIssue() {
     Navigator.push(
       context,
-      MaterialPageRoute(builder: (_) => const ReportIssueView()),
+      MaterialPageRoute(
+        builder: (_) => ReportIssueView(
+          tenantStayId: widget.reserve?.id,
+          propertyId: widget.reserve?.propertyId,
+        ),
+      ),
     );
   }
 
@@ -1129,6 +1239,321 @@ class _KeysAccessViewState extends State<KeysAccessView> {
     Navigator.push(
       context,
       MaterialPageRoute(builder: (_) => const OrderLockboxIntroView()),
+    );
+  }
+
+  Future<void> _openEarlyAccess() async {
+    final result = await Navigator.push(
+      context,
+      EarlyAccessRequestView.route(reserve: widget.reserve),
+    );
+    // The form pops the created request on success — show it immediately as a
+    // pending card without re-fetching the reserve.
+    if (result is EarlyAccessRequest && mounted) {
+      setState(() {
+        _localEarlyAccess = result;
+        _earlyAccessDismissed = false;
+      });
+    }
+  }
+
+  /// The latest early-access request (with a status) for this stay, or null.
+  /// A request submitted in this session takes precedence over reserve data.
+  EarlyAccessRequest? get _latestEarlyAccess {
+    if (_localEarlyAccess != null) return _localEarlyAccess;
+    final requests = widget.reserve?.earlyAccessRequests ?? const [];
+    final withStatus = requests.where((r) => r.status != null).toList();
+    if (withStatus.isEmpty) return null;
+    return withStatus.reduce((a, b) {
+      final aDate = a.createdAt;
+      final bDate = b.createdAt;
+      if (aDate == null) return b;
+      if (bDate == null) return a;
+      return aDate.isAfter(bDate) ? a : b;
+    });
+  }
+
+  /// The Early Access status card injected near the top of the Keys Access
+  /// screen — amber while pending, blue once approved, red if declined.
+  /// Figma: 31032:83167 (pending) / 31032:83319 (approved).
+  Widget _earlyAccessCard(EarlyAccessRequest request) {
+    const amber = Color(0xFFE8B931);
+    switch (request.status?.toUpperCase()) {
+      case 'APPROVED':
+        return _eaCard(
+          borderColor: _blue.withValues(alpha: 0.4),
+          pillText: 'Approved',
+          pillColor: _blue,
+          child: _eaApprovedBody(request),
+        );
+      case 'DECLINED':
+        return _eaCard(
+          borderColor: _red.withValues(alpha: 0.4),
+          pillText: 'Declined',
+          pillColor: _red,
+          child: _eaDeclinedBody(request),
+        );
+      default: // PENDING
+        return _eaCard(
+          borderColor: amber.withValues(alpha: 0.4),
+          pillText: 'Awaiting Approval',
+          pillColor: amber,
+          child: RichText(
+            text: TextSpan(
+              style:
+                  AppTextStyleSU.regular14(_subtext).copyWith(height: 20 / 14),
+              children: [
+                const TextSpan(text: 'Your request for early access on '),
+                TextSpan(
+                  text: _eaDate(request.requestedMoveInDate),
+                  style: AppTextStyleSU.semiBold14(_subtext)
+                      .copyWith(height: 20 / 14),
+                ),
+                const TextSpan(text: ' is under review.'),
+              ],
+            ),
+          ),
+        );
+    }
+  }
+
+  Widget _eaCard({
+    required Color borderColor,
+    required String pillText,
+    required Color pillColor,
+    required Widget child,
+  }) {
+    return Container(
+      width: double.infinity,
+      padding: EdgeInsets.all(20.w),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        border: Border.all(color: borderColor, width: 1.5),
+        borderRadius: BorderRadius.circular(16.r),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text('Early Access', style: AppTextStyleSU.semiBold16(_primary)),
+              Container(
+                padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 4.h),
+                decoration: BoxDecoration(
+                  color: pillColor.withValues(alpha: 0.1),
+                  borderRadius: BorderRadius.circular(100.r),
+                ),
+                child:
+                    Text(pillText, style: AppTextStyleSU.semiBold12(pillColor)),
+              ),
+            ],
+          ),
+          12.verticalSpace,
+          child,
+        ],
+      ),
+    );
+  }
+
+  Widget _eaApprovedBody(EarlyAccessRequest request) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          'To release your keys, please complete the final legal requirements:',
+          style: AppTextStyleSU.regular14(_subtext).copyWith(height: 18 / 14),
+        ),
+        8.verticalSpace,
+        _eaBullet(
+          title: 'Pay Administrative Fee (\$99.99)',
+          subtitle:
+              'Covers the cost of lease revocation and document processing',
+        ),
+        4.verticalSpace,
+        _eaBullet(title: 'Sign New Lease Agreement'),
+        16.verticalSpace,
+        Row(
+          children: [
+            Expanded(
+              child: Text(
+                'Access Time',
+                style: AppTextStyleSU.regular16(_subtext),
+              ),
+            ),
+            Text(
+              _eaDate(request.requestedMoveInDate),
+              style: AppTextStyleSU.regular16(_primary),
+            ),
+          ],
+        ),
+        16.verticalSpace,
+        GestureDetector(
+          onTap: () => _unlockKeysFlow(request),
+          behavior: HitTestBehavior.opaque,
+          child: Container(
+            width: double.infinity,
+            height: 36.h,
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              border: Border.all(color: _blue, width: 1.5),
+              borderRadius: BorderRadius.circular(8.r),
+            ),
+            child: Text(
+              'Unlock Keys',
+              style: AppTextStyleSU.semiBold16(_blue),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _eaDeclinedBody(EarlyAccessRequest request) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        RichText(
+          text: TextSpan(
+            style: AppTextStyleSU.regular14(_primary).copyWith(height: 20 / 14),
+            children: [
+              const TextSpan(
+                text: 'Your request to change your move-in date to ',
+              ),
+              TextSpan(
+                text: _eaDate(request.requestedMoveInDate),
+                style: AppTextStyleSU.semiBold14(_primary)
+                    .copyWith(height: 20 / 14),
+              ),
+              const TextSpan(
+                text: ' has been reviewed by Management and ',
+              ),
+              TextSpan(
+                text: 'could not be approved',
+                style: AppTextStyleSU.semiBold14(_primary)
+                    .copyWith(height: 20 / 14),
+              ),
+              const TextSpan(text: ' at this time.\n'),
+              const TextSpan(
+                text:
+                    'Your original lease agreement remains in effect. You will '
+                    'be granted property access on your scheduled move-in date '
+                    'at 9:00 AM.',
+              ),
+            ],
+          ),
+        ),
+        16.verticalSpace,
+        GestureDetector(
+          onTap: () => setState(() => _earlyAccessDismissed = true),
+          behavior: HitTestBehavior.opaque,
+          child: Container(
+            width: double.infinity,
+            height: 36.h,
+            alignment: Alignment.center,
+            child: Text('Dismiss', style: AppTextStyleSU.semiBold16(_subtext)),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _eaBullet({required String title, String? subtitle}) {
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(
+          padding: EdgeInsets.only(top: 7.h, right: 8.w, left: 4.w),
+          child: Container(
+            width: 4.w,
+            height: 4.w,
+            decoration: const BoxDecoration(
+              color: _subtext,
+              shape: BoxShape.circle,
+            ),
+          ),
+        ),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                title,
+                style:
+                    AppTextStyleSU.semiBold14(_primary).copyWith(height: 20 / 14),
+              ),
+              if (subtitle != null)
+                Text(
+                  subtitle,
+                  style:
+                      AppTextStyleSU.regular14(_muted).copyWith(height: 20 / 14),
+                ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  String _eaDate(DateTime? date) =>
+      date != null ? DateFormat('EEE, MMM dd, yyyy').format(date) : '—';
+
+  /// Approved early access → "Unlock Keys": pay the administrative fee, then
+  /// run the same post-payment flow as Order Extra Keys — the "Event Scheduled"
+  /// confirmation dialog followed by the task details screen.
+  void _unlockKeysFlow(EarlyAccessRequest request) {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        settings: const RouteSettings(name: 'payment_flow'),
+        builder: (_) => PaymentMethodScreen(
+          payableAmount: 999.99,
+          breakdown: const [
+            BreakdownItem(label: 'Administrative Fee', amount: 99.99),
+            BreakdownItem(label: 'Additional Rent', amount: 900.00),
+            BreakdownItem(label: 'Tax (13% HST)', amount: 0.00),
+          ],
+          onComplete: ({
+            required double paidAmount,
+            required List<BreakdownItem> breakdown,
+            required String paymentMethod,
+          }) {
+            // Leave the payment flow, then mirror the extra-keys confirmation.
+            Navigator.of(context).popUntil(
+              (route) => route.settings.name != 'payment_flow',
+            );
+            _showEventScheduledAndOpenTask(request);
+          },
+        ),
+      ),
+    );
+  }
+
+  /// Post-payment confirmation, identical to Order Extra Keys: show the
+  /// "Event Scheduled Successfully" dialog, then push the task details screen
+  /// (clearing back to the Keys Access screen).
+  Future<void> _showEventScheduledAndOpenTask(
+    EarlyAccessRequest request,
+  ) async {
+    final data = OrderExtraKeysData(
+      selections: const [],
+      scheduledDate: request.requestedMoveInDate,
+    );
+    await showDialog(
+      context: context,
+      barrierColor: AppColors.primaryColor.withValues(alpha: 0.2),
+      builder: (_) => EventScheduledDialog(data: data),
+    );
+    if (!mounted) return;
+    Navigator.pushAndRemoveUntil(
+      context,
+      MaterialPageRoute(
+        builder: (_) => const TaskDetailsView(
+          taskId: "d8961913-0fdc-44e0-b412-b631a3b87749",
+          taskType: TaskType.keysOrder,
+        ),
+      ),
+      (route) => route.settings.name == KeysAccessView.name,
     );
   }
 
@@ -1158,6 +1583,17 @@ class _KeysAccessViewState extends State<KeysAccessView> {
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
+                    _menuItem(
+                      title: "Request Early Access",
+                      icon:
+                          '''<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M10 5V10L13.3333 11.6667M18.3333 10C18.3333 14.6024 14.6024 18.3333 10 18.3333C5.39763 18.3333 1.66667 14.6024 1.66667 10C1.66667 5.39763 5.39763 1.66667 10 1.66667C14.6024 1.66667 18.3333 5.39763 18.3333 10Z" stroke="#001D3D" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>''',
+                      onTap: () {
+                        Navigator.pop(context);
+                        _openEarlyAccess();
+                      },
+                    ),
                     _menuItem(
                       title: AppLocalizations.of(context).keysAccessMenuOrderKeys,
                       icon:
