@@ -15115,7 +15115,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get scheduleTourApplicationHighlight => '申请';
 
   @override
-  String get scheduleTourCreditReportPrice => '\\\$29 • 一次性费用';
+  String get scheduleTourCreditReportPrice => '\$29 • 一次性费用';
 
   @override
   String get scheduleTourReusableReportTitle => '可重复使用的报告';
@@ -31999,7 +31999,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get scheduleTourApplicationHighlight => '申請';
 
   @override
-  String get scheduleTourCreditReportPrice => '\\\$29 • 一次性費用';
+  String get scheduleTourCreditReportPrice => '\$29 • 一次性費用';
 
   @override
   String get scheduleTourReusableReportTitle => '可重複使用嘅報告';

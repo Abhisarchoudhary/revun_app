@@ -95,7 +95,9 @@ class MapCubit extends Cubit<MapState> {
     String? longitude,
     String? radius,
   }) async {
-    emit(state.copyWith(propertiesModel: null));
+    // Keep the existing [propertiesModel] so the "Show N Homes" button retains
+    // its last count; flag loading separately for the list UI.
+    emit(state.copyWith(isPropertiesLoading: true));
     searchText = search;
     currentListPage = 1;
     PropertiesListModel? property = await PropertyServices.getPropertiesList(
@@ -115,7 +117,9 @@ class MapCubit extends Cubit<MapState> {
       radius: radius,
     );
     if (property != null) {
-      emit(state.copyWith(propertiesModel: property));
+      emit(state.copyWith(propertiesModel: property, isPropertiesLoading: false));
+    } else {
+      emit(state.copyWith(isPropertiesLoading: false));
     }
   }
 

@@ -145,7 +145,10 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                   iconPath: ImagePath.myDetails,
                   iconWidth: 32.w,
                   iconHeight: 32.h,
-                  title: AppLocalizations.of(context).accountDetailsPersonalInformationTitleCase,
+                  title:
+                      AppLocalizations.of(
+                        context,
+                      ).accountDetailsPersonalInformationTitleCase,
                   value: state.personalInfoProgress,
                   onTap: () {
                     context
@@ -158,7 +161,10 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                   iconWidth: 32.w,
                   iconHeight: 32.h,
                   iconPath: ImagePath.currentResidence,
-                  title: AppLocalizations.of(context).accountDetailsCurrentResidenceTitleCase,
+                  title:
+                      AppLocalizations.of(
+                        context,
+                      ).accountDetailsCurrentResidenceTitleCase,
                   value: state.currentResidenceProgress,
                   onTap: () {
                     context.read<AccountDetailsCubit>().onCurrentResidenceTap();
@@ -168,7 +174,10 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                 AccountDetailsRow(
                   iconWidth: 32.w,
                   iconHeight: 32.h,
-                  title: AppLocalizations.of(context).accountDetailsSourceOfIncomeTitleCase,
+                  title:
+                      AppLocalizations.of(
+                        context,
+                      ).accountDetailsSourceOfIncomeTitleCase,
                   value: state.sourceOfIncomeProgress,
                   iconPath: ImagePath.sourceOfIncome,
                   onTap: () {
@@ -190,7 +199,10 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                 AccountDetailsRow(
                   iconWidth: 32.w,
                   iconHeight: 32.h,
-                  title: AppLocalizations.of(context).accountDetailsReferencesTitleCase,
+                  title:
+                      AppLocalizations.of(
+                        context,
+                      ).accountDetailsReferencesTitleCase,
                   value: state.referencesProgress,
                   iconPath: ImagePath.references,
                   onTap: () {
@@ -201,7 +213,10 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                 AccountDetailsRow(
                   iconWidth: 32.w,
                   iconHeight: 32.h,
-                  title: AppLocalizations.of(context).accountDetailsEmergencyContactTitleCase,
+                  title:
+                      AppLocalizations.of(
+                        context,
+                      ).accountDetailsEmergencyContactTitleCase,
                   value: state.emergencyContactProgress,
                   iconPath: ImagePath.emergencyContact,
                   onTap: () {
@@ -212,7 +227,10 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                 AccountDetailsRow(
                   iconWidth: 32.w,
                   iconHeight: 32.h,
-                  title: AppLocalizations.of(context).accountDetailsVehiclesTitleCase,
+                  title:
+                      AppLocalizations.of(
+                        context,
+                      ).accountDetailsVehiclesTitleCase,
                   value: state.vehiclesProgress,
                   iconPath: ImagePath.vehicles,
                   onTap: () {
@@ -231,7 +249,8 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                 AccountDetailsRow(
                   iconWidth: 32.w,
                   iconHeight: 32.h,
-                  title: AppLocalizations.of(context).accountDetailsPetsTitleCase,
+                  title:
+                      AppLocalizations.of(context).accountDetailsPetsTitleCase,
                   value: state.petsProgress,
                   iconPath: ImagePath.pets,
                   onTap: () {
@@ -251,7 +270,10 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                   iconWidth: 32.w,
                   iconHeight: 32.h,
                   iconPath: ImagePath.bankDetails,
-                  title: AppLocalizations.of(context).accountDetailsBankDetailsTitleCase,
+                  title:
+                      AppLocalizations.of(
+                        context,
+                      ).accountDetailsBankDetailsTitleCase,
                   value: state.bankDetailsProgress,
                   onTap: () {
                     context.read<AccountDetailsCubit>().onBankDetailsTap();
@@ -269,7 +291,10 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                 AccountDetailsRow(
                   iconWidth: 32.w,
                   iconHeight: 32.h,
-                  title: AppLocalizations.of(context).accountDetailsIntroductoryVideoTitleCase,
+                  title:
+                      AppLocalizations.of(
+                        context,
+                      ).accountDetailsIntroductoryVideoTitleCase,
                   iconPath: ImagePath.introductoryVideo,
                   value: state.introVideoProgress,
                   onTap: () {
@@ -315,7 +340,10 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                   text: TextSpan(
                     children: [
                       TextSpan(
-                        text: AppLocalizations.of(context).accountDetailsLetUsBeYour,
+                        text:
+                            AppLocalizations.of(
+                              context,
+                            ).accountDetailsLetUsBeYour,
                         style: AppTextStyleSU.regular18(
                           AppColors.primaryText,
                           textHeight: 20 / 18,
@@ -323,7 +351,10 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                       ),
 
                       TextSpan(
-                        text: AppLocalizations.of(context).accountDetailsGuarantor,
+                        text:
+                            AppLocalizations.of(
+                              context,
+                            ).accountDetailsGuarantor,
                         style: AppTextStyleSU.bold18(
                           AppColors.primaryText,
                           textHeight: 20 / 18,
@@ -458,7 +489,9 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                       },
                     ),
                     _menuItem(
-                      AppLocalizations.of(context).accountDetailsViewProfileAsUser,
+                      AppLocalizations.of(
+                        context,
+                      ).accountDetailsViewProfileAsUser,
                       ImagePath.eyeIcon2,
                       16.41.w,
                       11.67.h,

@@ -16178,7 +16178,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get scheduleTourApplicationHighlight => 'domanda';
 
   @override
-  String get scheduleTourCreditReportPrice => '\\\$29 • Tariffa una tantum';
+  String get scheduleTourCreditReportPrice => '\$29 • Tariffa una tantum';
 
   @override
   String get scheduleTourReusableReportTitle => 'Rapporto riutilizzabile';

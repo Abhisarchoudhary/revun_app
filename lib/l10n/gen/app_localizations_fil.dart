@@ -16208,7 +16208,7 @@ class AppLocalizationsFil extends AppLocalizations {
   String get scheduleTourApplicationHighlight => 'Aplikasyon';
 
   @override
-  String get scheduleTourCreditReportPrice => '\\\$29 • Isang Beses na Bayad';
+  String get scheduleTourCreditReportPrice => '\$29 • Isang Beses na Bayad';
 
   @override
   String get scheduleTourReusableReportTitle => 'Magagamit-Muli na Ulat';

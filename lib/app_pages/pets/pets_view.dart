@@ -444,7 +444,10 @@ class _PetsViewState extends State<PetsView> {
                   left: 0,
                   right: 0,
                   bottom: MediaQuery.of(context).viewInsets.bottom,
-                  child: KeyboardToolbar(focusNodes: _havePetFocusNodes),
+                  child: KeyboardToolbar(
+                    focusNodes: _havePetFocusNodes,
+                    doneLabel: AppLocalizations.of(context).petsNextButton,
+                  ),
                 ),
             ],
           );

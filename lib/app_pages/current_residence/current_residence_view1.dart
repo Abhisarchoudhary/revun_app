@@ -848,6 +848,16 @@ class _CurrentResidenceView1State extends State<CurrentResidenceView1> {
                       children: [
                         Expanded(
                           child: ListView(
+                            // resizeToAvoidBottomInset is false so the list isn't
+                            // shrunk by the keyboard. Add the keyboard inset
+                            // (minus a little) to the bottom so a focused field
+                            // can scroll clear of the keyboard and the toolbar.
+                            padding: EdgeInsets.only(
+                              bottom:
+                                  (MediaQuery.of(context).viewInsets.bottom -
+                                          40.h)
+                                      .clamp(0.0, double.infinity),
+                            ),
                             children: [
                               20.verticalSpace,
                               // Text(
@@ -1328,6 +1338,8 @@ class _CurrentResidenceView1State extends State<CurrentResidenceView1> {
                           countryFocusNode,
                         ],
                         onDone: _handleFormSubmit,
+                        doneLabel:
+                            AppLocalizations.of(context).currentResidenceNext,
                       ),
                     ),
                 ],

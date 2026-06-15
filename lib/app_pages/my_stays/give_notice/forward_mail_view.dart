@@ -12,9 +12,9 @@ import 'package:revun/app_pages/my_stays/give_notice/notice_submitted_dialog.dar
 import 'package:revun/common_widget/app_common_button.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/keyboard_toolbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/models/my_stays/leave_notice_request.dart';
 import 'package:revun/models/offer/offer.dart';
-import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/constants.dart' show googleApiKey;
@@ -144,9 +144,7 @@ class _ForwardMailViewState extends State<ForwardMailView> {
           ..add(marker);
         _hasSelectedLocation = true;
       });
-      _mapController?.animateCamera(
-        CameraUpdate.newLatLngZoom(nextLatLng, 15),
-      );
+      _mapController?.animateCamera(CameraUpdate.newLatLngZoom(nextLatLng, 15));
     }
   }
 
@@ -265,46 +263,53 @@ class _ForwardMailViewState extends State<ForwardMailView> {
       appBar: CommonAppbar(
         title: AppLocalizations.of(context).forwardMailNewResidence,
       ),
-      bottomNavigationBar: _isKeyboardVisible
-          ? KeyboardToolbar(
-              focusNodes: [_addressFocusNode, _unitFocusNode],
-            )
-          : SafeArea(
-              child: Padding(
-                padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 0),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    SizedBox(
-                      width: 102.w,
-                      height: 50.h,
-                      child: Center(
-                        child: GestureDetector(
-                          onTap: (_hasAddress || _isSubmitting) ? null : _onSubmit,
-                          child: Text(
-                            AppLocalizations.of(context).skip,
-                            style: AppTextStyleSU.regular18(
-                              (_hasAddress || _isSubmitting)
-                                  ? const Color(0xFFE5E7EB)
-                                  : AppColors.newPrimaryColor,
+      bottomNavigationBar:
+          _isKeyboardVisible
+              ? KeyboardToolbar(focusNodes: [_addressFocusNode, _unitFocusNode])
+              : SafeArea(
+                child: Padding(
+                  padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 0),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      SizedBox(
+                        width: 102.w,
+                        height: 50.h,
+                        child: Center(
+                          child: GestureDetector(
+                            onTap:
+                                (_hasAddress || _isSubmitting)
+                                    ? null
+                                    : _onSubmit,
+                            child: Text(
+                              AppLocalizations.of(context).skip,
+                              style: AppTextStyleSU.regular18(
+                                (_hasAddress || _isSubmitting)
+                                    ? const Color(0xFFE5E7EB)
+                                    : AppColors.newPrimaryColor,
+                              ),
                             ),
                           ),
                         ),
                       ),
-                    ),
-                    SizedBox(
-                      width: 243.w,
-                      child: AppCommonButton(
-                        text: AppLocalizations.of(context).continueButton,
-                        backgroundColor: AppColors.newPrimaryColor,
-                        isDisabled: _isSubmitting,
-                        onPressed: () { if (!_isSubmitting) _onSubmit(); },
+                      SizedBox(
+                        width: 243.w,
+                        child: AppCommonButton(
+                          text: AppLocalizations.of(context).continueButton,
+                          backgroundColor:
+                              _isSubmitting
+                                  ? AppColors.newPrimaryColor
+                                  : AppColors.disableButtonColor,
+                          isDisabled: _isSubmitting,
+                          onPressed: () {
+                            if (!_isSubmitting) _onSubmit();
+                          },
+                        ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
-            ),
       body: Column(
         children: [
           Expanded(
@@ -422,10 +427,7 @@ class _ForwardMailViewState extends State<ForwardMailView> {
                         ),
                       );
                     },
-                    seperatedBuilder: const Divider(
-                      height: 0,
-                      thickness: 0.5,
-                    ),
+                    seperatedBuilder: const Divider(height: 0, thickness: 0.5),
                     placeType: PlaceType.geocode,
                     isLatLngRequired: true,
                     isCrossBtnShown: false,
@@ -466,15 +468,16 @@ class _ForwardMailViewState extends State<ForwardMailView> {
                     child: ClipRRect(
                       borderRadius: BorderRadius.circular(16.r),
                       child: Container(
-                        decoration: _hasAddress
-                            ? BoxDecoration(
-                                borderRadius: BorderRadius.circular(16.r),
-                                border: Border.all(
-                                  color: AppColors.fieldBorderColor,
-                                  width: 1.5,
-                                ),
-                              )
-                            : null,
+                        decoration:
+                            _hasAddress
+                                ? BoxDecoration(
+                                  borderRadius: BorderRadius.circular(16.r),
+                                  border: Border.all(
+                                    color: AppColors.fieldBorderColor,
+                                    width: 1.5,
+                                  ),
+                                )
+                                : null,
                         child: ClipRRect(
                           borderRadius: BorderRadius.circular(16.r),
                           child: GoogleMap(

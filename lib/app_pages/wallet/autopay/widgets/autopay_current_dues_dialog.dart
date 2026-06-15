@@ -33,9 +33,7 @@ class AutoPayCurrentDuesDialog extends StatelessWidget {
     return Dialog(
       backgroundColor: Colors.white,
       insetPadding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 24.h),
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(16.r),
-      ),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16.r)),
       child: SingleChildScrollView(
         padding: EdgeInsets.symmetric(vertical: 24.h),
         child: Column(
@@ -54,7 +52,9 @@ class AutoPayCurrentDuesDialog extends StatelessWidget {
                   Text(
                     AppLocalizations.of(context).autopayCurrentDuesMessage,
                     textAlign: TextAlign.center,
-                    style: AppTextStyleSU.regular16(AppColors.primaryText),
+                    style: AppTextStyleSU.regular16(
+                      AppColors.primaryText,
+                    ).copyWith(height: 1.2),
                   ),
                 ],
               ),

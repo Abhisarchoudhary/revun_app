@@ -15772,7 +15772,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get scheduleTourApplicationHighlight => 'طلبك';
 
   @override
-  String get scheduleTourCreditReportPrice => '\\\$29 • رسوم لمرة واحدة';
+  String get scheduleTourCreditReportPrice => '\$29 • رسوم لمرة واحدة';
 
   @override
   String get scheduleTourReusableReportTitle => 'تقرير قابل لإعادة الاستخدام';

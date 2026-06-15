@@ -16308,7 +16308,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get scheduleTourApplicationHighlight => 'demande';
 
   @override
-  String get scheduleTourCreditReportPrice => '\\\$29 • Frais uniques';
+  String get scheduleTourCreditReportPrice => '\$29 • Frais uniques';
 
   @override
   String get scheduleTourReusableReportTitle => 'Rapport réutilisable';

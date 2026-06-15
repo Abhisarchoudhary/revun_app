@@ -127,9 +127,18 @@ class _CurrentResidenceView3State extends State<CurrentResidenceView3> {
                   Expanded(
                     flex: 1,
                     child: ListView(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: 14.w,
-                        vertical: 10.h,
+                      // resizeToAvoidBottomInset is false so the list isn't
+                      // shrunk by the keyboard. Add the keyboard inset (minus a
+                      // little) to the bottom so a focused field can scroll
+                      // clear of the keyboard and the toolbar.
+                      padding: EdgeInsets.only(
+                        left: 14.w,
+                        right: 14.w,
+                        top: 10.h,
+                        bottom:
+                            10.h +
+                            (MediaQuery.of(context).viewInsets.bottom - 40.h)
+                                .clamp(0.0, double.infinity),
                       ),
                       children: [
                         10.verticalSpace,
@@ -139,7 +148,9 @@ class _CurrentResidenceView3State extends State<CurrentResidenceView3> {
                         // ),
                         // 12.verticalSpace,
                         Text(
-                          AppLocalizations.of(context).currentResidenceCurrentHousingStatus,
+                          AppLocalizations.of(
+                            context,
+                          ).currentResidenceCurrentHousingStatus,
                           style: AppTextStyleSU.regular16(
                             AppColors.subTextColor2,
                           ),
@@ -194,7 +205,9 @@ class _CurrentResidenceView3State extends State<CurrentResidenceView3> {
                                 height: 20 / 18, // line-height
                               ),
                               hint: Text(
-                                AppLocalizations.of(context).currentResidenceSelect,
+                                AppLocalizations.of(
+                                  context,
+                                ).currentResidenceSelect,
                                 style: AppTextStyleSU.regular18(
                                   AppColors.subTextColor2,
                                 ),
@@ -237,7 +250,9 @@ class _CurrentResidenceView3State extends State<CurrentResidenceView3> {
                                       .toList(),
                               validator: (value) {
                                 if (value == null) {
-                                  return AppLocalizations.of(context).currentResidenceSelectHousingStatusError;
+                                  return AppLocalizations.of(
+                                    context,
+                                  ).currentResidenceSelectHousingStatusError;
                                 }
                                 return null;
                               },
@@ -366,8 +381,12 @@ class _CurrentResidenceView3State extends State<CurrentResidenceView3> {
                                       ? LoadingIndicator()
                                       : Text(
                                         state.selectedHousingStatus != 'Rented'
-                                            ? AppLocalizations.of(context).currentResidenceSave
-                                            : AppLocalizations.of(context).currentResidenceNext,
+                                            ? AppLocalizations.of(
+                                              context,
+                                            ).currentResidenceSave
+                                            : AppLocalizations.of(
+                                              context,
+                                            ).currentResidenceNext,
                                         style: AppTextStyleSU.semiBold18(
                                           context
                                                   .read<CurrentResidenceCubit>()
@@ -392,7 +411,17 @@ class _CurrentResidenceView3State extends State<CurrentResidenceView3> {
                   left: 0,
                   right: 0,
                   bottom: MediaQuery.of(context).viewInsets.bottom,
-                  child: KeyboardToolbar(focusNodes: [_rentFocusNode!]),
+                  child: KeyboardToolbar(
+                    focusNodes: [_rentFocusNode!],
+                    doneLabel:
+                        context
+                                    .watch<CurrentResidenceCubit>()
+                                    .state
+                                    .selectedHousingStatus !=
+                                'Rented'
+                            ? AppLocalizations.of(context).currentResidenceSave
+                            : AppLocalizations.of(context).currentResidenceNext,
+                  ),
                 ),
             ],
           ),

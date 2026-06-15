@@ -16162,7 +16162,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get scheduleTourApplicationHighlight => 'Bewerbung';
 
   @override
-  String get scheduleTourCreditReportPrice => '\\\$29 • Einmalige Gebühr';
+  String get scheduleTourCreditReportPrice => '\$29 • Einmalige Gebühr';
 
   @override
   String get scheduleTourReusableReportTitle => 'Wiederverwendbarer Bericht';

@@ -15293,7 +15293,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get scheduleTourApplicationHighlight => '申請';
 
   @override
-  String get scheduleTourCreditReportPrice => '\\\$29 • 一回限りの料金';
+  String get scheduleTourCreditReportPrice => '\$29 • 一回限りの料金';
 
   @override
   String get scheduleTourReusableReportTitle => '再利用可能なレポート';

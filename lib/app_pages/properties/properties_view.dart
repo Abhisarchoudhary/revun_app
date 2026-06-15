@@ -244,7 +244,8 @@ class _PropertiesViewState extends State<PropertiesView> with RouteAware {
                       Expanded(
                         child: BlocBuilder<MapCubit, MapState>(
                           builder: (context, state) {
-                            if (state.propertiesModel == null) {
+                            if (state.isPropertiesLoading ||
+                                state.propertiesModel == null) {
                               return Center(child: AppLoader());
                             } else if (state.propertiesModel?.data?.isEmpty ==
                                     true &&
