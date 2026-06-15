@@ -22,6 +22,16 @@ class OfferAdditionalNotes extends StatefulWidget {
 class _OfferAdditionalNotesState extends State<OfferAdditionalNotes> {
   TextEditingController notesController = TextEditingController();
   final FocusNode _notesFocusNode = FocusNode();
+
+  // Lifts the notes field above the keyboard once it has animated in.
+  final ScrollController _scrollController = ScrollController();
+
+  // On the OUTER container of the field (not the TextField itself): a multiline
+  // expanding TextField owns an internal Scrollable, so ensureVisible on the
+  // focus node would scroll that instead of the page. Targeting the wrapper
+  // resolves the page's SingleChildScrollView.
+  final GlobalKey _fieldKey = GlobalKey();
+
   bool _isKeyboardVisible = false;
 
   @override
@@ -35,12 +45,31 @@ class _OfferAdditionalNotesState extends State<OfferAdditionalNotes> {
     if (visible != _isKeyboardVisible) {
       setState(() => _isKeyboardVisible = visible);
     }
+    if (visible) _autoScrollOnFocus();
+  }
+
+  /// On focus, wait for the keyboard to animate in, then lift the field so it
+  /// sits just above the keyboard (alignment near the bottom of the viewport).
+  void _autoScrollOnFocus() {
+    Future.delayed(const Duration(milliseconds: 250), () {
+      if (!mounted || !_notesFocusNode.hasFocus) return;
+      final ctx = _fieldKey.currentContext;
+      if (ctx == null) return;
+      Scrollable.ensureVisible(
+        ctx,
+        alignment: 1.0,
+        alignmentPolicy: ScrollPositionAlignmentPolicy.explicit,
+        duration: const Duration(milliseconds: 250),
+        curve: Curves.easeOut,
+      );
+    });
   }
 
   @override
   void dispose() {
     _notesFocusNode.removeListener(_onFocusChanged);
     _notesFocusNode.dispose();
+    _scrollController.dispose();
     notesController.dispose();
     super.dispose();
   }
@@ -124,6 +153,7 @@ class _OfferAdditionalNotesState extends State<OfferAdditionalNotes> {
                 ),
               ),
       body: SingleChildScrollView(
+        controller: _scrollController,
         keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -148,11 +178,15 @@ class _OfferAdditionalNotesState extends State<OfferAdditionalNotes> {
                 ),
               ),
             ),
-            Image.asset(
-              "assets/images/additional_notes.png",
-              height: 280.h,
+            AnimatedContainer(
+              duration: const Duration(milliseconds: 250),
+              curve: Curves.easeOut,
+              height: _isKeyboardVisible ? 140.h : 280.h,
               width: double.infinity,
-              fit: BoxFit.cover,
+              child: Image.asset(
+                "assets/images/additional_notes.png",
+                fit: BoxFit.cover,
+              ),
             ),
             Padding(
               padding: EdgeInsets.fromLTRB(16.w, 32.h, 16.w, 0),
@@ -162,6 +196,7 @@ class _OfferAdditionalNotesState extends State<OfferAdditionalNotes> {
               ),
             ),
             Padding(
+              key: _fieldKey,
               padding: EdgeInsets.fromLTRB(16.w, 16.h, 16.w, 16.h),
               child: Container(
                 height: 126.h,

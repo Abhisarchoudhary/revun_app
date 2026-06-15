@@ -11,7 +11,12 @@ import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
 class OrderKeysIntroView extends StatefulWidget {
-  const OrderKeysIntroView({super.key});
+  const OrderKeysIntroView({super.key, this.tenantStayId, this.propertyId});
+
+  /// The stay/property this order belongs to — threaded through to the work
+  /// order submit at the end of the flow.
+  final String? tenantStayId;
+  final String? propertyId;
 
   @override
   State<OrderKeysIntroView> createState() => _OrderKeysIntroViewState();
@@ -257,6 +262,8 @@ class _OrderKeysIntroViewState extends State<OrderKeysIntroView> {
           onTap: () {
             final data = OrderExtraKeysData(
               selections: kKeyOptions.map((o) => KeySelection(o)).toList(),
+              tenantStayId: widget.tenantStayId,
+              propertyId: widget.propertyId,
             );
             Navigator.push(
               context,

@@ -5,6 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:intl/intl.dart';
+import 'package:revun/api/api_service/my_stays_service.dart';
 import 'package:revun/app_pages/event_scheduling/cubit/event_scheduling_cubit.dart';
 import 'package:revun/app_pages/event_scheduling/cubit/event_scheduling_state.dart';
 import 'package:revun/app_pages/invite_tenant/pages/keys_access/keys_access_view.dart';
@@ -232,12 +233,40 @@ class ReviewEventView extends StatelessWidget {
                   ),
                 ),
               ),
-              _bottom(context),
+              _bottom(context, state),
             ],
           ),
         );
       },
     );
+  }
+
+  /// Creates the ORDER_EXTRA_KEYS work order (status SUBMITTED). Returns the new
+  /// work order id, or null in placeholder mode / on failure.
+  Future<String?> _submitWorkOrder(EventSchedulingState state) async {
+    final stayId = data.tenantStayId;
+    if (stayId == null || stayId.isEmpty) return null;
+
+    final scheduled =
+        state.selectedTimeSlot ?? state.selectedDateTime ?? data.scheduledDate;
+    final requestedKeys = data.requestedKeys;
+
+    final response = await MyStaysService.createKeyWorkOrder(
+      tenantStayId: stayId,
+      type: 'ORDER_EXTRA_KEYS',
+      requestedKeys: requestedKeys.isEmpty ? null : requestedKeys,
+      keyLocation: data.keyLocationValue,
+      needsLockbox: data.addLockboxToOrder,
+      scheduledDate: scheduled?.toUtc().toIso8601String(),
+      scheduledTime: data.scheduledTime,
+      scopeOfWork: 'Order extra keys',
+    );
+
+    final responseData = response?['data'];
+    if (responseData is Map<String, dynamic>) {
+      return responseData['id']?.toString();
+    }
+    return response?['id']?.toString();
   }
 
   Widget _iconRow(String icon, String text) {
@@ -309,7 +338,7 @@ class ReviewEventView extends StatelessWidget {
     );
   }
 
-  Widget _bottom(BuildContext context) {
+  Widget _bottom(BuildContext context, EventSchedulingState state) {
     return Container(
       color: Colors.white,
       padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 0),
@@ -317,6 +346,9 @@ class ReviewEventView extends StatelessWidget {
         top: false,
         child: GestureDetector(
           onTap: () async {
+            // Create the work order (status SUBMITTED) before payment.
+            final workOrderId = await _submitWorkOrder(state);
+            if (!context.mounted) return;
             await Navigator.push(
               context,
               MaterialPageRoute(builder: (_) => PaymentView(data: data)),
@@ -333,7 +365,8 @@ class ReviewEventView extends StatelessWidget {
               MaterialPageRoute(
                 builder:
                     (_) => TaskDetailsView(
-                      taskId: "d8961913-0fdc-44e0-b412-b631a3b87749",
+                      taskId:
+                          workOrderId ?? "d8961913-0fdc-44e0-b412-b631a3b87749",
                       taskType: TaskType.keysOrder,
                     ),
               ),

@@ -200,6 +200,14 @@ class ApiUrl {
   /// Submit the current user's signature for a document.
   static String get signMyStaysDocumentUrl => '/my-stays/documents/sign';
 
+  /// The current user's own signature status for a single document.
+  static String documentSignatureStatusUrl(String documentId) =>
+      '/my-stays/documents/$documentId/signature-status';
+
+  /// Remind all pending signers of a document to sign.
+  static String documentNotifySignatureUrl(String documentId) =>
+      '/my-stays/documents/$documentId/notify-signature';
+
   /// -------------------------  Users (agents search / listing) -------------------------
   static String get usersUrl => '/users';
   static String userByIdUrl(String userId) => '/users/$userId';
@@ -224,4 +232,31 @@ class ApiUrl {
 
   /// -------------------------  My Stays / Leave Notices -------------------------
   static String get leaveNoticesUrl => '/my-stays/leave-notices';
+
+  /// -------------------------  My Stays / Owner reserves -------------------------
+  /// Combined owner-side stays feed (key_access, early_access_requests,
+  /// key_work_orders, leave_notices, documents nested per stay).
+  static String get ownerReservesUrl => '/my-stays/owner-reserves';
+
+  /// -------------------------  Keys & Lockbox -------------------------
+  /// Owner key/lockbox media upload (multipart): `file`, `property_id`,
+  /// `key_type`, optional `media_type`.
+  static String get keysUploadPhotoUrl => '/properties2/keys/upload-photo';
+
+  /// Tenant key access read (`?tenant_stay_id=<id>`) + upsert (POST).
+  static String get keyAccessUrl => '/my-stays/key-access';
+
+  /// Tenant keys early-access request (POST).
+  static String get earlyAccessUrl => '/my-stays/key-access/early-access';
+
+  /// Owner approve/decline an early-access request.
+  static String earlyAccessRespondUrl(String requestId) =>
+      '/my-stays/key-access/early-access/$requestId/respond';
+
+  /// Key work orders — order extra keys / report issue (POST).
+  static String get keyWorkOrdersUrl => '/my-stays/key-work-orders';
+
+  /// Update a single key work order (status timeline + rating) via PATCH.
+  static String keyWorkOrderByIdUrl(String workOrderId) =>
+      '/my-stays/key-work-orders/$workOrderId';
 }

@@ -8,7 +8,7 @@ import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
-enum NoticeType { n8, n11 }
+enum NoticeType { n9, n11 }
 
 class ChooseNoticeTypeView extends StatefulWidget {
   final Offer offer;
@@ -87,7 +87,7 @@ class _ChooseNoticeTypeViewState extends State<ChooseNoticeTypeView> {
               ),
               24.verticalSpace,
               _buildNoticeCard(
-                type: NoticeType.n8,
+                type: NoticeType.n9,
                 title: AppLocalizations.of(context).chooseNoticeTypeN9Title,
                 description:
                     AppLocalizations.of(context).chooseNoticeTypeN9Description,

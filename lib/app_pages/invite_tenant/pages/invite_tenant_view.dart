@@ -82,13 +82,14 @@ class _InviteTenantViewState extends State<InviteTenantView> {
     // sections are filled before navigating to the account detail flow.
     _accountData = response?.data;
 
-    // Sync the global face-verification flag from the API response so the page
-    // reflects the user's real verification status dynamically.
-    if (response?.isUserFaceVerified != null) {
-      isUserFaceVerified = response!.isUserFaceVerified!;
+    // Only ever upgrade the face-verification flag to `true` from the API.
+    // Once the user is verified locally we keep that local `true` value and
+    // never let an API `false` downgrade it back.
+    if (response?.isUserFaceVerified == true && !isUserFaceVerified) {
+      isUserFaceVerified = true;
       await PreferencesManager.setBool(
         PreferencesKeys.isUserFaceVerified,
-        isUserFaceVerified,
+        true,
       );
     }
     if (mounted) setState(() {});

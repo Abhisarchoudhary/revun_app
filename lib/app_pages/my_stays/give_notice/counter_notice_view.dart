@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:intl/intl.dart';
+import 'package:revun/api/api_service/my_stays_service.dart';
 import 'package:revun/app_pages/my_stays/give_notice/choose_notice_type_view.dart';
 import 'package:revun/app_pages/my_stays/give_notice/notice_terms_view.dart';
 import 'package:revun/common_widget/app_common_button.dart';
@@ -13,11 +14,13 @@ import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
 class CounterNoticeView extends StatefulWidget {
+  final String tenantStayId;
   final DateTime ownerTerminationDate;
   final void Function(BuildContext) onComplete;
 
   const CounterNoticeView({
     super.key,
+    required this.tenantStayId,
     required this.ownerTerminationDate,
     required this.onComplete,
   });
@@ -210,13 +213,23 @@ class _CounterNoticeViewState extends State<CounterNoticeView> {
             isDisabled: _selectedDate == null,
             onPressed: () {
               if (_selectedDate == null) return;
+              final newDate = _selectedDate!;
               Navigator.push(
                 context,
                 MaterialPageRoute(
                   builder: (_) => NoticeTermsView(
                     noticeType: NoticeType.n11,
-                    terminationDate: _selectedDate!,
-                    onSign: widget.onComplete,
+                    terminationDate: newDate,
+                    onSign: (ctx) async {
+                      // Tenant counter-back: update the notice date + push a
+                      // history row, then return to the stay screen.
+                      await MyStaysService.respondToLeaveNotice(
+                        tenantStayId: widget.tenantStayId,
+                        status: 'COUNTERED',
+                        moveOutDate: DateFormat('yyyy-MM-dd').format(newDate),
+                      );
+                      widget.onComplete(ctx);
+                    },
                   ),
                 ),
               );

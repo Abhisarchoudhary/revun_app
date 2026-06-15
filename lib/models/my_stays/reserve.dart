@@ -1,4 +1,8 @@
+import 'package:revun/models/lease/lease_document.dart';
 import 'package:revun/models/lease/lease_model.dart';
+import 'package:revun/models/my_stays/early_access_request.dart';
+import 'package:revun/models/my_stays/key_access.dart';
+import 'package:revun/models/my_stays/key_work_order.dart';
 import 'package:revun/models/offer/offer.dart';
 import 'package:revun/models/tour_and_task/tour_and_task.dart' as tt;
 
@@ -37,6 +41,22 @@ class Reserve {
   final LeaseModel? lease;
   final List<ReserveCounterOffer> counterOffers;
 
+  /// Documents attached to this stay, embedded in the `/my-stays/reserves`
+  /// response (`document_type`, file url, etc.). Lets the documents UI render
+  /// without a separate `GET /my-stays/documents` call.
+  final List<LeaseDocument> documents;
+
+  /// Per-stay key access record (lockbox code, retrieved keys, media, etc.),
+  /// embedded in the `/my-stays/reserves` response so the Keys Access screen
+  /// renders without a separate `GET /my-stays/key-access` call.
+  final KeyAccess? keyAccess;
+
+  /// Keys early-access requests (move-in before lease start) for this stay.
+  final List<EarlyAccessRequest> earlyAccessRequests;
+
+  /// Key work orders (order extra keys / report issue) for this stay.
+  final List<KeyWorkOrder> keyWorkOrders;
+
   const Reserve({
     this.id,
     this.tenantId,
@@ -65,6 +85,10 @@ class Reserve {
     this.property,
     this.lease,
     this.counterOffers = const [],
+    this.documents = const [],
+    this.keyAccess,
+    this.earlyAccessRequests = const [],
+    this.keyWorkOrders = const [],
   });
 
   factory Reserve.fromJson(Map<String, dynamic> json) => Reserve(
@@ -112,6 +136,27 @@ class Reserve {
             ? (json['counter_offers'] as List)
                 .whereType<Map<String, dynamic>>()
                 .map(ReserveCounterOffer.fromJson)
+                .toList()
+            : const [],
+        documents: json['documents'] is List
+            ? (json['documents'] as List)
+                .whereType<Map<String, dynamic>>()
+                .map(LeaseDocument.fromJson)
+                .toList()
+            : const [],
+        keyAccess: json['key_access'] is Map<String, dynamic>
+            ? KeyAccess.fromJson(json['key_access'] as Map<String, dynamic>)
+            : null,
+        earlyAccessRequests: json['early_access_requests'] is List
+            ? (json['early_access_requests'] as List)
+                .whereType<Map<String, dynamic>>()
+                .map(EarlyAccessRequest.fromJson)
+                .toList()
+            : const [],
+        keyWorkOrders: json['key_work_orders'] is List
+            ? (json['key_work_orders'] as List)
+                .whereType<Map<String, dynamic>>()
+                .map(KeyWorkOrder.fromJson)
                 .toList()
             : const [],
       );

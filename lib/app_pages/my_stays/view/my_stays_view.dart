@@ -614,7 +614,9 @@ class _MyStaysViewState extends State<MyStaysView>
                             child: RichText(
                               text: TextSpan(
                                 text:
-                                    "\$${NumberFormat('#,###').format(offer.offerAmount)}",
+                                    offer.offerAmount == null
+                                        ? "--"
+                                        : "\$${NumberFormat('#,###').format(offer.offerAmount)}",
                                 style: AppTextStyleSU.semiBold18(
                                   AppColors.textWhiteColor,
                                 ),
