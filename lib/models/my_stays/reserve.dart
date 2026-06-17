@@ -182,11 +182,50 @@ class Reserve {
     });
   }
 
+  /// Whether a counter offer was *received* from the owner/agent — i.e. the
+  /// most recent counter (reserve-level fields first, then the latest entry in
+  /// [counterOffers]) was made by someone OTHER than this stay's tenant.
+  ///
+  /// The tenant's own counter offers do NOT count: when the latest counter is
+  /// the tenant's, the reserve stays in its normal (pending) flow. Only an
+  /// owner/agent counter flips the UI into the "Counter-Offer Received" state.
+  bool get hasReceivedCounterOffer {
+    final topLevelBy = counterOfferedBy;
+    if (counterOfferAmount != null &&
+        topLevelBy != null &&
+        topLevelBy.isNotEmpty &&
+        topLevelBy != tenantId) {
+      return true;
+    }
+    final latest = latestCounterOffer;
+    final by = latest?.offeredBy;
+    return by != null && by.isNotEmpty && by != tenantId;
+  }
+
+  /// The amount of the counter offer received from the owner/agent, preferring
+  /// the reserve-level [counterOfferAmount] and falling back to the latest
+  /// entry in [counterOffers]. `null` when no owner counter has been received.
+  num? get receivedCounterAmount {
+    if (!hasReceivedCounterOffer) return null;
+    return counterOfferAmount ?? latestCounterOffer?.amount;
+  }
+
   /// Maps the raw backend status (e.g. `PENDING`) to the UI-facing label used
   /// across the offers screens (e.g. `Pending`). Falls back to the raw status
   /// (title-cased) when an unknown value arrives.
   String get displayStatus {
-    switch (status?.toUpperCase()) {
+    final s = status?.toUpperCase();
+    // A counter offer received from the owner/agent supersedes the raw status
+    // while the offer is still under negotiation: the backend keeps reporting
+    // PENDING, but the tenant needs to see the "Counter-Offer Received" UI.
+    if (hasReceivedCounterOffer &&
+        (s == null ||
+            s == 'PENDING' ||
+            s == 'COUNTER_OFFER' ||
+            s == 'COUNTER-OFFER')) {
+      return OfferStatus.counterOffer.getFormattedStatus();
+    }
+    switch (s) {
       case 'PENDING':
         return OfferStatus.pending.getFormattedStatus();
       case 'APPROVED':
@@ -240,6 +279,7 @@ class Reserve {
         expiresIn: _expiresInLabel,
         offerDeadline: offerDeadline,
         depositAmount: depositAmount,
+        counterOfferAmount: receivedCounterAmount,
         additionalMonthlyRent: additionalMonthlyRent,
         additionalNotes: additionalNotes,
         contingencies: contingencies,

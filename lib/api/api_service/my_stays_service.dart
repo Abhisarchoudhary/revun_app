@@ -250,6 +250,68 @@ class MyStaysService {
     return result;
   }
 
+  /// Discover the reserves the logged-in user belongs to — as primary tenant
+  /// OR merely as an occupant — and load each one's FULL data.
+  ///
+  /// `GET /my-stays/reserves?tenant_id=<id>` only returns reserves the user
+  /// *owns* (is the primary tenant of), so an occupant's My Stays screen comes
+  /// back empty. This method instead reads `GET /my-stays/my-occupants` to find
+  /// every reserve the user is attached to (each carries `id`, `property_id`
+  /// and a `primary_tenant`), then re-fetches each reserve through
+  /// [getReserves] keyed on the reserve's PRIMARY tenant so the complete
+  /// payload (rent, bedrooms, documents, key access, …) is returned.
+  static Future<List<Reserve>> getOccupantReserves({
+    required String tenantId,
+    String type = 'MY_STAYS',
+  }) async {
+    final response = await BaseService().get(
+      ApiUrl.myOccupantsUrl,
+      queryParameters: {
+        if (tenantId.isNotEmpty) 'tenant_id': tenantId,
+        'type': type,
+      },
+    );
+
+    final data = response?['data'];
+    if (data is! Map<String, dynamic>) return const [];
+    final reserves = data['reserves'];
+    if (reserves is! List) return const [];
+
+    // Collect the (primaryTenantId, propertyId) needed to re-fetch each reserve,
+    // deduped by reserve id so the same stay isn't loaded twice.
+    final stubs = <({String primaryTenantId, String propertyId})>[];
+    final seen = <String>{};
+    for (final reserve in reserves.whereType<Map<String, dynamic>>()) {
+      final reserveId = reserve['id']?.toString();
+      final propertyId = reserve['property_id']?.toString() ??
+          (reserve['property'] is Map<String, dynamic>
+              ? reserve['property']['id']?.toString()
+              : null);
+      final primaryTenantId = reserve['primary_tenant'] is Map<String, dynamic>
+          ? reserve['primary_tenant']['id']?.toString()
+          : null;
+      if (propertyId == null ||
+          propertyId.isEmpty ||
+          primaryTenantId == null ||
+          primaryTenantId.isEmpty) {
+        continue;
+      }
+      final key = reserveId ?? '$primaryTenantId|$propertyId';
+      if (!seen.add(key)) continue;
+      stubs.add((primaryTenantId: primaryTenantId, propertyId: propertyId));
+    }
+
+    if (stubs.isEmpty) return const [];
+
+    // Load each reserve's full data in parallel.
+    final results = await Future.wait(
+      stubs.map(
+        (s) => getReserves(tenantId: s.primaryTenantId, propertyId: s.propertyId),
+      ),
+    );
+    return results.expand((r) => r).toList();
+  }
+
   /// Submit the current user's signature for a document.
   /// `POST /api/v2/my-stays/documents/sign`
   static Future<Map<String, dynamic>?> signDocument(

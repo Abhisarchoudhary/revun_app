@@ -34,18 +34,42 @@ class CounterOfferView extends StatefulWidget {
   final CounterOfferType counterOfferType;
   final VoidCallback onNextPressed;
 
+  /// The other party's current offer values, shown in the read-only info boxes
+  /// under each section. When null they fall back to placeholder copy so older
+  /// callers keep rendering. Pass already-formatted strings (e.g. "  \$2,400 /
+  /// month") — the leading spaces separate them from the static label.
+  final String? currentRent;
+  final String? currentMoveInDate;
+  final String? currentLeaseTerm;
+  final String? currentRequest;
+
   const CounterOfferView(
     this.onNextPressed,
     this.counterOfferType, {
     super.key,
+    this.currentRent,
+    this.currentMoveInDate,
+    this.currentLeaseTerm,
+    this.currentRequest,
   });
 
   static Route route({
     required VoidCallback onNextPressed,
     required CounterOfferType counterOfferType,
+    String? currentRent,
+    String? currentMoveInDate,
+    String? currentLeaseTerm,
+    String? currentRequest,
   }) {
     return MaterialPageRoute(
-      builder: (_) => CounterOfferView(onNextPressed, counterOfferType),
+      builder: (_) => CounterOfferView(
+        onNextPressed,
+        counterOfferType,
+        currentRent: currentRent,
+        currentMoveInDate: currentMoveInDate,
+        currentLeaseTerm: currentLeaseTerm,
+        currentRequest: currentRequest,
+      ),
       settings: RouteSettings(name: "/counter_offer_screen"),
     );
   }
@@ -68,7 +92,7 @@ class _CounterOfferViewState extends State<CounterOfferView> {
       buildField: (controller) => _buildRentField(controller),
       infoTextKey:
           "${widget.counterOfferType == CounterOfferType.tenants ? "Tenants" : "Owners"} current offer:",
-      infoText: "  \$2,400 / month",
+      infoText: widget.currentRent ?? "  \$2,400 / month",
       controller: TextEditingController(),
     ),
     _CounterSectionConfig(
@@ -77,7 +101,7 @@ class _CounterOfferViewState extends State<CounterOfferView> {
       buildField: (controller) => _buildMoveInField(controller),
       infoTextKey:
           "${widget.counterOfferType == CounterOfferType.tenants ? "Tenants" : "Owners"} current move-in date:",
-      infoText: "  March 1, 2026",
+      infoText: widget.currentMoveInDate ?? "  March 1, 2026",
       controller: TextEditingController(),
     ),
     _CounterSectionConfig(
@@ -86,7 +110,7 @@ class _CounterOfferViewState extends State<CounterOfferView> {
       buildField: (controller) => _buildLeaseField(controller),
       infoTextKey:
           "${widget.counterOfferType == CounterOfferType.tenants ? "Tenants" : "Owners"} current term:",
-      infoText: "  12 Months",
+      infoText: widget.currentLeaseTerm ?? "  12 Months",
       controller: TextEditingController(),
     ),
     _CounterSectionConfig(
@@ -95,7 +119,7 @@ class _CounterOfferViewState extends State<CounterOfferView> {
       buildField: (controller) => _buildRequestField(controller),
       infoTextKey:
           "${widget.counterOfferType == CounterOfferType.tenants ? "Tenants" : "Owners"} current request:",
-      infoText:
+      infoText: widget.currentRequest ??
           "\n\nBlinds must be installed in all rooms, and the property should be professionally cleaned.",
       controller: TextEditingController(),
     ),

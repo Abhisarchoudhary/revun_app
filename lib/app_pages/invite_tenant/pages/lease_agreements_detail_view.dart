@@ -12,6 +12,7 @@ import 'package:revun/models/my_stays/signing_document.dart';
 import 'package:revun/models/offer/offer.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
+import 'package:revun/utils/image_path.dart';
 
 class LeaseAgreementsDetailView extends StatefulWidget {
   final String? status;
@@ -234,9 +235,9 @@ class _LeaseAgreementsDetailViewState extends State<LeaseAgreementsDetailView> {
                                     width: 88.w,
                                     fit: BoxFit.cover,
                                     errorBuilder: (_, __, ___) =>
-                                        _buildInitialsAvatar(signer.name),
+                                        _buildPlaceholderAvatar(),
                                   )
-                                  : _buildInitialsAvatar(signer.name),
+                                  : _buildPlaceholderAvatar(),
                             ),
                             10.horizontalSpace,
                             Text(
@@ -311,17 +312,16 @@ class _LeaseAgreementsDetailViewState extends State<LeaseAgreementsDetailView> {
     );
   }
 
-  Widget _buildInitialsAvatar(String? name) {
-    final initial =
-        name != null && name.isNotEmpty ? name[0].toUpperCase() : '?';
+  Widget _buildPlaceholderAvatar() {
     return Container(
       height: 88.h,
       width: 88.w,
       color: AppColors.dividerColor,
       child: Center(
-        child: Text(
-          initial,
-          style: AppTextStyleSU.semiBold20(AppColors.primaryText),
+        child: SvgPicture.asset(
+          ImagePath.userCircleIcon,
+          height: 48.h,
+          width: 48.w,
         ),
       ),
     );

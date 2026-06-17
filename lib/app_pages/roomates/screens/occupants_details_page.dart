@@ -464,7 +464,19 @@ import 'package:revun/models/occupants_list_model.dart';
 import '../../../utils/svg_icon.dart';
 
 class OccupantsDetailsPage extends StatefulWidget {
-  const OccupantsDetailsPage({super.key});
+  /// The reserve / stay this occupant just accepted into (`tenant_stay_id`).
+  final String? reserveId;
+
+  /// The tenant the details belong to — the logged-in occupant who accepted.
+  final String? tenantId;
+
+  const OccupantsDetailsPage({super.key, this.reserveId, this.tenantId});
+
+  static Route<dynamic> route({String? reserveId, String? tenantId}) =>
+      MaterialPageRoute(
+        builder: (_) =>
+            OccupantsDetailsPage(reserveId: reserveId, tenantId: tenantId),
+      );
 
   @override
   State<OccupantsDetailsPage> createState() => _InviteTenantViewState();

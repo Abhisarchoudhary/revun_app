@@ -9,6 +9,7 @@ import 'package:revun/app_pages/offer_to_lease/cubit/find_agent_state.dart';
 import 'package:revun/app_pages/offer_to_lease/cubit/reserve_cubit.dart';
 import 'package:revun/common_widget/app_bar_common.dart';
 import 'package:revun/common_widget/app_common_button_container.dart';
+import 'package:revun/common_widget/keyboard_toolbar.dart';
 import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/models/agent_search/agent_search_response.dart';
 import 'package:revun/routes/app_pages.dart';
@@ -43,20 +44,33 @@ class _FindYourAgentBody extends StatefulWidget {
 class _FindYourAgentBodyState extends State<_FindYourAgentBody> {
   final TextEditingController _searchController = TextEditingController();
   final ScrollController _scrollController = ScrollController();
+  final FocusNode _searchFocusNode = FocusNode();
   Timer? _debounce;
 
   /// Selected agent id (survives list growth from pagination).
   String? _selectedId;
 
+  bool _isKeyboardVisible = false;
+
   @override
   void initState() {
     super.initState();
     _scrollController.addListener(_onScroll);
+    _searchFocusNode.addListener(_onFocusChanged);
+  }
+
+  void _onFocusChanged() {
+    final visible = _searchFocusNode.hasFocus;
+    if (visible != _isKeyboardVisible) {
+      setState(() => _isKeyboardVisible = visible);
+    }
   }
 
   @override
   void dispose() {
     _debounce?.cancel();
+    _searchFocusNode.removeListener(_onFocusChanged);
+    _searchFocusNode.dispose();
     _searchController.dispose();
     _scrollController.dispose();
     super.dispose();
@@ -115,6 +129,12 @@ class _FindYourAgentBodyState extends State<_FindYourAgentBody> {
         titleText: AppLocalizations.of(context).offerToLeaseFindYourAgent,
         iconHeight: 40,
       ),
+      bottomNavigationBar: _isKeyboardVisible
+          ? KeyboardToolbar(
+              focusNodes: [_searchFocusNode],
+              inBottomNavigationBar: true,
+            )
+          : null,
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -131,6 +151,7 @@ class _FindYourAgentBodyState extends State<_FindYourAgentBody> {
               height: 50.h,
               child: TextField(
                 controller: _searchController,
+                focusNode: _searchFocusNode,
                 onChanged: _onSearchChanged,
                 style: AppTextStyleSU.regular18(AppColors.primaryText),
                 decoration: InputDecoration(
