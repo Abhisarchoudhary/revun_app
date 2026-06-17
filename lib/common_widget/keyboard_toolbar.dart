@@ -1,3 +1,5 @@
+import 'dart:io' show Platform;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:revun/theme/app_colors.dart';
@@ -48,6 +50,21 @@ class KeyboardToolbar extends StatefulWidget {
   /// may race with rebuilds).
   final int? currentIndex;
 
+  /// Set this when the toolbar is placed in a Scaffold's
+  /// [Scaffold.bottomNavigationBar]. Flutter pins the bottom bar to the very
+  /// bottom of the screen and the keyboard covers it (on both platforms — even
+  /// with Android adjustResize, which only insets the body). In that case the
+  /// toolbar lifts itself by the keyboard inset so it floats above the keyboard.
+  /// Leave false when the toolbar is a child of the body (Android adjustResize
+  /// already shrinks the body, so only iOS needs the lift).
+  final bool inBottomNavigationBar;
+
+  /// Whether the Done/Next button on the last field is enabled. When false the
+  /// button is greyed out and taps are ignored — used to require a valid field
+  /// value before the toolbar can advance to the next screen. Only affects the
+  /// last-field (Done) state; intermediate Next/Skip taps are unaffected.
+  final bool doneEnabled;
+
   const KeyboardToolbar({
     super.key,
     required this.focusNodes,
@@ -58,6 +75,8 @@ class KeyboardToolbar extends StatefulWidget {
     this.showSkip,
     this.onAdvance,
     this.currentIndex,
+    this.inBottomNavigationBar = false,
+    this.doneEnabled = true,
   });
 
   @override
@@ -106,6 +125,7 @@ class _KeyboardToolbarState extends State<KeyboardToolbar> {
 
   void _onSkip() {
     if (_isLastField) {
+      if (!widget.doneEnabled) return;
       _dismissKeyboard();
       widget.onDone?.call();
     } else if (widget.onAdvance != null) {
@@ -120,6 +140,7 @@ class _KeyboardToolbarState extends State<KeyboardToolbar> {
 
   void _onNext() {
     if (_isLastField) {
+      if (!widget.doneEnabled) return;
       _dismissKeyboard();
       widget.onDone?.call();
     } else if (widget.onAdvance != null) {
@@ -138,19 +159,32 @@ class _KeyboardToolbarState extends State<KeyboardToolbar> {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: EdgeInsets.symmetric(vertical: 8.h, horizontal: 14.h),
-      decoration: BoxDecoration(
-        color: AppColors.textWhiteColor,
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.1),
-            blurRadius: 8,
-            offset: const Offset(0, -3),
-          ),
-        ],
-      ),
-      child: Row(
+    // Android adjustResize shrinks the Scaffold *body* when the keyboard opens,
+    // so a toolbar placed in the body sits above the keyboard for free; only
+    // iOS (keyboard is an overlay) needs a manual lift there.
+    //
+    // The bottomNavigationBar slot is different: Flutter pins it to the very
+    // bottom on BOTH platforms, so the keyboard covers it. When the toolbar
+    // lives there, lift it by the keyboard inset on both platforms.
+    final keyboardInset = widget.inBottomNavigationBar
+        ? MediaQuery.of(context).viewInsets.bottom
+        : (Platform.isIOS ? MediaQuery.of(context).viewInsets.bottom : 0.0);
+
+    return Padding(
+      padding: EdgeInsets.only(bottom: keyboardInset),
+      child: Container(
+        padding: EdgeInsets.symmetric(vertical: 8.h, horizontal: 14.h),
+        decoration: BoxDecoration(
+          color: AppColors.textWhiteColor,
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withValues(alpha: 0.1),
+              blurRadius: 8,
+              offset: const Offset(0, -3),
+            ),
+          ],
+        ),
+        child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           if ((widget.showSkip ?? widget.focusNodes.length > 1) &&
@@ -167,21 +201,34 @@ class _KeyboardToolbarState extends State<KeyboardToolbar> {
             )
           else
             const SizedBox.shrink(),
-          GestureDetector(
-            onTap: _onNext,
-            child: Container(
-              padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 10.h),
-              decoration: BoxDecoration(
-                color: AppColors.blueSegment,
-                borderRadius: BorderRadius.circular(8.r),
-              ),
-              child: Text(
-                _isLastField ? widget.doneLabel : widget.nextLabel,
-                style: AppTextStyleSU.semiBold16(Colors.white),
-              ),
-            ),
+          Builder(
+            builder: (context) {
+              // The Done/Next button is only disabled on the last field when
+              // [doneEnabled] is false; intermediate "Next" steps stay active.
+              final bool enabled = !_isLastField || widget.doneEnabled;
+              return GestureDetector(
+                onTap: enabled ? _onNext : null,
+                child: Container(
+                  padding:
+                      EdgeInsets.symmetric(horizontal: 24.w, vertical: 10.h),
+                  decoration: BoxDecoration(
+                    color: enabled
+                        ? AppColors.blueSegment
+                        : AppColors.disableButtonColor,
+                    borderRadius: BorderRadius.circular(8.r),
+                  ),
+                  child: Text(
+                    _isLastField ? widget.doneLabel : widget.nextLabel,
+                    style: AppTextStyleSU.semiBold16(
+                      enabled ? Colors.white : AppColors.disableButtonTextColor,
+                    ),
+                  ),
+                ),
+              );
+            },
           ),
         ],
+        ),
       ),
     );
   }

@@ -5,6 +5,8 @@ import 'package:revun/app_pages/profile/widgets/privacy_security_sheet.dart';
 import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:revun/api/api_service/chat_services.dart';
+import 'package:revun/api/api_service/tour_and_task_services.dart';
+import 'package:revun/models/tour_and_task/agent_ratings_response.dart';
 import 'package:revun/app_pages/agent_profile_view/report_user_view.dart';
 import 'package:revun/app_pages/chat/cubit/chat/chat_cubit.dart';
 import 'package:revun/app_pages/chat/widgets/chat/channel_page.dart';
@@ -51,7 +53,16 @@ class _ProfileScreenState extends State<ProfileScreen>
   bool _isReported = false;
   bool showMore = false;
 
-  String get _profiledUserName => widget.userName ?? 'Andres H';
+  AgentRatingsData? _ratings;
+  bool _isLoadingRatings = false;
+
+  RatedAgent? get _agent => _ratings?.agent;
+
+  String get _profiledUserName {
+    final apiName = _agent?.fullName;
+    if (apiName != null && apiName.isNotEmpty) return apiName;
+    return widget.userName ?? 'Andres H';
+  }
 
   @override
   void initState() {
@@ -65,7 +76,21 @@ class _ProfileScreenState extends State<ProfileScreen>
         );
       }
     });
+    _fetchAgentRatings();
     super.initState();
+  }
+
+  Future<void> _fetchAgentRatings() async {
+    final agentId = widget.userId;
+    if (agentId == null || agentId.isEmpty) return;
+
+    setState(() => _isLoadingRatings = true);
+    final response = await TourAndTaskServices.fetchAgentRatings(agentId);
+    if (!mounted) return;
+    setState(() {
+      _ratings = response?.data;
+      _isLoadingRatings = false;
+    });
   }
 
   Future<void> _openProfileChat() async {
@@ -183,6 +208,64 @@ class _ProfileScreenState extends State<ProfileScreen>
     );
   }
 
+  Widget _buildAvatar(
+    String? url, {
+    required double size,
+    required String fallbackAsset,
+  }) {
+    final fallback = Image.asset(
+      fallbackAsset,
+      height: size.h,
+      width: size.w,
+      fit: BoxFit.cover,
+    );
+    if (url == null || url.isEmpty) return fallback;
+    return Image.network(
+      url,
+      height: size.h,
+      width: size.w,
+      fit: BoxFit.cover,
+      errorBuilder: (_, __, ___) => fallback,
+      loadingBuilder: (context, child, progress) {
+        if (progress == null) return child;
+        return SizedBox(
+          height: size.h,
+          width: size.w,
+          child: const Center(
+            child: SizedBox(
+              height: 18,
+              width: 18,
+              child: CircularProgressIndicator(strokeWidth: 2),
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  String _relativeTime(DateTime? date) {
+    if (date == null) return '';
+    final diff = DateTime.now().difference(date);
+    if (diff.inDays >= 365) {
+      final years = (diff.inDays / 365).floor();
+      return '$years year${years == 1 ? '' : 's'} ago';
+    }
+    if (diff.inDays >= 30) {
+      final months = (diff.inDays / 30).floor();
+      return '$months month${months == 1 ? '' : 's'} ago';
+    }
+    if (diff.inDays >= 1) {
+      return '${diff.inDays} day${diff.inDays == 1 ? '' : 's'} ago';
+    }
+    if (diff.inHours >= 1) {
+      return '${diff.inHours} hour${diff.inHours == 1 ? '' : 's'} ago';
+    }
+    if (diff.inMinutes >= 1) {
+      return '${diff.inMinutes} minute${diff.inMinutes == 1 ? '' : 's'} ago';
+    }
+    return 'Just now';
+  }
+
   Widget _buildHeader() {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16.0),
@@ -190,26 +273,23 @@ class _ProfileScreenState extends State<ProfileScreen>
         children: [
           Stack(
             children: [
-              Container(
-                height: 120.h,
-                width: 120.w,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  image: DecorationImage(
-                    image: AssetImage(ImagePath.profileImageRounded),
-                    fit: BoxFit.cover,
+              ClipOval(
+                child: _buildAvatar(
+                  _agent?.profile?.avatar,
+                  size: 120,
+                  fallbackAsset: ImagePath.profileImageRounded,
+                ),
+              ),
+              if (_agent?.profile?.isVerified ?? true)
+                Positioned(
+                  bottom: 10,
+                  right: 4,
+                  child: SvgIcon(
+                    assetPath: ImagePath.verifiedBlueIcon,
+                    height: 24.h,
+                    width: 24.w,
                   ),
                 ),
-              ),
-              Positioned(
-                bottom: 10,
-                right: 4,
-                child: SvgIcon(
-                  assetPath: ImagePath.verifiedBlueIcon,
-                  height: 24.h,
-                  width: 24.w,
-                ),
-              ),
             ],
           ),
           16.horizontalSpace,
@@ -321,7 +401,8 @@ class _ProfileScreenState extends State<ProfileScreen>
                 child: Column(
                   children: [
                     Text(
-                      "4.7",
+                      (_ratings?.averageRating ?? 4.7)
+                          .toStringAsFixed(1),
                       style: AppTextStyleSU.regular18(AppColors.primaryText),
                     ),
                     8.verticalSpace,
@@ -362,7 +443,7 @@ class _ProfileScreenState extends State<ProfileScreen>
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Text(
-                    "1358",
+                    "${_ratings?.toursCount ?? 1358}",
                     style: AppTextStyleSU.regular18(AppColors.primaryText),
                   ),
                   8.verticalSpace,
@@ -410,7 +491,7 @@ class _ProfileScreenState extends State<ProfileScreen>
                 child: Column(
                   children: [
                     Text(
-                      "6",
+                      "${_ratings?.listingsCount ?? 6}",
                       style: AppTextStyleSU.regular18(AppColors.primaryText),
                     ),
                     8.verticalSpace,
@@ -489,7 +570,9 @@ class _ProfileScreenState extends State<ProfileScreen>
           const SizedBox(height: 16),
 
           Text(
-            AppLocalizations.of(context).profileIntroductionBody,
+            (_agent?.profile?.bio?.isNotEmpty ?? false)
+                ? _agent!.profile!.bio!
+                : AppLocalizations.of(context).profileIntroductionBody,
             style: AppTextStyleSU.regular16(
               AppColors.primaryText,
               textHeight: 1.4,
@@ -705,84 +788,131 @@ class _ProfileScreenState extends State<ProfileScreen>
           SingleChildScrollView(
             scrollDirection: Axis.horizontal,
             padding: EdgeInsets.only(left: 16, right: 16),
-            child: Row(
-              children: [
-                _reviewItem(
-                  name: "James C",
-                  title: "Landlord",
-                  avatar: ImagePath.ownerTempImage2,
-                  text:
-                      "“John took great care of the property and was easy to communicate with. Very reliable and low-maintenance tenant.”",
-                ),
-                _reviewItem(
-                  name: "Olivia B",
-                  title: "Plumber",
-                  avatar: ImagePath.ownerTempImage3,
-                  text:
-                      "“John was a responsible tenant who paid rent on time. He kept the unit clean and followed all house rules.”",
-                ),
-                _reviewItem(
-                  name: "James C",
-                  title: "Manager",
-                  avatar: ImagePath.profileImage1,
-                  text: "John took great care of the property...",
-                ),
-                _reviewItem(
-                  name: "Olivia B",
-                  title: "Tenant",
-                  avatar: ImagePath.ownerTempImage2,
-                  text:
-                      "“John was a responsible tenant who paid rent on time. He kept the unit clean and followed all house rules.”",
-                ),
-                _reviewItem(
-                  name: "James C",
-                  title: "Agent",
-                  avatar: ImagePath.ownerTempImage3,
-                  text:
-                      "“John was a responsible tenant who paid rent on time. He kept the unit clean and followed all house rules.”",
-                ),
-                if (showMore)
-                  _reviewItem(
-                    name: "James C",
-                    title: "Server",
-                    avatar: ImagePath.ownerTempImage2,
-                    text: "John took great care of the property...",
-                  ),
-                if (showMore)
-                  _reviewItem(
-                    name: "Olivia B",
-                    title: "Driver",
-                    avatar: ImagePath.ownerTempImage3,
-                    text:
-                        "“John was a responsible tenant who paid rent on time. He kept the unit clean and followed all house rules.”",
-                  ),
-                if (showMore)
-                  _reviewItem(
-                    name: "James C",
-                    title: "Gardener",
-                    avatar: ImagePath.profileImage1,
-                    text:
-                        "“John was a responsible tenant who paid rent on time. He kept the unit clean and followed all house rules.”",
-                  ),
-                AppCommonTextButton(
-                  width: 180,
-                  fontStyle: AppTextStyleSU.semiBold16(AppColors.primaryText),
-                  text:
-                      showMore
-                          ? AppLocalizations.of(context).profileShowLess
-                          : AppLocalizations.of(context).profileShowMore,
-                  onPressed: () {
-                    setState(() {
-                      showMore = !showMore;
-                    });
-                  },
-                ),
-              ],
-            ),
+            child: Row(children: _buildReviewCards()),
           ),
         ],
       ),
     );
+  }
+
+  List<Widget> _buildReviewCards() {
+    final reviews = _ratings?.reviews ?? const [];
+
+    if (reviews.isEmpty) {
+      if (_isLoadingRatings) {
+        return [
+          SizedBox(
+            width: 320,
+            height: 214,
+            child: const Center(child: CircularProgressIndicator()),
+          ),
+        ];
+      }
+      return _staticReviewCards();
+    }
+
+    final visible = showMore ? reviews : reviews.take(5).toList();
+    return [
+      ...visible.map(
+        (review) => _reviewItem(
+          name: review.tenant?.fullName ?? '',
+          title: review.rating > 0 ? '${review.rating}★' : '',
+          avatarUrl: review.tenant?.profilePhoto,
+          avatar: ImagePath.ownerTempImage2,
+          text: review.comment ?? '',
+          timeAgo: _relativeTime(review.createdAt),
+        ),
+      ),
+      if (reviews.length > 5)
+        AppCommonTextButton(
+          width: 180,
+          fontStyle: AppTextStyleSU.semiBold16(AppColors.primaryText),
+          text:
+              showMore
+                  ? AppLocalizations.of(context).profileShowLess
+                  : AppLocalizations.of(context).profileShowMore,
+          onPressed: () {
+            setState(() {
+              showMore = !showMore;
+            });
+          },
+        ),
+    ];
+  }
+
+  List<Widget> _staticReviewCards() {
+    return [
+      _reviewItem(
+        name: "James C",
+        title: "Landlord",
+        avatar: ImagePath.ownerTempImage2,
+        text:
+            "“John took great care of the property and was easy to communicate with. Very reliable and low-maintenance tenant.”",
+      ),
+      _reviewItem(
+        name: "Olivia B",
+        title: "Plumber",
+        avatar: ImagePath.ownerTempImage3,
+        text:
+            "“John was a responsible tenant who paid rent on time. He kept the unit clean and followed all house rules.”",
+      ),
+      _reviewItem(
+        name: "James C",
+        title: "Manager",
+        avatar: ImagePath.profileImage1,
+        text: "John took great care of the property...",
+      ),
+      _reviewItem(
+        name: "Olivia B",
+        title: "Tenant",
+        avatar: ImagePath.ownerTempImage2,
+        text:
+            "“John was a responsible tenant who paid rent on time. He kept the unit clean and followed all house rules.”",
+      ),
+      _reviewItem(
+        name: "James C",
+        title: "Agent",
+        avatar: ImagePath.ownerTempImage3,
+        text:
+            "“John was a responsible tenant who paid rent on time. He kept the unit clean and followed all house rules.”",
+      ),
+      if (showMore)
+        _reviewItem(
+          name: "James C",
+          title: "Server",
+          avatar: ImagePath.ownerTempImage2,
+          text: "John took great care of the property...",
+        ),
+      if (showMore)
+        _reviewItem(
+          name: "Olivia B",
+          title: "Driver",
+          avatar: ImagePath.ownerTempImage3,
+          text:
+              "“John was a responsible tenant who paid rent on time. He kept the unit clean and followed all house rules.”",
+        ),
+      if (showMore)
+        _reviewItem(
+          name: "James C",
+          title: "Gardener",
+          avatar: ImagePath.profileImage1,
+          text:
+              "“John was a responsible tenant who paid rent on time. He kept the unit clean and followed all house rules.”",
+        ),
+      AppCommonTextButton(
+        width: 180,
+        fontStyle: AppTextStyleSU.semiBold16(AppColors.primaryText),
+        text:
+            showMore
+                ? AppLocalizations.of(context).profileShowLess
+                : AppLocalizations.of(context).profileShowMore,
+        onPressed: () {
+          setState(() {
+            showMore = !showMore;
+          });
+        },
+      ),
+    ];
   }
 
   Widget _reviewItem({
@@ -790,6 +920,8 @@ class _ProfileScreenState extends State<ProfileScreen>
     required String title,
     required String avatar,
     required String text,
+    String? avatarUrl,
+    String? timeAgo,
   }) {
     return GestureDetector(
       onTap: () {
@@ -823,15 +955,11 @@ class _ProfileScreenState extends State<ProfileScreen>
               children: [
                 Stack(
                   children: [
-                    Container(
-                      height: 42.h,
-                      width: 42.w,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        image: DecorationImage(
-                          image: AssetImage(avatar),
-                          fit: BoxFit.cover,
-                        ),
+                    ClipOval(
+                      child: _buildAvatar(
+                        avatarUrl,
+                        size: 42,
+                        fallbackAsset: avatar,
                       ),
                     ),
                     Positioned(
@@ -865,7 +993,9 @@ class _ProfileScreenState extends State<ProfileScreen>
                     ),
                     8.verticalSpace,
                     Text(
-                      AppLocalizations.of(context).profileThreeDaysAgo,
+                      (timeAgo != null && timeAgo.isNotEmpty)
+                          ? timeAgo
+                          : AppLocalizations.of(context).profileThreeDaysAgo,
                       style: AppTextStyleSU.regular14(AppColors.subTextColor),
                     ),
                   ],

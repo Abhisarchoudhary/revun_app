@@ -39,6 +39,11 @@ class Offer {
   String expiresIn;
   DateTime? offerDeadline;
   num? depositAmount;
+
+  /// Amount of a counter offer received from the owner/agent, when the offer
+  /// is in the "Counter-Offer Received" state. Null otherwise. [offerAmount]
+  /// keeps the tenant's original monthly rent so both can be shown together.
+  num? counterOfferAmount;
   num? additionalMonthlyRent;
   String? additionalNotes;
   String? contingencies;
@@ -66,6 +71,7 @@ class Offer {
     required this.expiresIn,
     this.offerDeadline,
     this.depositAmount,
+    this.counterOfferAmount,
     this.additionalMonthlyRent,
     this.additionalNotes,
     this.contingencies,

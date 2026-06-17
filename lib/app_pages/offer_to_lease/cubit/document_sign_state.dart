@@ -43,11 +43,23 @@ class DocumentSignState {
   bool get isLoading => status == DocumentSignStatus.loading;
   bool get isSubmitting => status == DocumentSignStatus.submitting;
 
-  /// Whether the current user has already signed — either reported by the
-  /// signature-status endpoint or just signed in this session.
+  /// The tenant entry from the all-signatures list, if present.
+  DocumentSigner? get tenantSigner {
+    final list = signatures?.signatures;
+    if (list == null) return null;
+    for (final signer in list) {
+      if (signer.signerType?.toUpperCase() == 'TENANT') return signer;
+    }
+    return null;
+  }
+
+  /// Whether the current user has already signed — reported by the
+  /// signature-status endpoint, just signed in this session, or the tenant
+  /// already shows as SIGNED in the all-signatures list.
   bool get hasSigned =>
       status == DocumentSignStatus.signed ||
-      (mySignatureStatus?.isSigned ?? false);
+      (mySignatureStatus?.isSigned ?? false) ||
+      (tenantSigner?.isSigned ?? false);
 
   DocumentSignState copyWith({
     DocumentSignStatus? status,
