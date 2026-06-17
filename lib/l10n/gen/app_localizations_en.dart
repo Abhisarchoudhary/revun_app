@@ -14246,7 +14246,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Your identity has been successfully verified. You\'re all set for your upcoming tour and next steps.';
 
   @override
-  String get inviteToTourAddNewUser => 'Add New User';
+  String get inviteToTourAddNewUser => 'Add new user';
 
   @override
   String get inviteToTourFirstName => 'First name';

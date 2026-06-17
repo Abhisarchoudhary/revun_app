@@ -20,8 +20,8 @@ class SafetyToolsView extends StatefulWidget {
 }
 
 class _SafetyToolsViewState extends State<SafetyToolsView> {
-  bool _audioRecordingEnabled = false;
-  bool _verifyWithCodesEnabled = false;
+  bool _audioRecordingEnabled = true;
+  bool _verifyWithCodesEnabled = true;
 
   @override
   Widget build(BuildContext context) {
@@ -247,7 +247,9 @@ class _SafetyToolsViewState extends State<SafetyToolsView> {
                   ),
                   SizedBox(height: 8.h),
                   Text(
-                    AppLocalizations.of(context).safetyEmergencyServicesOutsideApp,
+                    AppLocalizations.of(
+                      context,
+                    ).safetyEmergencyServicesOutsideApp,
                     style: AppTextStyleSU.regular14(AppColors.subTextColor),
                   ),
                 ],

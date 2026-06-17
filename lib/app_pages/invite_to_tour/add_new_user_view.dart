@@ -53,8 +53,7 @@ class _AddNewUserViewState extends State<AddNewUserView> {
   bool get _isFormValid =>
       _firstNameController.text.isNotEmpty &&
       _lastNameController.text.isNotEmpty &&
-      _phoneController.text.isNotEmpty &&
-      _emailController.text.isNotEmpty;
+      (_phoneController.text.isNotEmpty || _emailController.text.isNotEmpty);
 
   @override
   void initState() {

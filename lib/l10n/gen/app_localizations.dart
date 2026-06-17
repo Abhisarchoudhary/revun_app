@@ -26902,7 +26902,7 @@ abstract class AppLocalizations {
   /// No description provided for @inviteToTourAddNewUser.
   ///
   /// In en, this message translates to:
-  /// **'Add New User'**
+  /// **'Add new user'**
   String get inviteToTourAddNewUser;
 
   /// No description provided for @inviteToTourFirstName.

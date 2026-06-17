@@ -435,38 +435,44 @@ class _TourDetailsViewState extends State<TourDetailsView> {
                           ),
                           onPressed: () => Navigator.pop(context),
                         ),
-                        actions: [
-                          InkWell(
-                            borderRadius: BorderRadius.circular(8),
-                            onTap: () {
-                              NavigationService.navigateTo(
-                                AppRoutes.safetyToolsView,
-                                arguments: {
-                                  'tourId': tourDetailsData?.id,
-                                  'agentId': tourDetailsData?.agent?.id,
-                                },
-                              );
-                            },
-                            child: Row(
-                              children: [
-                                SvgPicture.string(
-                                  '''<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        actions:
+                            tourDetailsData!.propertyScheduleStatus ==
+                                    PropertyScheduleStatus.cancelled
+                                ? []
+                                : [
+                                  InkWell(
+                                    borderRadius: BorderRadius.circular(8),
+                                    onTap: () {
+                                      NavigationService.navigateTo(
+                                        AppRoutes.safetyToolsView,
+                                        arguments: {
+                                          'tourId': tourDetailsData?.id,
+                                          'agentId': tourDetailsData?.agent?.id,
+                                        },
+                                      );
+                                    },
+                                    child: Row(
+                                      children: [
+                                        SvgPicture.string(
+                                          '''<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M12.0275 21.9801C11.9275 21.9801 11.8075 21.9801 11.7075 21.9201C2.82955 18.9801 2.94955 12.2401 3.01155 7.34012V5.98012C3.01155 5.42012 3.45155 4.98012 4.01155 4.98012C4.05155 4.98012 8.64155 4.94012 11.2855 2.28012C11.6655 1.90012 12.3275 1.90012 12.7075 2.28012C15.3735 4.94012 19.9415 4.98012 19.9815 4.98012C20.5415 4.98012 20.9815 5.42012 20.9815 5.98012V7.34012C21.0635 12.2401 21.1835 18.9601 12.3075 21.9401C12.2075 21.9801 12.1075 22.0001 11.9875 22.0001L12.0275 21.9801ZM5.03355 6.94012V7.38012C4.95355 12.0801 4.85355 17.3801 12.0275 19.9401C19.1995 17.4001 19.0995 12.0801 19.0195 7.38012V6.94012C17.4775 6.80012 14.4115 6.26012 12.0275 4.34012C9.64355 6.26012 6.59755 6.80012 5.03355 6.94012Z" fill="#001D3D"/>
 </svg>
 ''',
-                                ),
-                                4.horizontalSpace,
-                                Text(
-                                  AppLocalizations.of(context).scheduleTourSafety,
-                                  style: AppTextStyleSU.regular16(
-                                    AppColors.primaryColor,
+                                        ),
+                                        4.horizontalSpace,
+                                        Text(
+                                          AppLocalizations.of(
+                                            context,
+                                          ).scheduleTourSafety,
+                                          style: AppTextStyleSU.regular16(
+                                            AppColors.primaryColor,
+                                          ),
+                                        ),
+                                        28.horizontalSpace,
+                                      ],
+                                    ),
                                   ),
-                                ),
-                                28.horizontalSpace,
-                              ],
-                            ),
-                          ),
-                        ],
+                                ],
                       )
                       : null,
               body: Stack(
@@ -1932,7 +1938,8 @@ class BottomTourButton extends StatelessWidget {
                           borderRadius: BorderRadius.circular(16),
                           borderColor: Colors.white,
                           textColor: AppColors.textWhiteColor,
-                          text: AppLocalizations.of(context).scheduleTourOnTheWay,
+                          text:
+                              AppLocalizations.of(context).scheduleTourOnTheWay,
                           onPressed: () {
                             // on the way
                           },
@@ -1941,7 +1948,9 @@ class BottomTourButton extends StatelessWidget {
                       16.horizontalSpace,
                       AppCommonButton(
                         text:
-                            AppLocalizations.of(context).scheduleTourRunningLate,
+                            AppLocalizations.of(
+                              context,
+                            ).scheduleTourRunningLate,
                         textColor: AppColors.textWhiteColor,
                         backgroundColor: Colors.transparent,
                         borderColor: Colors.transparent,
@@ -2005,7 +2014,10 @@ class BottomTourButton extends StatelessWidget {
                       16.horizontalSpace,
                       Expanded(
                         child: AppCommonButton(
-                          text: AppLocalizations.of(context).scheduleTourJoinMeeting,
+                          text:
+                              AppLocalizations.of(
+                                context,
+                              ).scheduleTourJoinMeeting,
                           textColor: AppColors.newPrimaryColor,
                           backgroundColor: AppColors.textWhiteColor,
                           borderColor: Colors.transparent,
@@ -2045,14 +2057,18 @@ class BottomTourButton extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        AppLocalizations.of(context).scheduleTourYourTourStarted,
+                        AppLocalizations.of(
+                          context,
+                        ).scheduleTourYourTourStarted,
                         style: AppTextStyleSU.semiBold20(
                           AppColors.textWhiteColor,
                         ),
                       ),
                       8.verticalSpace,
                       Text(
-                        AppLocalizations.of(context).scheduleTourHopeAmazingTour,
+                        AppLocalizations.of(
+                          context,
+                        ).scheduleTourHopeAmazingTour,
                         style: AppTextStyleSU.regular16(
                           AppColors.textWhiteColor,
                         ),
@@ -2087,7 +2103,8 @@ class BottomTourButton extends StatelessWidget {
                           borderRadius: BorderRadius.circular(16),
                           borderColor: Colors.white,
                           textColor: AppColors.textWhiteColor,
-                          text: AppLocalizations.of(context).scheduleTourOnTheWay,
+                          text:
+                              AppLocalizations.of(context).scheduleTourOnTheWay,
                           onPressed: () {
                             // on the way
                           },
@@ -2096,7 +2113,9 @@ class BottomTourButton extends StatelessWidget {
                       16.horizontalSpace,
                       AppCommonButton(
                         text:
-                            AppLocalizations.of(context).scheduleTourRunningLate,
+                            AppLocalizations.of(
+                              context,
+                            ).scheduleTourRunningLate,
                         textColor: AppColors.textWhiteColor,
                         backgroundColor: Colors.transparent,
                         borderColor: Colors.transparent,
@@ -2160,7 +2179,10 @@ class BottomTourButton extends StatelessWidget {
                       16.horizontalSpace,
                       Expanded(
                         child: AppCommonButton(
-                          text: AppLocalizations.of(context).scheduleTourJoinMeeting,
+                          text:
+                              AppLocalizations.of(
+                                context,
+                              ).scheduleTourJoinMeeting,
                           textColor: AppColors.newPrimaryColor,
                           backgroundColor: AppColors.textWhiteColor,
                           borderColor: Colors.transparent,
@@ -2334,8 +2356,9 @@ class BottomTourButton extends StatelessWidget {
             "Confirm Tour",
             style: AppTextStyleSU.semiBold24(AppColors.textWhiteColor),
           ),
-          Text(
-            "Auto Cancels:  ${formatRemainingTime(tourDetails.date!)}",
+          CountdownText(
+            target: tourDetails.date!,
+            prefix: "Auto Cancels:  ",
             style: AppTextStyleSU.regular16(AppColors.textWhiteColor),
           ),
         ],
