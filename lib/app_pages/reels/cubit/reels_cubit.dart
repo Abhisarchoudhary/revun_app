@@ -1,0 +1,79 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:revun/api/api_service/reels_service.dart';
+import 'package:revun/app_pages/reels/cubit/reels_state.dart';
+import 'package:revun/models/reels/reel.dart';
+
+class ReelsCubit extends Cubit<ReelsState> {
+  ReelsCubit() : super(ReelsState.initial());
+
+  static const int _pageSize = 5;
+
+  /// Seed the feed instantly from the launch-time preload cache, skipping the
+  /// initial API round-trip.
+  void seedReels(List<Reel> cached) {
+    emit(
+      state.copyWith(
+        reels: cached,
+        isLoading: false,
+        page: 1,
+        hasMore: cached.length >= _pageSize,
+      ),
+    );
+  }
+
+  /// Initial load (also used for pull-to-refresh).
+  Future<void> loadReels() async {
+    emit(state.copyWith(isLoading: true, error: null));
+    try {
+      final reels = await ReelsService.getReels(page: 1, limit: _pageSize);
+      emit(
+        state.copyWith(
+          reels: reels,
+          isLoading: false,
+          page: 1,
+          hasMore: reels.length >= _pageSize,
+        ),
+      );
+    } catch (_) {
+      emit(state.copyWith(isLoading: false, error: 'Failed to load reels'));
+    }
+  }
+
+  /// Fetch the next page when the user nears the end of the feed.
+  Future<void> loadMore() async {
+    if (state.isLoadingMore || !state.hasMore || state.isLoading) return;
+
+    emit(state.copyWith(isLoadingMore: true));
+    final nextPage = state.page + 1;
+    try {
+      final more = await ReelsService.getReels(
+        page: nextPage,
+        limit: _pageSize,
+      );
+      emit(
+        state.copyWith(
+          reels: [...state.reels, ...more],
+          isLoadingMore: false,
+          page: nextPage,
+          hasMore: more.length >= _pageSize,
+        ),
+      );
+    } catch (_) {
+      emit(state.copyWith(isLoadingMore: false));
+    }
+  }
+
+  /// Optimistic local like toggle. No like endpoint is exposed yet, so this
+  /// only updates the in-memory count for immediate UI feedback.
+  void toggleLike(int index, bool liked) {
+    if (index < 0 || index >= state.reels.length) return;
+    final reel = state.reels[index];
+    final current = reel.likeCount ?? 0;
+    final updated = reel.copyWith(
+      likeCount: liked ? current + 1 : (current > 0 ? current - 1 : 0),
+    );
+    final list = List<Reel>.from(state.reels);
+    list[index] = updated;
+    emit(state.copyWith(reels: list));
+  }
+}

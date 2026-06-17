@@ -5549,5 +5549,8 @@
   "chooseRoleOwnerTitle": "Pamahalaan ang Ari-arian",
   "chooseRoleOwnerDesc": "Maghanap ng nangungupahan, subaybayan\nang maintenance, mangolekta ng upa.",
   "chooseRoleRealtorTitle": "Realtor",
-  "chooseRoleRealtorDesc": "Pamahalaan ang mga lead habang ang Revun\nang bahala sa papeles."
+  "chooseRoleRealtorDesc": "Pamahalaan ang mga lead habang ang Revun\nang bahala sa papeles.",
+  "reelsNoReelsAvailable": "Walang available na reels",
+  "reelsSharePropertyPrefix": "Tingnan ang property na ito:",
+  "scheduleTourAutoCancels": "Awtomatikong Kanselahin:"
 }

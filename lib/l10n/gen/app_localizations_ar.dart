@@ -17663,4 +17663,13 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get chooseRoleRealtorDesc =>
       'أدِر العملاء المحتملين بينما يتولّى Revun\nالأعمال الورقية.';
+
+  @override
+  String get reelsNoReelsAvailable => 'لا توجد مقاطع متاحة';
+
+  @override
+  String get reelsSharePropertyPrefix => 'اطّلع على هذا العقار:';
+
+  @override
+  String get scheduleTourAutoCancels => 'إلغاء تلقائي:';
 }

@@ -18098,4 +18098,13 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get chooseRoleRealtorDesc =>
       'Leads verwalten, während Revun\nden Papierkram erledigt.';
+
+  @override
+  String get reelsNoReelsAvailable => 'Keine Reels verfügbar';
+
+  @override
+  String get reelsSharePropertyPrefix => 'Sieh dir diese Immobilie an:';
+
+  @override
+  String get scheduleTourAutoCancels => 'Automatische Stornierung:';
 }

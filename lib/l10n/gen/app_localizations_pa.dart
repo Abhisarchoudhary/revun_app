@@ -17830,4 +17830,13 @@ class AppLocalizationsPa extends AppLocalizations {
   @override
   String get chooseRoleRealtorDesc =>
       'ਲੀਡਜ਼ ਸੰਭਾਲੋ, ਜਦਕਿ Revun\nਕਾਗਜ਼ੀ ਕੰਮ ਕਰੇ।';
+
+  @override
+  String get reelsNoReelsAvailable => 'ਕੋਈ ਰੀਲ ਉਪਲਬਧ ਨਹੀਂ';
+
+  @override
+  String get reelsSharePropertyPrefix => 'ਇਹ ਪ੍ਰਾਪਰਟੀ ਦੇਖੋ:';
+
+  @override
+  String get scheduleTourAutoCancels => 'ਆਟੋ ਰੱਦ:';
 }

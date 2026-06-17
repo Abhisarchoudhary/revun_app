@@ -16903,6 +16903,15 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get chooseRoleRealtorDesc => '管理潜在客户，由 Revun\n处理文书工作。';
+
+  @override
+  String get reelsNoReelsAvailable => '暂无短视频';
+
+  @override
+  String get reelsSharePropertyPrefix => '看看这套房源：';
+
+  @override
+  String get scheduleTourAutoCancels => '自动取消：';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -33791,4 +33800,13 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get chooseRoleRealtorDesc => '管理潛在客戶，由 Revun\n處理文書工作。';
+
+  @override
+  String get reelsNoReelsAvailable => '暫無短片';
+
+  @override
+  String get reelsSharePropertyPrefix => '看看這個房源：';
+
+  @override
+  String get scheduleTourAutoCancels => '自動取消：';
 }

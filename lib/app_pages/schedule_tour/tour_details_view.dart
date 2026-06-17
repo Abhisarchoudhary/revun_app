@@ -1822,7 +1822,7 @@ class BottomTourButton extends StatelessWidget {
     final status = tourDetails.propertyScheduleStatus;
     if (status == PropertyScheduleStatus.cancelled ||
         status == PropertyScheduleStatus.completed) {
-      return Column(children: [_bookAgainButton(), 42.verticalSpace]);
+      return Column(children: [_bookAgainButton(context), 42.verticalSpace]);
     }
 
     if (status == PropertyScheduleStatus.pending) {
@@ -1831,14 +1831,14 @@ class BottomTourButton extends StatelessWidget {
           tourDetails.date!.hour <= 24 &&
           tourDetails.date!.hour >= 4;
       return isTaskWithin24Hrs
-          ? _confirmationView()
+          ? _confirmationView(context)
           : Column(
             children: [
               Row(
                 children: [
                   _cancelButton(),
                   16.horizontalSpace,
-                  Expanded(child: _reserveButton()),
+                  Expanded(child: _reserveButton(context)),
                 ],
               ),
               42.verticalSpace,
@@ -1864,7 +1864,7 @@ class BottomTourButton extends StatelessWidget {
           children: [
             _cancelButton(),
             16.horizontalSpace,
-            Expanded(child: _rescheduleButton()),
+            Expanded(child: _rescheduleButton(context)),
           ],
         ),
         26.verticalSpace,
@@ -2346,19 +2346,19 @@ class BottomTourButton extends StatelessWidget {
         ),
   );
 
-  Widget _confirmationView() => Column(
+  Widget _confirmationView(BuildContext context) => Column(
     mainAxisSize: MainAxisSize.min,
     children: [
       Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           Text(
-            "Confirm Tour",
+            AppLocalizations.of(context).scheduleTourConfirmTourButton,
             style: AppTextStyleSU.semiBold24(AppColors.textWhiteColor),
           ),
           CountdownText(
             target: tourDetails.date!,
-            prefix: "Auto Cancels:  ",
+            prefix: "${AppLocalizations.of(context).scheduleTourAutoCancels}  ",
             style: AppTextStyleSU.regular16(AppColors.textWhiteColor),
           ),
         ],
@@ -2454,9 +2454,9 @@ class BottomTourButton extends StatelessWidget {
     },
   );
 
-  Widget _rescheduleButton() => AppCommonButton(
+  Widget _rescheduleButton(BuildContext context) => AppCommonButton(
     borderColor: AppColors.textWhiteColor,
-    text: "Reschedule",
+    text: AppLocalizations.of(context).tourReschedule,
     backgroundColor: Colors.transparent,
     onPressed: () {
       NavigationService.navigateTo(
@@ -2470,39 +2470,22 @@ class BottomTourButton extends StatelessWidget {
     },
   );
 
-  Widget _reserveButton() => AppCommonButton(
-    text: "Reserve",
+  Widget _reserveButton(BuildContext context) => AppCommonButton(
+    text: AppLocalizations.of(context).tourReserve,
     backgroundColor: Colors.transparent,
     borderColor: Colors.white,
     onPressed: () async {
-      final timeDifference = tourDetails.date?.difference(DateTime.now());
-      if (!isUserFaceVerified) {
-        await showDialog(
-          context: NavigationService.context,
-          builder: (context) => VerifyIdentityDialogWidget(),
-        );
-        return;
-      }
-      if (timeDifference!.inHours >= 24 || timeDifference.inHours <= 4) {
-        showDialog(
-          context: NavigationService.context,
-          builder: (context) => DonnotMissTourWidget(date: tourDetails.date),
-        );
-        return;
-      }
-      final propertyId = tourDetails.propertyId;
-      if (propertyId != null) {
-        (NavigationService.context as BuildContext)
-            .read<PropertyDetailCubit>()
-            .loadProperty(propertyId);
-      }
-      NavigationService.navigateTo(AppRoutes.offerMoveInSelectionView);
+      await PropertyActionHelper.reserve(
+        NavigationService.context as BuildContext,
+        propertyId: tourDetails.propertyId ?? staticPropertyID!,
+        openingPage: AppRoutes.tourDetailsView,
+      );
     },
   );
 
-  Widget _bookAgainButton() => AppCommonButton(
+  Widget _bookAgainButton(BuildContext context) => AppCommonButton(
     width: getScreenWidth() - 32,
-    text: "Book Again",
+    text: AppLocalizations.of(context).tourBookAgain,
     backgroundColor: Colors.transparent,
     borderColor: Colors.white,
     onPressed: () async {

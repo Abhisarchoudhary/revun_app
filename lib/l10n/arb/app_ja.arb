@@ -5549,5 +5549,8 @@
   "chooseRoleOwnerTitle": "物件を管理",
   "chooseRoleOwnerDesc": "入居者を探し、修繕を管理\n家賃を集金。",
   "chooseRoleRealtorTitle": "不動産業者",
-  "chooseRoleRealtorDesc": "見込み客を管理、書類作業は\nRevun にお任せ。"
+  "chooseRoleRealtorDesc": "見込み客を管理、書類作業は\nRevun にお任せ。",
+  "reelsNoReelsAvailable": "リールがありません",
+  "reelsSharePropertyPrefix": "この物件をチェック：",
+  "scheduleTourAutoCancels": "自動キャンセル："
 }

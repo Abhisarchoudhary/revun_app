@@ -17,6 +17,9 @@ class ApiUrl {
   static String get similarPropertiesUrl => '/properties2/similar';
   static String get propertyAttachmentsUploadBulkUrl => '/property-attachments/upload-bulk';
 
+  /// -------------------------  Reels -------------------------
+  static String get reelsUrl => '/reels';
+
   /// -------------------------  Likes -------------------------
   static String get addToLikedUrl => '/liked';
   static String get removeFromLikedUrl => '/liked';

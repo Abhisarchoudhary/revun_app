@@ -5549,5 +5549,8 @@
   "chooseRoleOwnerTitle": "管理房產",
   "chooseRoleOwnerDesc": "尋找租客、追蹤維護\n並收取租金。",
   "chooseRoleRealtorTitle": "房地產經紀人",
-  "chooseRoleRealtorDesc": "管理潛在客戶，由 Revun\n處理文書工作。"
+  "chooseRoleRealtorDesc": "管理潛在客戶，由 Revun\n處理文書工作。",
+  "reelsNoReelsAvailable": "暫無短片",
+  "reelsSharePropertyPrefix": "看看這個房源：",
+  "scheduleTourAutoCancels": "自動取消："
 }

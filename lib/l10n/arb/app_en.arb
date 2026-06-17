@@ -5558,5 +5558,8 @@
   "chooseRoleOwnerTitle": "Manage Property",
   "chooseRoleOwnerDesc": "Find tenants, track\nmaintenance, collect rent.",
   "chooseRoleRealtorTitle": "Realtor",
-  "chooseRoleRealtorDesc": "Manage leads while Revun\nhandles paperwork."
+  "chooseRoleRealtorDesc": "Manage leads while Revun\nhandles paperwork.",
+  "reelsNoReelsAvailable": "No reels available",
+  "reelsSharePropertyPrefix": "Check out this property:",
+  "scheduleTourAutoCancels": "Auto Cancels:"
 }

@@ -5549,5 +5549,8 @@
   "chooseRoleOwnerTitle": "إدارة العقار",
   "chooseRoleOwnerDesc": "ابحث عن المستأجرين، وتابع\nالصيانة، وحصّل الإيجار.",
   "chooseRoleRealtorTitle": "وكيل عقاري",
-  "chooseRoleRealtorDesc": "أدِر العملاء المحتملين بينما يتولّى Revun\nالأعمال الورقية."
+  "chooseRoleRealtorDesc": "أدِر العملاء المحتملين بينما يتولّى Revun\nالأعمال الورقية.",
+  "reelsNoReelsAvailable": "لا توجد مقاطع متاحة",
+  "reelsSharePropertyPrefix": "اطّلع على هذا العقار:",
+  "scheduleTourAutoCancels": "إلغاء تلقائي:"
 }

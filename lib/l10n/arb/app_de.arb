@@ -5549,5 +5549,8 @@
   "chooseRoleOwnerTitle": "Immobilie verwalten",
   "chooseRoleOwnerDesc": "Mieter finden, Wartung verfolgen,\nMiete einziehen.",
   "chooseRoleRealtorTitle": "Immobilienmakler",
-  "chooseRoleRealtorDesc": "Leads verwalten, während Revun\nden Papierkram erledigt."
+  "chooseRoleRealtorDesc": "Leads verwalten, während Revun\nden Papierkram erledigt.",
+  "reelsNoReelsAvailable": "Keine Reels verfügbar",
+  "reelsSharePropertyPrefix": "Sieh dir diese Immobilie an:",
+  "scheduleTourAutoCancels": "Automatische Stornierung:"
 }

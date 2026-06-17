@@ -5549,5 +5549,8 @@
   "chooseRoleOwnerTitle": "ਪ੍ਰਾਪਰਟੀ ਪ੍ਰਬੰਧਿਤ ਕਰੋ",
   "chooseRoleOwnerDesc": "ਕਿਰਾਏਦਾਰ ਲੱਭੋ, ਮੁਰੰਮਤ 'ਤੇ ਨਜ਼ਰ ਰੱਖੋ,\nਕਿਰਾਇਆ ਇਕੱਠਾ ਕਰੋ।",
   "chooseRoleRealtorTitle": "ਰੀਅਲਟਰ",
-  "chooseRoleRealtorDesc": "ਲੀਡਜ਼ ਸੰਭਾਲੋ, ਜਦਕਿ Revun\nਕਾਗਜ਼ੀ ਕੰਮ ਕਰੇ।"
+  "chooseRoleRealtorDesc": "ਲੀਡਜ਼ ਸੰਭਾਲੋ, ਜਦਕਿ Revun\nਕਾਗਜ਼ੀ ਕੰਮ ਕਰੇ।",
+  "reelsNoReelsAvailable": "ਕੋਈ ਰੀਲ ਉਪਲਬਧ ਨਹੀਂ",
+  "reelsSharePropertyPrefix": "ਇਹ ਪ੍ਰਾਪਰਟੀ ਦੇਖੋ:",
+  "scheduleTourAutoCancels": "ਆਟੋ ਰੱਦ:"
 }

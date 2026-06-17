@@ -8,9 +8,10 @@ import 'package:revun/app_pages/chat/chat_view.dart';
 import 'package:revun/app_pages/chat/cubit/chat/chat_cubit.dart';
 import 'package:revun/app_pages/my_investments/my_investments_view.dart';
 import 'package:revun/app_pages/my_investments/services/services_view.dart';
-import 'package:revun/app_pages/my_investments/tours/tours_view.dart';
 import 'package:revun/app_pages/onboarding/choose_user_type.dart';
 import 'package:revun/app_pages/profile/profile_view.dart';
+import 'package:revun/app_pages/reels/reels_preload_service.dart';
+import 'package:revun/app_pages/reels/reels_view.dart';
 import 'package:revun/app_pages/properties/cubit/map_cubit.dart';
 import 'package:revun/app_pages/properties/cubit/map_state.dart';
 import 'package:revun/app_pages/properties/properties_view.dart';
@@ -74,6 +75,8 @@ class _BottomNavigationBarViewState extends State<BottomNavigationBarView> {
     );
 
     pagesList.addAll(_getPages());
+    // Warm the reels feed + first video so the Reels tab plays instantly.
+    ReelsPreloadService.instance.warmUp();
     context.read<AuthCubit>().getMeData();
     context.read<ChatCubit>().initializeChat(context);
     _registerForPushNotifications();
@@ -119,7 +122,7 @@ class _BottomNavigationBarViewState extends State<BottomNavigationBarView> {
             calendarButtonKey: _calendarButtonKey,
           ),
       ServicesView(showAppBar: false),
-      ToursView(showAppBar: false),
+      const ReelsView(),
       ChatView(),
       ProfileView(),
     ];

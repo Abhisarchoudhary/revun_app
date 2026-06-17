@@ -5549,5 +5549,8 @@
   "chooseRoleOwnerTitle": "Gestionar propiedad",
   "chooseRoleOwnerDesc": "Encuentra inquilinos, controla\nel mantenimiento, cobra el alquiler.",
   "chooseRoleRealtorTitle": "Agente inmobiliario",
-  "chooseRoleRealtorDesc": "Gestiona clientes mientras Revun\nse encarga del papeleo."
+  "chooseRoleRealtorDesc": "Gestiona clientes mientras Revun\nse encarga del papeleo.",
+  "reelsNoReelsAvailable": "No hay reels disponibles",
+  "reelsSharePropertyPrefix": "Mira esta propiedad:",
+  "scheduleTourAutoCancels": "Se cancela automáticamente:"
 }

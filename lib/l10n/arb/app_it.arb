@@ -5549,5 +5549,8 @@
   "chooseRoleOwnerTitle": "Gestisci immobile",
   "chooseRoleOwnerDesc": "Trova inquilini, monitora\nla manutenzione, riscuoti l'affitto.",
   "chooseRoleRealtorTitle": "Agente immobiliare",
-  "chooseRoleRealtorDesc": "Gestisci i contatti mentre Revun\npensa alla burocrazia."
+  "chooseRoleRealtorDesc": "Gestisci i contatti mentre Revun\npensa alla burocrazia.",
+  "reelsNoReelsAvailable": "Nessun reel disponibile",
+  "reelsSharePropertyPrefix": "Dai un'occhiata a questo immobile:",
+  "scheduleTourAutoCancels": "Annullamento automatico:"
 }

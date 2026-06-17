@@ -5549,5 +5549,8 @@
   "chooseRoleOwnerTitle": "Gérer un bien",
   "chooseRoleOwnerDesc": "Trouvez des locataires, suivez\nl'entretien, percevez le loyer.",
   "chooseRoleRealtorTitle": "Agent immobilier",
-  "chooseRoleRealtorDesc": "Gérez vos prospects pendant que Revun\ns'occupe de la paperasse."
+  "chooseRoleRealtorDesc": "Gérez vos prospects pendant que Revun\ns'occupe de la paperasse.",
+  "reelsNoReelsAvailable": "Aucun reel disponible",
+  "reelsSharePropertyPrefix": "Découvrez ce bien :",
+  "scheduleTourAutoCancels": "Annulation automatique :"
 }

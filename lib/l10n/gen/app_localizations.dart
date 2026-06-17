@@ -33450,6 +33450,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Manage leads while Revun\nhandles paperwork.'**
   String get chooseRoleRealtorDesc;
+
+  /// No description provided for @reelsNoReelsAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'No reels available'**
+  String get reelsNoReelsAvailable;
+
+  /// No description provided for @reelsSharePropertyPrefix.
+  ///
+  /// In en, this message translates to:
+  /// **'Check out this property:'**
+  String get reelsSharePropertyPrefix;
+
+  /// No description provided for @scheduleTourAutoCancels.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto Cancels:'**
+  String get scheduleTourAutoCancels;
 }
 
 class _AppLocalizationsDelegate

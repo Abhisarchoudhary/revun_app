@@ -18122,4 +18122,13 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get chooseRoleRealtorDesc =>
       'Gestisci i contatti mentre Revun\npensa alla burocrazia.';
+
+  @override
+  String get reelsNoReelsAvailable => 'Nessun reel disponibile';
+
+  @override
+  String get reelsSharePropertyPrefix => 'Dai un\'occhiata a questo immobile:';
+
+  @override
+  String get scheduleTourAutoCancels => 'Annullamento automatico:';
 }

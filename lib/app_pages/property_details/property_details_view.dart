@@ -1,5 +1,3 @@
-import 'dart:developer';
-import 'dart:io';
 import 'dart:ui' as dui;
 
 import 'package:flutter/material.dart';
@@ -10,17 +8,13 @@ import 'package:flutter_svg/svg.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:intl/intl.dart' as intl;
 import 'package:revun/api/api_service/auth_services.dart';
-import 'package:revun/api/api_service/my_stays_service.dart';
 import 'package:revun/app_pages/agreement_dialog/agreement_dialog.dart';
-import 'package:revun/app_pages/auth/cubit/auth_cubit.dart';
-import 'package:revun/app_pages/auth/cubit/auth_state.dart';
-import 'package:revun/app_pages/auth/model/request_models/signup_model.dart';
 import 'package:revun/app_pages/identity_verification/widgets/tour_confirm_dialog_widget.dart';
-import 'package:revun/app_pages/offer_to_lease/cubit/reserve_cubit.dart';
 import 'package:revun/app_pages/photos_and_videos/photos_and_videos_view.dart';
 import 'package:revun/app_pages/profile_view/profile_screen.dart';
 import 'package:revun/app_pages/properties/widgets/auth_verification.dart';
 import 'package:revun/app_pages/property_details/owner_properties_page.dart';
+import 'package:revun/app_pages/property_details/property_action_helper.dart';
 import 'package:revun/app_pages/property_details/property_detail_calculator.dart';
 import 'package:revun/app_pages/property_details/widgets/building_feature_widget.dart';
 import 'package:revun/app_pages/property_details/widgets/unit_feature_widget.dart';
@@ -38,10 +32,8 @@ import 'package:revun/extensions/screen_dimensions.dart';
 import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/models/properties_list_model.dart';
 import 'package:revun/models/property_details_model.dart';
-import 'package:revun/models/reserve/reserve_request.dart';
 import 'package:revun/models/tour_and_task/tour_and_task.dart';
 import 'package:revun/services/branch_service.dart';
-import 'package:revun/utils/app_enums.dart';
 import 'package:revun/utils/constants.dart';
 import 'package:share_plus/share_plus.dart';
 
@@ -80,7 +72,6 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
   final double _currentZoom = 15.0;
 
   bool isCompareActive = false;
-  bool _isReserving = false;
 
   final ValueNotifier<int> _selectedIndex = ValueNotifier<int>(0);
 
@@ -1935,34 +1926,6 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
     );
   }
 
-  Future<void> _callReserveAndNavigate(BuildContext context) async {
-    if (_isReserving) return;
-    setState(() => _isReserving = true);
-    try {
-      final tenantId = context.read<AuthCubit>().state.userData?.id;
-      final response = await MyStaysService.reserve(
-        ReserveRequest(tenantId: tenantId, propertyId: widget.propertyId),
-      );
-      if (!mounted) return;
-      final tenantStayId = response?['data']?['id'] as String?;
-      final ownerId =
-          context
-              .read<PropertyDetailCubit>()
-              .state
-              .propertyDetailsModel
-              ?.data
-              ?.ownerId;
-      context.read<ReserveCubit>().start(
-        tenantId: tenantId,
-        propertyId: widget.propertyId,
-        ownerId: ownerId,
-        tenantStayId: tenantStayId,
-      );
-      NavigationService.navigateTo(AppRoutes.reserveRoleSelectionView);
-    } finally {
-      if (mounted) setState(() => _isReserving = false);
-    }
-  }
 
   Widget _buildBottomBar(BuildContext context) {
     final double screenWidth = MediaQuery.of(context).size.width;
@@ -2095,127 +2058,10 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
                                   ),
                             );
                           } else {
-                            if (token == null) {
-                              loginOpeningPage =
-                                  LoginOpeningPage.propertyDetails;
-                              NavigationService.navigateTo(
-                                AppRoutes.loginView,
-                                arguments: {
-                                  "isFromScheduleTour": true,
-                                  "openingPage": AppRoutes.propertyDetailsView,
-                                },
-                              );
-                            } else {
-                              final authState = context.read<AuthCubit>().state;
-                              if (authState.userData?.firstName == null ||
-                                  authState.userData?.firstName?.isEmpty ==
-                                      true) {
-                                final model = SignUpModel(
-                                  firstName: authState.userData?.firstName,
-                                  lastName: authState.userData?.lastName,
-                                  email: authState.userData?.email,
-                                  countryCode: authState.userData?.countryCode,
-                                  platform:
-                                      Platform.isAndroid ? 'android' : 'ios',
-                                  phoneNumber: authState.userData?.phoneNumber,
-                                  authType: AuthType.loginWithMobile.name,
-                                );
-                                context.read<AuthCubit>().init(
-                                  args: {
-                                    "isFromScheduleTour": true,
-                                    "openingPage":
-                                        AppRoutes.propertyDetailsView,
-                                  },
-                                );
-                                context.read<AuthCubit>().setSignUpModel(model);
-                                context.read<AuthCubit>().onEmailChanged(
-                                  authState.userData?.email ?? '',
-                                );
-                                context.read<AuthCubit>().isVerifiedEmail(
-                                  authState.userData!.isEmailVerified!,
-                                );
-                                context.read<AuthCubit>().onPhoneChanged(
-                                  authState.userData?.phoneNumber ?? '',
-                                  isButtonEnabled:
-                                      !authState.userData!.isPhoneVerified!,
-                                  showError: '',
-                                  countryCode:
-                                      authState.userData?.countryCode ?? '+1',
-                                  countryISOCode:
-                                      authState.userData?.countryISOCode ??
-                                      'CA',
-                                );
-                                context.read<AuthCubit>().isVerifiedPhone(
-                                  authState.userData!.isPhoneVerified!,
-                                );
-                                NavigationService.navigateTo(
-                                  AppRoutes.signUpView,
-                                  arguments: {
-                                    "openingPage":
-                                        AppRoutes.propertyDetailsView,
-                                  },
-                                );
-                              } else {
-                                final authState =
-                                    context.read<AuthCubit>().state;
-                                if (authState.userData?.firstName == null ||
-                                    authState.userData?.firstName?.isEmpty ==
-                                        true) {
-                                  final model = SignUpModel(
-                                    firstName: authState.userData?.firstName,
-                                    lastName: authState.userData?.lastName,
-                                    email: authState.userData?.email,
-                                    countryCode:
-                                        authState.userData?.countryCode,
-                                    platform:
-                                        Platform.isAndroid ? 'android' : 'ios',
-                                    phoneNumber:
-                                        authState.userData?.phoneNumber,
-                                    authType: AuthType.loginWithMobile.name,
-                                  );
-                                  log("model ==> ${model.toJson()}");
-                                  context.read<AuthCubit>().init(
-                                    args: {
-                                      "isFromScheduleTour": true,
-                                      "openingPage":
-                                          AppRoutes.propertyDetailsView,
-                                    },
-                                  );
-                                  context.read<AuthCubit>().setSignUpModel(
-                                    model,
-                                  );
-                                  context.read<AuthCubit>().onEmailChanged(
-                                    authState.userData?.email ?? '',
-                                  );
-                                  context.read<AuthCubit>().isVerifiedEmail(
-                                    authState.userData!.isEmailVerified!,
-                                  );
-                                  context.read<AuthCubit>().onPhoneChanged(
-                                    authState.userData?.phoneNumber ?? '',
-                                    isButtonEnabled:
-                                        !authState.userData!.isPhoneVerified!,
-                                    showError: '',
-                                    countryCode:
-                                        authState.userData?.countryCode ?? '+1',
-                                    countryISOCode:
-                                        authState.userData?.countryISOCode ??
-                                        'CA',
-                                  );
-                                  context.read<AuthCubit>().isVerifiedPhone(
-                                    authState.userData!.isPhoneVerified!,
-                                  );
-                                  NavigationService.navigateTo(
-                                    AppRoutes.signUpView,
-                                    arguments: {
-                                      "openingPage":
-                                          AppRoutes.propertyDetailsView,
-                                    },
-                                  );
-                                } else {
-                                  _callReserveAndNavigate(context);
-                                }
-                              }
-                            }
+                            PropertyActionHelper.reserve(
+                              context,
+                              propertyId: widget.propertyId,
+                            );
                           }
                         },
                         borderWidth: 1.5,
@@ -2262,11 +2108,9 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
                               );
                             }
                           } else {
-                            NavigationService.navigateTo(
-                              AppRoutes.scheduleTourView,
-                              arguments: ScheduleTourArguments(
-                                propertyId: widget.propertyId,
-                              ),
+                            PropertyActionHelper.scheduleTour(
+                              context,
+                              propertyId: widget.propertyId,
                             );
                           }
                         },

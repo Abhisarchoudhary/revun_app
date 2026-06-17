@@ -17776,4 +17776,13 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get chooseRoleRealtorDesc =>
       'Manage leads while Revun\nhandles paperwork.';
+
+  @override
+  String get reelsNoReelsAvailable => 'No reels available';
+
+  @override
+  String get reelsSharePropertyPrefix => 'Check out this property:';
+
+  @override
+  String get scheduleTourAutoCancels => 'Auto Cancels:';
 }

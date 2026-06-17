@@ -18145,4 +18145,13 @@ class AppLocalizationsFil extends AppLocalizations {
   @override
   String get chooseRoleRealtorDesc =>
       'Pamahalaan ang mga lead habang ang Revun\nang bahala sa papeles.';
+
+  @override
+  String get reelsNoReelsAvailable => 'Walang available na reels';
+
+  @override
+  String get reelsSharePropertyPrefix => 'Tingnan ang property na ito:';
+
+  @override
+  String get scheduleTourAutoCancels => 'Awtomatikong Kanselahin:';
 }

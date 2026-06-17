@@ -17107,4 +17107,13 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get chooseRoleRealtorDesc => '見込み客を管理、書類作業は\nRevun にお任せ。';
+
+  @override
+  String get reelsNoReelsAvailable => 'リールがありません';
+
+  @override
+  String get reelsSharePropertyPrefix => 'この物件をチェック：';
+
+  @override
+  String get scheduleTourAutoCancels => '自動キャンセル：';
 }
