@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:flutter/material.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:revun/api/api_service/my_stays_service.dart';
 import 'package:revun/app_pages/auth/cubit/auth_cubit.dart';
@@ -9,8 +9,10 @@ import 'package:revun/app_pages/auth/model/request_models/signup_model.dart';
 import 'package:revun/app_pages/offer_to_lease/cubit/reserve_cubit.dart';
 import 'package:revun/app_pages/property_details/cubit/property_detail_cubit.dart';
 import 'package:revun/app_pages/schedule_tour/schedule_tour_view.dart';
+import 'package:revun/common_widget/app_dialog_loader.dart';
 import 'package:revun/models/reserve/reserve_request.dart';
 import 'package:revun/routes/app_pages.dart';
+import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/constants.dart';
 import 'package:revun/utils/navigation.dart';
 
@@ -95,30 +97,48 @@ class PropertyActionHelper {
     required String propertyId,
   }) async {
     final propertyCubit = context.read<PropertyDetailCubit>();
-    // The reserve role-selection screen re-reads the property id + owner id from
-    // PropertyDetailCubit, so make sure this property is loaded first. Skip when
-    // it's already the loaded property (e.g. on Property Details) to avoid a
-    // redundant fetch that would flash the screen back to loading.
-    final loaded = propertyCubit.state.propertyDetailsModel?.data;
-    if (loaded?.id != propertyId) {
-      await propertyCubit.loadProperty(propertyId);
+
+    // Reserve hits the network (property load + reserve creation), so block the
+    // UI with a loader until it's done. try/finally guarantees it's dismissed.
+    // White Cupertino spinner so it stays visible on the dark dialog barrier
+    // (the default AppLoader uses dark-navy and disappears against it).
+    AppDialogLoader.show(
+      child: const Center(
+        child: CupertinoActivityIndicator(
+          radius: 18,
+          color: AppColors.textWhiteColor,
+        ),
+      ),
+    );
+    try {
+      // The reserve role-selection screen re-reads the property id + owner id
+      // from PropertyDetailCubit, so make sure this property is loaded first.
+      // Skip when it's already the loaded property (e.g. on Property Details) to
+      // avoid a redundant fetch that would flash the screen back to loading.
+      final loaded = propertyCubit.state.propertyDetailsModel?.data;
+      if (loaded?.id != propertyId) {
+        await propertyCubit.loadProperty(propertyId);
+        if (!context.mounted) return;
+      }
+
+      final tenantId = context.read<AuthCubit>().state.userData?.id;
+      final response = await MyStaysService.reserve(
+        ReserveRequest(tenantId: tenantId, propertyId: propertyId),
+      );
       if (!context.mounted) return;
+
+      final tenantStayId = response?['data']?['id'] as String?;
+      final ownerId = propertyCubit.state.propertyDetailsModel?.data?.ownerId;
+      context.read<ReserveCubit>().start(
+        tenantId: tenantId,
+        propertyId: propertyId,
+        ownerId: ownerId,
+        tenantStayId: tenantStayId,
+      );
+    } finally {
+      await AppDialogLoader.hide();
     }
 
-    final tenantId = context.read<AuthCubit>().state.userData?.id;
-    final response = await MyStaysService.reserve(
-      ReserveRequest(tenantId: tenantId, propertyId: propertyId),
-    );
-    if (!context.mounted) return;
-
-    final tenantStayId = response?['data']?['id'] as String?;
-    final ownerId = propertyCubit.state.propertyDetailsModel?.data?.ownerId;
-    context.read<ReserveCubit>().start(
-      tenantId: tenantId,
-      propertyId: propertyId,
-      ownerId: ownerId,
-      tenantStayId: tenantStayId,
-    );
     NavigationService.navigateTo(AppRoutes.reserveRoleSelectionView);
   }
 }
