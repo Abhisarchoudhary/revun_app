@@ -196,9 +196,10 @@ class _BankDetailsScreenState extends State<BankDetailsScreen> {
                     _textField(
                       controller: _nameController,
                       focusNode: _nameFocus,
-                      hint: AppLocalizations.of(
-                        context,
-                      ).bankDetailsAccountHolderNameHint,
+                      hint:
+                          AppLocalizations.of(
+                            context,
+                          ).bankDetailsAccountHolderNameHint,
                       muted: true,
                     ),
                     24.verticalSpace,
@@ -212,9 +213,10 @@ class _BankDetailsScreenState extends State<BankDetailsScreen> {
                     4.verticalSpace,
                     _readOnlyField(
                       _selectedBank?.institutionNumber ?? '',
-                      hint: AppLocalizations.of(
-                        context,
-                      ).bankDetailsInstitutionNumberHint,
+                      hint:
+                          AppLocalizations.of(
+                            context,
+                          ).bankDetailsInstitutionNumberHint,
                     ),
                     24.verticalSpace,
                     _label(
@@ -224,9 +226,10 @@ class _BankDetailsScreenState extends State<BankDetailsScreen> {
                     _textField(
                       controller: _transitController,
                       focusNode: _transitFocus,
-                      hint: AppLocalizations.of(
-                        context,
-                      ).bankDetailsTransitNumberHint,
+                      hint:
+                          AppLocalizations.of(
+                            context,
+                          ).bankDetailsTransitNumberHint,
                       keyboardType: TextInputType.number,
                       formatters: [
                         FilteringTextInputFormatter.digitsOnly,
@@ -241,9 +244,10 @@ class _BankDetailsScreenState extends State<BankDetailsScreen> {
                     _textField(
                       controller: _accountController,
                       focusNode: _accountFocus,
-                      hint: AppLocalizations.of(
-                        context,
-                      ).bankDetailsAccountNumberHint,
+                      hint:
+                          AppLocalizations.of(
+                            context,
+                          ).bankDetailsAccountNumberHint,
                       keyboardType: TextInputType.number,
                       formatters: [
                         FilteringTextInputFormatter.digitsOnly,

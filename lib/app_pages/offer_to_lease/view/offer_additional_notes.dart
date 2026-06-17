@@ -86,7 +86,23 @@ class _OfferAdditionalNotesState extends State<OfferAdditionalNotes> {
       ),
       bottomNavigationBar:
           _isKeyboardVisible
-              ? KeyboardToolbar(focusNodes: [_notesFocusNode])
+              ? KeyboardToolbar(
+                focusNodes: [_notesFocusNode],
+                inBottomNavigationBar: true,
+                doneLabel: 'Next',
+                doneEnabled: hasValue,
+                onDone: () {
+                  context.read<ReserveCubit>().setAdditionalNotes(
+                    notesController.text,
+                  );
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => const OfferDeadline(),
+                    ),
+                  );
+                },
+              )
               : SafeArea(
                 child: Padding(
                   padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 0),

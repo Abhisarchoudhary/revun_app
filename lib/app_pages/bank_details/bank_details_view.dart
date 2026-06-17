@@ -160,7 +160,8 @@ class _BankDetailsViewState extends State<BankDetailsView> {
   String? selectedBank;
   String? depositSlipUrl;
   bool isAccountHolderNameFromAPI = false; // Track if name came from API
-  bool isInstitutionNumberFromAPI = false; // Track if institution # came from API
+  bool isInstitutionNumberFromAPI =
+      false; // Track if institution # came from API
   Future<void> _updateControllersWithData(
     BankDetails bankDetails,
     PersonalInformation? personalInfo,
@@ -297,7 +298,9 @@ class _BankDetailsViewState extends State<BankDetailsView> {
                             padding: EdgeInsets.only(
                               bottom:
                                   MediaQuery.of(context).viewInsets.bottom > 0
-                                      ? MediaQuery.of(context).viewInsets.bottom +
+                                      ? MediaQuery.of(
+                                            context,
+                                          ).viewInsets.bottom +
                                           80.h
                                       : 0.0,
                             ),
@@ -374,9 +377,10 @@ class _BankDetailsViewState extends State<BankDetailsView> {
                                           controller:
                                               accountHolderNameController,
                                           focusNode: accountHolderNameFocusNode,
-                                          labelText: AppLocalizations.of(
-                                            context,
-                                          ).bankDetailsAccountHolderFullName,
+                                          labelText:
+                                              AppLocalizations.of(
+                                                context,
+                                              ).bankDetailsAccountHolderFullName,
                                           labelTextSize: 16.sp,
                                           textInputAction: TextInputAction.next,
                                           readOnly: isAccountHolderNameFromAPI,
@@ -403,9 +407,10 @@ class _BankDetailsViewState extends State<BankDetailsView> {
 
                               RichText(
                                 text: TextSpan(
-                                  text: AppLocalizations.of(
-                                    context,
-                                  ).bankDetailsBankName,
+                                  text:
+                                      AppLocalizations.of(
+                                        context,
+                                      ).bankDetailsBankName,
                                   style: AppTextStyleSU.regular16(
                                     AppColors.subTextColor2,
                                   ),
@@ -463,9 +468,10 @@ class _BankDetailsViewState extends State<BankDetailsView> {
                                                   horizontal: 10,
                                                   vertical: 8,
                                                 ),
-                                            hintText: AppLocalizations.of(
-                                              context,
-                                            ).bankDetailsSearchHint,
+                                            hintText:
+                                                AppLocalizations.of(
+                                                  context,
+                                                ).bankDetailsSearchHint,
                                             hintStyle: AppTextStyleSU.regular14(
                                               AppColors.lightText,
                                             ),
@@ -531,7 +537,6 @@ class _BankDetailsViewState extends State<BankDetailsView> {
                                     selectedItemBuilder: (context) {
                                       return canadianBanks.map((item) {
                                         // final bool isSelected = selectedBank == item;
-
                                         return Text(
                                           item,
                                           maxLines: 1,
@@ -573,16 +578,31 @@ class _BankDetailsViewState extends State<BankDetailsView> {
                                     },
                                     onChanged: (value) async {
                                       if (value != null) {
+                                        // Institution number is derived from the
+                                        // selected bank and shown read-only.
+                                        final institutionNumber =
+                                            canadianBankInstitutionNumbers[value] ??
+                                            '';
                                         setState(() {
                                           selectedBank = value;
+                                          institutionNumberController.text =
+                                              institutionNumber;
+                                          isInstitutionNumberFromAPI =
+                                              institutionNumber.isNotEmpty;
                                         });
                                         context
                                             .read<BankDetailsCubit>()
                                             .updateBankName(value);
-                                        // After selecting bank, move focus to institution number
-                                        FocusScope.of(context).requestFocus(
-                                          institutionNumberFocusNode,
-                                        );
+                                        context
+                                            .read<BankDetailsCubit>()
+                                            .updateInstitutionNumber(
+                                              institutionNumber,
+                                            );
+                                        // Institution number auto-fills, so skip
+                                        // it and move focus to transit number.
+                                        FocusScope.of(
+                                          context,
+                                        ).requestFocus(transitNumberFocusNode);
                                       }
                                     },
                                     buttonStyleData: const ButtonStyleData(
@@ -658,9 +678,10 @@ class _BankDetailsViewState extends State<BankDetailsView> {
                                         controller: institutionNumberController,
                                         focusNode: institutionNumberFocusNode,
                                         hintText: '000',
-                                        labelText: AppLocalizations.of(
-                                          context,
-                                        ).bankDetailsInstitutionNumberLabel,
+                                        labelText:
+                                            AppLocalizations.of(
+                                              context,
+                                            ).bankDetailsInstitutionNumberLabel,
                                         labelTextSize: 16.sp,
                                         textInputAction: TextInputAction.next,
                                         keyboardType: TextInputType.number,
@@ -670,9 +691,9 @@ class _BankDetailsViewState extends State<BankDetailsView> {
                                           LengthLimitingTextInputFormatter(3),
                                         ],
                                         onSubmitted: (_) {
-                                          FocusScope.of(
-                                            context,
-                                          ).requestFocus(transitNumberFocusNode);
+                                          FocusScope.of(context).requestFocus(
+                                            transitNumberFocusNode,
+                                          );
                                         },
                                         onChanged: (value) async {
                                           context
@@ -688,9 +709,10 @@ class _BankDetailsViewState extends State<BankDetailsView> {
                                 controller: transitNumberController,
                                 focusNode: transitNumberFocusNode,
                                 hintText: '000 00',
-                                labelText: AppLocalizations.of(
-                                  context,
-                                ).bankDetailsTransitNumberLabel,
+                                labelText:
+                                    AppLocalizations.of(
+                                      context,
+                                    ).bankDetailsTransitNumberLabel,
                                 labelTextSize: 16.sp,
                                 keyboardType: TextInputType.number,
                                 textInputAction: TextInputAction.next,
@@ -830,9 +852,10 @@ class _BankDetailsViewState extends State<BankDetailsView> {
                                 controller: accountNumberController,
                                 focusNode: accountNumberFocusNode,
                                 keyboardType: TextInputType.number,
-                                labelText: AppLocalizations.of(
-                                  context,
-                                ).bankDetailsAccountNumberLabel,
+                                labelText:
+                                    AppLocalizations.of(
+                                      context,
+                                    ).bankDetailsAccountNumberLabel,
                                 labelTextSize: 16.sp,
                                 hintText: '000 000 000 000',
                                 textInputAction: TextInputAction.done,
@@ -1112,7 +1135,9 @@ class _BankDetailsViewState extends State<BankDetailsView> {
                                   isLoading
                                       ? LoadingIndicator() // <-- SHOW LOADER
                                       : Text(
-                                        AppLocalizations.of(context).bankDetailsSave,
+                                        AppLocalizations.of(
+                                          context,
+                                        ).bankDetailsSave,
                                         style: AppTextStyleSU.semiBold18(
                                           isFormValid
                                               ? AppColors.textWhiteColor

@@ -71,7 +71,29 @@ class _OfferRentSelectionState extends State<OfferRentSelection> {
             iconHeight: 40,
           ),
           bottomNavigationBar: _isKeyboardVisible
-              ? KeyboardToolbar(focusNodes: [_priceFocusNode])
+              ? Builder(
+                  builder: (context) {
+                    final rent = num.tryParse(
+                      priceController.text.replaceAll(RegExp(r'[^0-9.]'), ''),
+                    );
+                    final isRentValid = rent != null && rent > 0;
+                    return KeyboardToolbar(
+                      focusNodes: [_priceFocusNode],
+                      inBottomNavigationBar: true,
+                      doneLabel: 'Next',
+                      doneEnabled: isRentValid,
+                      onDone: () {
+                        context.read<ReserveCubit>().setMonthlyRent(rent!);
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => const OfferPrepaidMonths(),
+                          ),
+                        );
+                      },
+                    );
+                  },
+                )
               : SafeArea(
                   child: Column(
                     mainAxisSize: MainAxisSize.min,

@@ -12,6 +12,7 @@ import 'package:revun/common_widget/app_common_button.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/show_app_message.dart';
 import 'package:revun/models/my_stays/document_signatures.dart';
+import 'package:revun/models/my_stays/my_signature_status.dart';
 import 'package:revun/models/my_stays/sign_document_request.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:syncfusion_flutter_pdf/pdf.dart';
@@ -40,6 +41,10 @@ class _OfferSignAgreementPageState extends State<OfferSignAgreementPage> {
   bool _isLoading = true;
   bool _isSigning = false;
 
+  /// Whether the current tenant has already signed this document. Once true,
+  /// the "Click to sign" button is hidden.
+  bool _hasSigned = false;
+
   @override
   void initState() {
     super.initState();
@@ -56,9 +61,21 @@ class _OfferSignAgreementPageState extends State<OfferSignAgreementPage> {
   Future<void> _loadPdfWithSignatures() async {
     final rawBytes = await _loadRawPdf();
 
-    final signatures = await MyStaysService.getDocumentSignatures(
-      widget.documentId,
-    );
+    final results = await Future.wait([
+      MyStaysService.getDocumentSignatures(widget.documentId),
+      MyStaysService.getMySignatureStatus(widget.documentId),
+    ]);
+    final signatures = results[0] as DocumentSignatures?;
+    final myStatus = results[1] as MySignatureStatus?;
+
+    // Hide the sign button when the current user has already signed — either
+    // reported by the signature-status endpoint or shown as SIGNED for the
+    // tenant in the all-signatures list.
+    final hasSigned = (myStatus?.isSigned ?? false) ||
+        (signatures?.signatures.any(
+              (s) => s.signerType?.toUpperCase() == 'TENANT' && s.isSigned,
+            ) ??
+            false);
 
     final signedSigners = signatures?.signatures
         .where((s) => s.isSigned && s.signatureUrl != null && s.signaturePosition != null)
@@ -67,6 +84,7 @@ class _OfferSignAgreementPageState extends State<OfferSignAgreementPage> {
     if (signedSigners == null || signedSigners.isEmpty) {
       setState(() {
         _pdfBytes = rawBytes;
+        _hasSigned = hasSigned;
         _isLoading = false;
       });
       return;
@@ -75,6 +93,7 @@ class _OfferSignAgreementPageState extends State<OfferSignAgreementPage> {
     final overlaid = await _overlaySignatures(rawBytes, signedSigners);
     setState(() {
       _pdfBytes = overlaid;
+      _hasSigned = hasSigned;
       _isLoading = false;
     });
   }
@@ -157,34 +176,36 @@ class _OfferSignAgreementPageState extends State<OfferSignAgreementPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      bottomNavigationBar: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16.0),
-            child: AppCommonButton(
-              width: double.infinity,
-              text: "Click to sign",
-              backgroundColor: AppColors.newPrimaryColor,
-              isLoading: _isSigning,
-              isDisabled: _isSigning,
-              onPressed: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder:
-                        (context) => SignatureScreen(
-                          submitText: "Submit",
-                          onSubmit: _submitSignature,
+      bottomNavigationBar: (_isLoading || _hasSigned)
+          ? SafeArea(child: SizedBox(height: 42.h))
+          : Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                  child: AppCommonButton(
+                    width: double.infinity,
+                    text: "Click to sign",
+                    backgroundColor: AppColors.newPrimaryColor,
+                    isLoading: _isSigning,
+                    isDisabled: _isSigning,
+                    onPressed: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder:
+                              (context) => SignatureScreen(
+                                submitText: "Submit",
+                                onSubmit: _submitSignature,
+                              ),
                         ),
+                      );
+                    },
                   ),
-                );
-              },
+                ),
+                42.verticalSpace,
+              ],
             ),
-          ),
-          42.verticalSpace,
-        ],
-      ),
       appBar: CommonAppbar(title: "Lease Agreement", actions: []),
       body:
           _isLoading || _pdfBytes == null

@@ -4,14 +4,17 @@ import 'package:flutter_svg/svg.dart';
 import 'package:intl/intl.dart';
 import 'package:revun/api/api_service/my_stays_service.dart';
 import 'package:revun/l10n/gen/app_localizations.dart';
+import 'package:revun/app_pages/auth/cubit/auth_cubit.dart';
 import 'package:revun/app_pages/invite_tenant/pages/offer_sign_agreement_page.dart';
 import 'package:revun/app_pages/invite_tenant/pages/signed_document_viewer.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/common_widget/show_app_message.dart';
 import 'package:revun/models/my_stays/document_signatures.dart';
 import 'package:revun/models/my_stays/signing_document.dart';
 import 'package:revun/models/offer/offer.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
+import 'package:revun/utils/image_path.dart';
 
 class LeaseAgreementsDetailView extends StatefulWidget {
   final String? status;
@@ -30,6 +33,7 @@ class _LeaseAgreementsDetailViewState extends State<LeaseAgreementsDetailView> {
   SigningDocument? _document;
   DocumentSignatures? _signaturesData;
   bool _isLoading = true;
+  bool _isSendingReminder = false;
 
   final Map<int, bool> _expandedSigners = {};
 
@@ -37,6 +41,19 @@ class _LeaseAgreementsDetailViewState extends State<LeaseAgreementsDetailView> {
 
   bool get _isApproved =>
       widget.status == OfferStatus.approved.getFormattedStatus();
+
+  /// The reminder bar belongs to the document initiator (owner/realtor), who
+  /// nudges the parties still waiting to sign — not to the signers themselves.
+  bool get _isOwner {
+    final role = AuthCubit.getSelectedRole();
+    return role == 'OWNER' || role == 'REALTOR';
+  }
+
+  bool get _hasPendingSigners =>
+      _signaturesData?.signatures.any((s) => !s.isSigned) ?? false;
+
+  bool get _showReminderBar =>
+      _isOwner && !_isApproved && !_isLoading && _hasPendingSigners;
 
   @override
   void initState() {
@@ -68,6 +85,26 @@ class _LeaseAgreementsDetailViewState extends State<LeaseAgreementsDetailView> {
   String _formatDate(DateTime? dt) =>
       dt != null ? _dateFmt.format(dt.toLocal()) : '-';
 
+  Future<void> _sendReminder() async {
+    final id = _document?.id;
+    if (id == null || id.isEmpty || _isSendingReminder) return;
+
+    setState(() => _isSendingReminder = true);
+    final response = await MyStaysService.notifyPendingSigners(id);
+    if (!mounted) return;
+    setState(() => _isSendingReminder = false);
+
+    final success = response != null &&
+        (response['success'] == true || response['status'] == true);
+    ShowAppMessage.showToast(
+      response?['message']?.toString() ??
+          (success
+              ? 'Reminder sent to all pending signers.'
+              : 'Failed to send reminder.'),
+      type: success ? ToastType.success : ToastType.error,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final signers = _signaturesData?.signatures ?? [];
@@ -77,7 +114,7 @@ class _LeaseAgreementsDetailViewState extends State<LeaseAgreementsDetailView> {
         title: AppLocalizations.of(context).inviteTenantLeaseAgreementsTitle,
       ),
       bottomNavigationBar:
-          _isApproved
+          !_showReminderBar
               ? null
               : Container(
                 padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 0),
@@ -120,7 +157,7 @@ class _LeaseAgreementsDetailViewState extends State<LeaseAgreementsDetailView> {
                       ),
                       16.verticalSpace,
                       GestureDetector(
-                        onTap: () {},
+                        onTap: _isSendingReminder ? null : _sendReminder,
                         child: Container(
                           height: 50.h,
                           width: double.infinity,
@@ -133,24 +170,35 @@ class _LeaseAgreementsDetailViewState extends State<LeaseAgreementsDetailView> {
                           ),
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              SvgPicture.string(
-                                '''<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            children: _isSendingReminder
+                                ? [
+                                    SizedBox(
+                                      height: 22.h,
+                                      width: 22.w,
+                                      child: CircularProgressIndicator(
+                                        strokeWidth: 2,
+                                        color: AppColors.newPrimaryColor,
+                                      ),
+                                    ),
+                                  ]
+                                : [
+                                    SvgPicture.string(
+                                      '''<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M7.79389 17.4974C8.3815 18.016 9.15337 18.3307 9.99874 18.3307C10.8441 18.3307 11.616 18.016 12.2036 17.4974M1.91032 4.84731C1.89836 3.63785 2.55043 2.50843 3.60383 1.91406M18.0839 4.84731C18.0958 3.63785 17.4437 2.50844 16.3903 1.91407M14.9987 6.66406C14.9987 5.33798 14.472 4.06621 13.5343 3.12853C12.5966 2.19085 11.3248 1.66406 9.99874 1.66406C8.67266 1.66406 7.40089 2.19085 6.46321 3.12853C5.52553 4.06621 4.99874 5.33798 4.99874 6.66406C4.99874 9.23922 4.34913 11.0024 3.62346 12.1686C3.01135 13.1523 2.70529 13.6442 2.71651 13.7814C2.72894 13.9333 2.76113 13.9912 2.88356 14.082C2.99413 14.1641 3.49257 14.1641 4.48945 14.1641H15.508C16.5049 14.1641 17.0034 14.1641 17.1139 14.082C17.2364 13.9912 17.2685 13.9333 17.281 13.7814C17.2922 13.6442 16.9861 13.1523 16.374 12.1686C15.6484 11.0024 14.9987 9.23922 14.9987 6.66406Z" stroke="#176FEB" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>''',
-                                height: 20.h,
-                                width: 20.w,
-                              ),
-                              12.horizontalSpace,
-                              Text(
-                                AppLocalizations.of(
-                                  context,
-                                ).inviteTenantSendReminderButton,
-                                style: AppTextStyleSU.semiBold18(
-                                  AppColors.newPrimaryColor,
-                                ),
-                              ),
-                            ],
+                                      height: 20.h,
+                                      width: 20.w,
+                                    ),
+                                    12.horizontalSpace,
+                                    Text(
+                                      AppLocalizations.of(
+                                        context,
+                                      ).inviteTenantSendReminderButton,
+                                      style: AppTextStyleSU.semiBold18(
+                                        AppColors.newPrimaryColor,
+                                      ),
+                                    ),
+                                  ],
                           ),
                         ),
                       ),
@@ -198,11 +246,13 @@ class _LeaseAgreementsDetailViewState extends State<LeaseAgreementsDetailView> {
                   AppLocalizations.of(context).inviteTenantDocumentCreated,
                   _formatDate(_document?.createdAt),
                 ),
-                26.verticalSpace,
-                _buildInfoRow(
-                  AppLocalizations.of(context).inviteTenantDocumentCompleted,
-                  _formatDate(_document?.updatedAt),
-                ),
+                if (_signaturesData?.isCompleted == true) ...[
+                  26.verticalSpace,
+                  _buildInfoRow(
+                    AppLocalizations.of(context).inviteTenantDocumentCompleted,
+                    _formatDate(_document?.updatedAt),
+                  ),
+                ],
 
                 // Signers
                 42.verticalSpace,
@@ -234,9 +284,9 @@ class _LeaseAgreementsDetailViewState extends State<LeaseAgreementsDetailView> {
                                     width: 88.w,
                                     fit: BoxFit.cover,
                                     errorBuilder: (_, __, ___) =>
-                                        _buildInitialsAvatar(signer.name),
+                                        _buildPlaceholderAvatar(),
                                   )
-                                  : _buildInitialsAvatar(signer.name),
+                                  : _buildPlaceholderAvatar(),
                             ),
                             10.horizontalSpace,
                             Text(
@@ -247,7 +297,7 @@ class _LeaseAgreementsDetailViewState extends State<LeaseAgreementsDetailView> {
                             ),
                             const Spacer(),
                             Text(
-                              signer.status ?? '-',
+                              signer.progressStatus,
                               style: AppTextStyleSU.regular16(
                                 isSigned
                                     ? AppColors.newPrimaryColor
@@ -285,21 +335,7 @@ class _LeaseAgreementsDetailViewState extends State<LeaseAgreementsDetailView> {
                         ),
                         if (isExpanded) ...[
                           26.verticalSpace,
-                          Padding(
-                            padding: EdgeInsets.only(bottom: 26.h),
-                            child: _buildInfoRow(
-                              "Name",
-                              signer.name ?? '-',
-                            ),
-                          ),
-                          if (signer.signedAt != null)
-                            Padding(
-                              padding: EdgeInsets.only(bottom: 26.h),
-                              child: _buildInfoRow(
-                                "Signed",
-                                _formatDate(signer.signedAt),
-                              ),
-                            ),
+                          ..._buildSignerAuditRows(signer),
                         ],
                       ],
                     ),
@@ -311,17 +347,16 @@ class _LeaseAgreementsDetailViewState extends State<LeaseAgreementsDetailView> {
     );
   }
 
-  Widget _buildInitialsAvatar(String? name) {
-    final initial =
-        name != null && name.isNotEmpty ? name[0].toUpperCase() : '?';
+  Widget _buildPlaceholderAvatar() {
     return Container(
       height: 88.h,
       width: 88.w,
       color: AppColors.dividerColor,
       child: Center(
-        child: Text(
-          initial,
-          style: AppTextStyleSU.semiBold20(AppColors.primaryText),
+        child: SvgPicture.asset(
+          ImagePath.userCircleIcon,
+          height: 84.h,
+          width: 84.w,
         ),
       ),
     );
@@ -473,6 +508,39 @@ class _LeaseAgreementsDetailViewState extends State<LeaseAgreementsDetailView> {
         ),
       ],
     );
+  }
+
+  /// The expanded audit trail for a single signer — each field rendered only
+  /// when present, matching the design's per-signer card (Name, Lease No.,
+  /// Device used, Device/IP Address, Received, Viewed, Signed).
+  List<Widget> _buildSignerAuditRows(DocumentSigner signer) {
+    final rows = <Widget>[_buildInfoRow("Name", signer.name ?? '-')];
+
+    void addIfPresent(String label, String? value) {
+      if (value != null && value.isNotEmpty) {
+        rows.add(_buildInfoRow(label, value));
+      }
+    }
+
+    addIfPresent("Lease No.", signer.leaseNumber);
+    addIfPresent("Device used", signer.deviceUsed);
+    addIfPresent("Device/IP Address", signer.ipAddress);
+    if (signer.receivedAt != null) {
+      rows.add(_buildInfoRow("Received", _formatDate(signer.receivedAt)));
+    }
+    if (signer.viewedAt != null) {
+      rows.add(_buildInfoRow("Viewed", _formatDate(signer.viewedAt)));
+    }
+    if (signer.signedAt != null) {
+      rows.add(_buildInfoRow("Signed", _formatDate(signer.signedAt)));
+    }
+
+    return rows
+        .map(
+          (row) =>
+              Padding(padding: EdgeInsets.only(bottom: 26.h), child: row),
+        )
+        .toList();
   }
 
   Widget _buildInfoRow(String label, String value) {

@@ -55,11 +55,23 @@ class _MyStaysViewState extends State<MyStaysView>
 
     if (mounted) setState(() => _reservesState = ApiResponseState.loading);
 
-    final reserves = await MyStaysService.getReserves(tenantId: tenantId);
+    // Reserves the user owns (is primary tenant of) plus reserves they only
+    // occupy. The occupant ones are discovered via `my-occupants` and loaded
+    // through the primary tenant, so an occupant's My Stays is no longer empty.
+    final results = await Future.wait([
+      MyStaysService.getReserves(tenantId: tenantId),
+      MyStaysService.getOccupantReserves(tenantId: tenantId),
+    ]);
     if (!mounted) return;
 
+    final merged = <String, Reserve>{};
+    for (final reserve in results.expand((r) => r)) {
+      final key = reserve.id ?? '${reserve.tenantId}|${reserve.propertyId}';
+      merged.putIfAbsent(key, () => reserve);
+    }
+
     setState(() {
-      _reserves = reserves;
+      _reserves = merged.values.toList();
       _reservesState =
           _reserves.isEmpty
               ? ApiResponseState.noData
@@ -613,10 +625,15 @@ class _MyStaysViewState extends State<MyStaysView>
                             padding: EdgeInsets.only(top: 3.6.h),
                             child: RichText(
                               text: TextSpan(
+                                // When the owner has countered, headline the
+                                // counter amount and show the tenant's original
+                                // offer struck-through next to it.
                                 text:
-                                    offer.offerAmount == null
+                                    (offer.counterOfferAmount ??
+                                                offer.offerAmount) ==
+                                            null
                                         ? "--"
-                                        : "\$${NumberFormat('#,###').format(offer.offerAmount)}",
+                                        : "\$${NumberFormat('#,###').format(offer.counterOfferAmount ?? offer.offerAmount)}",
                                 style: AppTextStyleSU.semiBold18(
                                   AppColors.textWhiteColor,
                                 ),
@@ -630,6 +647,18 @@ class _MyStaysViewState extends State<MyStaysView>
                                       AppColors.textWhiteColor,
                                     ),
                                   ),
+                                  if (offer.counterOfferAmount != null &&
+                                      offer.offerAmount != null)
+                                    TextSpan(
+                                      text:
+                                          "  \$${NumberFormat('#,###').format(offer.offerAmount)}",
+                                      style: AppTextStyleSU.regular14(
+                                        AppColors.textWhiteColor,
+                                      ).copyWith(
+                                        decoration:
+                                            TextDecoration.lineThrough,
+                                      ),
+                                    ),
                                 ],
                               ),
                             ),

@@ -61,7 +61,23 @@ class _OfferPrepaidMonthsState extends State<OfferPrepaidMonths> {
         iconHeight: 40,
       ),
       bottomNavigationBar: _isKeyboardVisible
-          ? KeyboardToolbar(focusNodes: [_amountFocusNode])
+          ? KeyboardToolbar(
+              focusNodes: [_amountFocusNode],
+              inBottomNavigationBar: true,
+              doneLabel: 'Next',
+              doneEnabled: hasValue,
+              onDone: () {
+                context
+                    .read<ReserveCubit>()
+                    .setAdditionalMonthlyRent(amount ?? 0);
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => const OfferAdditionalNotes(),
+                  ),
+                );
+              },
+            )
           : SafeArea(
               child: Padding(
                 padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 0),

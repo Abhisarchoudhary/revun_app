@@ -310,6 +310,8 @@ class ImagePath {
 
   /// ------------------------- Svg icons ----------------
   static const String languageIcon = '$_svgIconPath/language_icon.svg';
+  static const String userCircleIcon =
+      '$_svgIconPath/hugeicons_user-circle.svg';
   static const String eyeVisibilityIcon = '$_svgIconPath/eye_visibility.svg';
   static const String eyeVisibilityOffIcon =
       '$_svgIconPath/eye_visibility_off.svg';

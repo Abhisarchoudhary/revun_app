@@ -92,6 +92,8 @@ class ApiUrl {
   static var uploadDocuments = "/account-information/documents";
   static var taskScheduling = "/task-scheduling";
   static var agentRatingsUrl = "/agent-ratings";
+  static String agentRatingsByAgentUrl(String agentId) =>
+      "/agent-ratings/agent/$agentId";
   static var agentReportsUrl = "/agent-reports";
 
   /// -------------------------  Notification Settings -------------------------

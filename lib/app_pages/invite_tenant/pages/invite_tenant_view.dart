@@ -31,7 +31,40 @@ import '../../../utils/svg_icon.dart';
 class InviteTenantView extends StatefulWidget {
   final bool shouldShowBottomSheet;
 
-  const InviteTenantView({super.key, required this.shouldShowBottomSheet});
+  /// The reserve (tenant_stay_id) to scope this screen to — passed in when the
+  /// user lands here after accepting an occupant invite. Seeds [_tenantStayId]
+  /// so occupants load for the right stay without relying on [ReserveCubit].
+  final String? reserveId;
+
+  /// The tenant whose occupants are shown — the logged-in user who accepted.
+  final String? tenantId;
+
+  /// The property this stay belongs to. Forwarded from the "Sign Now" flow so
+  /// the Offer to Lease document can be resolved without the [ReserveCubit]
+  /// (which isn't seeded when arriving here directly from an invite accept).
+  final String? propertyId;
+
+  const InviteTenantView({
+    super.key,
+    required this.shouldShowBottomSheet,
+    this.reserveId,
+    this.tenantId,
+    this.propertyId,
+  });
+
+  static Route<dynamic> route({
+    bool shouldShowBottomSheet = false,
+    String? reserveId,
+    String? tenantId,
+    String? propertyId,
+  }) => MaterialPageRoute(
+    builder: (_) => InviteTenantView(
+      shouldShowBottomSheet: shouldShowBottomSheet,
+      reserveId: reserveId,
+      tenantId: tenantId,
+      propertyId: propertyId,
+    ),
+  );
 
   @override
   State<InviteTenantView> createState() => _InviteTenantViewState();
@@ -63,6 +96,9 @@ class _InviteTenantViewState extends State<InviteTenantView> {
   @override
   void initState() {
     super.initState();
+    // Seed the stay from the route arg (set when arriving from an invite accept)
+    // so occupants load for the correct reserve immediately.
+    _tenantStayId = widget.reserveId;
     _loadAddedDetailsStatus();
     // Fetch the logged-in user's account information on page load.
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -97,7 +133,8 @@ class _InviteTenantViewState extends State<InviteTenantView> {
 
   Future<void> _fetchOccupants() async {
     final apiOccupants = await MyStaysService.getMyOccupants(
-      tenantId: context.read<AuthCubit>().state.userData?.id,
+      tenantId:
+          widget.tenantId ?? context.read<AuthCubit>().state.userData?.id,
       tenantStayId:
           _tenantStayId ?? context.read<ReserveCubit>().state.tenantStayId,
       propertyId: context.read<ReserveCubit>().state.propertyId,
@@ -576,7 +613,31 @@ class _InviteTenantViewState extends State<InviteTenantView> {
               // Captured before the awaits below so the document-signing
               // screen can resolve its document via the for-signing API.
               final reservePropertyId =
+                  widget.propertyId ??
                   context.read<ReserveCubit>().state.propertyId;
+
+              // "Sign Now" flow: the user accepted an invite and landed here
+              // directly, so the ReserveCubit was never seeded. Update the
+              // reserve (passing the stay id explicitly so the PUT isn't
+              // rejected with "stay_id must be a string") and go straight to
+              // the Offer to Lease document — skip identity verify + credit
+              // report, which only belong to the full reserve flow.
+              if (widget.reserveId != null) {
+                final stayId = _tenantStayId ?? widget.reserveId;
+                AppDialogLoader.show();
+                await context.read<ReserveCubit>().submit(stayId: stayId);
+                await AppDialogLoader.hide();
+                if (!mounted) return;
+                NavigationService.navigateTo(
+                  AppRoutes.offerToLeaseView,
+                  arguments: {
+                    'directlyOpenOfferDetail': false,
+                    'propertyId': reservePropertyId,
+                    'documentType': 'OFFER_TO_LEASE',
+                  },
+                );
+                return;
+              }
 
               // Submit the accumulated reserve offer before continuing.
               AppDialogLoader.show();

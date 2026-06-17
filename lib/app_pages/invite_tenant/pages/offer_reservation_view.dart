@@ -18,8 +18,10 @@ import 'package:revun/app_pages/profile_view/profile_screen.dart';
 import 'package:revun/app_pages/chat/cubit/chat/chat_cubit.dart';
 import 'package:revun/app_pages/chat/widgets/chat/channel_page.dart';
 import 'package:revun/app_pages/invite_tenant/pages/keys_access/keys_access_view.dart';
+import 'package:revun/app_pages/invite_tenant/pages/lease_agreements_detail_view.dart';
 import 'package:revun/app_pages/invite_tenant/pages/offer_information_view.dart';
 import 'package:revun/app_pages/my_investments/services/services_view.dart';
+import 'package:revun/app_pages/invite_tenant/pages/invite_tenant_view.dart';
 import 'package:revun/app_pages/my_stays/view/tenant_profile_view.dart';
 import 'package:revun/common_widget/app_cache_image.dart';
 import 'package:revun/common_widget/app_common_button.dart';
@@ -154,16 +156,24 @@ class _OfferReservationViewState extends State<OfferReservationView> {
     );
     if (!mounted) return;
 
+    // A pending invite is shown as Accept/Decline (and hides Send Reminder)
+    // only when the LOGGED-IN user is the one with a PENDING status — not the
+    // reserve's primary tenant (which is what widget.tenantId resolves to for
+    // reserves the user merely occupies).
+    final loggedInId = context.read<AuthCubit>().state.userData?.id ?? '';
     Occupant? pendingInvite;
     for (final o in occupants) {
-      if (o.id == tenantId && o.status == 'PENDING') {
+      if (loggedInId.isNotEmpty &&
+          o.id == loggedInId &&
+          o.status == 'PENDING') {
         pendingInvite = o;
         break;
       }
     }
 
     setState(() {
-      _occupants = occupants.where((o) => o.isPrimary).toList();
+      _occupants =
+          occupants.where((o) => o.isPrimary || o.isTenant).toList();
       _pendingInvite = pendingInvite;
       _isOccupantsLoading = false;
     });
@@ -173,7 +183,7 @@ class _OfferReservationViewState extends State<OfferReservationView> {
     final invite = _pendingInvite;
     if (invite == null || invite.tenantStayId == null) return;
     setState(() => _isResponding = true);
-    await MyStaysService.respondToOccupantInvite(
+    final result = await MyStaysService.respondToOccupantInvite(
       OccupantRespondRequest(
         status: status,
         tenantStayId: invite.tenantStayId!,
@@ -181,6 +191,22 @@ class _OfferReservationViewState extends State<OfferReservationView> {
     );
     if (!mounted) return;
     setState(() => _isResponding = false);
+
+    // On a successful accept, take the occupant to the invite tenant screen,
+    // carrying the reserve (tenant_stay_id) and the logged-in tenant id.
+    if (status == 'ACCEPTED' && result != null) {
+      final tenantId =
+          context.read<AuthCubit>().state.userData?.id ?? widget.tenantId;
+      Navigator.push(
+        context,
+        InviteTenantView.route(
+          reserveId: invite.tenantStayId,
+          tenantId: tenantId,
+          propertyId: widget.propertyId,
+        ),
+      );
+      return;
+    }
     _fetchOccupants();
   }
 
@@ -208,7 +234,11 @@ class _OfferReservationViewState extends State<OfferReservationView> {
     return Scaffold(
       appBar: CommonAppbar(title: "Offer to Lease"),
       extendBody: true,
-      bottomNavigationBar: _isReservesLoading
+      // Keep the skeleton up until BOTH the reserve and the occupants
+      // (`my-occupants`) responses are in, so the Send Reminder bar never
+      // flashes before we know whether the logged-in user is a pending invitee
+      // (Accept/Decline) instead.
+      bottomNavigationBar: (_isReservesLoading || _isOccupantsLoading)
           ? _skeletonBottomBar()
           : _bottomNavigationBar(),
       body: Skeletonizer(
@@ -964,7 +994,7 @@ class _OfferReservationViewState extends State<OfferReservationView> {
                       ],
                     ),
                   ),
-                  36.verticalSpace,
+                  52.verticalSpace,
                   if (_offer?.status == "Declined")
                     SizedBox(height: 100.h),
                 ],
@@ -1243,12 +1273,15 @@ class _OfferReservationViewState extends State<OfferReservationView> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
+                      // Owner/agent's counter amount — the live negotiation
+                      // number. Falls back to the offer amount when, for any
+                      // reason, the counter amount is missing.
                       RichText(
                         text: TextSpan(
                           children: [
                             TextSpan(
                               text:
-                                  "\$${NumberFormat('#,###').format(_displayOffer.offerAmount ?? 0)}",
+                                  "\$${NumberFormat('#,###').format(_displayOffer.counterOfferAmount ?? _displayOffer.offerAmount ?? 0)}",
                               style: AppTextStyleSU.semiBold16(
                                 AppColors.primaryText,
                               ),
@@ -1262,13 +1295,46 @@ class _OfferReservationViewState extends State<OfferReservationView> {
                           ],
                         ),
                       ),
-                      8.verticalSpace,
+                      4.verticalSpace,
                       Text(
-                        "Offer amount",
+                        "Owner's counter offer",
                         style: AppTextStyleSU.regular14(
                           AppColors.newPrimaryColor,
                         ),
                       ),
+                      // Tenant's original offer, shown struck-through so both
+                      // amounts are visible side by side.
+                      if (_displayOffer.counterOfferAmount != null) ...[
+                        12.verticalSpace,
+                        RichText(
+                          text: TextSpan(
+                            children: [
+                              TextSpan(
+                                text:
+                                    "\$${NumberFormat('#,###').format(_displayOffer.offerAmount ?? 0)}",
+                                style: AppTextStyleSU.regular16(
+                                  AppColors.subTextColor,
+                                ).copyWith(
+                                  decoration: TextDecoration.lineThrough,
+                                ),
+                              ),
+                              TextSpan(
+                                text: "/month",
+                                style: AppTextStyleSU.regular12(
+                                  AppColors.subTextColor,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        4.verticalSpace,
+                        Text(
+                          "Your offer",
+                          style: AppTextStyleSU.regular14(
+                            AppColors.subTextColor,
+                          ),
+                        ),
+                      ],
                     ],
                   ),
                 ),
@@ -1294,20 +1360,32 @@ class _OfferReservationViewState extends State<OfferReservationView> {
     } else if (status == OfferStatus.approved.getFormattedStatus()) {
       return _buildApprovedSection();
     } else {
-      return Container(
-        padding: EdgeInsets.all(16),
-        decoration: BoxDecoration(
-          borderRadius: BorderRadiusGeometry.circular(24),
-          color: AppColors.dividerColor,
-        ),
-        child: Row(
-          children: [
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    "Lease Signing Progress",
+      return GestureDetector(
+        onTap: () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) => LeaseAgreementsDetailView(
+                status: _offer?.status,
+                propertyId: widget.propertyId,
+              ),
+            ),
+          );
+        },
+        child: Container(
+          padding: EdgeInsets.all(16),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadiusGeometry.circular(24),
+            color: AppColors.dividerColor,
+          ),
+          child: Row(
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      "Lease Signing Progress",
                     style: AppTextStyleSU.semiBold18(AppColors.primaryText),
                   ),
                   12.verticalSpace,
@@ -1376,7 +1454,8 @@ class _OfferReservationViewState extends State<OfferReservationView> {
 </svg>
 ''',
             ),
-          ],
+            ],
+          ),
         ),
       );
     }

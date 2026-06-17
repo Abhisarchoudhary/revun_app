@@ -1326,6 +1326,7 @@ class _OfferInformationViewState extends State<OfferInformationView>
                             }
                           },
                           onCounter: () {
+                            final lease = _lease;
                             Navigator.of(context).push(
                               CounterOfferView.route(
                                 onNextPressed: () {
@@ -1339,6 +1340,19 @@ class _OfferInformationViewState extends State<OfferInformationView>
                                   );
                                 },
                                 counterOfferType: CounterOfferType.owners,
+                                currentRent: lease != null
+                                    ? "  ${lease.formatAmount(lease.monthlyRent)} / month"
+                                    : null,
+                                currentMoveInDate: lease?.moveInDate != null
+                                    ? "  ${lease!.formatDate(lease.moveInDate)}"
+                                    : null,
+                                currentLeaseTerm: lease != null
+                                    ? "  ${lease.leaseTypeLabel}"
+                                    : null,
+                                currentRequest:
+                                    lease?.specialConditions?.isNotEmpty == true
+                                        ? "\n\n${lease!.specialConditions}"
+                                        : null,
                               ),
                             );
                           },
