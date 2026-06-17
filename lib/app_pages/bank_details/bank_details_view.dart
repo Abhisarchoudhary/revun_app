@@ -537,7 +537,6 @@ class _BankDetailsViewState extends State<BankDetailsView> {
                                     selectedItemBuilder: (context) {
                                       return canadianBanks.map((item) {
                                         // final bool isSelected = selectedBank == item;
-
                                         return Text(
                                           item,
                                           maxLines: 1,
@@ -601,9 +600,9 @@ class _BankDetailsViewState extends State<BankDetailsView> {
                                             );
                                         // Institution number auto-fills, so skip
                                         // it and move focus to transit number.
-                                        FocusScope.of(context).requestFocus(
-                                          transitNumberFocusNode,
-                                        );
+                                        FocusScope.of(
+                                          context,
+                                        ).requestFocus(transitNumberFocusNode);
                                       }
                                     },
                                     buttonStyleData: const ButtonStyleData(
