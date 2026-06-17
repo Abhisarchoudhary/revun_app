@@ -18,6 +18,7 @@ import 'package:revun/app_pages/profile_view/profile_screen.dart';
 import 'package:revun/app_pages/chat/cubit/chat/chat_cubit.dart';
 import 'package:revun/app_pages/chat/widgets/chat/channel_page.dart';
 import 'package:revun/app_pages/invite_tenant/pages/keys_access/keys_access_view.dart';
+import 'package:revun/app_pages/invite_tenant/pages/lease_agreements_detail_view.dart';
 import 'package:revun/app_pages/invite_tenant/pages/offer_information_view.dart';
 import 'package:revun/app_pages/my_investments/services/services_view.dart';
 import 'package:revun/app_pages/invite_tenant/pages/invite_tenant_view.dart';
@@ -171,7 +172,8 @@ class _OfferReservationViewState extends State<OfferReservationView> {
     }
 
     setState(() {
-      _occupants = occupants.where((o) => o.isPrimary).toList();
+      _occupants =
+          occupants.where((o) => o.isPrimary || o.isTenant).toList();
       _pendingInvite = pendingInvite;
       _isOccupantsLoading = false;
     });
@@ -200,6 +202,7 @@ class _OfferReservationViewState extends State<OfferReservationView> {
         InviteTenantView.route(
           reserveId: invite.tenantStayId,
           tenantId: tenantId,
+          propertyId: widget.propertyId,
         ),
       );
       return;
@@ -1357,20 +1360,32 @@ class _OfferReservationViewState extends State<OfferReservationView> {
     } else if (status == OfferStatus.approved.getFormattedStatus()) {
       return _buildApprovedSection();
     } else {
-      return Container(
-        padding: EdgeInsets.all(16),
-        decoration: BoxDecoration(
-          borderRadius: BorderRadiusGeometry.circular(24),
-          color: AppColors.dividerColor,
-        ),
-        child: Row(
-          children: [
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    "Lease Signing Progress",
+      return GestureDetector(
+        onTap: () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) => LeaseAgreementsDetailView(
+                status: _offer?.status,
+                propertyId: widget.propertyId,
+              ),
+            ),
+          );
+        },
+        child: Container(
+          padding: EdgeInsets.all(16),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadiusGeometry.circular(24),
+            color: AppColors.dividerColor,
+          ),
+          child: Row(
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      "Lease Signing Progress",
                     style: AppTextStyleSU.semiBold18(AppColors.primaryText),
                   ),
                   12.verticalSpace,
@@ -1439,7 +1454,8 @@ class _OfferReservationViewState extends State<OfferReservationView> {
 </svg>
 ''',
             ),
-          ],
+            ],
+          ),
         ),
       );
     }

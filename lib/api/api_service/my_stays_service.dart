@@ -217,6 +217,7 @@ class MyStaysService {
         }
 
         for (final key in const ['tenants', 'occupants']) {
+          final isTenantList = key == 'tenants';
           final people = reserve[key];
           if (people is List) {
             for (final person in people.whereType<Map<String, dynamic>>()) {
@@ -239,6 +240,7 @@ class MyStaysService {
               }
               add(Occupant.fromJson({
                 ...person,
+                'is_tenant': isTenantList,
                 'tenant_stay_id': person['tenant_stay_id'] ?? reserveId,
               }));
             }

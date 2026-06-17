@@ -227,6 +227,13 @@ class Reserve {
     }
     switch (s) {
       case 'PENDING':
+        // Once a pending offer's deadline has elapsed it is automatically
+        // treated as Declined everywhere the offer is shown (the offers list
+        // card and the offer detail screen), instead of lingering on
+        // "Pending · Expires in Expired".
+        if (isOfferDeadlinePassed) {
+          return OfferStatus.declined.getFormattedStatus();
+        }
         return OfferStatus.pending.getFormattedStatus();
       case 'APPROVED':
       case 'ACCEPTED':
@@ -248,6 +255,14 @@ class Reserve {
         if (raw == null || raw.isEmpty) return '';
         return raw[0].toUpperCase() + raw.substring(1).toLowerCase();
     }
+  }
+
+  /// Whether this offer's [offerDeadline] has already passed. Used to auto-flip
+  /// a pending offer to Declined once it expires (see [displayStatus]).
+  bool get isOfferDeadlinePassed {
+    final deadline = offerDeadline;
+    if (deadline == null) return false;
+    return deadline.difference(DateTime.now()).isNegative;
   }
 
   /// Formats time remaining until [offerDeadline] as "Xh Ym" for pending offers.

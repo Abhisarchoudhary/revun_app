@@ -9,6 +9,11 @@ class Occupant {
   final String? countryIsoCode;
   final String? profilePhoto;
   final bool isPrimary;
+
+  /// Whether this person is a co-tenant on the lease (came from the reserve's
+  /// `tenants` array) as opposed to a plain occupant (the `occupants` array).
+  final bool isTenant;
+
   final bool isVerified;
   final bool isEmailVerified;
   final bool isPhoneVerified;
@@ -52,6 +57,7 @@ class Occupant {
     this.countryIsoCode,
     this.profilePhoto,
     this.isPrimary = false,
+    this.isTenant = false,
     this.isVerified = false,
     this.isEmailVerified = false,
     this.isPhoneVerified = false,
@@ -100,6 +106,7 @@ class Occupant {
       countryIsoCode: json['country_iso_code']?.toString(),
       profilePhoto: json['profile_photo']?.toString(),
       isPrimary: json['is_primary'] == true,
+      isTenant: json['is_tenant'] == true,
       isVerified: json['is_email_verified'] == true && json['is_phone_verified'] == true,
       isEmailVerified: json['is_email_verified'] == true,
       isPhoneVerified: json['is_phone_verified'] == true,
@@ -130,6 +137,7 @@ class Occupant {
     String? countryIsoCode,
     String? profilePhoto,
     bool? isPrimary,
+    bool? isTenant,
     bool? isVerified,
     bool? isEmailVerified,
     bool? isPhoneVerified,
@@ -156,6 +164,7 @@ class Occupant {
       countryIsoCode: countryIsoCode ?? this.countryIsoCode,
       profilePhoto: profilePhoto ?? this.profilePhoto,
       isPrimary: isPrimary ?? this.isPrimary,
+      isTenant: isTenant ?? this.isTenant,
       isVerified: isVerified ?? this.isVerified,
       isEmailVerified: isEmailVerified ?? this.isEmailVerified,
       isPhoneVerified: isPhoneVerified ?? this.isPhoneVerified,
