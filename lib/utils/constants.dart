@@ -513,6 +513,32 @@ List<String> canadianBanks = [
   "Vancity Credit Union",
 ];
 
+/// Maps each Canadian bank (see [canadianBanks]) to its 3-digit institution
+/// number. Used to auto-fill a read-only institution number once a bank is
+/// selected.
+Map<String, String> canadianBankInstitutionNumbers = {
+  "Royal Bank of Canada (RBC)": "003",
+  "Toronto-Dominion Bank (TD Canada Trust)": "004",
+  "Bank of Nova Scotia (Scotiabank)": "002",
+  "Bank of Montreal (BMO)": "001",
+  "Canadian Imperial Bank of Commerce (CIBC)": "010",
+  "National Bank of Canada": "006",
+  "HSBC Bank Canada": "016",
+  "Tangerine Bank": "614",
+  "Simplii Financial": "010",
+  "Laurentian Bank of Canada": "039",
+  "ATB Financial": "219",
+  "EQ Bank": "627",
+  "Desjardins": "815",
+  "Manulife Bank": "540",
+  "Alterna Bank": "608",
+  "Coast Capital Savings": "809",
+  "FirstOntario Credit Union": "842",
+  "Meridian Credit Union": "837",
+  "Motusbank": "374",
+  "Vancity Credit Union": "809",
+};
+
 List<String> countryList = [
   "Afghanistan",
   "Albania",
