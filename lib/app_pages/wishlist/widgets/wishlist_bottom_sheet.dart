@@ -5,13 +5,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/app_pages/wishlist/cubit/wishlist_cubit.dart';
 import 'package:revun/app_pages/wishlist/cubit/wishlist_state.dart';
 import 'package:revun/app_pages/wishlist/widgets/property_saved_pop_up.dart';
 import 'package:revun/common_widget/create_wishlist_pop_widget.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/routes/app_pages.dart';
 import 'package:revun/theme/app_colors.dart';
+import 'package:revun/utils/app_enums.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/constants.dart';
 import 'package:revun/utils/debouncer.dart';
@@ -19,9 +20,19 @@ import 'package:revun/utils/image_path.dart';
 import 'package:revun/utils/navigation.dart';
 
 class WishlistBottomSheet extends StatefulWidget {
+  /// Id of the item being saved — a property id, or a reel id when
+  /// [type] is REEL.
   final String propertyId;
 
-  const WishlistBottomSheet({super.key, required this.propertyId});
+  /// Which library set to load/save into — passed by the calling screen
+  /// (Properties screens → PROPERTY, reels screen → REEL).
+  final WishlistType type;
+
+  const WishlistBottomSheet({
+    super.key,
+    required this.propertyId,
+    this.type = WishlistType.PROPERTY,
+  });
 
   @override
   State<WishlistBottomSheet> createState() => _WishlistBottomSheetState();
@@ -32,14 +43,15 @@ class _WishlistBottomSheetState extends State<WishlistBottomSheet> {
   late OverlayEntry entry;
 
   int tapItemIndex = -1;
+
   @override
   void initState() {
     overlayState = Overlay.of(context);
-    // if(context.read<WishListCubit>().state.getAllWishlistModel != null) {
-    context.read<WishListCubit>().getAllWishlistApiCall().then(
-      (value) => setState(() {}),
-    );
-    // }
+    // Load the library set matching the calling screen (property vs reel).
+    context
+        .read<WishListCubit>()
+        .getAllWishlistApiCall(type: widget.type)
+        .then((value) => setState(() {}));
 
     super.initState();
   }
@@ -114,7 +126,9 @@ class _WishlistBottomSheetState extends State<WishlistBottomSheet> {
                             ),
                             24.verticalSpace,
                             Text(
-                              AppLocalizations.of(context).wishlistPropertySaved,
+                              AppLocalizations.of(
+                                context,
+                              ).wishlistPropertySaved,
                               style: AppTextStyleSU.semiBold18(
                                 AppColors.textBlackColor,
                               ),
@@ -309,11 +323,21 @@ class _WishlistBottomSheetState extends State<WishlistBottomSheet> {
                                           ),
                                           Align(
                                             alignment: Alignment.center,
-                                            child: SvgPicture.asset(
-                                              ImagePath.propertyFilledHeartIcon,
-                                              width: 32.w,
-                                              height: 30.h,
-                                            ),
+                                            child:
+                                                widget.type ==
+                                                        WishlistType.PROPERTY
+                                                    ? SvgPicture.asset(
+                                                      ImagePath
+                                                          .propertyFilledHeartIcon,
+                                                      width: 32.w,
+                                                      height: 30.h,
+                                                    )
+                                                    : SvgPicture.string(
+                                                      '''<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M5 9.46667C5 6.85309 5 5.5463 5.51383 4.54804C5.9658 3.66995 6.687 2.95605 7.57404 2.50864C8.58249 2 9.90261 2 12.5429 2H19.4571C22.0974 2 23.4175 2 24.426 2.50864C25.313 2.95605 26.0342 3.66995 26.4862 4.54804C27 5.5463 27 6.85309 27 9.46667V30L16 23.7778L5 30V9.46667Z" fill="#E7000B" stroke="white" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+''',
+                                                    ),
                                           ),
                                         ],
                                       ),
@@ -337,6 +361,7 @@ class _WishlistBottomSheetState extends State<WishlistBottomSheet> {
                                                       .read<WishListCubit>()
                                                       .createWishlistApiCall(
                                                         value,
+                                                        type: widget.type,
                                                       );
                                                   // context.read<WishListCubit>().addToWishList(WishlistModel(name: value, propertyCount: 0,image: tempImage[getRandomBedUpTo3()]));
                                                 }
@@ -367,7 +392,7 @@ class _WishlistBottomSheetState extends State<WishlistBottomSheet> {
                                                   ).withValues(alpha: 0.4),
                                                   Color(
                                                     0xFF001D3D,
-                                                  ).withValues(alpha: 0.7)
+                                                  ).withValues(alpha: 0.7),
                                                 ],
                                               ),
                                             ),
@@ -388,12 +413,13 @@ class _WishlistBottomSheetState extends State<WishlistBottomSheet> {
                                                 ),
                                                 alignment: Alignment.center,
                                                 decoration: BoxDecoration(
-                                                  color:
-                                                      AppColors
-                                                          .primaryColor.withValues(alpha: 0.3),
+                                                  color: AppColors.primaryColor
+                                                      .withValues(alpha: 0.3),
                                                 ),
                                                 child: Text(
-                                                  AppLocalizations.of(context).wishlistCreateWishlist,
+                                                  AppLocalizations.of(
+                                                    context,
+                                                  ).wishlistCreateWishlist,
                                                   style:
                                                       AppTextStyleSU.semiBold18(
                                                         AppColors
@@ -425,7 +451,8 @@ class _WishlistBottomSheetState extends State<WishlistBottomSheet> {
                                                 height: 24.h,
                                                 width: 24.h,
                                                 fit: BoxFit.scaleDown,
-                                                color: AppColors.newPrimaryColor,
+                                                color:
+                                                    AppColors.newPrimaryColor,
                                               ),
                                             ),
                                           ),
@@ -439,7 +466,9 @@ class _WishlistBottomSheetState extends State<WishlistBottomSheet> {
                             if (allProperties?.length != 1) 24.verticalSpace,
                             if (allProperties?.length != 1)
                               Text(
-                                AppLocalizations.of(context).wishlistAddToYourWishlist,
+                                AppLocalizations.of(
+                                  context,
+                                ).wishlistAddToYourWishlist,
                                 style: AppTextStyleSU.semiBold18(
                                   AppColors.textBlackColor,
                                 ),
@@ -482,6 +511,7 @@ class _WishlistBottomSheetState extends State<WishlistBottomSheet> {
                                               [widget.propertyId],
                                               allProperties[itemIndex].id
                                                   .toString(),
+                                              type: widget.type,
                                             );
 
                                         NavigationService.goBack;

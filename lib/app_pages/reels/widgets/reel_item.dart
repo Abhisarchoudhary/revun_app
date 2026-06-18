@@ -22,13 +22,13 @@ class ReelItem extends StatefulWidget {
   /// Bottom inset so the CTA buttons clear the app's bottom navigation bar.
   final double bottomInset;
 
-  final VoidCallback? onBack;
-  final VoidCallback? onFilter;
   final ValueChanged<bool>? onLike;
   final VoidCallback? onShare;
   final VoidCallback? onReserve;
   final VoidCallback? onScheduleTour;
   final VoidCallback? onPropertyTap;
+  final VoidCallback? onAgentTap;
+  final VoidCallback? onSave;
 
   const ReelItem({
     super.key,
@@ -36,13 +36,13 @@ class ReelItem extends StatefulWidget {
     required this.controller,
     required this.isActive,
     this.bottomInset = 0,
-    this.onBack,
-    this.onFilter,
     this.onLike,
     this.onShare,
     this.onReserve,
     this.onScheduleTour,
     this.onPropertyTap,
+    this.onAgentTap,
+    this.onSave,
   });
 
   @override
@@ -87,7 +87,6 @@ class _ReelItemState extends State<ReelItem> {
           _buildVideoLayer(),
           _buildBottomScrim(),
           if (widget.isActive && _manuallyPaused) _buildPlayOverlay(),
-          _buildTopBar(),
           _buildBottomSection(),
         ],
       ),
@@ -176,45 +175,6 @@ class _ReelItemState extends State<ReelItem> {
           size: 44.sp,
         ),
       ),
-    );
-  }
-
-  Widget _buildTopBar() {
-    return Align(
-      alignment: Alignment.topCenter,
-      child: SafeArea(
-        bottom: false,
-        child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              _circleTapTarget(
-                icon: Icons.arrow_back_ios_new,
-                size: 18.sp,
-                onTap: widget.onBack,
-              ),
-              _circleTapTarget(
-                icon: Icons.tune,
-                size: 22.sp,
-                onTap: widget.onFilter,
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _circleTapTarget({
-    required IconData icon,
-    required double size,
-    VoidCallback? onTap,
-  }) {
-    return InkResponse(
-      onTap: onTap,
-      radius: 24.r,
-      child: Icon(icon, color: AppColors.textWhiteColor, size: size),
     );
   }
 
@@ -335,16 +295,7 @@ class _ReelItemState extends State<ReelItem> {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Container(
-          width: 44.w,
-          height: 44.w,
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            color: AppColors.textWhiteColor,
-            border: Border.all(color: AppColors.textWhiteColor, width: 2),
-          ),
-          child: Icon(Icons.person, color: AppColors.lightText, size: 26.sp),
-        ),
+        _buildAgentAvatar(),
         32.verticalSpace,
         _railIcon(
           icon:
@@ -387,9 +338,47 @@ class _ReelItemState extends State<ReelItem> {
 <path d="M1 6.6C1 4.63982 1 3.65972 1.38148 2.91103C1.71703 2.25247 2.25247 1.71703 2.91103 1.38148C3.65972 1 4.63982 1 6.6 1H11.7333C13.6935 1 14.6736 1 15.4223 1.38148C16.0809 1.71703 16.6163 2.25247 16.9519 2.91103C17.3333 3.65972 17.3333 4.63982 17.3333 6.6V22L9.16667 17.3333L1 22V6.6Z" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
 ''',
-          onTap: () => setState(() => _saved = !_saved),
+          onTap: () {
+            setState(() => _saved = !_saved);
+            widget.onSave?.call();
+          },
         ),
       ],
+    );
+  }
+
+  /// Avatar for the agent assigned to this property's scheduled tour. Shows the
+  /// agent photo when available (else a person placeholder) and opens the
+  /// agent's profile on tap.
+  Widget _buildAgentAvatar() {
+    final agent = widget.reel.property?.tourScheduled?.agent;
+    final image = agent?.image;
+    final hasAgent = agent?.id != null && agent!.id!.isNotEmpty;
+
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: hasAgent ? widget.onAgentTap : null,
+      child: Container(
+        width: 44.w,
+        height: 44.w,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          color: AppColors.textWhiteColor,
+          border: Border.all(color: AppColors.textWhiteColor, width: 2),
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: (image != null && image.isNotEmpty)
+            ? CachedNetworkImage(
+                imageUrl: image,
+                fit: BoxFit.cover,
+                errorWidget: (_, __, ___) => Icon(
+                  Icons.person,
+                  color: AppColors.lightText,
+                  size: 26.sp,
+                ),
+              )
+            : Icon(Icons.person, color: AppColors.lightText, size: 26.sp),
+      ),
     );
   }
 

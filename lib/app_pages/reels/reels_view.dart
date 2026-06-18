@@ -4,12 +4,17 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:revun/app_pages/property_details/property_action_helper.dart';
 import 'package:revun/app_pages/reels/cubit/reels_cubit.dart';
 import 'package:revun/app_pages/reels/cubit/reels_state.dart';
+import 'package:revun/app_pages/reels/reels_preferences_view.dart';
 import 'package:revun/app_pages/reels/reels_preload_service.dart';
 import 'package:revun/app_pages/reels/widgets/reel_item.dart';
+import 'package:revun/app_pages/profile_view/profile_screen.dart';
+import 'package:revun/app_pages/wishlist/cubit/wishlist_cubit.dart';
+import 'package:revun/app_pages/wishlist/widgets/wishlist_bottom_sheet.dart';
 import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/models/reels/reel.dart';
 import 'package:revun/routes/app_pages.dart';
 import 'package:revun/theme/app_colors.dart';
+import 'package:revun/utils/app_enums.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/navigation.dart';
 import 'package:share_plus/share_plus.dart';
@@ -18,29 +23,41 @@ import 'package:video_player/video_player.dart';
 /// Instagram-style full-screen reels feed. Replaces the Tours tab in the
 /// bottom navigation bar.
 class ReelsView extends StatelessWidget {
-  const ReelsView({super.key});
+  /// When provided, the feed shows exactly these reels (e.g. a single reel
+  /// opened from the wishlist) with pagination disabled. Otherwise it loads the
+  /// full paginated feed.
+  final List<Reel>? initialReels;
+
+  const ReelsView({super.key, this.initialReels});
 
   @override
   Widget build(BuildContext context) {
+    final single = initialReels != null && initialReels!.isNotEmpty;
     return BlocProvider(
       create: (_) {
         final cubit = ReelsCubit();
-        final cache = ReelsPreloadService.instance.reels;
-        // Seed instantly from the launch-time preload; otherwise cold load.
-        if (cache.isNotEmpty) {
-          cubit.seedReels(cache);
+        if (single) {
+          cubit.seedReels(initialReels!);
         } else {
-          cubit.loadReels();
+          final cache = ReelsPreloadService.instance.reels;
+          // Seed instantly from the launch-time preload; otherwise cold load.
+          if (cache.isNotEmpty) {
+            cubit.seedReels(cache);
+          } else {
+            cubit.loadReels();
+          }
         }
         return cubit;
       },
-      child: const _ReelsBody(),
+      child: _ReelsBody(enablePagination: !single),
     );
   }
 }
 
 class _ReelsBody extends StatefulWidget {
-  const _ReelsBody();
+  final bool enablePagination;
+
+  const _ReelsBody({this.enablePagination = true});
 
   @override
   State<_ReelsBody> createState() => _ReelsBodyState();
@@ -172,8 +189,12 @@ class _ReelsBodyState extends State<_ReelsBody> {
     _syncControllers(reels);
     setState(() {});
     // Prefetch the next batch once the user is 3 reels from the end (e.g. on
-    // the 3rd of the first 5) so playback stays continuous.
-    if (index >= reels.length - _prefetchThreshold) cubit.loadMore();
+    // the 3rd of the first 5) so playback stays continuous. Skipped in
+    // single-reel mode (e.g. opened from the wishlist).
+    if (widget.enablePagination &&
+        index >= reels.length - _prefetchThreshold) {
+      cubit.loadMore();
+    }
   }
 
   void _openProperty(String? propertyId) {
@@ -181,6 +202,40 @@ class _ReelsBodyState extends State<_ReelsBody> {
     NavigationService.navigateTo(
       AppRoutes.propertyDetailsView,
       arguments: {"id": propertyId},
+    );
+  }
+
+  /// Open the profile of the agent assigned to this reel's scheduled tour.
+  void _openAgent(Reel reel) {
+    final agent = reel.property?.tourScheduled?.agent;
+    final agentId = agent?.id;
+    if (agentId == null || agentId.isEmpty) return;
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => ProfileScreen(userName: agent?.name, userId: agentId),
+      ),
+    );
+  }
+
+  /// Bookmark tap: like the reel, then open the wishlist picker in REEL mode
+  /// (same flow as the property heart in Property Details).
+  Future<void> _saveReel(Reel reel) async {
+    final reelId = reel.id;
+    if (reelId == null || reelId.isEmpty) return;
+    await context.read<WishListCubit>().addToLikedApiCall(
+      reelId,
+      type: WishlistType.REEL,
+    );
+    if (!mounted) return;
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      barrierColor: Colors.transparent,
+      builder:
+          (_) =>
+              WishlistBottomSheet(propertyId: reelId, type: WishlistType.REEL),
     );
   }
 
@@ -221,7 +276,9 @@ class _ReelsBodyState extends State<_ReelsBody> {
           }
 
           final cubit = context.read<ReelsCubit>();
-          return PageView.builder(
+          return Stack(
+            children: [
+              PageView.builder(
             controller: _pageController,
             scrollDirection: Axis.vertical,
             itemCount: state.reels.length,
@@ -234,11 +291,11 @@ class _ReelsBodyState extends State<_ReelsBody> {
                 controller: _controllers[index],
                 isActive: index == _currentIndex,
                 bottomInset: _navBarClearance.h,
-                onBack: () => Navigator.of(context).maybePop(),
-                onFilter: () {},
                 onLike: (liked) => cubit.toggleLike(index, liked),
                 onShare: () => _shareReel(reel),
+                onSave: () => _saveReel(reel),
                 onPropertyTap: () => _openProperty(reel.property?.id),
+                onAgentTap: () => _openAgent(reel),
                 onReserve:
                     () => PropertyActionHelper.reserve(
                       context,
@@ -252,8 +309,55 @@ class _ReelsBodyState extends State<_ReelsBody> {
                     ),
               );
             },
+          ),
+              _buildReelsTopBar(),
+            ],
           );
         },
+      ),
+    );
+  }
+
+  /// Screen-level top bar (back + filter). Belongs to the screen, not to an
+  /// individual reel. Filter opens the Manage Preferences page.
+  Widget _buildReelsTopBar() {
+    return Align(
+      alignment: Alignment.topCenter,
+      child: SafeArea(
+        bottom: false,
+        child: Padding(
+          padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              InkResponse(
+                onTap: () => Navigator.of(context).maybePop(),
+                radius: 24.r,
+                child: Icon(
+                  Icons.arrow_back_ios_new,
+                  color: AppColors.textWhiteColor,
+                  size: 18.sp,
+                ),
+              ),
+              InkResponse(
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) => const ReelsPreferencesView(),
+                    ),
+                  );
+                },
+                radius: 24.r,
+                child: Icon(
+                  Icons.tune,
+                  color: AppColors.textWhiteColor,
+                  size: 22.sp,
+                ),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }

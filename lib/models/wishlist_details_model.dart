@@ -1,4 +1,5 @@
 import 'package:revun/models/properties_list_model.dart';
+import 'package:revun/models/reels/reel.dart';
 
 class WishlistDetailsModel {
   int? statusCode;
@@ -49,6 +50,7 @@ class WishlistDetailsData {
   String? createdAt;
   String? updatedAt;
   List<PropertiesListData>? properties;
+  List<Reel>? reels;
   int? totalCount;
   int? pageNumber;
   int? pageSize;
@@ -60,6 +62,7 @@ class WishlistDetailsData {
         this.createdAt,
         this.updatedAt,
         this.properties,
+        this.reels,
         this.totalCount,
         this.pageNumber,
         this.pageSize});
@@ -74,6 +77,12 @@ class WishlistDetailsData {
       properties = <PropertiesListData>[];
       json['properties'].forEach((v) {
         properties!.add(new PropertiesListData.fromJson(v));
+      });
+    }
+    if (json['reels'] != null) {
+      reels = <Reel>[];
+      json['reels'].forEach((v) {
+        reels!.add(Reel.fromJson(v));
       });
     }
     totalCount = json['total_count'];
@@ -91,6 +100,9 @@ class WishlistDetailsData {
     if (properties != null) {
       data['properties'] = properties!.map((v) => v.toJson()).toList();
     }
+    if (reels != null) {
+      data['reels'] = reels!.map((v) => v.toJson()).toList();
+    }
     data['total_count'] = totalCount;
     data['page_number'] = pageNumber;
     data['page_size'] = pageSize;
@@ -104,6 +116,7 @@ class WishlistDetailsData {
     String? createdAt,
     String? updatedAt,
     List<PropertiesListData>? properties,
+    List<Reel>? reels,
     int? totalCount,
     int? pageNumber,
     int? pageSize,
@@ -115,6 +128,7 @@ class WishlistDetailsData {
       createdAt: createdAt ?? this.createdAt,
       updatedAt: updatedAt ?? this.updatedAt,
       properties: properties ?? this.properties,
+      reels: reels ?? this.reels,
       totalCount: totalCount ?? this.totalCount,
       pageNumber: pageNumber ?? this.pageNumber,
       pageSize: pageSize ?? this.pageSize,

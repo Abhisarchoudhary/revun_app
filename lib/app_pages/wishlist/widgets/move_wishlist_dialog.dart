@@ -12,6 +12,7 @@ import 'package:revun/common_widget/create_wishlist_pop_widget.dart';
 import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/routes/app_pages.dart';
 import 'package:revun/theme/app_colors.dart';
+import 'package:revun/utils/app_enums.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/constants.dart';
 import 'package:revun/utils/image_path.dart';
@@ -22,11 +23,16 @@ class MoveWishlistDialog extends StatefulWidget {
   String currentWishlistId; // Add current wishlist index
   bool isFromAdd;
 
+  /// When true the add path saves the selected reels (type=REEL) instead of
+  /// properties; move (onMovePressed) is handled by the caller either way.
+  bool isReel;
+
   MoveWishlistDialog({
     super.key,
     required this.onMovePressed,
     required this.currentWishlistId,
     this.isFromAdd = false,
+    this.isReel = false,
   });
 
   @override
@@ -160,22 +166,35 @@ class _MoveWishlistDialogState extends State<MoveWishlistDialog> {
                         onTap: () async {
                           setState(() => selectedIndex = index ?? 0);
                           if (widget.isFromAdd) {
-                            await context
-                                .read<WishListCubit>()
-                                .addToWishListApiCall(
-                                  state.selectedItemsList
-                                      .map((e) => e.id!)
-                                      .toList(),
-                                  wishlistItem!.id!,
-                                );
+                            if (widget.isReel) {
+                              await context
+                                  .read<WishListCubit>()
+                                  .addToWishListApiCall(
+                                    state.selectedReelItemsList
+                                        .map((e) => e.id)
+                                        .whereType<String>()
+                                        .toList(),
+                                    wishlistItem!.id!,
+                                    type: WishlistType.REEL,
+                                  );
+                            } else {
+                              await context
+                                  .read<WishListCubit>()
+                                  .addToWishListApiCall(
+                                    state.selectedItemsList
+                                        .map((e) => e.id!)
+                                        .toList(),
+                                    wishlistItem!.id!,
+                                  );
+                            }
                             NavigationService.goBack;
                             NavigationService.goBack;
                             context
                                 .read<WishListCubit>()
                                 .updateCurrentMenuOption('');
-                            context
-                                .read<WishListCubit>()
-                                .getAllWishlistApiCall();
+                            context.read<WishListCubit>().getAllWishlistApiCall(
+                              type: widget.isReel ? WishlistType.REEL : null,
+                            );
                             NavigationService.navigateTo(
                               AppRoutes.wishlistListView,
                               arguments: {
@@ -183,6 +202,7 @@ class _MoveWishlistDialogState extends State<MoveWishlistDialog> {
                                 "id": wishlistItem.id,
                                 "wishListIndex": state.getAllWishlistModel?.data
                                     ?.indexOf(wishlistItem),
+                                if (widget.isReel) "type": WishlistType.REEL,
                               },
                             );
                           } else {

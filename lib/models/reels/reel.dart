@@ -75,7 +75,11 @@ class ReelProperty {
   final String? currency;
   final String? propertyType;
   final String? thumbnailUrl;
-  final DateTime? tourScheduled;
+
+  /// Present only when this property already has a scheduled tour. When set,
+  /// the reel hides the "Schedule tour" CTA (Reserve only) and surfaces the
+  /// assigned [ReelTourScheduled.agent].
+  final ReelTourScheduled? tourScheduled;
 
   const ReelProperty({
     this.id,
@@ -103,8 +107,10 @@ class ReelProperty {
       currency: json['currency'] as String?,
       propertyType: json['property_type'] as String?,
       thumbnailUrl: json['thumbnail_url'] as String?,
-      tourScheduled: json['tour_scheduled'] != null
-          ? DateTime.tryParse(json['tour_scheduled'].toString())
+      tourScheduled: json['tour_scheduled'] is Map<String, dynamic>
+          ? ReelTourScheduled.fromJson(
+              json['tour_scheduled'] as Map<String, dynamic>,
+            )
           : null,
     );
   }
@@ -120,6 +126,89 @@ class ReelProperty {
     'currency': currency,
     'property_type': propertyType,
     'thumbnail_url': thumbnailUrl,
-    'tour_scheduled': tourScheduled?.toIso8601String(),
+    'tour_scheduled': tourScheduled?.toJson(),
+  };
+}
+
+/// Scheduled tour attached to a [ReelProperty]. Its presence means a tour is
+/// already booked for the property, so the reel shows Reserve only.
+class ReelTourScheduled {
+  final String? id;
+  final String? propertyId;
+  final String? agentId;
+  final DateTime? moveInDate;
+  final String? status;
+  final ReelAgent? agent;
+
+  const ReelTourScheduled({
+    this.id,
+    this.propertyId,
+    this.agentId,
+    this.moveInDate,
+    this.status,
+    this.agent,
+  });
+
+  factory ReelTourScheduled.fromJson(Map<String, dynamic> json) {
+    return ReelTourScheduled(
+      id: json['id'] as String?,
+      propertyId: json['property_id'] as String?,
+      agentId: json['agent_id']?.toString(),
+      moveInDate: json['move_in_date'] != null
+          ? DateTime.tryParse(json['move_in_date'].toString())
+          : null,
+      status: json['status'] as String?,
+      agent: json['agent'] is Map<String, dynamic>
+          ? ReelAgent.fromJson(json['agent'] as Map<String, dynamic>)
+          : null,
+    );
+  }
+
+  Map<String, dynamic> toJson() => {
+    'id': id,
+    'property_id': propertyId,
+    'agent_id': agentId,
+    'move_in_date': moveInDate?.toIso8601String(),
+    'status': status,
+    'agent': agent?.toJson(),
+  };
+}
+
+/// Agent assigned to a [ReelTourScheduled].
+class ReelAgent {
+  final String? id;
+  final String? name;
+  final String? email;
+  final String? phoneNumber;
+  final String? countryCode;
+  final String? image;
+
+  const ReelAgent({
+    this.id,
+    this.name,
+    this.email,
+    this.phoneNumber,
+    this.countryCode,
+    this.image,
+  });
+
+  factory ReelAgent.fromJson(Map<String, dynamic> json) {
+    return ReelAgent(
+      id: json['id']?.toString(),
+      name: json['name'] as String?,
+      email: json['email'] as String?,
+      phoneNumber: json['phone_number']?.toString(),
+      countryCode: json['country_code']?.toString(),
+      image: json['image'] as String?,
+    );
+  }
+
+  Map<String, dynamic> toJson() => {
+    'id': id,
+    'name': name,
+    'email': email,
+    'phone_number': phoneNumber,
+    'country_code': countryCode,
+    'image': image,
   };
 }

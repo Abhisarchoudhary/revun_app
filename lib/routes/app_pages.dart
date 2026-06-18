@@ -208,6 +208,7 @@ import 'package:revun/app_pages/your_tour/task_view.dart';
 import 'package:revun/app_pages/your_tour/your_tour_view.dart';
 import 'package:revun/models/offer/offer.dart';
 import 'package:revun/models/tour_and_task/tour_and_task.dart';
+import 'package:revun/utils/app_enums.dart';
 import 'package:revun/utils/constants.dart';
 
 import '../app_pages/auth/login_view.dart';
@@ -536,8 +537,12 @@ abstract class AppPages {
           settings: settings,
         );
       case AppRoutes.wishlistView:
+        final args = settings.arguments as Map<String, dynamic>? ?? {};
         return MaterialPageRoute(
-          builder: (_) => WishlistView(),
+          builder:
+              (_) => WishlistView(
+                type: args['type'] as WishlistType? ?? WishlistType.PROPERTY,
+              ),
           settings: settings,
         );
       case AppRoutes.wishlistListView:
@@ -548,6 +553,7 @@ abstract class AppPages {
                 id: args['id'],
                 title: args['title'],
                 wishListIndex: args['wishListIndex'],
+                type: args['type'] as WishlistType? ?? WishlistType.PROPERTY,
               ),
           settings: settings,
         );

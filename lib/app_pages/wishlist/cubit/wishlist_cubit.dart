@@ -7,9 +7,11 @@ import 'package:revun/app_pages/wishlist/widgets/move_wishlist_dialog.dart';
 import 'package:revun/common_widget/show_app_message.dart';
 import 'package:revun/models/all_wishlist_model.dart';
 import 'package:revun/models/properties_list_model.dart';
+import 'package:revun/models/reels/reel.dart';
 import 'package:revun/models/remove_wishlist_model.dart';
 import 'package:revun/models/wishlist_details_model.dart';
 import 'package:revun/routes/app_pages.dart';
+import 'package:revun/utils/app_enums.dart';
 import 'package:revun/utils/navigation.dart';
 import 'package:revun/utils/stack_dialog_loader.dart';
 
@@ -19,11 +21,14 @@ import '../../../models/liked_model.dart';
 class WishListCubit extends Cubit<WishListState> {
   WishListCubit() : super(WishListState.initial());
 
-
-  addToWishListApiCall(List<String> propertyIds, String wishlistId) async {
-    Map<String, dynamic> postData = {
-      'property_ids': propertyIds,
-    };
+  addToWishListApiCall(
+    List<String> ids,
+    String wishlistId, {
+    WishlistType? type,
+  }) async {
+    final Map<String, dynamic> postData = {};
+    if (type != null) postData['type'] = type.name;
+    postData[type == WishlistType.REEL ? 'reel_ids' : 'property_ids'] = ids;
     LikedModel? property = await WishlistServices.addToWishlist(
       postData,
       wishlistId,
@@ -33,11 +38,16 @@ class WishListCubit extends Cubit<WishListState> {
     }
   }
 
-  Future<AllWishlistData?> createWishlistApiCall(String wishlistName,{bool isNavigateToNext = false}) async {
+  Future<AllWishlistData?> createWishlistApiCall(
+    String wishlistName, {
+    bool isNavigateToNext = false,
+    WishlistType? type,
+  }) async {
     try {
       StackDialogLoader.show();
       Map<String, dynamic> postData = <String, dynamic>{};
       postData['name'] = wishlistName;
+      if (type != null) postData['type'] = type.name;
       var wishlistData = await WishlistServices.createWishlist(postData);
 
       if (wishlistData != null) {
@@ -63,13 +73,13 @@ class WishListCubit extends Cubit<WishListState> {
         emit(state.copyWith(getAllWishlistModel: updatedData));
         // if(isNavigateToNext) {
         //   NavigationService.goBack;
-          // await Future.delayed(Durations.extralong4);
-          // print("Navigation done form here");
-          // NavigationService.navigateTo(AppRoutes.wishlistListView,arguments: {
-          //   "title": wishlistName,
-          //   "id": wishlistData.id,
-          //   "wishListIndex": st.indexOf(st.last),
-          // });
+        // await Future.delayed(Durations.extralong4);
+        // print("Navigation done form here");
+        // NavigationService.navigateTo(AppRoutes.wishlistListView,arguments: {
+        //   "title": wishlistName,
+        //   "id": wishlistData.id,
+        //   "wishListIndex": st.indexOf(st.last),
+        // });
         // }
         return wishlistData;
       }
@@ -79,10 +89,16 @@ class WishListCubit extends Cubit<WishListState> {
     return null;
   }
 
-  Future<void> addToLikedApiCall(String propertyId) async {
+  Future<void> addToLikedApiCall(
+    String propertyId, {
+    WishlistType? type,
+  }) async {
     try {
       StackDialogLoader.show();
-      Map<String, dynamic> postData = {'property_id': propertyId};
+      final Map<String, dynamic> postData = {};
+      if (type != null) postData['type'] = type.name;
+      postData[type == WishlistType.REEL ? 'reel_id' : 'property_id'] =
+          propertyId;
       LikedModel? property = await WishlistServices.addToLiked(postData);
       if (property != null) {
         // emit(state.copyWith(propertyDetailsModel: property));
@@ -90,6 +106,18 @@ class WishListCubit extends Cubit<WishListState> {
     } finally {
       StackDialogLoader.hide();
     }
+  }
+
+  Future<void> removeLikedApiCall(
+    List<String> propertyId, {
+    WishlistType? type,
+  }) async {
+    final Map<String, dynamic> postData = {};
+    if (type != null) postData['type'] = type.name;
+    postData[type == WishlistType.REEL ? 'reel_ids' : 'property_ids'] =
+        propertyId;
+    await WishlistServices.removeFromLiked(postData);
+    getAllLikedApiCall(type: type);
   }
 
   Future<void> deleteWishlistApiCall() async {
@@ -100,10 +128,10 @@ class WishListCubit extends Cubit<WishListState> {
 
     // Get wishlist IDs to delete
     final List<String> ids =
-    selectedIndexes
-        .map((index) => fullWishList[index].id)
-        .whereType<String>() // filter out nulls if any
-        .toList();
+        selectedIndexes
+            .map((index) => fullWishList[index].id)
+            .whereType<String>() // filter out nulls if any
+            .toList();
 
     // Prepare payload
     Map<String, dynamic> postData = {'wishlist_ids': ids};
@@ -142,39 +170,61 @@ class WishListCubit extends Cubit<WishListState> {
     }
   }
 
-  Future<void> removeLikedApiCall(List<String> propertyId) async {
-    Map<String, dynamic> postData = {'property_ids': propertyId};
-    print("postData--${postData.toString()}");
-    await WishlistServices.removeFromLiked(postData);
-    getAllLikedApiCall();
-  }
-
-  Future<void> getAllLikedApiCall() async {
+  Future<void> getAllLikedApiCall({WishlistType? type}) async {
     emit(state.copyWith(isLoading: true));
-    GetAllLikedModel? likedProperties = await WishlistServices.getAllLiked();
+    GetAllLikedModel? likedProperties = await WishlistServices.getAllLiked(
+      type: type,
+    );
     if (likedProperties != null) {
-      emit(
-        state.copyWith(likedPropertiesList: likedProperties.data?.properties,isLoading: false),
-      );
+      if (type == WishlistType.REEL) {
+        emit(
+          state.copyWith(
+            likedReelsList: likedProperties.data?.reels,
+            isLoading: false,
+          ),
+        );
+      } else {
+        emit(
+          state.copyWith(
+            likedPropertiesList: likedProperties.data?.properties,
+            isLoading: false,
+          ),
+        );
+      }
     } else {
       emit(state.copyWith(isLoading: false));
     }
   }
 
-  Future<void> getAllWishlistApiCall() async {
-    GetAllWishlistModel? wishlist = await WishlistServices.getAllWishlist();
-    if(wishlist != null) {
+  /// Loads the library list for the active tab. Pass `type: 'REEL'` for the
+  /// Tours tab; omit (default) for properties. Same model holds either set.
+  Future<void> getAllWishlistApiCall({WishlistType? type}) async {
+    GetAllWishlistModel? wishlist = await WishlistServices.getAllWishlist(
+      type: type,
+    );
+    if (wishlist != null) {
       emit(state.copyWith(getAllWishlistModel: wishlist));
     }
   }
 
-  Future<void> getWishlistDetailsApiCall(String wishlistId) async {
+  Future<void> getWishlistDetailsApiCall(String wishlistId, {WishlistType? type}) async {
     emit(state.copyWith(isLoading: true));
 
-    WishlistDetailsModel? detailsModel = await WishlistServices.getWishlistDetails(pageNumber: 1,pageSize: 50 , wishlistId:wishlistId );
+    WishlistDetailsModel? detailsModel =
+        await WishlistServices.getWishlistDetails(
+          pageNumber: 1,
+          pageSize: 50,
+          wishlistId: wishlistId,
+          type: type,
+        );
     if (detailsModel != null) {
-      emit(state.copyWith(wishlistDetailsModel: detailsModel.data, isLoading: false,));
-    }else{
+      emit(
+        state.copyWith(
+          wishlistDetailsModel: detailsModel.data,
+          isLoading: false,
+        ),
+      );
+    } else {
       emit(state.copyWith(isLoading: false)); // Also stop loading on failure
     }
   }
@@ -221,7 +271,9 @@ class WishListCubit extends Cubit<WishListState> {
       return;
     }
 
-    List<PropertiesListData> finalWishList = List.from(currentWishlistData.properties ?? []);
+    List<PropertiesListData> finalWishList = List.from(
+      currentWishlistData.properties ?? [],
+    );
 
     List<int> sortedIndices = List.from(state.selectedWishlistItemsList)
       ..sort((a, b) => b.compareTo(a));
@@ -262,29 +314,180 @@ class WishListCubit extends Cubit<WishListState> {
         option == 'move' ||
         option == 'delete' ||
         option == 'delete liked' ||
-        option == 'compare' || option == "add to wishlist"; // ? true : false
+        option == 'compare' ||
+        option == "add to wishlist"; // ? true : false
     // if (state.currentMenuOption == option) {
     //   isMenuOptionSelected = false;
-      // option = null;
+    // option = null;
     // }
     emit(
       state.copyWith(
         currentMenuOption: option,
         showBottomButton: isMenuOptionSelected,
         selectedItemsList: <PropertiesListData>[],
+        selectedReelItemsList: <Reel>[],
       ),
     );
   }
 
+  // ---------------------------------------------------------------------------
+  // Reels grid multi-select (mirrors the property flows, reel_ids based).
+  // ---------------------------------------------------------------------------
+
+  void updateSelectedReelItems(Reel reel) {
+    final selected = List<Reel>.from(state.selectedReelItemsList);
+    if (selected.contains(reel)) {
+      selected.remove(reel);
+    } else {
+      selected.add(reel);
+    }
+    emit(state.copyWith(selectedReelItemsList: selected));
+  }
+
+  void _removeReelLocal(Reel reel, {required bool fromLiked}) {
+    if (fromLiked) {
+      final list = List<Reel>.from(state.likedReelsList ?? [])..remove(reel);
+      emit(state.copyWith(likedReelsList: list));
+    } else {
+      final d = state.wishlistDetailsModel;
+      if (d == null) return;
+      final list = List<Reel>.from(d.reels ?? [])..remove(reel);
+      emit(state.copyWith(wishlistDetailsModel: d.copyWith(reels: list)));
+    }
+  }
+
+  /// Compare / delete / move / add-to-wishlist for the reels grid. `wishlistIndex
+  /// == 0` is the "All Saved" liked feed. Compare reuses the property comparison
+  /// using each reel's linked property id.
+  onTapReelBottomButton(int wishlistIndex, String wishlistId) {
+    if (state.selectedReelItemsList.isEmpty) {
+      ShowAppMessage.showToast(
+        "Please select items to do this action",
+        type: ToastType.error,
+      );
+      return;
+    }
+    final bool fromLiked = wishlistIndex == 0;
+    final reelIds =
+        state.selectedReelItemsList.map((e) => e.id).whereType<String>().toList();
+
+    if (state.currentMenuOption == 'compare') {
+      if (state.selectedReelItemsList.length < 2) {
+        ShowAppMessage.showToast(
+          "Please select at least 2 items to do this action",
+          type: ToastType.error,
+        );
+        return;
+      }
+      final propertyIds = state.selectedReelItemsList
+          .map((e) => e.property?.id)
+          .whereType<String>()
+          .toList();
+      NavigationService.navigateTo(
+        AppRoutes.propertyComparisonPage,
+        arguments: propertyIds,
+      );
+      return;
+    }
+
+    if (state.currentMenuOption == 'delete' ||
+        state.currentMenuOption == 'delete liked') {
+      showDialog(
+        context: NavigationService.context,
+        builder: (context) => DeleteFromWishlistDialog(
+          confirmSubText:
+              "Are you sure you want to remove the selected item from your wishlist?",
+          titleText: "Delete From Wishlist",
+          onCancelPressed: () {
+            emit(
+              state.copyWith(
+                showBottomButton: false,
+                selectedReelItemsList: <Reel>[],
+                currentMenuOption: '',
+              ),
+            );
+            NavigationService.goBack;
+          },
+          onDeletePressed: () async {
+            if (fromLiked) {
+              await removeLikedApiCall(reelIds, type: WishlistType.REEL);
+            } else {
+              await deleteWishlistProperties(
+                propertyIds: reelIds,
+                wishlistId: wishlistId,
+                type: WishlistType.REEL,
+              );
+            }
+            for (final reel in List<Reel>.from(state.selectedReelItemsList)) {
+              _removeReelLocal(reel, fromLiked: fromLiked);
+            }
+            emit(
+              state.copyWith(
+                selectedReelItemsList: <Reel>[],
+                currentMenuOption: null,
+                showBottomButton: false,
+              ),
+            );
+            getAllWishlistApiCall(type: WishlistType.REEL);
+            NavigationService.goBack;
+          },
+        ),
+      );
+    }
+
+    if (state.currentMenuOption == 'move' ||
+        state.currentMenuOption == 'add to wishlist') {
+      showModalBottomSheet(
+        context: NavigationService.context,
+        useSafeArea: true,
+        isScrollControlled: true,
+        builder: (context) => MoveWishlistDialog(
+          isFromAdd: state.currentMenuOption == 'add to wishlist',
+          isReel: true,
+          currentWishlistId: wishlistId,
+          onMovePressed: (moveIndex) async {
+            final bool isSuccess = await moveWishlist(
+              fromWishlistId: wishlistId,
+              toWishlistId: state.getAllWishlistModel?.data?[moveIndex].id ?? '',
+              propertyIds: reelIds,
+              type: WishlistType.REEL,
+            );
+            if (isSuccess) {
+              for (final reel in List<Reel>.from(state.selectedReelItemsList)) {
+                _removeReelLocal(reel, fromLiked: fromLiked);
+              }
+              updateCurrentMenuOption("");
+              NavigationService.navigateTo(
+                AppRoutes.wishlistListView,
+                arguments: {
+                  "title": state.getAllWishlistModel?.data?[moveIndex].name,
+                  "id": state.getAllWishlistModel?.data?[moveIndex].id,
+                  "wishListIndex": moveIndex,
+                  "type": WishlistType.REEL,
+                },
+              );
+            }
+            getAllWishlistApiCall(type: WishlistType.REEL);
+          },
+        ),
+      );
+    }
+  }
+
   updateLastSelectedMenuOption(String? option) {
-    if(state.lastSelectedMenuOption == option) {
+    if (state.lastSelectedMenuOption == option) {
       option = null;
     }
     emit(state.copyWith(lastSelectedMenuOption: option));
   }
 
-  void updateSelectedWishListItems(PropertiesListData property, bool isSelected) {
-    final selectedItems = List<PropertiesListData>.from(state.selectedItemsList);
+  void updateSelectedWishListItems(
+    PropertiesListData property,
+    bool isSelected,
+  ) {
+    final selectedItems = List<PropertiesListData>.from(
+      state.selectedItemsList,
+    );
 
     if (selectedItems.contains(property)) {
       selectedItems.remove(property);
@@ -304,7 +507,7 @@ class WishListCubit extends Cubit<WishListState> {
   //   emit(state.copyWith(selectedItemsList: selectedItems));
   // }
 
-  onTapBottomButton(String title, int wishlistIndex,String wishlistId) {
+  onTapBottomButton(String title, int wishlistIndex, String wishlistId) {
     // emit(state.copyWith(currentMenuOption: null,selectedItemsList: [],showBottomButton: false));
     if (state.selectedItemsList.isEmpty) {
       ShowAppMessage.showToast(
@@ -321,20 +524,22 @@ class WishListCubit extends Cubit<WishListState> {
         );
         return;
       } else {
-        print("Helloooo => ${state.selectedItemsList.map((e) => e.id!,)}");
+        print("Helloooo => ${state.selectedItemsList.map((e) => e.id!)}");
         NavigationService.navigateTo(
           AppRoutes.propertyComparisonPage,
           arguments: state.selectedItemsList.map((e) => e.id!).toList(),
         );
       }
     }
-    if (state.currentMenuOption == 'delete' || state.currentMenuOption == "delete liked") {
+    if (state.currentMenuOption == 'delete' ||
+        state.currentMenuOption == "delete liked") {
       print("state.currentMenuOption ==> ${state.currentMenuOption}");
       showDialog(
         context: NavigationService.context,
         builder:
             (context) => DeleteFromWishlistDialog(
-              confirmSubText: "Are you sure you want to remove the selected item from your wishlist?",
+              confirmSubText:
+                  "Are you sure you want to remove the selected item from your wishlist?",
               onCancelPressed: () {
                 emit(
                   state.copyWith(
@@ -347,12 +552,20 @@ class WishListCubit extends Cubit<WishListState> {
               },
               titleText: "Delete From Wishlist",
               onDeletePressed: () async {
-                if(state.currentMenuOption == "delete liked") {
+                if (state.currentMenuOption == "delete liked") {
                   // for(int i = 0; i < state.selectedItemsList.length; i++) {
-                    await removeLikedApiCall(state.selectedItemsList.map((item) => item.id!).toList());
+                  await removeLikedApiCall(
+                    state.selectedItemsList.map((item) => item.id!).toList(),
+                  );
                   // }
                 } else {
-                  await deleteWishlistProperties(propertyIds: state.selectedItemsList.map((item) => item.id!).toList(),wishlistId: wishlistId);
+                  await deleteWishlistProperties(
+                    propertyIds:
+                        state.selectedItemsList
+                            .map((item) => item.id!)
+                            .toList(),
+                    wishlistId: wishlistId,
+                  );
                 }
                 for (var element in state.selectedItemsList) {
                   deleteWishlistItem(element);
@@ -366,7 +579,8 @@ class WishListCubit extends Cubit<WishListState> {
       );
     }
 
-    if (state.currentMenuOption == 'move' || state.currentMenuOption == "add to wishlist") {
+    if (state.currentMenuOption == 'move' ||
+        state.currentMenuOption == "add to wishlist") {
       showModalBottomSheet(
         context: NavigationService.context,
         useSafeArea: true,
@@ -375,24 +589,30 @@ class WishListCubit extends Cubit<WishListState> {
             (context) => MoveWishlistDialog(
               isFromAdd: state.currentMenuOption == "add to wishlist",
               currentWishlistId: wishlistId,
-              onMovePressed:
-                  (moveIndex) async {
-                    bool isSuccess = await moveWishlist(fromWishlistId: wishlistId,
-                        toWishlistId: state.getAllWishlistModel?.data?[moveIndex].id ?? '',
-                        propertyIds: state.selectedItemsList.map((e) => e.id!,).toList());
-                    if(isSuccess) {
-                      for (var element in state.selectedItemsList) {
-                        deleteWishlistItem(element);
-                      }
-                      updateCurrentMenuOption("");
-                      NavigationService.navigateTo(AppRoutes.wishlistListView,arguments: {
-                        "title": state.getAllWishlistModel?.data?[moveIndex].name,
-                        "id": state.getAllWishlistModel?.data?[moveIndex].id,
-                        "wishListIndex": moveIndex,
-                      });
-                    }
-                    getAllWishlistApiCall();
-                },
+              onMovePressed: (moveIndex) async {
+                bool isSuccess = await moveWishlist(
+                  fromWishlistId: wishlistId,
+                  toWishlistId:
+                      state.getAllWishlistModel?.data?[moveIndex].id ?? '',
+                  propertyIds:
+                      state.selectedItemsList.map((e) => e.id!).toList(),
+                );
+                if (isSuccess) {
+                  for (var element in state.selectedItemsList) {
+                    deleteWishlistItem(element);
+                  }
+                  updateCurrentMenuOption("");
+                  NavigationService.navigateTo(
+                    AppRoutes.wishlistListView,
+                    arguments: {
+                      "title": state.getAllWishlistModel?.data?[moveIndex].name,
+                      "id": state.getAllWishlistModel?.data?[moveIndex].id,
+                      "wishListIndex": moveIndex,
+                    },
+                  );
+                }
+                getAllWishlistApiCall();
+              },
             ),
       );
     }
@@ -482,7 +702,7 @@ class WishListCubit extends Cubit<WishListState> {
     updateCurrentMenuOption(null);
   }
 
-  renameWishlist({required String wishlistId,required String name}) async {
+  renameWishlist({required String wishlistId, required String name}) async {
     try {
       StackDialogLoader.show();
       await WishlistServices.renameWishList(wishlistId: wishlistId, name: name);
@@ -491,19 +711,37 @@ class WishListCubit extends Cubit<WishListState> {
     }
   }
 
-  moveWishlist({required String fromWishlistId,required String toWishlistId,required List<String> propertyIds}) async {
+  moveWishlist({
+    required String fromWishlistId,
+    required String toWishlistId,
+    required List<String> propertyIds,
+    WishlistType? type,
+  }) async {
     try {
       StackDialogLoader.show();
-      return await WishlistServices.moveWishList(fromWishlistId: fromWishlistId, toWishlistId: toWishlistId, propertyIds: propertyIds);
+      return await WishlistServices.moveWishList(
+        fromWishlistId: fromWishlistId,
+        toWishlistId: toWishlistId,
+        propertyIds: propertyIds,
+        type: type,
+      );
     } finally {
       StackDialogLoader.hide();
     }
   }
 
-  deleteWishlistProperties({required List<String> propertyIds,required String wishlistId}) async {
+  deleteWishlistProperties({
+    required List<String> propertyIds,
+    required String wishlistId,
+    WishlistType? type,
+  }) async {
     try {
       StackDialogLoader.show();
-      await WishlistServices.deleteWishList(propertyIds: propertyIds,wishlistId: wishlistId);
+      await WishlistServices.deleteWishList(
+        propertyIds: propertyIds,
+        wishlistId: wishlistId,
+        type: type,
+      );
     } finally {
       StackDialogLoader.hide();
     }
@@ -516,7 +754,10 @@ class WishListCubit extends Cubit<WishListState> {
     });
   }
 
-  void addToWishlist(String targetWishlistId,List<PropertiesListData> property) {
+  void addToWishlist(
+    String targetWishlistId,
+    List<PropertiesListData> property,
+  ) {
     final allWishlists = state.getAllWishlistModel?.data;
     final currentWishlistDetails = state.wishlistDetailsModel;
     if (allWishlists == null) return;
@@ -565,7 +806,6 @@ class WishListCubit extends Cubit<WishListState> {
     );
 
     // TODO: Make API call to add property to wishlist
-
   }
 
   dynamic _updateWishlistPropertyCount(dynamic wishlist, int change) {
@@ -576,9 +816,7 @@ class WishListCubit extends Cubit<WishListState> {
     //     'propertyCount': (wishlist['propertyCount'] ?? 0) + change,
     //   };
     // } else if (wishlist.hasPropertyCount) {
-      return wishlist.copyWith(
-        count: (wishlist.count ?? 0) + change,
-      );
+    return wishlist.copyWith(count: (wishlist.count ?? 0) + change);
     // }
     return wishlist;
   }
@@ -598,8 +836,9 @@ class WishListCubit extends Cubit<WishListState> {
     }
 
     // Copy current properties
-    List<PropertiesListData> finalWishList =
-    List.from(currentWishlistData.properties ?? []);
+    List<PropertiesListData> finalWishList = List.from(
+      currentWishlistData.properties ?? [],
+    );
 
     // Remove the given property
     finalWishList.remove(property);
@@ -628,323 +867,3 @@ class WishListCubit extends Cubit<WishListState> {
     );
   }
 }
-// class WishListCubit extends Cubit<WishListState> {
-//   WishListCubit() : super(WishListState.initial());
-//
-//
-//   // addToWishList(WishlistModel wishlistData) {
-//   //   List<WishlistModel> finalWishList = [];
-//   //   finalWishList.addAll(state.wishListItems);
-//   //   finalWishList.insert(1,wishlistData);
-//   //   emit(state.copyWith(wishListItems: finalWishList));
-//   // }
-//
-//   addToWishListApiCall(String propertyId, String wishlistId) async {
-//     Map<String, dynamic> postData = {
-//       'property_ids': [propertyId],
-//     };
-//     LikedModel?  property = await WishlistServices.addToWishlist(postData, wishlistId);
-//     if(property != null) {
-//       // emit(state.copyWith(propertyDetailsModel: property));
-//     }
-//   }
-//
-//
-//
-//   Future<void> createWishlistApiCall(String wishlistName) async {
-//       Map<String, dynamic> postData = <String, dynamic>{};
-//       postData['name'] = wishlistName;
-//       var wishlistData = await WishlistServices.createWishlist(postData);
-//
-//       if(wishlistData != null) {
-//         List<AllWishlistData> st = [];
-//         st.addAll(state.getAllWishlistModel?.data ?? []);
-//         st.insert(1, AllWishlistData(count: 0,id: wishlistData.id,name: wishlistData.name,properties: []));
-//
-//         GetAllWishlistModel updatedData = GetAllWishlistModel(
-//           statusCode: state.getAllWishlistModel?.statusCode,
-//           success:  state.getAllWishlistModel?.success,
-//           message:  state.getAllWishlistModel?.message,
-//           data: st
-//         );
-//
-//         emit(state.copyWith(getAllWishlistModel: updatedData));
-//       }
-//   }
-//
-//   Future<void> addToLikedApiCall(String propertyId) async {
-//       Map<String, dynamic> postData = {
-//         'property_id': propertyId,
-//       };
-//       LikedModel?  property = await WishlistServices.addToLiked(postData);
-//       if(property != null) {
-//         // emit(state.copyWith(propertyDetailsModel: property));
-//       }
-//   }
-//   Future<void> removeLikedApiCall(String propertyId, int index) async {
-//       Map<String, dynamic> postData = {
-//         'property_id': propertyId,
-//       };
-//       print("postData--${postData.toString()}");
-//       await WishlistServices.removeFromLiked(postData);
-//   }
-//
-//   Future<void> getAllLikedApiCall() async {
-//       GetAllLikedModel? likedProperties = await WishlistServices.getAllLiked();
-//       if(likedProperties != null) {
-//         emit(state.copyWith(likedPropertiesList: likedProperties.data?.properties));
-//       }
-//   }
-//
-//   Future<void> getAllWishlistApiCall() async {
-//
-//       GetAllWishlistModel? wishlist = await WishlistServices.getAllWishlist();
-//       if(wishlist != null) {
-//         emit(state.copyWith(getAllWishlistModel: wishlist));
-//       }
-//   }
-//
-//   updateShowWishlistDelete(bool isDelete) {
-//     emit(state.copyWith(showWishlistDelete: isDelete));
-//   }
-//
-//   updateSelectedWishList(int itemIndex, bool isSelected) {
-//     List<int> selectedItems = [];
-//     selectedItems.addAll(state.selectedWishlistItemsList);
-//     isSelected ? selectedItems.add(itemIndex) : selectedItems.removeAt(itemIndex);
-//     emit(state.copyWith(selectedWishlistItemsList: selectedItems));
-//   }
-//
-//   // void deleteWishlist() {
-//   //   List<WishlistModel> finalWishList = List.from(state.wishListItems);
-//   //   // Sort selected indices in descending order to safely remove
-//   //   List<int> sortedIndices = List.from(state.selectedWishlistItemsList)..sort((a, b) => b.compareTo(a));
-//   //
-//   //   for (var index in sortedIndices) {
-//   //     if (index >= 0 && index < finalWishList.length) {
-//   //       finalWishList.removeAt(index);
-//   //     }
-//   //   }
-//   //   emit(state.copyWith(wishListItems: finalWishList,selectedWishlistItemsList: <int>[],showWishlistDelete: false));
-//   // }
-//
-//   updateCurrentMenuOption(String? option) {
-//     bool isMenuOptionSelected = false;
-//     isMenuOptionSelected = option == 'move' || option == 'delete' || option == 'compare';// ? true : false
-//     if(state.currentMenuOption == option) {
-//       isMenuOptionSelected = false;
-//       // option = null;
-//     }
-//     emit(state.copyWith(currentMenuOption: option,showBottomButton: isMenuOptionSelected,selectedItemsList: <int>[],));
-//   }
-//
-//   updateSelectedWishListItems(int itemIndex, bool isSelected) {
-//     List<int> selectedItems = [];
-//     selectedItems.addAll(state.selectedItemsList);
-//     isSelected ? selectedItems.add(itemIndex) : selectedItems.removeAt(itemIndex);
-//     emit(state.copyWith(selectedItemsList: selectedItems));
-//   }
-//
-//   onTapBottomButton(String title,int wishlistIndex) {
-//     // emit(state.copyWith(currentMenuOption: null,selectedItemsList: [],showBottomButton: false));
-//     if(state.selectedItemsList.isEmpty) {
-//       ShowAppMessage.showToast("Please select items to do this action",type: ToastType.error);
-//       return;
-//     }
-//     if(state.currentMenuOption == 'compare') {
-//       if(state.selectedItemsList.length < 2) {
-//         ShowAppMessage.showToast("Please select at least 2 items to do this action",type: ToastType.error);
-//         return;
-//       } else {
-//         NavigationService.navigateTo(AppRoutes.propertyComparisonPage,arguments: state.selectedItemsList.length);
-//       }
-//     }
-//     if(state.currentMenuOption == 'delete') {
-//       showDialog(context: NavigationService.context, builder: (context) => DeleteFromWishlistDialog(
-//         onCancelPressed: () {
-//           emit(state.copyWith(showBottomButton: false,selectedItemsList: <int>[],currentMenuOption: ''));
-//           NavigationService.goBack;
-//         },
-//         wishlistName: title,onDeletePressed:  () {
-//         // context.read<WishListCubit>().deleteWishlistItem(wishlistIndex);
-//         NavigationService.goBack;
-//       },),);
-//     }
-//
-//     if(state.currentMenuOption == 'move') {
-//       // showDialog(context: NavigationService.context, builder: (context) => MoveWishlistDialog(onMovePressed: (moveIndex) => onMoveProperty(wishlistIndex,moveIndex),),);
-//     }
-//   }
-//
-//   // onMoveProperty(int index, int moveIndex) {
-//   //   List<WishlistModel> updatedWishList = List.from(state.wishListItems);
-//   //
-//   //   final currentMoveItem = updatedWishList[moveIndex];
-//   //   // Replace with a new updated model (immutability safe)
-//   //   updatedWishList[moveIndex] = WishlistModel(
-//   //     name: currentMoveItem.name,
-//   //     propertyCount: currentMoveItem.propertyCount + state.selectedItemsList.length,
-//   //     image: currentMoveItem.image,
-//   //   );
-//   //
-//   //   final currentItem = updatedWishList[index];
-//   //
-//   //   updatedWishList[index] = WishlistModel(
-//   //     name: currentItem.name,
-//   //     propertyCount: currentItem.propertyCount - state.selectedItemsList.length,
-//   //     image: currentItem.image,
-//   //   );
-//   //   generateDummyPropertyList(currentItem.propertyCount.toInt() - state.selectedItemsList.length);
-//   //   emit(state.copyWith(
-//   //     wishListItems: updatedWishList,
-//   //     selectedItemsList: <int>[],
-//   //     currentMenuOption: null,
-//   //     showBottomButton: false,
-//   //   ));
-//   // }
-//
-//   generateDummyPropertyList(int listCount) {
-//     List<PropertiesData> dummyList = [];
-//     dummyList = List.generate(
-//       listCount,
-//           (index) => PropertiesData(
-//         price: getRandomPrice1000And2000(),
-//         bed: getRandomBedUpTo10(),
-//         bath: getRandomBedUpTo10(),
-//         address: "Portland St. Mississauga, ON",
-//         image: tempImage[getRandomBedUpTo3()],
-//       ),
-//     );
-//     emit(state.copyWith(dummyWishlistPropertyList: dummyList,selectedItemsList: <int>[]));
-//   }
-//
-//   // updateWishlistTitle(String title,{int? index}) {
-//   //   if(index != null) {
-//   //     List<WishlistModel> finalWishList = List.from(state.wishListItems);
-//   //     finalWishList[index] = WishlistModel(
-//   //       name: title,
-//   //       propertyCount: finalWishList[index].propertyCount,
-//   //       image: finalWishList[index].image,
-//   //     );
-//   //     emit(state.copyWith(wishListItems: finalWishList,wishlistTitle: title,currentMenuOption: null,showBottomButton: false));
-//   //     return;
-//   //   }
-//   //   emit(state.copyWith(wishlistTitle: title,currentMenuOption: null,showBottomButton: false));
-//   //   updateCurrentMenuOption(null);
-//   // }
-//   //
-//   // void addMoreToWishList(int index,{bool addToLike = false}) {
-//   //   // Create a new list from existing wishListItems
-//   //   List<WishlistModel> updatedWishList = List.from(state.wishListItems);
-//   //
-//   //   final currentItem = updatedWishList[index];
-//   //   // Replace with a new updated model (immutability safe)
-//   //   updatedWishList[index] = WishlistModel(
-//   //     name: currentItem.name,
-//   //     propertyCount: currentItem.propertyCount + state.selectedItemsList.length,
-//   //     image: currentItem.image,
-//   //   );
-//   //   if(addToLike) {
-//   //     updatedWishList[0] = WishlistModel(
-//   //     name: updatedWishList[0].name,
-//   //     propertyCount: updatedWishList[0].propertyCount + state.selectedItemsList.length,
-//   //     image: updatedWishList[0].image,
-//   //   );
-//   //   }
-//   //   generateDummyPropertyList(currentItem.propertyCount.toInt() + state.selectedItemsList.length);
-//   //   emit(state.copyWith(
-//   //     wishListItems: updatedWishList,
-//   //     selectedItemsList: <int>[],
-//   //     currentMenuOption: null,
-//   //     showBottomButton: false,
-//   //   ));
-//   // }
-//   //
-//   // void addToLikeCount() {
-//   //   // Create a new list from existing wishListItems
-//   //   List<WishlistModel> updatedWishList = List.from(state.wishListItems);
-//   //
-//   //   updatedWishList[0] = WishlistModel(
-//   //     name: updatedWishList[0].name,
-//   //     propertyCount: updatedWishList[0].propertyCount + 1,
-//   //     image: updatedWishList[0].image,
-//   //   );
-//   //   emit(state.copyWith(
-//   //     wishListItems: updatedWishList,
-//   //     // selectedItemsList: <int>[],
-//   //     // currentMenuOption: null,
-//   //     // showBottomButton: false,
-//   //   ));
-//   // }
-//   //
-//   // void removeLikedWishlist() {
-//   //   // Create a new list from existing wishListItems
-//   //   // List<WishlistModel> updatedWishList = List.from(state.wishListItems);
-//   //
-//   //   // updatedWishList[0] = WishlistModel(
-//   //   //   name: updatedWishList[0].name,
-//   //   //   propertyCount: updatedWishList[0].propertyCount - 1,
-//   //   //   image: updatedWishList[0].image,
-//   //   // );
-//   //
-//   //   emit(state.copyWith(
-//   //     wishListItems: updatedWishList,
-//   //     // selectedItemsList: <int>[],
-//   //     // currentMenuOption: null,
-//   //     // showBottomButton: false,
-//   //   ));
-//   //
-//   //
-//   //   emit(state.copyWith(
-//   //     propertiesModel: state.propertiesModel?.copyWith(data: updatedList),
-//   //   ));
-//   //
-//   // }
-//   //
-//   // unFavoriteProperty({required int mainWishlistIndex,required int index}) {
-//   //   List<WishlistModel> updatedWishList = List.from(state.wishListItems);
-//   //   final currentItem = updatedWishList[mainWishlistIndex];
-//   //   // Replace with a new updated model (immutability safe)
-//   //   updatedWishList[mainWishlistIndex] = WishlistModel(
-//   //     name: currentItem.name,
-//   //     propertyCount: currentItem.propertyCount - 1,
-//   //     image: currentItem.image,
-//   //   );
-//   //   List<PropertiesData> dummyList = List.from(state.dummyWishlistPropertyList);
-//   //   dummyList.removeAt(index);
-//   //   emit(state.copyWith(
-//   //     wishListItems: updatedWishList,
-//   //     dummyWishlistPropertyList: dummyList,
-//   //   ));
-//   // }
-//   //
-//   // void deleteWishlistItem(int wishlistIndex) {
-//   //   // Create a copy of the original list
-//   //   List<PropertiesData> finalWishList = List.from(state.dummyWishlistPropertyList);
-//   //   List<WishlistModel> updatedWishList = List.from(state.wishListItems);
-//   //   // Sort selected indices in descending order to safely remove
-//   //   List<int> sortedIndices = List.from(state.selectedItemsList)..sort((a, b) => b.compareTo(a));
-//   //
-//   //   for (var index in sortedIndices) {
-//   //     if (index >= 0 && index < finalWishList.length) {
-//   //       finalWishList.removeAt(index);
-//   //     }
-//   //   }
-//   //   final currentItem = updatedWishList[wishlistIndex];
-//   //   // Replace with a new updated model (immutability safe)
-//   //   updatedWishList[wishlistIndex] = WishlistModel(
-//   //     name: currentItem.name,
-//   //     propertyCount: currentItem.propertyCount - state.selectedItemsList.length,
-//   //     image: currentItem.image,
-//   //   );
-//   //   // Emit updated state
-//   //   emit(state.copyWith(
-//   //     wishListItems: updatedWishList,
-//   //     dummyWishlistPropertyList: finalWishList,
-//   //     selectedItemsList: <int>[],
-//   //     currentMenuOption: null,
-//   //     showBottomButton: false,
-//   //   ));
-//   // }
-//
-// }

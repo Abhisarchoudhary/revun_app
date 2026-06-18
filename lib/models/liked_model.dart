@@ -29,13 +29,15 @@ class Data {
   String? id;
   String? tenantId;
   List<String>? propertyIds;
+  List<String>? reelsIds;
 
   Data({this.id, this.tenantId, this.propertyIds});
 
   Data.fromJson(Map<String, dynamic> json) {
     id = json['id'];
     tenantId = json['tenant_id'];
-    propertyIds = json['property_ids'].cast<String>();
+    propertyIds = json['property_ids']?.cast<String>();
+    reelsIds = json['reels_ids']?.cast<String>();
   }
 
   Map<String, dynamic> toJson() {
@@ -43,6 +45,7 @@ class Data {
     data['id'] = this.id;
     data['tenant_id'] = this.tenantId;
     data['property_ids'] = this.propertyIds;
+    data['reels_ids'] = this.reelsIds;
     return data;
   }
 }

@@ -1,5 +1,6 @@
 import 'package:revun/models/all_wishlist_model.dart';
 import 'package:revun/models/properties_list_model.dart';
+import 'package:revun/models/reels/reel.dart';
 import 'package:revun/models/wishlist_details_model.dart';
 
 class WishListState {
@@ -12,8 +13,10 @@ class WishListState {
   final String? lastSelectedMenuOption;
   final String? wishlistTitle;
   final List<PropertiesListData> selectedItemsList;
+  final List<Reel> selectedReelItemsList;
   final List<int> selectedWishlistItemsList;
   final List<PropertiesListData>? likedPropertiesList;
+  final List<Reel>? likedReelsList;
   final GetAllWishlistModel? getAllWishlistModel;
   final WishlistDetailsData? wishlistDetailsModel;
 
@@ -27,8 +30,10 @@ class WishListState {
     this.lastSelectedMenuOption,
     this.wishlistTitle,
     this.selectedItemsList = const [],
+    this.selectedReelItemsList = const [],
     this.selectedWishlistItemsList = const [],
     this.likedPropertiesList = const [],
+    this.likedReelsList = const [],
     this.getAllWishlistModel,
     this.wishlistDetailsModel,
   });
@@ -122,8 +127,10 @@ class WishListState {
       lastSelectedMenuOption: null,
       wishlistTitle: null,
       selectedItemsList: const [],
+      selectedReelItemsList: const [],
       selectedWishlistItemsList: const [],
       likedPropertiesList: const [],
+      likedReelsList: const [],
       getAllWishlistModel: null,
       wishlistDetailsModel: null
     );
@@ -139,8 +146,10 @@ class WishListState {
     Object? lastSelectedMenuOption = _unset,
     Object? wishlistTitle = _unset,
     Object? selectedItemsList = _unset,
+    Object? selectedReelItemsList = _unset,
     Object? selectedWishlistItemsList = _unset,
     Object? likedPropertiesList = _unset,
+    Object? likedReelsList = _unset,
     Object? getAllWishlistModel = _unset,
     Object? wishlistDetailsModel = _unset,
   }) {
@@ -180,6 +189,10 @@ class WishListState {
           identical(selectedItemsList, _unset)
               ? this.selectedItemsList
               : selectedItemsList as List<PropertiesListData>,
+      selectedReelItemsList:
+          identical(selectedReelItemsList, _unset)
+              ? this.selectedReelItemsList
+              : selectedReelItemsList as List<Reel>,
       selectedWishlistItemsList:
           identical(selectedWishlistItemsList, _unset)
               ? this.selectedWishlistItemsList
@@ -188,6 +201,10 @@ class WishListState {
           identical(likedPropertiesList, _unset)
               ? this.likedPropertiesList
               : likedPropertiesList as List<PropertiesListData>,
+      likedReelsList:
+          identical(likedReelsList, _unset)
+              ? this.likedReelsList
+              : likedReelsList as List<Reel>,
       getAllWishlistModel: identical(getAllWishlistModel, _unset)
           ? this.getAllWishlistModel
           : getAllWishlistModel as GetAllWishlistModel,
