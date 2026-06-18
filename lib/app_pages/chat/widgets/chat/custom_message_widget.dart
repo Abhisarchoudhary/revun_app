@@ -22,6 +22,7 @@ import 'package:stream_chat_flutter/stream_chat_flutter.dart';
 
 import 'custom_attachments/custom_attachment_types.dart';
 import 'custom_attachments/custom_attachment_widgets.dart';
+import 'custom_attachments/tour_attachment_widget.dart';
 import 'voice_recording_message_player.dart';
 
 class CustomMessageWidget extends StatelessWidget {
@@ -100,6 +101,7 @@ class CustomMessageWidget extends StatelessWidget {
     CustomAttachmentTypes.location,
     CustomAttachmentTypes.documents,
     CustomAttachmentTypes.fundRequest,
+    CustomAttachmentTypes.tour,
   };
 
   /// Whether this message is a call history message (data stored in extraData)
@@ -611,6 +613,7 @@ class CustomMessageWidget extends StatelessWidget {
         onTap: onTap,
       ),
       CustomAttachmentTypes.fundRequest => _buildFundRequestWidget(attachment),
+      CustomAttachmentTypes.tour => TourAttachmentWidget(attachment: attachment),
       _ => const SizedBox.shrink(),
     };
   }

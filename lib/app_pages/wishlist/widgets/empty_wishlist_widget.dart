@@ -1,22 +1,22 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/flutter_svg.dart';
-import 'package:revun/app_pages/wishlist/cubit/wishlist_cubit.dart';
-import 'package:revun/app_pages/wishlist/widgets/select_from_liked_bottomsheet.dart';
 import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
-import 'package:revun/utils/image_path.dart';
-import 'package:revun/utils/navigation.dart';
 
 class EmptyWishlistWidget extends StatelessWidget {
   final String wishlistName;
   final String wishListId;
+
+  /// Empty-state heading. Defaults to the "No Saved Properties" copy; pass a
+  /// reel variant for the Reels tab.
+  final String? title;
+
   const EmptyWishlistWidget({
     super.key,
     required this.wishlistName,
     required this.wishListId,
+    this.title,
   });
 
   @override
@@ -35,7 +35,7 @@ class EmptyWishlistWidget extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.only(top: 12.0),
             child: Text(
-              AppLocalizations.of(context).wishlistNoSavedProperties,
+              title ?? AppLocalizations.of(context).wishlistNoSavedProperties,
               style: AppTextStyleSU.semiBold20(AppColors.activeBorderColor),
             ),
           ),

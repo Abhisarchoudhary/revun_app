@@ -9,13 +9,21 @@ class ContactListState {
   final String searchQuery;
   final String? errorMessage;
 
+  /// Ids of contacts ticked in multi-select (reel share) mode.
+  final Set<String> selectedIds;
+
   const ContactListState({
     this.status = ContactListStatus.initial,
     this.allContacts = const [],
     this.filteredContacts = const [],
     this.searchQuery = '',
     this.errorMessage,
+    this.selectedIds = const {},
   });
+
+  /// Contacts currently ticked, resolved against the full list.
+  List<ContactModel> get selectedContacts =>
+      allContacts.where((c) => selectedIds.contains(c.id)).toList();
 
   /// Get favorite contacts
   List<ContactModel> get favorites =>
@@ -47,6 +55,7 @@ class ContactListState {
     List<ContactModel>? filteredContacts,
     String? searchQuery,
     String? errorMessage,
+    Set<String>? selectedIds,
   }) {
     return ContactListState(
       status: status ?? this.status,
@@ -54,6 +63,7 @@ class ContactListState {
       filteredContacts: filteredContacts ?? this.filteredContacts,
       searchQuery: searchQuery ?? this.searchQuery,
       errorMessage: errorMessage ?? this.errorMessage,
+      selectedIds: selectedIds ?? this.selectedIds,
     );
   }
 }

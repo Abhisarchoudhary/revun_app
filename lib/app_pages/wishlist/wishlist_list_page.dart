@@ -489,17 +489,10 @@ class _WishlistListPageState extends State<WishlistListPage> {
             : state.wishlistDetailsModel?.reels) ??
         <Reel>[];
     if (reels.isEmpty) {
-      return Center(
-        child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: 32.w),
-          child: Text(
-            AppLocalizations.of(context).wishlistEmptyAllSavedHint,
-            textAlign: TextAlign.center,
-            style: AppTextStyleSU.regular16(
-              AppColors.subTextColor,
-            ).copyWith(height: 1.3),
-          ),
-        ),
+      return EmptyWishlistWidget(
+        wishlistName: state.wishlistTitle ?? '',
+        wishListId: widget.id,
+        title: AppLocalizations.of(context).wishlistNoSavedReels,
       );
     }
     return Stack(
@@ -652,6 +645,8 @@ class _WishlistListPageState extends State<WishlistListPage> {
                 left: 8.w,
                 child: Transform.scale(
                   scale: 1.1,
+                  // Square checkbox matching the Properties tab
+                  // (PropertyListWidget): default Material shape, navy border.
                   child: Checkbox(
                     value: selected,
                     checkColor: Colors.white,
@@ -661,13 +656,9 @@ class _WishlistListPageState extends State<WishlistListPage> {
                       }
                       return Colors.white;
                     }),
-                    side: BorderSide(
-                      color:
-                          selected ? Colors.white : AppColors.newPrimaryColor,
-                      width: 1.5,
-                    ),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(50),
+                    side: const BorderSide(
+                      color: AppColors.newPrimaryColor,
+                      width: 2,
                     ),
                     onChanged: (_) => context
                         .read<WishListCubit>()

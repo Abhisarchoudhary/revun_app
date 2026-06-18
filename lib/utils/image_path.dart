@@ -14,6 +14,13 @@ class ImagePath {
   static const String _profileSvgIconPath = 'assets/profile/Svg';
   static const String _profileTempPngImgPath = 'assets/profile/tempPngImg';
   static const String _settingsSvgIconPath = 'assets/svg_icons/settings';
+  static const String _sharePath = 'assets/share';
+
+  /// ------------------------- Share Panel (reel share) ----------------
+  static const String shareWhatsApp = '$_sharePath/whatsapp.png';
+  static const String shareMessages = '$_sharePath/messages.svg';
+  static const String shareInstagram = '$_sharePath/instagram.svg';
+  static const String shareCopyLink = '$_sharePath/copy_link.svg';
 
   /// ------------------------- Office Images ----------------
   static const String englishLanguageIcon =

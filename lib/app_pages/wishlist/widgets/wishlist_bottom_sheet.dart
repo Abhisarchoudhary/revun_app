@@ -8,6 +8,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:revun/app_pages/wishlist/cubit/wishlist_cubit.dart';
 import 'package:revun/app_pages/wishlist/cubit/wishlist_state.dart';
 import 'package:revun/app_pages/wishlist/widgets/property_saved_pop_up.dart';
+import 'package:revun/common_widget/app_common_button.dart';
 import 'package:revun/common_widget/create_wishlist_pop_widget.dart';
 import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/routes/app_pages.dart';
@@ -28,10 +29,16 @@ class WishlistBottomSheet extends StatefulWidget {
   /// (Properties screens → PROPERTY, reels screen → REEL).
   final WishlistType type;
 
+  /// Property id behind a saved reel. When [type] is REEL and this is set, the
+  /// "Save Property" button lets the user also save that property — the sheet
+  /// switches to PROPERTY mode (see [_switchToProperty]).
+  final String? linkedPropertyId;
+
   const WishlistBottomSheet({
     super.key,
     required this.propertyId,
     this.type = WishlistType.PROPERTY,
+    this.linkedPropertyId,
   });
 
   @override
@@ -44,16 +51,39 @@ class _WishlistBottomSheetState extends State<WishlistBottomSheet> {
 
   int tapItemIndex = -1;
 
+  /// Active mode + item id. Start from the widget, but the "Save Property"
+  /// button can flip these from REEL → PROPERTY at runtime.
+  late WishlistType _type;
+  late String _itemId;
+
   @override
   void initState() {
+    _type = widget.type;
+    _itemId = widget.propertyId;
     overlayState = Overlay.of(context);
     // Load the library set matching the calling screen (property vs reel).
     context
         .read<WishListCubit>()
-        .getAllWishlistApiCall(type: widget.type)
+        .getAllWishlistApiCall(type: _type)
         .then((value) => setState(() {}));
 
     super.initState();
+  }
+
+  /// "Save Property" (REEL mode): also like the property behind the reel and
+  /// switch the sheet to PROPERTY mode so the user can file it into a property
+  /// wishlist.
+  Future<void> _switchToProperty() async {
+    final propId = widget.linkedPropertyId;
+    if (propId == null || propId.isEmpty) return;
+    setState(() {
+      _type = WishlistType.PROPERTY;
+      _itemId = propId;
+    });
+    final cubit = context.read<WishListCubit>();
+    await cubit.addToLikedApiCall(propId, type: WishlistType.PROPERTY);
+    await cubit.getAllWishlistApiCall(type: WishlistType.PROPERTY);
+    if (mounted) setState(() {});
   }
 
   @override
@@ -125,13 +155,38 @@ class _WishlistBottomSheetState extends State<WishlistBottomSheet> {
                               ),
                             ),
                             24.verticalSpace,
-                            Text(
-                              AppLocalizations.of(
-                                context,
-                              ).wishlistPropertySaved,
-                              style: AppTextStyleSU.semiBold18(
-                                AppColors.textBlackColor,
-                              ),
+                            Row(
+                              children: [
+                                Text(
+                                  _type == WishlistType.PROPERTY
+                                      ? AppLocalizations.of(
+                                        context,
+                                      ).wishlistPropertySaved
+                                      : "Video Saved",
+                                  style: AppTextStyleSU.semiBold18(
+                                    AppColors.textBlackColor,
+                                  ),
+                                ),
+                                const Spacer(),
+                                if (_type == WishlistType.REEL &&
+                                    (widget.linkedPropertyId?.isNotEmpty ??
+                                        false))
+                                  AppCommonButton(
+                                    text: "Save Property",
+                                    borderRadius: BorderRadius.circular(8),
+                                    borderWidth: 1.5,
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 20,
+                                    ),
+                                    fontStyle: AppTextStyleSU.semiBold16(
+                                      AppColors.primaryColor,
+                                    ),
+                                    height: 36,
+                                    backgroundColor: Colors.transparent,
+                                    borderColor: AppColors.primaryColor,
+                                    onPressed: _switchToProperty,
+                                  ),
+                              ],
                             ),
                             16.verticalSpace,
                             Row(
@@ -324,7 +379,7 @@ class _WishlistBottomSheetState extends State<WishlistBottomSheet> {
                                           Align(
                                             alignment: Alignment.center,
                                             child:
-                                                widget.type ==
+                                                _type ==
                                                         WishlistType.PROPERTY
                                                     ? SvgPicture.asset(
                                                       ImagePath
@@ -361,7 +416,7 @@ class _WishlistBottomSheetState extends State<WishlistBottomSheet> {
                                                       .read<WishListCubit>()
                                                       .createWishlistApiCall(
                                                         value,
-                                                        type: widget.type,
+                                                        type: _type,
                                                       );
                                                   // context.read<WishListCubit>().addToWishList(WishlistModel(name: value, propertyCount: 0,image: tempImage[getRandomBedUpTo3()]));
                                                 }
@@ -497,10 +552,6 @@ class _WishlistBottomSheetState extends State<WishlistBottomSheet> {
                                     int itemIndex = index + 1;
                                     return InkWell(
                                       onTap: () {
-                                        final debouncer = Debouncer(
-                                          milliseconds: 3000,
-                                        );
-                                        // context.read<WishListCubit>().updateSelectedWishListItems(itemIndex, true);
                                         setState(() {
                                           tapItemIndex = itemIndex;
                                         });
@@ -508,17 +559,24 @@ class _WishlistBottomSheetState extends State<WishlistBottomSheet> {
                                         context
                                             .read<WishListCubit>()
                                             .addToWishListApiCall(
-                                              [widget.propertyId],
+                                              [_itemId],
                                               allProperties[itemIndex].id
                                                   .toString(),
-                                              type: widget.type,
+                                              type: _type,
                                             );
 
                                         NavigationService.goBack;
-                                        debouncer.run(() => entry.remove());
 
-                                        // debouncer.run(() => NavigationService.goBack,);
-                                        // Future.delayed(Duration(seconds: 3),() => NavigationService.goBack,);
+                                        // PropertySavedPopUp confirmation is
+                                        // shown for properties only, not reels.
+                                        if (_type != WishlistType.PROPERTY) {
+                                          return;
+                                        }
+
+                                        final debouncer = Debouncer(
+                                          milliseconds: 3000,
+                                        );
+                                        debouncer.run(() => entry.remove());
                                         entry = OverlayEntry(
                                           builder:
                                               (_) => IgnorePointer(

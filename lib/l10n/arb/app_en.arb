@@ -377,6 +377,7 @@
   "unitFeatureShowMore": "Show More",
   "unitFeatureShowLess": "Show Less",
   "wishlistNoSavedProperties": "No Saved Properties Yet",
+  "wishlistNoSavedReels": "No Saved Reels Yet",
   "wishlistAddToYourWishlist": "Add to your wishlist",
   "wishlistMoveTo": "Move to",
   "wishlistNew": "New",
@@ -5561,5 +5562,12 @@
   "chooseRoleRealtorDesc": "Manage leads while Revun\nhandles paperwork.",
   "reelsNoReelsAvailable": "No reels available",
   "reelsSharePropertyPrefix": "Check out this property:",
+  "reelsShareSaveAndNext": "Save & Next",
+  "reelsShareShareLabel": "Share",
+  "reelsShareCopyLink": "Copy link",
+  "reelsShareLinkCopied": "Link copied",
+  "reelsTourRemoved": "Tour removed",
+  "reelsTourSavedAgain": "Tour saved again",
+  "reelsUndo": "Undo",
   "scheduleTourAutoCancels": "Auto Cancels:"
 }

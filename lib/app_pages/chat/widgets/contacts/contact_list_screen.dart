@@ -1,35 +1,46 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:fluttertoast/fluttertoast.dart';
-import 'package:revun/api/api_service/chat_services.dart';
-import 'package:revun/app_pages/chat/cubit/chat/chat_cubit.dart';
 import 'package:revun/app_pages/chat/cubit/contact_list/contact_list_cubit.dart';
 import 'package:revun/app_pages/chat/cubit/contact_list/contact_list_state.dart';
 import 'package:revun/app_pages/chat/model/contact_model.dart';
-import 'package:revun/app_pages/chat/widgets/chat/channel_page.dart';
+import 'package:revun/app_pages/chat/utils/chat_navigator.dart';
+import 'package:revun/common_widget/app_common_button.dart';
 import 'package:revun/l10n/gen/app_localizations.dart';
+import 'package:revun/models/reels/reel.dart';
 import 'package:revun/routes/app_pages.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
+import 'package:revun/utils/image_path.dart';
 import 'package:revun/utils/navigation.dart';
-import 'package:stream_chat_flutter/stream_chat_flutter.dart';
+import 'package:share_plus/share_plus.dart';
 
 class ContactListScreen extends StatelessWidget {
-  const ContactListScreen({super.key});
+  /// When non-null, the screen runs in *share-reel* mode: contacts get
+  /// checkboxes, an external share-apps panel shows while nothing is ticked,
+  /// and a "Save & Next" CTA sends [shareReel] to every ticked contact. When
+  /// null, it's the default single-pick chat flow (taps return the contact).
+  final Reel? shareReel;
+
+  const ContactListScreen({super.key, this.shareReel});
 
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (context) => ContactListCubit()..loadContacts(),
-      child: const _ContactListScreenBody(),
+      child: _ContactListScreenBody(shareReel: shareReel),
     );
   }
 }
 
 class _ContactListScreenBody extends StatefulWidget {
-  const _ContactListScreenBody();
+  final Reel? shareReel;
+
+  const _ContactListScreenBody({this.shareReel});
 
   @override
   State<_ContactListScreenBody> createState() => _ContactListScreenBodyState();
@@ -37,7 +48,12 @@ class _ContactListScreenBody extends StatefulWidget {
 
 class _ContactListScreenBodyState extends State<_ContactListScreenBody> {
   final TextEditingController _searchController = TextEditingController();
-  bool _isCreatingChannel = false;
+
+  /// Guards Save & Next while the reel is being sent (it does one network
+  /// round-trip per contact) to block double-taps.
+  bool _sending = false;
+
+  bool get _isShareMode => widget.shareReel != null;
 
   @override
   void dispose() {
@@ -45,70 +61,49 @@ class _ContactListScreenBodyState extends State<_ContactListScreenBody> {
     super.dispose();
   }
 
-  Future<void> _onContactTap(ContactModel contact) async {
-    if (_isCreatingChannel) return;
-
-    setState(() => _isCreatingChannel = true);
-
-    try {
-      final chatState = context.read<ChatCubit>().state;
-      if (!chatState.isConnected || chatState.client == null) {
-        Fluttertoast.showToast(
-          msg: AppLocalizations.of(context).chatNotConnected,
-        );
-        return;
-      }
-
-      // Create or get one-to-one channel via backend API
-      final response = await ChatService.getOrCreateOneToOneChannel(
-        otherUserId: contact.id,
-        otherUserType: 'user',
-      );
-
-      if (response == null || response.data == null) {
-        Fluttertoast.showToast(
-          msg: AppLocalizations.of(context).chatFailedToCreateChannel,
-        );
-        return;
-      }
-
-      final channelData = response.data!;
-
-      // Use the stream channel ID to open the channel via Stream SDK
-      final client = chatState.client!;
-      final channel = client.channel(
-        channelData.streamChannelType,
-        id: channelData.channelId,
-      );
-      await channel.watch();
-
-      if (!mounted) return;
-
-      Navigator.push(
-        context,
-        MaterialPageRoute(
-          builder:
-              (_) => StreamChat(
-                client: client,
-                child: StreamChannel(
-                  channel: channel,
-                  child: const ChannelPage(),
-                ),
-              ),
-        ),
-      );
-    } catch (e) {
-      debugPrint('Failed to open chat: $e');
-      if (mounted) {
-        Fluttertoast.showToast(
-          msg: AppLocalizations.of(context).chatFailedToOpenChat,
-        );
-      }
-    } finally {
-      if (mounted) {
-        setState(() => _isCreatingChannel = false);
-      }
+  /// Share mode → tick/untick the contact. Chat mode → return the chosen
+  /// contact to the caller; opening the chat is the caller's job (see
+  /// ChatNavigator.openOneToOneChat).
+  void _onContactTap(ContactModel contact) {
+    if (_isShareMode) {
+      context.read<ContactListCubit>().toggleSelection(contact.id);
+    } else {
+      Navigator.of(context).pop(contact);
     }
+  }
+
+  /// Send the reel to every ticked contact, then open the first chat.
+  Future<void> _onSaveAndNext(List<ContactModel> selected) async {
+    if (selected.isEmpty || _sending) return;
+    setState(() => _sending = true);
+    await ChatNavigator.shareReelToContacts(
+      context,
+      selected,
+      widget.shareReel!,
+    );
+    if (mounted) setState(() => _sending = false);
+  }
+
+  /// Native OS share sheet (lists WhatsApp / Messages / Instagram etc.).
+  void _shareViaApps() {
+    final reel = widget.shareReel;
+    final url = reel?.url;
+    if (url == null || url.isEmpty) return;
+    final address = reel?.property?.address;
+    final text =
+        (address != null && address.isNotEmpty)
+            ? '${AppLocalizations.of(context).reelsSharePropertyPrefix} $address\n$url'
+            : url;
+    SharePlus.instance.share(ShareParams(text: text));
+  }
+
+  void _copyLink() {
+    final url = widget.shareReel?.url;
+    if (url == null || url.isEmpty) return;
+    Clipboard.setData(ClipboardData(text: url));
+    Fluttertoast.showToast(
+      msg: AppLocalizations.of(context).reelsShareLinkCopied,
+    );
   }
 
   @override
@@ -153,8 +148,135 @@ class _ContactListScreenBodyState extends State<_ContactListScreenBody> {
                 },
               ),
             ),
+            if (_isShareMode)
+              BlocBuilder<ContactListCubit, ContactListState>(
+                buildWhen:
+                    (prev, curr) => prev.selectedIds != curr.selectedIds,
+                builder: (context, state) {
+                  return state.selectedIds.isEmpty
+                      ? _buildSharePanel()
+                      : _buildSaveAndNextBar(state.selectedContacts);
+                },
+              ),
           ],
         ),
+      ),
+    );
+  }
+
+  /// External share-apps row (Figma 1325-18023): shown while no contact is
+  /// ticked. Brand buttons open the native share sheet; Copy link copies the
+  /// reel URL.
+  Widget _buildSharePanel() {
+    return Container(
+      width: double.infinity,
+      decoration: const BoxDecoration(
+        color: Colors.white,
+        border: Border(
+          top: BorderSide(color: AppColors.backButtonBorderColor),
+        ),
+      ),
+      padding: EdgeInsets.only(top: 12.h, bottom: 16.h),
+      child: SingleChildScrollView(
+        scrollDirection: Axis.horizontal,
+        padding: EdgeInsets.symmetric(horizontal: 16.w),
+        child: Row(
+          children: [
+            _shareAppButton(
+              label: 'WhatsApp',
+              child: Image.asset(ImagePath.shareWhatsApp, fit: BoxFit.contain),
+              onTap: _shareViaApps,
+            ),
+            16.horizontalSpace,
+            _shareAppButton(
+              label: 'Messages',
+              child: SvgPicture.asset(ImagePath.shareMessages),
+              onTap: _shareViaApps,
+            ),
+            16.horizontalSpace,
+            _shareAppButton(
+              label: 'Instagram',
+              child: SvgPicture.asset(ImagePath.shareInstagram),
+              onTap: _shareViaApps,
+            ),
+            16.horizontalSpace,
+            _shareAppButton(
+              label: AppLocalizations.of(context).reelsShareShareLabel,
+              bordered: true,
+              child: _copyIcon(),
+              onTap: _shareViaApps,
+            ),
+            16.horizontalSpace,
+            _shareAppButton(
+              label: AppLocalizations.of(context).reelsShareCopyLink,
+              bordered: true,
+              child: _copyIcon(),
+              onTap: _copyLink,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _copyIcon() {
+    return Padding(
+      padding: EdgeInsets.all(12.r),
+      child: SvgPicture.asset(
+        ImagePath.shareCopyLink,
+        colorFilter: const ColorFilter.mode(
+          AppColors.primaryColor,
+          BlendMode.srcIn,
+        ),
+      ),
+    );
+  }
+
+  Widget _shareAppButton({
+    required String label,
+    required Widget child,
+    required VoidCallback onTap,
+    bool bordered = false,
+  }) {
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: onTap,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Container(
+            width: 56.r,
+            height: 56.r,
+            clipBehavior: Clip.antiAlias,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(8.r),
+              border:
+                  bordered
+                      ? Border.all(color: AppColors.backButtonBorderColor)
+                      : null,
+            ),
+            child: child,
+          ),
+          8.verticalSpace,
+          Text(label, style: AppTextStyleSU.regular12(AppColors.primaryText)),
+        ],
+      ),
+    );
+  }
+
+  /// Navy "Save & Next" CTA shown once at least one contact is ticked.
+  Widget _buildSaveAndNextBar(List<ContactModel> selected) {
+    return Padding(
+      padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 16.h),
+      child: AppCommonButton(
+        text: AppLocalizations.of(context).reelsShareSaveAndNext,
+        onPressed: () => _onSaveAndNext(selected),
+        isLoading: _sending,
+        backgroundColor: AppColors.primaryColor,
+        borderColor: AppColors.primaryColor,
+        borderRadius: BorderRadius.circular(28.r),
+        fontStyle: AppTextStyleSU.semiBold16(AppColors.textWhiteColor),
+        height: 56.h,
       ),
     );
   }
@@ -213,14 +335,24 @@ class _ContactListScreenBodyState extends State<_ContactListScreenBody> {
           _buildActionItems(),
           if (state.favorites.isNotEmpty) ...[
             _buildSectionHeader(AppLocalizations.of(context).chatFavorites),
-            ...state.favorites.map((contact) => _buildContactTile(contact)),
+            ...state.favorites.map(
+              (contact) => _buildContactTile(
+                contact,
+                state.selectedIds.contains(contact.id),
+              ),
+            ),
           ],
           ...state.groupedContacts.entries.map((entry) {
             return Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 _buildSectionHeader(entry.key),
-                ...entry.value.map((contact) => _buildContactTile(contact)),
+                ...entry.value.map(
+                  (contact) => _buildContactTile(
+                    contact,
+                    state.selectedIds.contains(contact.id),
+                  ),
+                ),
               ],
             );
           }),
@@ -230,16 +362,18 @@ class _ContactListScreenBodyState extends State<_ContactListScreenBody> {
   }
 
   Widget _buildActionItems() {
+    final newContactTile = _buildActionTile(
+      icon: Icons.person_add_outlined,
+      title: AppLocalizations.of(context).chatNewContact,
+      onTap: () {
+        NavigationService.navigateTo(AppRoutes.createContactScreen);
+      },
+    );
+    // Share-reel flow shows only "New contact" (Figma 1325-17817 / 18051).
+    if (_isShareMode) return newContactTile;
     return Column(
       children: [
-        _buildActionTile(
-          icon: Icons.person_add_outlined,
-          title: AppLocalizations.of(context).chatNewContact,
-          onTap: () {
-            // TODO: Navigate to new contact screen
-            NavigationService.navigateTo(AppRoutes.createContactScreen);
-          },
-        ),
+        newContactTile,
         _buildActionTile(
           icon: Icons.group_add_outlined,
           title: AppLocalizations.of(context).chatCreateGroupChat,
@@ -295,7 +429,7 @@ class _ContactListScreenBodyState extends State<_ContactListScreenBody> {
     );
   }
 
-  Widget _buildContactTile(ContactModel contact) {
+  Widget _buildContactTile(ContactModel contact, bool selected) {
     return InkWell(
       onTap: () => _onContactTap(contact),
       child: Padding(
@@ -312,9 +446,29 @@ class _ContactListScreenBodyState extends State<_ContactListScreenBody> {
                 overflow: TextOverflow.ellipsis,
               ),
             ),
+            if (_isShareMode) _buildCheckbox(selected),
           ],
         ),
       ),
+    );
+  }
+
+  Widget _buildCheckbox(bool selected) {
+    return Container(
+      width: 24.r,
+      height: 24.r,
+      decoration: BoxDecoration(
+        color: selected ? AppColors.primaryColor : Colors.transparent,
+        borderRadius: BorderRadius.circular(6.r),
+        border: Border.all(
+          color: selected ? AppColors.primaryColor : AppColors.activeBorderColor,
+          width: 1.5,
+        ),
+      ),
+      child:
+          selected
+              ? Icon(Icons.check, size: 16.sp, color: AppColors.textWhiteColor)
+              : null,
     );
   }
 

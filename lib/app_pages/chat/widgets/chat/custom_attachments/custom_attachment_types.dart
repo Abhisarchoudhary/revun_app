@@ -10,6 +10,7 @@ class CustomAttachmentTypes {
   static const String media = 'custom_media';
   static const String documents = 'custom_documents';
   static const String fundRequest = 'custom_fund_request';
+  static const String tour = 'custom_tour';
 }
 
 /// Helper class to create custom attachments
@@ -129,6 +130,36 @@ class CustomAttachmentBuilder {
         if (documentUrl != null) 'document_url': documentUrl,
         if (fileSizeBytes != null) 'file_size_bytes': fileSizeBytes,
         if (previewUrl != null) 'preview_url': previewUrl,
+      },
+    );
+  }
+
+  /// Create a tour/reel attachment (a shared reel rendered as a property
+  /// preview bubble in chat).
+  static Attachment createTourAttachment({
+    required String reelId,
+    String? url,
+    String? thumbnailUrl,
+    num? price,
+    String? currency,
+    String? bedrooms,
+    num? bathrooms,
+    String? propertyId,
+    String? address,
+  }) {
+    return Attachment(
+      type: CustomAttachmentTypes.tour,
+      uploadState: const UploadState.success(),
+      extraData: {
+        'reel_id': reelId,
+        if (url != null) 'url': url,
+        if (thumbnailUrl != null) 'thumbnail_url': thumbnailUrl,
+        if (price != null) 'price': price,
+        if (currency != null) 'currency': currency,
+        if (bedrooms != null) 'bedrooms': bedrooms,
+        if (bathrooms != null) 'bathrooms': bathrooms,
+        if (propertyId != null) 'property_id': propertyId,
+        if (address != null) 'address': address,
       },
     );
   }

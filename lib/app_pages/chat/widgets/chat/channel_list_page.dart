@@ -6,6 +6,8 @@ import 'package:revun/app_pages/chat/cubit/chat/chat_cubit.dart';
 import 'package:revun/app_pages/chat/cubit/channel_list/channel_list_cubit.dart';
 import 'package:revun/app_pages/chat/cubit/channel_list/channel_list_state.dart';
 import 'package:revun/app_pages/chat/cubit/chat_search/chat_search_cubit.dart';
+import 'package:revun/app_pages/chat/model/contact_model.dart';
+import 'package:revun/app_pages/chat/utils/chat_navigator.dart';
 import 'package:revun/app_pages/chat/widgets/contacts/contact_list_screen.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
@@ -143,7 +145,7 @@ class _ChannelListPageState extends State<ChannelListPage>
         _buildCircularIconButton(
           icon: Icons.add,
           onPressed: () async {
-            await Navigator.push(
+            final contact = await Navigator.push<ContactModel?>(
               context,
               MaterialPageRoute(
                 builder:
@@ -153,6 +155,10 @@ class _ChannelListPageState extends State<ChannelListPage>
                     ),
               ),
             );
+            // Chosen contact → open the chat here (the contact list just returns it).
+            if (contact != null && context.mounted) {
+              await ChatNavigator.openOneToOneChat(context, contact);
+            }
             // Refresh channel list when returning from contact screen
             _channelListCubit?.refresh();
           },

@@ -1,5 +1,6 @@
 import 'dart:ui';
 
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -35,19 +36,36 @@ class WishlistTabContent extends StatefulWidget {
 }
 
 class _WishlistTabContentState extends State<WishlistTabContent> {
+  /// True while this tab's library set is being fetched. The widget remounts
+  /// on every tab switch (keyed by tab index), so this resets to true and shows
+  /// a loader for each switch until that tab's API call returns.
+  bool _loading = true;
+
   @override
   void initState() {
     super.initState();
-    // Load the library set for this tab's type — sends type=REEL or
-    // type=PROPERTY explicitly based on which WishlistType was passed.
-    context.read<WishListCubit>().getAllWishlistApiCall(type: widget.type);
+    _loadWishlist();
+  }
+
+  // Load the library set for this tab's type — sends type=REEL or
+  // type=PROPERTY explicitly based on which WishlistType was passed.
+  Future<void> _loadWishlist() async {
+    await context.read<WishListCubit>().getAllWishlistApiCall(
+      type: widget.type,
+    );
+    if (mounted) setState(() => _loading = false);
   }
 
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<WishListCubit, WishListState>(
       builder: (context, state) {
-        List<AllWishlistData> fullWishList = state.getAllWishlistModel?.data ?? [];
+        // Cupertino loader while this tab's data is loading after a switch.
+        if (_loading) {
+          return const Center(child: CupertinoActivityIndicator());
+        }
+        List<AllWishlistData> fullWishList =
+            state.getAllWishlistModel?.data ?? [];
         if (fullWishList.isEmpty) {
           return AppLoader();
         }
@@ -98,17 +116,20 @@ class _WishlistTabContentState extends State<WishlistTabContent> {
                                         ),
                                     itemBuilder: (context, index) {
                                       if (index >=
-                                          (state.getAllWishlistModel?.data?[0]
+                                          (state
+                                                  .getAllWishlistModel
+                                                  ?.data?[0]
                                                   .count ??
                                               0)) {
                                         return Container(
                                           height: double.infinity,
-                                          color:
-                                              AppColors.lightGrayBorderColor,
+                                          color: AppColors.lightGrayBorderColor,
                                         );
                                       }
                                       final propertyThumbs =
-                                          state.getAllWishlistModel?.data?[0]
+                                          state
+                                              .getAllWishlistModel
+                                              ?.data?[0]
                                               .properties ??
                                           const <String>[];
                                       final url =
@@ -237,12 +258,12 @@ class _WishlistTabContentState extends State<WishlistTabContent> {
                                         begin: Alignment.topCenter,
                                         end: Alignment.bottomCenter,
                                         colors: [
-                                          Color(0xFF1154B3).withValues(
-                                            alpha: 0.2,
-                                          ),
-                                          Color(0xFF001D3D).withValues(
-                                            alpha: 0.6,
-                                          ),
+                                          Color(
+                                            0xFF1154B3,
+                                          ).withValues(alpha: 0.2),
+                                          Color(
+                                            0xFF001D3D,
+                                          ).withValues(alpha: 0.6),
                                         ],
                                       ),
                                     ),
@@ -528,6 +549,7 @@ class _WishlistTabContentState extends State<WishlistTabContent> {
                       ? Image.asset(
                         tempImage[0],
                         height: double.infinity,
+                        width: double.infinity,
                         fit: BoxFit.cover,
                       )
                       : AppCacheImage(
@@ -540,6 +562,7 @@ class _WishlistTabContentState extends State<WishlistTabContent> {
                                 ? tempImage[0]
                                 : fullWishList[index].properties?.first,
                         height: double.infinity,
+                        width: double.infinity,
                         fit: BoxFit.cover,
                       ),
                   ClipRRect(

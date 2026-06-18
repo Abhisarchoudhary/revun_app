@@ -2359,6 +2359,12 @@ abstract class AppLocalizations {
   /// **'No Saved Properties Yet'**
   String get wishlistNoSavedProperties;
 
+  /// No description provided for @wishlistNoSavedReels.
+  ///
+  /// In en, this message translates to:
+  /// **'No Saved Reels Yet'**
+  String get wishlistNoSavedReels;
+
   /// No description provided for @wishlistAddToYourWishlist.
   ///
   /// In en, this message translates to:
@@ -33462,6 +33468,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Check out this property:'**
   String get reelsSharePropertyPrefix;
+
+  /// No description provided for @reelsShareSaveAndNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Save & Next'**
+  String get reelsShareSaveAndNext;
+
+  /// No description provided for @reelsShareShareLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get reelsShareShareLabel;
+
+  /// No description provided for @reelsShareCopyLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy link'**
+  String get reelsShareCopyLink;
+
+  /// No description provided for @reelsShareLinkCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Link copied'**
+  String get reelsShareLinkCopied;
+
+  /// No description provided for @reelsTourRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Tour removed'**
+  String get reelsTourRemoved;
+
+  /// No description provided for @reelsTourSavedAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Tour saved again'**
+  String get reelsTourSavedAgain;
+
+  /// No description provided for @reelsUndo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get reelsUndo;
 
   /// No description provided for @scheduleTourAutoCancels.
   ///

@@ -1,12 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:revun/app_pages/chat/widgets/contacts/contact_list_screen.dart';
 import 'package:revun/app_pages/property_details/property_action_helper.dart';
 import 'package:revun/app_pages/reels/cubit/reels_cubit.dart';
 import 'package:revun/app_pages/reels/cubit/reels_state.dart';
 import 'package:revun/app_pages/reels/reels_preferences_view.dart';
 import 'package:revun/app_pages/reels/reels_preload_service.dart';
 import 'package:revun/app_pages/reels/widgets/reel_item.dart';
+import 'package:revun/app_pages/reels/widgets/reel_toast.dart';
 import 'package:revun/app_pages/profile_view/profile_screen.dart';
 import 'package:revun/app_pages/wishlist/cubit/wishlist_cubit.dart';
 import 'package:revun/app_pages/wishlist/widgets/wishlist_bottom_sheet.dart';
@@ -17,7 +19,6 @@ import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_enums.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/navigation.dart';
-import 'package:share_plus/share_plus.dart';
 import 'package:video_player/video_player.dart';
 
 /// Instagram-style full-screen reels feed. Replaces the Tours tab in the
@@ -85,6 +86,10 @@ class _ReelsBodyState extends State<_ReelsBody> {
 
   /// Space the CTA buttons need so they sit above the bottom navigation bar.
   static const double _navBarClearance = 90;
+
+  /// Ids of reels saved this session — drives the bookmark fill and lets Undo
+  /// restore a just-removed save. (The feed API doesn't return a liked flag.)
+  final Set<String> _savedReelIds = {};
 
   @override
   void initState() {
@@ -220,34 +225,89 @@ class _ReelsBodyState extends State<_ReelsBody> {
 
   /// Bookmark tap: like the reel, then open the wishlist picker in REEL mode
   /// (same flow as the property heart in Property Details).
+  /// Bookmark is a toggle. Not saved → like it + open the wishlist picker.
+  /// Already saved → remove the like and offer Undo via a bottom toast.
+  Future<void> _onSaveTap(Reel reel) async {
+    final reelId = reel.id;
+    if (reelId == null || reelId.isEmpty) return;
+    if (_savedReelIds.contains(reelId)) {
+      _unsaveReel(reel);
+    } else {
+      await _saveReel(reel);
+    }
+  }
+
   Future<void> _saveReel(Reel reel) async {
     final reelId = reel.id;
     if (reelId == null || reelId.isEmpty) return;
+    setState(() => _savedReelIds.add(reelId));
     await context.read<WishListCubit>().addToLikedApiCall(
       reelId,
       type: WishlistType.REEL,
     );
     if (!mounted) return;
+    _openReelWishlistSheet(reel);
+  }
+
+  /// Wishlist picker for a saved reel — lets the user file it into a wishlist.
+  void _openReelWishlistSheet(Reel reel) {
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
       barrierColor: Colors.transparent,
       builder:
-          (_) =>
-              WishlistBottomSheet(propertyId: reelId, type: WishlistType.REEL),
+          (_) => WishlistBottomSheet(
+            propertyId: reel.id ?? '',
+            type: WishlistType.REEL,
+            linkedPropertyId: reel.property?.id,
+          ),
     );
   }
 
-  void _shareReel(Reel reel) {
-    final url = reel.url;
-    if (url == null || url.isEmpty) return;
-    final address = reel.property?.address;
-    final text =
-        address != null && address.isNotEmpty
-            ? '${AppLocalizations.of(context).reelsSharePropertyPrefix} $address\n$url'
-            : url;
-    SharePlus.instance.share(ShareParams(text: text));
+  /// Unsave: remove from liked, then show a "Tour removed" toast with Undo.
+  Future<void> _unsaveReel(Reel reel) async {
+    final reelId = reel.id!;
+    setState(() => _savedReelIds.remove(reelId));
+    await context.read<WishListCubit>().removeLikedApiCall(
+      [reelId],
+      type: WishlistType.REEL,
+    );
+    if (!mounted) return;
+    showReelToast(
+      context,
+      message: AppLocalizations.of(context).reelsTourRemoved,
+      actionLabel: AppLocalizations.of(context).reelsUndo,
+      onAction: () => _resaveReel(reel),
+    );
+  }
+
+  /// Undo of an unsave: re-like via the API and confirm with a toast.
+  Future<void> _resaveReel(Reel reel) async {
+    final reelId = reel.id!;
+    setState(() => _savedReelIds.add(reelId));
+    await context.read<WishListCubit>().addToLikedApiCall(
+      reelId,
+      type: WishlistType.REEL,
+    );
+    if (!mounted) return;
+    // Reopen the wishlist picker (toast floats over it, per Figma 2055-16832)
+    // so the user can move the re-saved reel into a wishlist.
+    _openReelWishlistSheet(reel);
+    showReelToast(
+      context,
+      message: AppLocalizations.of(context).reelsTourSavedAgain,
+    );
+  }
+
+  /// Share tap: open the contact picker in share-reel mode. The picker lets
+  /// the user tick contacts (Save & Next sends the reel to each chat) or share
+  /// externally via the bottom apps panel.
+  void _openShareContacts(Reel reel) {
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => ContactListScreen(shareReel: reel)),
+    );
   }
 
   @override
@@ -290,10 +350,14 @@ class _ReelsBodyState extends State<_ReelsBody> {
                 reel: reel,
                 controller: _controllers[index],
                 isActive: index == _currentIndex,
-                bottomInset: _navBarClearance.h,
+                // Clear the bottom nav bar only in the feed; a standalone reel
+                // (opened from chat / wishlist) has no nav bar, so anchor the
+                // bottom UI to the screen edge.
+                bottomInset: widget.enablePagination ? _navBarClearance.h : 0,
+                isSaved: _savedReelIds.contains(reel.id),
                 onLike: (liked) => cubit.toggleLike(index, liked),
-                onShare: () => _shareReel(reel),
-                onSave: () => _saveReel(reel),
+                onShare: () => _openShareContacts(reel),
+                onSave: () => _onSaveTap(reel),
                 onPropertyTap: () => _openProperty(reel.property?.id),
                 onAgentTap: () => _openAgent(reel),
                 onReserve:

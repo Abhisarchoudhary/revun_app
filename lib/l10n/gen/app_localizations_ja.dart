@@ -1144,6 +1144,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get wishlistNoSavedProperties => '保存された物件はまだありません';
 
   @override
+  String get wishlistNoSavedReels => 'No Saved Reels Yet';
+
+  @override
   String get wishlistAddToYourWishlist => 'ウィッシュリストに追加';
 
   @override
@@ -17113,6 +17116,27 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get reelsSharePropertyPrefix => 'この物件をチェック：';
+
+  @override
+  String get reelsShareSaveAndNext => 'Save & Next';
+
+  @override
+  String get reelsShareShareLabel => 'Share';
+
+  @override
+  String get reelsShareCopyLink => 'Copy link';
+
+  @override
+  String get reelsShareLinkCopied => 'Link copied';
+
+  @override
+  String get reelsTourRemoved => 'Tour removed';
+
+  @override
+  String get reelsTourSavedAgain => 'Tour saved again';
+
+  @override
+  String get reelsUndo => 'Undo';
 
   @override
   String get scheduleTourAutoCancels => '自動キャンセル：';

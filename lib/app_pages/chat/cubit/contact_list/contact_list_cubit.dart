@@ -65,6 +65,13 @@ class ContactListCubit extends Cubit<ContactListState> {
     emit(state.copyWith(searchQuery: query, filteredContacts: filtered));
   }
 
+  /// Toggle whether [contactId] is ticked in multi-select (reel share) mode.
+  void toggleSelection(String contactId) {
+    final updated = Set<String>.from(state.selectedIds);
+    if (!updated.add(contactId)) updated.remove(contactId);
+    emit(state.copyWith(selectedIds: updated));
+  }
+
   /// Toggle favorite status of a contact
   void toggleFavorite(String contactId) {
     final updatedContacts =

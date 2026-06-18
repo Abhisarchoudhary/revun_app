@@ -1172,6 +1172,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get wishlistNoSavedProperties => 'لا توجد عقارات محفوظة بعد';
 
   @override
+  String get wishlistNoSavedReels => 'No Saved Reels Yet';
+
+  @override
   String get wishlistAddToYourWishlist => 'أضف إلى قائمة رغباتك';
 
   @override
@@ -17669,6 +17672,27 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get reelsSharePropertyPrefix => 'اطّلع على هذا العقار:';
+
+  @override
+  String get reelsShareSaveAndNext => 'Save & Next';
+
+  @override
+  String get reelsShareShareLabel => 'Share';
+
+  @override
+  String get reelsShareCopyLink => 'Copy link';
+
+  @override
+  String get reelsShareLinkCopied => 'Link copied';
+
+  @override
+  String get reelsTourRemoved => 'Tour removed';
+
+  @override
+  String get reelsTourSavedAgain => 'Tour saved again';
+
+  @override
+  String get reelsUndo => 'Undo';
 
   @override
   String get scheduleTourAutoCancels => 'إلغاء تلقائي:';

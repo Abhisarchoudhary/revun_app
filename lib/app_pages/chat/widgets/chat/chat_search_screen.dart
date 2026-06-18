@@ -9,6 +9,7 @@ import 'package:revun/app_pages/chat/cubit/chat_search/chat_search_state.dart';
 import 'package:revun/app_pages/chat/model/call_log_entry.dart';
 import 'package:revun/app_pages/chat/model/contact_model.dart';
 import 'package:revun/app_pages/chat/utils.dart';
+import 'package:revun/app_pages/chat/utils/chat_navigator.dart';
 import 'package:revun/app_pages/chat/widgets/contacts/contact_list_screen.dart';
 import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
@@ -143,8 +144,8 @@ class _ChatSearchScreenState extends State<ChatSearchScreen> {
         SizedBox(width: 8.w),
         _buildCircularIconButton(
           icon: Icons.add,
-          onPressed: () {
-            Navigator.push(
+          onPressed: () async {
+            final contact = await Navigator.push<ContactModel?>(
               context,
               MaterialPageRoute(
                 builder: (_) => BlocProvider.value(
@@ -153,6 +154,9 @@ class _ChatSearchScreenState extends State<ChatSearchScreen> {
                 ),
               ),
             );
+            if (contact != null && context.mounted) {
+              await ChatNavigator.openOneToOneChat(context, contact);
+            }
           },
         ),
         SizedBox(width: 16.w),

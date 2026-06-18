@@ -1138,6 +1138,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get wishlistNoSavedProperties => '暂无已保存的房源';
 
   @override
+  String get wishlistNoSavedReels => 'No Saved Reels Yet';
+
+  @override
   String get wishlistAddToYourWishlist => '添加到您的心愿单';
 
   @override
@@ -16909,6 +16912,27 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get reelsSharePropertyPrefix => '看看这套房源：';
+
+  @override
+  String get reelsShareSaveAndNext => 'Save & Next';
+
+  @override
+  String get reelsShareShareLabel => 'Share';
+
+  @override
+  String get reelsShareCopyLink => 'Copy link';
+
+  @override
+  String get reelsShareLinkCopied => 'Link copied';
+
+  @override
+  String get reelsTourRemoved => 'Tour removed';
+
+  @override
+  String get reelsTourSavedAgain => 'Tour saved again';
+
+  @override
+  String get reelsUndo => 'Undo';
 
   @override
   String get scheduleTourAutoCancels => '自动取消：';

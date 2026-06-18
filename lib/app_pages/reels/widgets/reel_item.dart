@@ -22,6 +22,10 @@ class ReelItem extends StatefulWidget {
   /// Bottom inset so the CTA buttons clear the app's bottom navigation bar.
   final double bottomInset;
 
+  /// Whether this reel is currently saved (bookmark filled). Owned by the feed
+  /// so an Undo can restore it.
+  final bool isSaved;
+
   final ValueChanged<bool>? onLike;
   final VoidCallback? onShare;
   final VoidCallback? onReserve;
@@ -36,6 +40,7 @@ class ReelItem extends StatefulWidget {
     required this.controller,
     required this.isActive,
     this.bottomInset = 0,
+    this.isSaved = false,
     this.onLike,
     this.onShare,
     this.onReserve,
@@ -52,7 +57,6 @@ class ReelItem extends StatefulWidget {
 class _ReelItemState extends State<ReelItem> {
   bool _manuallyPaused = false;
   bool _liked = false;
-  bool _saved = false;
 
   @override
   void didUpdateWidget(covariant ReelItem oldWidget) {
@@ -316,7 +320,7 @@ class _ReelItemState extends State<ReelItem> {
         ),
         32.verticalSpace,
         Transform.flip(
-          flipX: true,
+          flipX: false,
           child: _railIcon(
             icon:
                 '''<svg width="24" height="22" viewBox="0 0 24 22" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -329,7 +333,7 @@ class _ReelItemState extends State<ReelItem> {
         32.verticalSpace,
         _railIcon(
           icon:
-              _saved
+              widget.isSaved
                   ? '''<svg width="19" height="23" viewBox="0 0 19 23" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M1 6.6C1 4.63982 1 3.65972 1.38148 2.91103C1.71703 2.25247 2.25247 1.71703 2.91103 1.38148C3.65972 1 4.63982 1 6.6 1H11.7333C13.6935 1 14.6736 1 15.4223 1.38148C16.0809 1.71703 16.6163 2.25247 16.9519 2.91103C17.3333 3.65972 17.3333 4.63982 17.3333 6.6V22L9.16667 17.3333L1 22V6.6Z" fill="white" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
@@ -338,10 +342,7 @@ class _ReelItemState extends State<ReelItem> {
 <path d="M1 6.6C1 4.63982 1 3.65972 1.38148 2.91103C1.71703 2.25247 2.25247 1.71703 2.91103 1.38148C3.65972 1 4.63982 1 6.6 1H11.7333C13.6935 1 14.6736 1 15.4223 1.38148C16.0809 1.71703 16.6163 2.25247 16.9519 2.91103C17.3333 3.65972 17.3333 4.63982 17.3333 6.6V22L9.16667 17.3333L1 22V6.6Z" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
 ''',
-          onTap: () {
-            setState(() => _saved = !_saved);
-            widget.onSave?.call();
-          },
+          onTap: () => widget.onSave?.call(),
         ),
       ],
     );
@@ -367,17 +368,19 @@ class _ReelItemState extends State<ReelItem> {
           border: Border.all(color: AppColors.textWhiteColor, width: 2),
         ),
         clipBehavior: Clip.antiAlias,
-        child: (image != null && image.isNotEmpty)
-            ? CachedNetworkImage(
-                imageUrl: image,
-                fit: BoxFit.cover,
-                errorWidget: (_, __, ___) => Icon(
-                  Icons.person,
-                  color: AppColors.lightText,
-                  size: 26.sp,
-                ),
-              )
-            : Icon(Icons.person, color: AppColors.lightText, size: 26.sp),
+        child:
+            (image != null && image.isNotEmpty)
+                ? CachedNetworkImage(
+                  imageUrl: image,
+                  fit: BoxFit.cover,
+                  errorWidget:
+                      (_, __, ___) => Icon(
+                        Icons.person,
+                        color: AppColors.lightText,
+                        size: 26.sp,
+                      ),
+                )
+                : Icon(Icons.person, color: AppColors.lightText, size: 26.sp),
       ),
     );
   }
