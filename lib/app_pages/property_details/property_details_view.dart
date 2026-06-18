@@ -33,7 +33,7 @@ import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/models/properties_list_model.dart';
 import 'package:revun/models/property_details_model.dart';
 import 'package:revun/models/tour_and_task/tour_and_task.dart';
-import 'package:revun/services/branch_service.dart';
+import 'package:revun/services/chottu_link_service.dart';
 import 'package:revun/utils/constants.dart';
 import 'package:share_plus/share_plus.dart';
 
@@ -295,7 +295,7 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
                                               final images =
                                                   data?.imageUrls ?? [];
                                               final link =
-                                                  await BranchService.createPropertyLink(
+                                                  await ChottuLinkService.createPropertyLink(
                                                     propertyId:
                                                         widget.propertyId,
                                                     title: data?.address,

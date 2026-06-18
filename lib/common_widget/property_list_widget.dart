@@ -8,7 +8,7 @@ import 'package:revun/common_widget/app_cache_image.dart';
 import 'package:revun/config/static_function.dart';
 import 'package:revun/extensions/screen_dimensions.dart';
 import 'package:revun/l10n/gen/app_localizations.dart';
-import 'package:revun/services/branch_service.dart';
+import 'package:revun/services/chottu_link_service.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/constants.dart';
@@ -157,7 +157,7 @@ class _PropertyListWidgetState extends State<PropertyListWidget> {
                 onTap:
                     widget.onCompareTap ??
                     () async {
-                      final link = await BranchService.createPropertyLink(
+                      final link = await ChottuLinkService.createPropertyLink(
                         propertyId: widget.propertyId ?? '',
                         title: widget.address,
                         imageUrl: widget.image,

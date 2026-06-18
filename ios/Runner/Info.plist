@@ -115,12 +115,5 @@
 	<true/>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
-	<key>branch_key</key>
-	<string>key_live_lxsQmv1HTO8wH0FVuQgDUedgzriiDQEi</string>
-	<key>branch_universal_link_domains</key>
-	<array>
-		<string>18xvs.app.link</string>
-		<string>18xvs-alternate.app.link</string>
-	</array>
 </dict>
 </plist>

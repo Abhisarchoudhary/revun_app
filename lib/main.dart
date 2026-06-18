@@ -40,7 +40,7 @@ import 'package:revun/common_widget/voice_search_button.dart';
 import 'package:revun/config/preferences_manager.dart';
 import 'package:revun/firebase_options.dart';
 import 'package:revun/routes/app_pages.dart';
-import 'package:revun/services/branch_service.dart';
+import 'package:revun/services/chottu_link_service.dart';
 import 'package:revun/services/push_notification_service.dart';
 import 'package:revun/services/secure_storage_service.dart';
 import 'package:revun/theme/app_theme.dart';
@@ -142,9 +142,14 @@ Future<void> main() async {
       // Token + permission are requested on the home screen after login.
       await PushNotificationService.init();
 
-      // 🔗 Branch.io: init SDK + listen for property deep links.
-      await BranchService.init();
-      BranchService.listenDeepLinks();
+      // 🔗 Chottu Link: init SDK + listen for property deep links.
+      // Fire-and-forget — a hung or failed deep-link SDK init must NEVER block
+      // app startup (a bare `await` here stranded the app on the native splash).
+      // init() is self-guarded (timeout + catch); attach the listener only once
+      // it settles so deep links work when the SDK is ready.
+      unawaited(
+        ChottuLinkService.init().then((_) => ChottuLinkService.listenDeepLinks()),
+      );
 
       PreferencesManager.init().then((value) {
         // PreferencesManager.clear();
