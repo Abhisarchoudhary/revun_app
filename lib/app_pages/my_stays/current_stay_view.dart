@@ -7,14 +7,17 @@ import 'package:revun/app_pages/invite_tenant/pages/keys_access/keys_access_view
 import 'package:revun/app_pages/invite_tenant/pages/offer_information_view.dart';
 import 'package:revun/app_pages/my_investments/offers/offer_action_dialogs/offer_action_bottom_sheet.dart';
 import 'package:revun/app_pages/my_investments/offers/offer_action_dialogs/offer_decline_confirmation_dialog.dart';
+import 'package:revun/app_pages/my_stays/give_notice/choose_notice_type_view.dart';
 import 'package:revun/app_pages/my_stays/give_notice/counter_notice_view.dart';
 import 'package:revun/app_pages/my_stays/give_notice/leave_notice_signing_view.dart';
 import 'package:revun/app_pages/my_stays/give_notice/move_outnote_screen.dart';
+import 'package:revun/app_pages/my_stays/give_notice/notice_submitted_dialog.dart';
 import 'package:revun/app_pages/my_stays/maintenance/maintenance_current_stay_screen.dart';
 import 'package:revun/app_pages/my_stays/services/tenant_services_screen.dart';
 import 'package:revun/app_pages/my_stays/view/tenant_profile_view.dart';
 import 'package:revun/api/api_service/agent_services.dart';
 import 'package:revun/api/api_service/my_stays_service.dart';
+import 'package:revun/models/my_stays/document_signatures.dart';
 import 'package:revun/models/my_stays/leave_notice.dart';
 import 'package:revun/models/my_stays/occupant.dart';
 import 'package:revun/app_pages/profile_view/profile_screen.dart';
@@ -29,22 +32,45 @@ import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
 import 'package:revun/utils/navigation.dart';
 import 'package:revun/utils/svg_icon.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 
 ///Created by Lovepreet Singh on 29/04/26
 
 class CurrentStayView extends StatefulWidget {
   final Offer offer;
 
-  const CurrentStayView(this.offer, {super.key});
+  /// When true, the notice-submitted confirmation dialog is shown once this
+  /// screen first appears (used when arriving from the give-notice flow).
+  final bool showNoticeSubmittedDialog;
+  final NoticeType? noticeType;
+  final DateTime? terminationDate;
+
+  const CurrentStayView(
+    this.offer, {
+    super.key,
+    this.showNoticeSubmittedDialog = false,
+    this.noticeType,
+    this.terminationDate,
+  });
 
   @override
   State<CurrentStayView> createState() => _CurrentStayViewState();
 
   static String name = "current_stay_view";
 
-  static MaterialPageRoute route(offer) {
+  static MaterialPageRoute route(
+    offer, {
+    bool showNoticeSubmittedDialog = false,
+    NoticeType? noticeType,
+    DateTime? terminationDate,
+  }) {
     return MaterialPageRoute(
-      builder: (context) => CurrentStayView(offer),
+      builder: (context) => CurrentStayView(
+        offer,
+        showNoticeSubmittedDialog: showNoticeSubmittedDialog,
+        noticeType: noticeType,
+        terminationDate: terminationDate,
+      ),
       settings: RouteSettings(name: CurrentStayView.name),
     );
   }
@@ -61,12 +87,50 @@ class _CurrentStayViewState extends State<CurrentStayView> {
   bool _isLeaveNoticeLoading = false;
   bool _isRespondingNotice = false;
 
+  /// Live signer progress for the leave-notice document, fetched from
+  /// `GET /my-stays/documents/{id}/all-signatures`. The reserve's embedded
+  /// notice doesn't carry up-to-date signed counts, so the card's percentage
+  /// is read from here instead.
+  DocumentSignatures? _noticeSignatures;
+  bool _isNoticeSignaturesLoading = false;
+
+  static const String _kNoticeDocumentType = 'LEAVE_NOTICE';
+
+  /// Placeholder occupants shown (as shimmering bones) while the real data
+  /// loads, so the tenants row keeps its shape under [Skeletonizer].
+  static final List<Occupant> _kSkeletonOccupants = List.generate(
+    4,
+    (_) => const Occupant(firstName: 'Tenant', lastName: 'Name'),
+  );
+
+  /// Whether any of the screen's initial data is still loading. Drives the
+  /// shimmer (skeleton) over the content below the property image.
+  bool get _isLoading =>
+      _isLeaveNoticeLoading || _isOccupantsLoading || _isAgentLoading;
+
   @override
   void initState() {
     super.initState();
     _fetchAgent();
     _fetchOccupants();
-    _fetchLeaveNotice();
+    _fetchReserve();
+    _maybeShowNoticeSubmittedDialog();
+  }
+
+  void _maybeShowNoticeSubmittedDialog() {
+    if (!widget.showNoticeSubmittedDialog ||
+        widget.noticeType == null ||
+        widget.terminationDate == null) {
+      return;
+    }
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      NoticeSubmittedDialog.show(
+        context,
+        noticeType: widget.noticeType!,
+        terminationDate: widget.terminationDate!,
+      );
+    });
   }
 
   Future<void> _fetchAgent() async {
@@ -95,22 +159,67 @@ class _CurrentStayViewState extends State<CurrentStayView> {
     });
   }
 
-  Future<void> _fetchLeaveNotice() async {
+  /// Loads this stay's reservation from `GET /my-stays/reserves`. That single
+  /// response embeds everything the screen needs — including the
+  /// `leave_notices` list (with each notice's counter history) — so the leave
+  /// notice is read from here rather than via a separate
+  /// `GET /my-stays/leave-notices` call.
+  Future<void> _fetchReserve() async {
     final tenantId = widget.offer.tenantId;
     final propertyId = widget.offer.propertyId;
     if (tenantId == null || tenantId.isEmpty) return;
     if (propertyId == null || propertyId.isEmpty) return;
     setState(() => _isLeaveNoticeLoading = true);
-    // No status filter: the active notice may be PENDING or COUNTERED, and we
-    // need the latter so the tenant can respond to an owner's counter-notice.
-    final notices = await MyStaysService.getLeaveNotices(
+    final reserves = await MyStaysService.getReserves(
       tenantId: tenantId,
       propertyId: propertyId,
     );
     if (!mounted) return;
+    final reserve = reserves.isNotEmpty ? reserves.first : null;
+    // The embedded `leave_notices` list carries no status filter: the active
+    // notice may be PENDING or COUNTERED, and we need the latter so the tenant
+    // can respond to an owner's counter-notice.
+    final notices = reserve?.leaveNotices ?? const [];
     setState(() {
       _leaveNotice = notices.isNotEmpty ? notices.first : null;
       _isLeaveNoticeLoading = false;
+    });
+    if (_hasActiveNotice) _fetchNoticeSignatures();
+  }
+
+  /// Resolve the leave-notice document and load its signer progress so the
+  /// notice card shows the real signed percentage. Mirrors the resolution used
+  /// by [LeaveNoticeSigningView]: prefer the stay's documents, fall back to the
+  /// for-signing list.
+  Future<void> _fetchNoticeSignatures() async {
+    final stayId = widget.offer.id;
+    final propertyId = widget.offer.propertyId;
+    setState(() => _isNoticeSignaturesLoading = true);
+
+    String? documentId;
+    if (stayId != null && stayId.isNotEmpty) {
+      final docs = await MyStaysService.getLeaseDocuments(
+        stayId,
+        documentType: _kNoticeDocumentType,
+      );
+      if (docs.isNotEmpty) documentId = docs.first.id;
+    }
+    if (documentId == null) {
+      final pending = await MyStaysService.getDocumentsForSigning(
+        propertyId: propertyId,
+        documentType: _kNoticeDocumentType,
+      );
+      if (pending.isNotEmpty) documentId = pending.first.id;
+    }
+
+    final signatures = documentId == null
+        ? null
+        : await MyStaysService.getDocumentSignatures(documentId);
+
+    if (!mounted) return;
+    setState(() {
+      _noticeSignatures = signatures;
+      _isNoticeSignaturesLoading = false;
     });
   }
 
@@ -281,7 +390,9 @@ class _CurrentStayViewState extends State<CurrentStayView> {
                     ),
                   ),
                   32.verticalSpace,
-                  Padding(
+                  Skeletonizer(
+                    enabled: _isLoading,
+                    child: Padding(
                     padding: EdgeInsets.only(left: 16.w, right: 16.w),
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.start,
@@ -447,8 +558,8 @@ class _CurrentStayViewState extends State<CurrentStayView> {
                                     ),
                                   ),
                                   TextSpan(
-                                    text: _isOccupantsLoading
-                                        ? ""
+                                    text: _isLoading
+                                        ? " 3 Tenants"
                                         : "${_occupants.length} ${_occupants.length == 1 ? 'Tenant' : 'Tenants'}",
                                     style: AppTextStyleSU.regular16(
                                       AppColors.subTextColor,
@@ -479,24 +590,20 @@ class _CurrentStayViewState extends State<CurrentStayView> {
                           ],
                         ),
                         16.verticalSpace,
-                        if (_isOccupantsLoading)
-                          SizedBox(
-                            height: 136.h,
-                            child: const Center(
-                              child: CircularProgressIndicator(),
-                            ),
-                          )
-                        else
-                          SizedBox(
+                        SizedBox(
                             height: 136.h,
                             child: ListView.separated(
                               shrinkWrap: true,
                               scrollDirection: Axis.horizontal,
-                              itemCount: _occupants.length,
+                              itemCount: _isLoading
+                                  ? _kSkeletonOccupants.length
+                                  : _occupants.length,
                               separatorBuilder:
                                   (context, index) => 8.horizontalSpace,
                               itemBuilder: (context, index) {
-                                final occupant = _occupants[index];
+                                final occupant = _isLoading
+                                    ? _kSkeletonOccupants[index]
+                                    : _occupants[index];
                                 return InkWell(
                                   onTap: () {
                                     if (occupant.isPrimary) {
@@ -641,8 +748,8 @@ class _CurrentStayViewState extends State<CurrentStayView> {
                             ),
                             16.horizontalSpace,
                             Text(
-                              _isAgentLoading && _agent == null
-                                  ? "Loading..."
+                              _isLoading
+                                  ? "Monica Smith"
                                   : (_agent?.displayName ?? "Monica S"),
                               style: AppTextStyleSU.semiBold20(
                                 AppColors.primaryColor,
@@ -652,6 +759,7 @@ class _CurrentStayViewState extends State<CurrentStayView> {
                         ),
                         32.verticalSpace,
                       ],
+                    ),
                     ),
                   ),
                 ],
@@ -672,12 +780,30 @@ class _CurrentStayViewState extends State<CurrentStayView> {
     );
   }
 
+  /// Whether an active leave notice exists for this stay. The whole notice UI
+  /// (card, bottom bar, status badge) keys off the leave-notices API — the
+  /// definitive signal that a notice was created — rather than the reserve
+  /// status, which doesn't reliably flip on creation. Terminal notices
+  /// (ACCEPTED / DECLINED) count as "no active notice".
+  bool get _hasActiveNotice {
+    final notice = _leaveNotice;
+    if (notice == null) return false;
+    final status = notice.status?.toUpperCase();
+    return status != 'ACCEPTED' && status != 'DECLINED';
+  }
+
+  /// The owner has sent a counter-notice the tenant must respond to.
+  bool get _hasOwnerCounter =>
+      _hasActiveNotice && _leaveNotice?.latestOwnerCounter != null;
+
+  /// A notice has been given and is awaiting signatures (no owner counter yet).
+  bool get _isNoticeGiven => _hasActiveNotice && !_hasOwnerCounter;
+
   Widget? _bottomNavigationBar() {
-    if (widget.offer.status == OfferStatus.noticeGiven.getFormattedStatus()) {
-      return _buildSendReminderBar();
-    } else if (widget.offer.status ==
-        OfferStatus.counterNoticeGiven.getFormattedStatus()) {
+    if (_hasOwnerCounter) {
       return _buildCounterResponseBar();
+    } else if (_isNoticeGiven) {
+      return _buildSendReminderBar();
     } else {
       return null;
     }
@@ -915,8 +1041,7 @@ class _CurrentStayViewState extends State<CurrentStayView> {
   }
 
   Widget _statusBadge() {
-    final isNoticeGiven =
-        widget.offer.status == OfferStatus.noticeGiven.getFormattedStatus();
+    final isNoticeGiven = _hasActiveNotice;
     final borderColor =
         isNoticeGiven ? const Color(0xFFF59E0B) : const Color(0xFF176FEB);
     final textColor = Colors.white;
@@ -964,11 +1089,11 @@ class _CurrentStayViewState extends State<CurrentStayView> {
         ),
       ),
     );
-    _fetchLeaveNotice();
+    _fetchReserve();
   }
 
   Widget _noticeCard() {
-    if (widget.offer.status == OfferStatus.noticeGiven.getFormattedStatus()) {
+    if (_isNoticeGiven) {
       return GestureDetector(
         onTap: _openNoticeSigning,
         child: Container(
@@ -1000,9 +1125,11 @@ class _CurrentStayViewState extends State<CurrentStayView> {
                               width: 40.w,
                               height: 40.h,
                               child: CircularProgressIndicator(
-                                value: _isLeaveNoticeLoading
+                                value: _isNoticeSignaturesLoading
                                     ? null
-                                    : (_leaveNotice?.signedRatio ?? 0),
+                                    : (_noticeSignatures?.signedRatio ??
+                                        _leaveNotice?.signedRatio ??
+                                        0),
                                 strokeWidth: 3.5,
                                 backgroundColor: AppColors.fieldBorderColor,
                                 valueColor: AlwaysStoppedAnimation<Color>(
@@ -1011,9 +1138,9 @@ class _CurrentStayViewState extends State<CurrentStayView> {
                                 strokeCap: StrokeCap.round,
                               ),
                             ),
-                            if (!_isLeaveNoticeLoading)
+                            if (!_isNoticeSignaturesLoading)
                               Text(
-                                "${_leaveNotice?.signedPercent ?? 0}%",
+                                "${_noticeSignatures?.signedPercent ?? _leaveNotice?.signedPercent ?? 0}%",
                                 style: AppTextStyleSU.semiBold10(
                                   AppColors.primaryText,
                                 ),
@@ -1062,8 +1189,7 @@ class _CurrentStayViewState extends State<CurrentStayView> {
         ),
         ),
       );
-    } else if (widget.offer.status ==
-        OfferStatus.counterNoticeGiven.getFormattedStatus()) {
+    } else if (_hasOwnerCounter) {
       return Container(
         padding: EdgeInsets.all(16.w),
         decoration: BoxDecoration(

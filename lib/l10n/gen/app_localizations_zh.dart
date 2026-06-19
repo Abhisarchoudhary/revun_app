@@ -2391,6 +2391,15 @@ class AppLocalizationsZh extends AppLocalizations {
   String get maintenanceRequestHighPriority => '高优先级';
 
   @override
+  String get maintenanceRequestLowPriority => 'Low Priority';
+
+  @override
+  String get maintenanceRequestMediumPriority => 'Medium Priority';
+
+  @override
+  String get maintenanceRequestUrgentPriority => 'Urgent Priority';
+
+  @override
   String get maintenanceRequestScopeOfWork => '工作范围';
 
   @override

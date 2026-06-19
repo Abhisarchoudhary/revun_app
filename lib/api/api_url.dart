@@ -218,8 +218,17 @@ class ApiUrl {
   static String get maintenanceRequestUrl => '/maintenance/request';
   static String get maintenanceRequestsUrl => '/maintenance/request';
   static String maintenanceRequestByIdUrl(String id) => '/maintenance/request/$id';
+  static String maintenanceRequestAnalyzeUrl(String id) =>
+      '/maintenance/request/$id/analyze';
+  static String maintenanceRequestApproveUrl(String id) =>
+      '/maintenance/request/$id/approve';
+  static String maintenanceRequestRejectUrl(String id) =>
+      '/maintenance/request/$id/reject';
   static String get maintenanceScheduleUrl => '/maintenance/schedule';
   static String get maintenanceRequestUploadUrl => '/maintenance/request/upload';
+
+  /// -------------------------  Payments -------------------------
+  static String get paymentsProcessUrl => '/payments/process';
 
   /// -------------------------  Leases -------------------------
   static String leaseByPropertyUrl(String propertyId) =>

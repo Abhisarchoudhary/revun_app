@@ -4849,6 +4849,24 @@ abstract class AppLocalizations {
   /// **'High Priority'**
   String get maintenanceRequestHighPriority;
 
+  /// No description provided for @maintenanceRequestLowPriority.
+  ///
+  /// In en, this message translates to:
+  /// **'Low Priority'**
+  String get maintenanceRequestLowPriority;
+
+  /// No description provided for @maintenanceRequestMediumPriority.
+  ///
+  /// In en, this message translates to:
+  /// **'Medium Priority'**
+  String get maintenanceRequestMediumPriority;
+
+  /// No description provided for @maintenanceRequestUrgentPriority.
+  ///
+  /// In en, this message translates to:
+  /// **'Urgent Priority'**
+  String get maintenanceRequestUrgentPriority;
+
   /// No description provided for @maintenanceRequestScopeOfWork.
   ///
   /// In en, this message translates to:
@@ -22036,7 +22054,7 @@ abstract class AppLocalizations {
   /// No description provided for @inviteTenantOccupant.
   ///
   /// In en, this message translates to:
-  /// **'Occupant'**
+  /// **'Occupants*'**
   String get inviteTenantOccupant;
 
   /// No description provided for @inviteTenantChooseOptionSubtitle.
@@ -28156,7 +28174,7 @@ abstract class AppLocalizations {
   /// No description provided for @offerToLeaseReserveYourNew.
   ///
   /// In en, this message translates to:
-  /// **'Reserve your new'**
+  /// **'Reserve Your New'**
   String get offerToLeaseReserveYourNew;
 
   /// No description provided for @offerToLeaseHomeSuffix.

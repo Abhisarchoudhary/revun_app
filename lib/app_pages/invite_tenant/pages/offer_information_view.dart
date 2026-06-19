@@ -637,7 +637,8 @@ class _OfferInformationViewState extends State<OfferInformationView>
                 onTap: () => Navigator.push(
                   context,
                   MaterialPageRoute(
-                      builder: (context) => const LegalNoticesView()),
+                      builder: (context) =>
+                          LegalNoticesView(propertyId: widget.propertyId)),
                 ),
               ),
               _buildLeaseDocRow(

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:revun/api/api_service/payment_service.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
@@ -9,7 +10,25 @@ import 'package:revun/utils/app_textstyle_su.dart';
 import 'maintenance_payment_success_screen.dart';
 
 class MaintenancePaymentScreen extends StatefulWidget {
-  const MaintenancePaymentScreen({super.key});
+  final String? maintenanceRequestId;
+
+  /// Service-call amount (before tax). Defaults to 150 to preserve the existing
+  /// static breakdown when no amount is supplied.
+  final num serviceAmount;
+  final String? tenantId;
+  final String? propertyId;
+  final String? ownerId;
+  final String? buildingId;
+
+  const MaintenancePaymentScreen({
+    super.key,
+    this.maintenanceRequestId,
+    this.serviceAmount = 150,
+    this.tenantId,
+    this.propertyId,
+    this.ownerId,
+    this.buildingId,
+  });
 
   @override
   State<MaintenancePaymentScreen> createState() =>
@@ -18,22 +37,51 @@ class MaintenancePaymentScreen extends StatefulWidget {
 
 class _MaintenancePaymentScreenState extends State<MaintenancePaymentScreen> {
   final ValueNotifier<int> _selectedPayment = ValueNotifier<int>(0);
+  final ValueNotifier<bool> _isProcessing = ValueNotifier<bool>(false);
+
+  static const double _taxRate = 0.13; // HST
+
+  num get _tax => widget.serviceAmount * _taxRate;
+  num get _total => widget.serviceAmount + _tax;
 
   @override
   void dispose() {
     _selectedPayment.dispose();
+    _isProcessing.dispose();
     super.dispose();
   }
 
   void _onCompletePayment() async {
+    if (_isProcessing.value) return;
+    _isProcessing.value = true;
+
+    try {
+      await PaymentService.processPayment(
+        amount: _total,
+        maintenanceRequestId: widget.maintenanceRequestId,
+        method: _selectedPayment.value == 0 ? 'apple_pay' : 'stripe',
+        tenantId: widget.tenantId,
+        propertyId: widget.propertyId,
+        ownerId: widget.ownerId,
+        buildingId: widget.buildingId,
+      );
+    } catch (_) {
+      // Surfaced by BaseService; still advance to the success screen for now.
+    } finally {
+      if (mounted) _isProcessing.value = false;
+    }
+
+    if (!mounted) return;
     await Navigator.push(
       context,
       MaterialPageRoute(
         builder: (_) => const MaintenancePaymentSuccessScreen(),
       ),
     );
-    Navigator.of(context).pop(true);
+    if (mounted) Navigator.of(context).pop(true);
   }
+
+  String _money(num value) => '\$${value.toStringAsFixed(2)}';
 
   @override
   Widget build(BuildContext context) {
@@ -80,12 +128,12 @@ class _MaintenancePaymentScreenState extends State<MaintenancePaymentScreen> {
           16.verticalSpace,
           _buildPriceRow(
             AppLocalizations.of(context).maintenancePaymentServiceCall,
-            "\$150.00",
+            _money(widget.serviceAmount),
           ),
           12.verticalSpace,
           _buildPriceRow(
             AppLocalizations.of(context).maintenancePaymentTaxHst,
-            "\$19.50",
+            _money(_tax),
           ),
           16.verticalSpace,
           Divider(height: 1, color: AppColors.fieldBorderColor),
@@ -98,7 +146,7 @@ class _MaintenancePaymentScreenState extends State<MaintenancePaymentScreen> {
                 style: AppTextStyleSU.semiBold18(AppColors.primaryText),
               ),
               Text(
-                "\$169.50",
+                _money(_total),
                 style: AppTextStyleSU.semiBold20(AppColors.primaryText),
               ),
             ],
@@ -324,20 +372,37 @@ class _MaintenancePaymentScreenState extends State<MaintenancePaymentScreen> {
       child: SizedBox(
         width: double.infinity,
         height: 50.h,
-        child: ElevatedButton(
-          onPressed: _onCompletePayment,
-          style: ElevatedButton.styleFrom(
-            backgroundColor: const Color(0xFF176FEB),
-            elevation: 0,
-            shadowColor: Colors.transparent,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(16.r),
-            ),
-          ),
-          child: Text(
-            AppLocalizations.of(context).maintenancePaymentComplete,
-            style: AppTextStyleSU.semiBold18(AppColors.textWhiteColor),
-          ),
+        child: ValueListenableBuilder<bool>(
+          valueListenable: _isProcessing,
+          builder: (context, processing, _) {
+            return ElevatedButton(
+              onPressed: processing ? null : _onCompletePayment,
+              style: ElevatedButton.styleFrom(
+                backgroundColor: const Color(0xFF176FEB),
+                elevation: 0,
+                shadowColor: Colors.transparent,
+                disabledBackgroundColor:
+                    const Color(0xFF176FEB).withValues(alpha: 0.6),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(16.r),
+                ),
+              ),
+              child: processing
+                  ? SizedBox(
+                      width: 22.w,
+                      height: 22.w,
+                      child: const CircularProgressIndicator(
+                        strokeWidth: 2,
+                        color: AppColors.textWhiteColor,
+                      ),
+                    )
+                  : Text(
+                      AppLocalizations.of(context).maintenancePaymentComplete,
+                      style:
+                          AppTextStyleSU.semiBold18(AppColors.textWhiteColor),
+                    ),
+            );
+          },
         ),
       ),
     );

@@ -2405,6 +2405,15 @@ class AppLocalizationsJa extends AppLocalizations {
   String get maintenanceRequestHighPriority => '高優先度';
 
   @override
+  String get maintenanceRequestLowPriority => 'Low Priority';
+
+  @override
+  String get maintenanceRequestMediumPriority => 'Medium Priority';
+
+  @override
+  String get maintenanceRequestUrgentPriority => 'Urgent Priority';
+
+  @override
   String get maintenanceRequestScopeOfWork => '作業範囲';
 
   @override

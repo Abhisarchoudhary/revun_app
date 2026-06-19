@@ -1,6 +1,7 @@
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
+import 'package:revun/app_pages/my_stays/services/tenant_services_screen.dart';
 import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -550,7 +551,8 @@ class _OfferReservationViewState extends State<OfferReservationView> {
                       Expanded(
                         child: InkResponse(
                           onTap: () {
-                            Navigator.of(context).push(ServicesView.route());
+                               Navigator.push(context, TenantServicesScreen.route());
+                            // Navigator.of(context).push(ServicesView.route());
                           },
                           child: Container(
                             height: 112.h,

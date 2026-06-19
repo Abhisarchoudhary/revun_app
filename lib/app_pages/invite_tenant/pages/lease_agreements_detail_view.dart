@@ -227,13 +227,21 @@ class _LeaseAgreementsDetailViewState extends State<LeaseAgreementsDetailView> {
                 26.verticalSpace,
                 _buildInfoRow(
                   AppLocalizations.of(context).inviteTenantDocumentName,
-                  AppLocalizations.of(context).inviteTenantLeaseAgreementsTitle,
+                  _signaturesData?.documentName ??
+                      AppLocalizations.of(
+                        context,
+                      ).inviteTenantLeaseAgreementsTitle,
                 ),
                 26.verticalSpace,
                 _buildInfoRow(
                   AppLocalizations.of(context).inviteTenantDocumentId,
                   _document?.id ?? '-',
                 ),
+                if (_signaturesData?.leaseNumber != null &&
+                    _signaturesData!.leaseNumber!.isNotEmpty) ...[
+                  26.verticalSpace,
+                  _buildInfoRow("Lease No.", _signaturesData!.leaseNumber!),
+                ],
                 26.verticalSpace,
                 _buildInfoRow(
                   AppLocalizations.of(context).inviteTenantNoOfSigners,
@@ -244,7 +252,9 @@ class _LeaseAgreementsDetailViewState extends State<LeaseAgreementsDetailView> {
                 26.verticalSpace,
                 _buildInfoRow(
                   AppLocalizations.of(context).inviteTenantDocumentCreated,
-                  _formatDate(_document?.createdAt),
+                  _formatDate(
+                    _signaturesData?.createdAt ?? _document?.createdAt,
+                  ),
                 ),
                 if (_signaturesData?.isCompleted == true) ...[
                   26.verticalSpace,
@@ -525,6 +535,7 @@ class _LeaseAgreementsDetailViewState extends State<LeaseAgreementsDetailView> {
     addIfPresent("Lease No.", signer.leaseNumber);
     addIfPresent("Device used", signer.deviceUsed);
     addIfPresent("Device/IP Address", signer.ipAddress);
+    addIfPresent("User Agent", signer.userAgent);
     if (signer.receivedAt != null) {
       rows.add(_buildInfoRow("Received", _formatDate(signer.receivedAt)));
     }

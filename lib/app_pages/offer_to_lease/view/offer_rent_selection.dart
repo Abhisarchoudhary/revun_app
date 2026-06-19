@@ -189,9 +189,10 @@ class _OfferRentSelectionState extends State<OfferRentSelection> {
                     focusNode: _priceFocusNode,
                     textInputAction: TextInputAction.done,
                     onSubmitted: (_) => FocusScope.of(context).unfocus(),
-                    keyboardType: TextInputType.number,
+                    keyboardType:
+                        const TextInputType.numberWithOptions(decimal: true),
                     inputFormatters: [
-                      FilteringTextInputFormatter.digitsOnly,
+                      FilteringTextInputFormatter.allow(RegExp(r'[0-9.]')),
                       DollarThousandFormatter(),
                     ],
                     prefixIcon: SizedBox(

@@ -1,21 +1,119 @@
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:revun/api/api_service/my_stays_service.dart';
+import 'package:revun/app_pages/auth/cubit/auth_cubit.dart';
 import 'package:revun/app_pages/my_stays/maintenance/maintenance_issue_details_screen.dart';
+import 'package:revun/common_widget/app_cache_image.dart';
 import 'package:revun/l10n/gen/app_localizations.dart';
+import 'package:revun/models/my_stays/reserve.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
-import 'package:revun/utils/image_path.dart';
+import 'package:revun/utils/constants.dart';
 
-class SelectPropertyForWorkScreen extends StatelessWidget {
+class SelectPropertyForWorkScreen extends StatefulWidget {
   const SelectPropertyForWorkScreen({super.key});
 
   static Route route() => MaterialPageRoute(
     builder: (_) => const SelectPropertyForWorkScreen(),
     settings: const RouteSettings(name: '/select_property_for_work'),
   );
+
+  @override
+  State<SelectPropertyForWorkScreen> createState() =>
+      _SelectPropertyForWorkScreenState();
+}
+
+class _SelectPropertyForWorkScreenState
+    extends State<SelectPropertyForWorkScreen> {
+  final TextEditingController _searchController = TextEditingController();
+
+  /// Accepted reserves the logged-in user can request work on, deduped by
+  /// property. A shuffled fallback image is assigned per property up-front so
+  /// cards keep a stable image across search/rebuilds.
+  List<_PropertyData> _properties = [];
+  ApiResponseState _state = ApiResponseState.loading;
+  String _query = '';
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) => _fetchProperties());
+  }
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
+  }
+
+  Future<void> _fetchProperties() async {
+    final tenantId = context.read<AuthCubit>().state.userData?.id;
+    if (tenantId == null || tenantId.isEmpty) {
+      if (mounted) setState(() => _state = ApiResponseState.error);
+      return;
+    }
+
+    if (mounted) setState(() => _state = ApiResponseState.loading);
+
+    // Reserves the user owns plus the ones they only occupy — mirrors My Stays.
+    final results = await Future.wait([
+      MyStaysService.getReserves(tenantId: tenantId),
+      MyStaysService.getOccupantReserves(tenantId: tenantId),
+    ]);
+    if (!mounted) return;
+
+    // Keep only accepted stays, deduped by property id.
+    final byProperty = <String, Reserve>{};
+    for (final reserve in results.expand((r) => r)) {
+      if (reserve.status?.toUpperCase() != 'ACCEPTED') continue;
+      final key = reserve.propertyId ?? reserve.property?.id ?? reserve.id;
+      if (key == null) continue;
+      byProperty.putIfAbsent(key, () => reserve);
+    }
+
+    final fallbackImages = getShuffledImages();
+    final properties = <_PropertyData>[];
+    var i = 0;
+    for (final reserve in byProperty.values) {
+      properties.add(
+        _PropertyData(
+          reserve: reserve,
+          address: _addressOf(reserve),
+          thumbnailUrl: reserve.property?.thumbnailUrl,
+          fallbackImage: fallbackImages[i % fallbackImages.length],
+        ),
+      );
+      i++;
+    }
+
+    setState(() {
+      _properties = properties;
+      _state = properties.isEmpty
+          ? ApiResponseState.noData
+          : ApiResponseState.success;
+    });
+  }
+
+  String _addressOf(Reserve reserve) {
+    final p = reserve.property;
+    final parts = <String>[
+      if (p?.address != null && p!.address!.isNotEmpty) p.address!,
+      if (p?.city != null && p!.city!.isNotEmpty) p.city!,
+    ];
+    return parts.isEmpty ? '--' : parts.join(', ');
+  }
+
+  List<_PropertyData> get _filteredProperties {
+    final q = _query.trim().toLowerCase();
+    if (q.isEmpty) return _properties;
+    return _properties
+        .where((p) => p.address.toLowerCase().contains(q))
+        .toList();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -57,7 +155,7 @@ class SelectPropertyForWorkScreen extends StatelessWidget {
                         ),
                       ),
                     ),
-                    _buildPropertyGrid(),
+                    _buildBody(context),
                   ],
                 ),
               ),
@@ -67,6 +165,44 @@ class SelectPropertyForWorkScreen extends StatelessWidget {
       ),
     );
   }
+
+  Widget _buildBody(BuildContext context) {
+    if (_state == ApiResponseState.loading) {
+      return Padding(
+        padding: EdgeInsets.only(top: 80.h),
+        child: const Center(child: CircularProgressIndicator()),
+      );
+    }
+
+    if (_state == ApiResponseState.error) {
+      return _buildMessage("Couldn't load your properties.");
+    }
+
+    final properties = _filteredProperties;
+    if (properties.isEmpty) {
+      return _buildMessage(
+        _query.trim().isNotEmpty
+            ? 'No properties match your search.'
+            : 'No accepted properties yet.',
+      );
+    }
+
+    return Wrap(
+      spacing: 5.w,
+      runSpacing: 5.h,
+      children: properties.map((p) => _PropertyCard(property: p)).toList(),
+    );
+  }
+
+  Widget _buildMessage(String message) => Padding(
+    padding: EdgeInsets.only(top: 80.h),
+    child: Center(
+      child: Text(
+        message,
+        style: AppTextStyleSU.regular16(AppColors.secondaryText),
+      ),
+    ),
+  );
 
   Widget _buildSearchHeader(BuildContext context) {
     return Container(
@@ -104,12 +240,38 @@ class SelectPropertyForWorkScreen extends StatelessWidget {
 ''',
                   ),
                   8.horizontalSpace,
-                  Text(
-                    AppLocalizations.of(context).selectPropertySearchHint,
-                    style: AppTextStyleSU.regular16(
-                      AppColors.activeBorderColor,
+                  Expanded(
+                    child: TextField(
+                      controller: _searchController,
+                      onChanged: (value) => setState(() => _query = value),
+                      style: AppTextStyleSU.regular16(AppColors.primaryText),
+                      cursorColor: AppColors.primaryText,
+                      textInputAction: TextInputAction.search,
+                      decoration: InputDecoration(
+                        isDense: true,
+                        contentPadding: EdgeInsets.zero,
+                        border: InputBorder.none,
+                        hintText: AppLocalizations.of(
+                          context,
+                        ).selectPropertySearchHint,
+                        hintStyle: AppTextStyleSU.regular16(
+                          AppColors.activeBorderColor,
+                        ),
+                      ),
                     ),
                   ),
+                  if (_query.isNotEmpty)
+                    GestureDetector(
+                      onTap: () {
+                        _searchController.clear();
+                        setState(() => _query = '');
+                      },
+                      child: Icon(
+                        Icons.close,
+                        size: 18.w,
+                        color: AppColors.activeBorderColor,
+                      ),
+                    ),
                 ],
               ),
             ),
@@ -118,55 +280,22 @@ class SelectPropertyForWorkScreen extends StatelessWidget {
       ),
     );
   }
-
-  Widget _buildPropertyGrid() {
-    // Placeholder property data
-    final properties = [
-      _PropertyData(
-        address: '422 Cherry Street, Toronto, ON M5A 4T3, Canada',
-        tag: 'My stays',
-        imagePath: ImagePath.modernHouse,
-      ),
-      _PropertyData(
-        address: '422 Cherry Street, Toronto, ON M5A 4T3, Canada',
-        tag: 'My stays',
-        imagePath: ImagePath.detachedHouse,
-      ),
-      _PropertyData(
-        address: '422 Cherry Street, Toronto, ON M5A 4T3, Canada',
-        tag: 'My stays',
-        imagePath: ImagePath.semiDetachedHouse,
-      ),
-      _PropertyData(
-        address: '422 Cherry Street, Toronto, ON M5A 4T3, Canada',
-        tag: 'My Investments',
-        imagePath: ImagePath.townHouse,
-      ),
-      _PropertyData(
-        address: '422 Cherry Street, Toronto, ON M5A 4T3, Canada',
-        tag: 'My Investments',
-        imagePath: ImagePath.fullHouse,
-      ),
-    ];
-
-    return Wrap(
-      spacing: 5.w,
-      runSpacing: 5.h,
-      children: properties.map((p) => _PropertyCard(property: p)).toList(),
-    );
-  }
 }
 
 class _PropertyData {
+  final Reserve reserve;
   final String address;
-  final String tag;
-  final String imagePath;
+  final String? thumbnailUrl;
+  final String fallbackImage;
 
   const _PropertyData({
+    required this.reserve,
     required this.address,
-    required this.tag,
-    required this.imagePath,
+    required this.thumbnailUrl,
+    required this.fallbackImage,
   });
+
+  String get tag => 'My stays';
 }
 
 class _PropertyCard extends StatelessWidget {
@@ -192,7 +321,12 @@ class _PropertyCard extends StatelessWidget {
         child: Stack(
           fit: StackFit.expand,
           children: [
-            Image.asset(property.imagePath, fit: BoxFit.cover),
+            property.thumbnailUrl != null && property.thumbnailUrl!.isNotEmpty
+                ? AppCacheImage(
+                    url: property.thumbnailUrl!,
+                    fit: BoxFit.cover,
+                  )
+                : Image.asset(property.fallbackImage, fit: BoxFit.cover),
             // Tag at top-left
             Positioned(
               top: 8.h,

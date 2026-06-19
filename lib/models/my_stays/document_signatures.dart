@@ -2,6 +2,10 @@
 /// Returned by `GET /my-stays/documents/{documentId}/all-signatures`.
 class DocumentSignatures {
   final String? documentId;
+  final String? documentName;
+  final String? documentType; // e.g. LEASE_AGREEMENT
+  final String? leaseNumber;
+  final DateTime? createdAt;
   final int totalSigners;
   final int signedCount;
   final String? overallStatus; // PENDING | PARTIALLY_SIGNED | COMPLETED
@@ -9,6 +13,10 @@ class DocumentSignatures {
 
   const DocumentSignatures({
     this.documentId,
+    this.documentName,
+    this.documentType,
+    this.leaseNumber,
+    this.createdAt,
     this.totalSigners = 0,
     this.signedCount = 0,
     this.overallStatus,
@@ -17,10 +25,21 @@ class DocumentSignatures {
 
   bool get isCompleted => overallStatus?.toUpperCase() == 'COMPLETED';
 
+  /// Signed fraction (0.0–1.0) — `signedCount / totalSigners`, clamped.
+  double get signedRatio =>
+      totalSigners > 0 ? (signedCount / totalSigners).clamp(0.0, 1.0) : 0.0;
+
+  /// Signed progress as a whole percentage (0–100).
+  int get signedPercent => (signedRatio * 100).round();
+
   factory DocumentSignatures.fromJson(Map<String, dynamic> json) {
     final list = json['signatures'];
     return DocumentSignatures(
       documentId: json['document_id']?.toString(),
+      documentName: json['document_name']?.toString(),
+      documentType: json['document_type']?.toString(),
+      leaseNumber: (json['lease_number'] ?? json['lease_no'])?.toString(),
+      createdAt: DocumentSigner._parseDate(json['created_at']),
       totalSigners: (json['total_signers'] as num?)?.toInt() ?? 0,
       signedCount: (json['signed_count'] as num?)?.toInt() ?? 0,
       overallStatus: json['overall_status']?.toString(),
@@ -46,6 +65,7 @@ class DocumentSigner {
   final String? leaseNumber;
   final String? deviceUsed; // e.g. "Mobile - Web", "Desktop"
   final String? ipAddress;
+  final String? userAgent;
   final DateTime? receivedAt;
   final DateTime? viewedAt;
   final DateTime? signedAt;
@@ -63,6 +83,7 @@ class DocumentSigner {
     this.leaseNumber,
     this.deviceUsed,
     this.ipAddress,
+    this.userAgent,
     this.receivedAt,
     this.viewedAt,
     this.signedAt,
@@ -99,6 +120,7 @@ class DocumentSigner {
               json['device_ip_address'] ??
               json['device_ip'])
           ?.toString(),
+      userAgent: json['user_agent']?.toString(),
       receivedAt: _parseDate(json['received_at']),
       viewedAt: _parseDate(json['viewed_at']),
       signedAt: _parseDate(json['signed_at']),

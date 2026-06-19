@@ -2486,6 +2486,15 @@ class AppLocalizationsDe extends AppLocalizations {
   String get maintenanceRequestHighPriority => 'Hohe Priorität';
 
   @override
+  String get maintenanceRequestLowPriority => 'Low Priority';
+
+  @override
+  String get maintenanceRequestMediumPriority => 'Medium Priority';
+
+  @override
+  String get maintenanceRequestUrgentPriority => 'Urgent Priority';
+
+  @override
   String get maintenanceRequestScopeOfWork => 'Arbeitsumfang';
 
   @override

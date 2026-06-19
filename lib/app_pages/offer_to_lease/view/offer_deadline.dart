@@ -108,11 +108,25 @@ class _OfferDeadlineState extends State<OfferDeadline> {
               fit: BoxFit.cover,
             ),
             32.verticalSpace,
+           
             Padding(
               padding: EdgeInsets.symmetric(horizontal: 16.w),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+                   Padding(
+                    padding: EdgeInsets.all(4.w),
+                    child: Text(
+                      AppLocalizations.of(
+                        context,
+                      ).offerToLeaseDeadlineHelperText,
+                      style: AppTextStyleSU.regular16(
+                        AppColors.subTextColor,
+                        textHeight: 20 / 14,
+                      ),
+                    ),
+                  ),
+             4.verticalSpace,
                   Padding(
                     padding: EdgeInsets.only(left: 4.w, bottom: 8.h),
                     child: Text(
@@ -229,19 +243,8 @@ class _OfferDeadlineState extends State<OfferDeadline> {
                       ),
                     ],
                   ),
-                  4.verticalSpace,
-                  Padding(
-                    padding: EdgeInsets.all(4.w),
-                    child: Text(
-                      AppLocalizations.of(
-                        context,
-                      ).offerToLeaseDeadlineHelperText,
-                      style: AppTextStyleSU.regular14(
-                        AppColors.subTextColor,
-                        textHeight: 20 / 14,
-                      ),
-                    ),
-                  ),
+                 
+                  
                 ],
               ),
             ),

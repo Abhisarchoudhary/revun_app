@@ -2468,6 +2468,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get maintenanceRequestHighPriority => 'High Priority';
 
   @override
+  String get maintenanceRequestLowPriority => 'Low Priority';
+
+  @override
+  String get maintenanceRequestMediumPriority => 'Medium Priority';
+
+  @override
+  String get maintenanceRequestUrgentPriority => 'Urgent Priority';
+
+  @override
   String get maintenanceRequestScopeOfWork => 'Scope of Work';
 
   @override
@@ -11642,7 +11651,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get inviteTenantAddAnPrefix => 'Add An ';
 
   @override
-  String get inviteTenantOccupant => 'Occupant';
+  String get inviteTenantOccupant => 'Occupants*';
 
   @override
   String get inviteTenantChooseOptionSubtitle =>
@@ -14917,7 +14926,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Pick the date and time your offer ends. The landlord must accept it before then, or your offer will expire.';
 
   @override
-  String get offerToLeaseReserveYourNew => 'Reserve your new';
+  String get offerToLeaseReserveYourNew => 'Reserve Your New';
 
   @override
   String get offerToLeaseHomeSuffix => ' Home!';
