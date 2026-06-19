@@ -157,11 +157,12 @@ class _PropertyListWidgetState extends State<PropertyListWidget> {
                 onTap:
                     widget.onCompareTap ??
                     () async {
-                      final link = await ChottuLinkService.createPropertyLink(
-                        propertyId: widget.propertyId ?? '',
-                        title: widget.address,
-                        imageUrl: widget.image,
-                        price: widget.price.toStringAsFixed(0),
+                      final link = await ChottuLinkService.generateLink(
+                        path: 'property/${widget.propertyId ?? ''}',
+                        socialTitle: widget.address,
+                        socialImageUrl: widget.image,
+                        socialDescription:
+                            '\$${widget.price.toStringAsFixed(0)} / month',
                       );
                       await SharePlus.instance.share(
                         ShareParams(text: link),

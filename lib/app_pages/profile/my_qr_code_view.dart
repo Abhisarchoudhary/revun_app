@@ -1,11 +1,17 @@
 import 'dart:async';
+import 'dart:convert';
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:qr_flutter/qr_flutter.dart';
+import 'package:revun/app_pages/invite_to_tour/scan_qr_view.dart';
+import 'package:revun/app_pages/my_stays/view/tenant_profile_view.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/config/preferences_manager.dart';
 import 'package:revun/l10n/gen/app_localizations.dart';
+import 'package:revun/services/chottu_link_service.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../../theme/app_colors.dart';
@@ -25,10 +31,54 @@ class _MyQrCodeViewState extends State<MyQrCodeView> {
 
   static const String _displayName = 'Beata J';
 
+  /// The current user's Chottu profile deep link
+  /// (`https://revun.chottu.link/profile/<userId>`). Null until minted.
+  final ValueNotifier<String?> _qrLink = ValueNotifier(null);
+
+  @override
+  void initState() {
+    super.initState();
+    final userId = _currentUserId();
+    if (userId != null && userId.isNotEmpty) {
+      // Carry the display name so the opened tenant profile shows it.
+      final query = {'name': _displayName};
+      // Canonical link (with name) shown immediately (instant QR + share)...
+      _qrLink.value =
+          Uri.parse(
+            ChottuLinkService.shortLink('profile/$userId'),
+          ).replace(queryParameters: query).toString();
+      // ...and registered with Chottu in the background (best-effort).
+      ChottuLinkService.generateLink(
+        path: 'profile/$userId',
+        queryParams: query,
+      );
+    }
+  }
+
+  /// Current user's id from the access-token JWT (`sub` claim). The app derives
+  /// userId from the token, not a stored pref.
+  String? _currentUserId() {
+    final token = PreferencesManager.getAccessToken();
+    if (token == null || token.isEmpty) return null;
+    final parts = token.split('.');
+    if (parts.length != 3) return null;
+    try {
+      var payload = parts[1].replaceAll('-', '+').replaceAll('_', '/');
+      payload = payload.padRight((payload.length + 3) & ~3, '=');
+      final map =
+          jsonDecode(utf8.decode(base64.decode(payload)))
+              as Map<String, dynamic>;
+      return map['sub']?.toString();
+    } catch (_) {
+      return null;
+    }
+  }
+
   @override
   void dispose() {
     _toastTimer?.cancel();
     _showToast.dispose();
+    _qrLink.dispose();
     super.dispose();
   }
 
@@ -41,13 +91,48 @@ class _MyQrCodeViewState extends State<MyQrCodeView> {
   }
 
   void _onShareQrCode() {
+    final link = _qrLink.value;
+    if (link == null || link.isEmpty) return;
+    // iOS needs a non-zero source rect for the share popover.
+    final box = context.findRenderObject() as RenderBox?;
     SharePlus.instance.share(
-      ShareParams(text: AppLocalizations.of(context).qrCodeShareMessage),
+      ShareParams(
+        text: '${AppLocalizations.of(context).qrCodeShareMessage}\n$link',
+        sharePositionOrigin:
+            box != null ? box.localToGlobal(Offset.zero) & box.size : null,
+      ),
     );
   }
 
   void _onScanQrCode() {
-    //todo: implement scan QR code functionality
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder:
+            (_) => ScanQrView(
+              onDetected: (scanContext, code) {
+                final userId = ChottuLinkService.profileIdFromUrl(code);
+                if (userId != null && userId.isNotEmpty) {
+                  // Swap the scanner for the scanned tenant's profile.
+                  final name = ChottuLinkService.profileNameFromUrl(code);
+                  Navigator.of(scanContext).pushReplacement(
+                    MaterialPageRoute(
+                      builder:
+                          (_) => TenantProfileScreen(
+                            profileName:
+                                (name != null && name.isNotEmpty)
+                                    ? name
+                                    : _displayName,
+                          ),
+                    ),
+                  );
+                } else {
+                  // Not a Revun profile QR — close the scanner.
+                  Navigator.of(scanContext).pop();
+                }
+              },
+            ),
+      ),
+    );
   }
 
   @override
@@ -116,56 +201,6 @@ class _MyQrCodeViewState extends State<MyQrCodeView> {
     );
   }
 
-  Widget _buildHeader() {
-    return Container(
-      height: 60.h,
-      padding: EdgeInsets.fromLTRB(16.w, 0, 16.w, 12.h),
-      color: AppColors.textWhiteColor,
-      child: Row(
-        children: [
-          SizedBox(
-            width: 48.w,
-            height: 48.h,
-            child: IconButton(
-              padding: EdgeInsets.only(right: 8.w),
-              onPressed: () => Navigator.of(context).pop(),
-              icon: SvgPicture.asset(
-                ImagePath.backArrowIcon,
-                width: 24.w,
-                height: 24.h,
-              ),
-            ),
-          ),
-          Expanded(
-            child: Center(
-              child: Text(
-                AppLocalizations.of(context).qrCodeMyQrCodeTitle,
-                textAlign: TextAlign.center,
-                style: AppTextStyleSU.bold16(
-                  AppColors.primaryText,
-                  textHeight: 1.2,
-                ).copyWith(letterSpacing: 0.32),
-              ),
-            ),
-          ),
-          SizedBox(
-            width: 48.w,
-            height: 48.h,
-            child: IconButton(
-              padding: EdgeInsets.zero,
-              onPressed: _onShareQrCode,
-              icon: SvgPicture.asset(
-                ImagePath.shareIcon,
-                width: 24.w,
-                height: 24.h,
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
   Widget _buildQrCard() {
     return Padding(
       padding: EdgeInsets.all(64.w),
@@ -179,7 +214,28 @@ class _MyQrCodeViewState extends State<MyQrCodeView> {
               children: [
                 ClipRRect(
                   borderRadius: BorderRadius.circular(16.r),
-                  child: Image.asset("assets/images/my_qr_code.png"),
+                  child: ValueListenableBuilder<String?>(
+                    valueListenable: _qrLink,
+                    builder: (_, link, __) {
+                      if (link == null || link.isEmpty) {
+                        return const SizedBox(
+                          width: 233,
+                          height: 233,
+                          child: Center(child: CircularProgressIndicator()),
+                        );
+                      }
+                      // High error-correction so the centered avatar overlay
+                      // can cover the middle and the code still scans.
+                      return QrImageView(
+                        data: link,
+                        version: QrVersions.auto,
+                        size: 233,
+                        padding: EdgeInsets.zero,
+                        backgroundColor: AppColors.textWhiteColor,
+                        errorCorrectionLevel: QrErrorCorrectLevel.H,
+                      );
+                    },
+                  ),
                 ),
                 Align(
                   alignment: Alignment.center,

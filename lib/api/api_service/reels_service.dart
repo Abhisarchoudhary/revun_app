@@ -28,4 +28,15 @@ class ReelsService {
     }
     return [];
   }
+
+  /// Fetch a single reel by id (deep link / wishlist single-reel open).
+  /// `GET /api/v2/reels/<id>` → `data` is one reel object. Returns null when
+  /// the reel can't be fetched/parsed so callers can fall back gracefully.
+  static Future<Reel?> getReelById(String id) async {
+    if (id.isEmpty) return null;
+    final response = await BaseService().get('${ApiUrl.reelsUrl}/$id');
+    final data = response?['data'];
+    if (data is Map<String, dynamic>) return Reel.fromJson(data);
+    return null;
+  }
 }

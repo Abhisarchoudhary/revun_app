@@ -10,9 +10,11 @@ import 'package:revun/app_pages/chat/cubit/contact_list/contact_list_state.dart'
 import 'package:revun/app_pages/chat/model/contact_model.dart';
 import 'package:revun/app_pages/chat/utils/chat_navigator.dart';
 import 'package:revun/common_widget/app_common_button.dart';
+import 'package:revun/extensions/screen_dimensions.dart';
 import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/models/reels/reel.dart';
 import 'package:revun/routes/app_pages.dart';
+import 'package:revun/services/chottu_link_service.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
@@ -84,26 +86,69 @@ class _ContactListScreenBodyState extends State<_ContactListScreenBody> {
     if (mounted) setState(() => _sending = false);
   }
 
-  /// Native OS share sheet (lists WhatsApp / Messages / Instagram etc.).
-  void _shareViaApps() {
+  /// Mints (or reuses) the Chottu deep link for this reel's property. Opening
+  /// it routes into property details in-app via
+  /// [ChottuLinkService.listenDeepLinks]. Returns null when the reel has no
+  /// property to link to.
+  Future<String?> _reelDeepLink() {
     final reel = widget.shareReel;
-    final url = reel?.url;
-    if (url == null || url.isEmpty) return;
-    final address = reel?.property?.address;
-    final text =
-        (address != null && address.isNotEmpty)
-            ? '${AppLocalizations.of(context).reelsSharePropertyPrefix} $address\n$url'
-            : url;
-    SharePlus.instance.share(ShareParams(text: text));
+    final reelId = reel?.id;
+    if (reelId == null || reelId.isEmpty) return Future.value(null);
+    final property = reel?.property;
+    final propertyId = property?.id;
+    return ChottuLinkService.generateLink(
+      path: 'reel/$reelId',
+      // Carry the property so an open can fall back to property details.
+      queryParams:
+          (propertyId != null && propertyId.isNotEmpty)
+              ? {'propertyId': propertyId}
+              : null,
+      socialTitle: property?.address,
+      socialImageUrl: property?.thumbnailUrl ?? reel?.thumbnailUrl,
+    );
+  }
+
+  /// Native OS share sheet (lists WhatsApp / Messages / Instagram etc.).
+  /// Shares the Chottu deep link (not the raw video URL) so the recipient lands
+  /// on the property in-app.
+  void _shareViaApps() {
+    // Capture the source rect before the async gap — iOS requires a non-zero
+    // sharePositionOrigin for the share popover or SharePlus throws.
+    final box = context.findRenderObject() as RenderBox?;
+    // generateLink has its own internal timeout, so no .timeout here (it would
+    // also crash: the underlying Future is non-null String).
+    _reelDeepLink().then((link) {
+      if (!mounted) return;
+      // Fall back to the raw reel url so a tap is never silent.
+      final shareUrl =
+          (link != null && link.isNotEmpty) ? link : widget.shareReel?.url;
+      if (shareUrl == null || shareUrl.isEmpty) return;
+      final address = widget.shareReel?.property?.address;
+      final text =
+          (address != null && address.isNotEmpty)
+              ? '${AppLocalizations.of(context).reelsSharePropertyPrefix} $address\n$shareUrl'
+              : shareUrl;
+      SharePlus.instance.share(
+        ShareParams(
+          text: text,
+          sharePositionOrigin:
+              box != null ? box.localToGlobal(Offset.zero) & box.size : null,
+        ),
+      );
+    });
   }
 
   void _copyLink() {
-    final url = widget.shareReel?.url;
-    if (url == null || url.isEmpty) return;
-    Clipboard.setData(ClipboardData(text: url));
-    Fluttertoast.showToast(
-      msg: AppLocalizations.of(context).reelsShareLinkCopied,
-    );
+    _reelDeepLink().then((link) {
+      if (!mounted) return;
+      final copyUrl =
+          (link != null && link.isNotEmpty) ? link : widget.shareReel?.url;
+      if (copyUrl == null || copyUrl.isEmpty) return;
+      Clipboard.setData(ClipboardData(text: copyUrl));
+      Fluttertoast.showToast(
+        msg: AppLocalizations.of(context).reelsShareLinkCopied,
+      );
+    });
   }
 
   @override
@@ -127,7 +172,9 @@ class _ContactListScreenBodyState extends State<_ContactListScreenBody> {
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           Text(
-                            AppLocalizations.of(context).chatFailedToLoadContacts,
+                            AppLocalizations.of(
+                              context,
+                            ).chatFailedToLoadContacts,
                             style: AppTextStyleSU.medium14(
                               AppColors.secondaryText,
                             ),
@@ -150,8 +197,7 @@ class _ContactListScreenBodyState extends State<_ContactListScreenBody> {
             ),
             if (_isShareMode)
               BlocBuilder<ContactListCubit, ContactListState>(
-                buildWhen:
-                    (prev, curr) => prev.selectedIds != curr.selectedIds,
+                buildWhen: (prev, curr) => prev.selectedIds != curr.selectedIds,
                 builder: (context, state) {
                   return state.selectedIds.isEmpty
                       ? _buildSharePanel()
@@ -172,9 +218,7 @@ class _ContactListScreenBodyState extends State<_ContactListScreenBody> {
       width: double.infinity,
       decoration: const BoxDecoration(
         color: Colors.white,
-        border: Border(
-          top: BorderSide(color: AppColors.backButtonBorderColor),
-        ),
+        border: Border(top: BorderSide(color: AppColors.backButtonBorderColor)),
       ),
       padding: EdgeInsets.only(top: 12.h, bottom: 16.h),
       child: SingleChildScrollView(
@@ -184,7 +228,19 @@ class _ContactListScreenBodyState extends State<_ContactListScreenBody> {
           children: [
             _shareAppButton(
               label: 'WhatsApp',
-              child: Image.asset(ImagePath.shareWhatsApp, fit: BoxFit.contain),
+              // The PNG has ~15% transparent padding (green tile = 70% of the
+              // frame), so it reads smaller than the edge-to-edge SVG siblings.
+              // Scale ~1.42 (500/352) so the tile fills the box; the container's
+              // antiAlias radius clip trims the scaled-out margin.
+              child: Transform.scale(
+                scale: 1.42,
+                child: Image.asset(
+                  ImagePath.shareWhatsApp,
+                  fit: BoxFit.cover,
+                  width: double.infinity,
+                  height: double.infinity,
+                ),
+              ),
               onTap: _shareViaApps,
             ),
             16.horizontalSpace,
@@ -196,37 +252,41 @@ class _ContactListScreenBodyState extends State<_ContactListScreenBody> {
             16.horizontalSpace,
             _shareAppButton(
               label: 'Instagram',
-              child: SvgPicture.asset(ImagePath.shareInstagram),
+              child: Image.asset(
+                ImagePath.shareInstagram,
+                fit: BoxFit.cover,
+                width: double.infinity,
+                height: double.infinity,
+              ),
               onTap: _shareViaApps,
             ),
             16.horizontalSpace,
             _shareAppButton(
               label: AppLocalizations.of(context).reelsShareShareLabel,
               bordered: true,
-              child: _copyIcon(),
+              child: SvgPicture.string(
+                '''<svg width="56" height="56" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect x="0.5" y="0.5" width="55" height="55" rx="7.5" stroke="#F3F4F6"/>
+<path d="M18.666 31.9998C17.4235 31.9998 16.8022 31.9998 16.3122 31.7968C15.6588 31.5262 15.1397 31.0071 14.869 30.3537C14.666 29.8636 14.666 29.2423 14.666 27.9998V18.9332C14.666 17.4397 14.666 16.693 14.9567 16.1225C15.2123 15.6208 15.6203 15.2128 16.122 14.9572C16.6925 14.6665 17.4392 14.6665 18.9327 14.6665H27.9993C29.2419 14.6665 29.8631 14.6665 30.3532 14.8695C31.0066 15.1401 31.5257 15.6593 31.7964 16.3127C31.9993 16.8027 31.9993 17.424 31.9993 18.6665M28.266 41.3332H37.066C38.5595 41.3332 39.3062 41.3332 39.8767 41.0425C40.3784 40.7869 40.7864 40.3789 41.042 39.8771C41.3327 39.3067 41.3327 38.56 41.3327 37.0665V28.2665C41.3327 26.773 41.3327 26.0263 41.042 25.4559C40.7864 24.9541 40.3784 24.5461 39.8767 24.2905C39.3062 23.9998 38.5595 23.9998 37.066 23.9998H28.266C26.7725 23.9998 26.0258 23.9998 25.4554 24.2905C24.9536 24.5461 24.5457 24.9541 24.29 25.4559C23.9993 26.0263 23.9993 26.773 23.9993 28.2665V37.0665C23.9993 38.56 23.9993 39.3067 24.29 39.8771C24.5457 40.3789 24.9536 40.7869 25.4554 41.0425C26.0258 41.3332 26.7725 41.3332 28.266 41.3332Z" stroke="#001D3D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+''',
+              ),
               onTap: _shareViaApps,
             ),
             16.horizontalSpace,
             _shareAppButton(
               label: AppLocalizations.of(context).reelsShareCopyLink,
               bordered: true,
-              child: _copyIcon(),
+              child: SvgPicture.string(
+                '''<svg width="56" height="56" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect x="0.5" y="0.5" width="55" height="55" rx="7.5" stroke="#F3F4F6"/>
+<path d="M18.666 31.9998C17.4235 31.9998 16.8022 31.9998 16.3122 31.7968C15.6588 31.5262 15.1397 31.0071 14.869 30.3537C14.666 29.8636 14.666 29.2423 14.666 27.9998V18.9332C14.666 17.4397 14.666 16.693 14.9567 16.1225C15.2123 15.6208 15.6203 15.2128 16.122 14.9572C16.6925 14.6665 17.4392 14.6665 18.9327 14.6665H27.9993C29.2419 14.6665 29.8631 14.6665 30.3532 14.8695C31.0066 15.1401 31.5257 15.6593 31.7964 16.3127C31.9993 16.8027 31.9993 17.424 31.9993 18.6665M28.266 41.3332H37.066C38.5595 41.3332 39.3062 41.3332 39.8767 41.0425C40.3784 40.7869 40.7864 40.3789 41.042 39.8771C41.3327 39.3067 41.3327 38.56 41.3327 37.0665V28.2665C41.3327 26.773 41.3327 26.0263 41.042 25.4559C40.7864 24.9541 40.3784 24.5461 39.8767 24.2905C39.3062 23.9998 38.5595 23.9998 37.066 23.9998H28.266C26.7725 23.9998 26.0258 23.9998 25.4554 24.2905C24.9536 24.5461 24.5457 24.9541 24.29 25.4559C23.9993 26.0263 23.9993 26.773 23.9993 28.2665V37.0665C23.9993 38.56 23.9993 39.3067 24.29 39.8771C24.5457 40.3789 24.9536 40.7869 25.4554 41.0425C26.0258 41.3332 26.7725 41.3332 28.266 41.3332Z" stroke="#001D3D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+''',
+              ),
               onTap: _copyLink,
             ),
           ],
-        ),
-      ),
-    );
-  }
-
-  Widget _copyIcon() {
-    return Padding(
-      padding: EdgeInsets.all(12.r),
-      child: SvgPicture.asset(
-        ImagePath.shareCopyLink,
-        colorFilter: const ColorFilter.mode(
-          AppColors.primaryColor,
-          BlendMode.srcIn,
         ),
       ),
     );
@@ -239,6 +299,9 @@ class _ContactListScreenBodyState extends State<_ContactListScreenBody> {
     bool bordered = false,
   }) {
     return GestureDetector(
+      // Opaque so the whole button (icon box + gap + label) is tappable, not
+      // just the painted logo/text pixels — transparent areas swallow taps
+      // otherwise, so onTap appears dead.
       behavior: HitTestBehavior.opaque,
       onTap: onTap,
       child: Column(
@@ -269,12 +332,13 @@ class _ContactListScreenBodyState extends State<_ContactListScreenBody> {
     return Padding(
       padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 16.h),
       child: AppCommonButton(
+        width: getScreenWidth() - 32,
         text: AppLocalizations.of(context).reelsShareSaveAndNext,
         onPressed: () => _onSaveAndNext(selected),
         isLoading: _sending,
         backgroundColor: AppColors.primaryColor,
         borderColor: AppColors.primaryColor,
-        borderRadius: BorderRadius.circular(28.r),
+        borderRadius: BorderRadius.circular(16.r),
         fontStyle: AppTextStyleSU.semiBold16(AppColors.textWhiteColor),
         height: 56.h,
       ),
@@ -461,7 +525,8 @@ class _ContactListScreenBodyState extends State<_ContactListScreenBody> {
         color: selected ? AppColors.primaryColor : Colors.transparent,
         borderRadius: BorderRadius.circular(6.r),
         border: Border.all(
-          color: selected ? AppColors.primaryColor : AppColors.activeBorderColor,
+          color:
+              selected ? AppColors.primaryColor : AppColors.activeBorderColor,
           width: 1.5,
         ),
       ),

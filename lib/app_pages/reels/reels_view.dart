@@ -91,6 +91,11 @@ class _ReelsBodyState extends State<_ReelsBody> {
   /// restore a just-removed save. (The feed API doesn't return a liked flag.)
   final Set<String> _savedReelIds = {};
 
+  /// Reel ids whose backend bookmark state has already been seeded into
+  /// [_savedReelIds]. Guards against re-seeding (which would resurrect a reel
+  /// the user just unsaved) when the same reel reappears in a later page.
+  final Set<String> _seededBookmarkIds = {};
+
   @override
   void initState() {
     super.initState();
@@ -99,7 +104,11 @@ class _ReelsBodyState extends State<_ReelsBody> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       final reels = context.read<ReelsCubit>().state.reels;
-      if (reels.isNotEmpty) _syncControllers(reels);
+      if (reels.isNotEmpty) {
+        _syncControllers(reels);
+        // Seed bookmark state here too — the listener skips the initial state.
+        setState(() => _seedSavedReels(reels));
+      }
     });
   }
 
@@ -310,6 +319,17 @@ class _ReelsBodyState extends State<_ReelsBody> {
     );
   }
 
+  /// Seed bookmark state from the backend `isBookmarked` flag the first time
+  /// each reel is seen. Seeded once per id so a reel the user unsaved is not
+  /// re-added when a later page repeats it.
+  void _seedSavedReels(List<Reel> reels) {
+    for (final reel in reels) {
+      final id = reel.id;
+      if (id == null || id.isEmpty || !_seededBookmarkIds.add(id)) continue;
+      if (reel.isBookmarked) _savedReelIds.add(id);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -317,7 +337,10 @@ class _ReelsBodyState extends State<_ReelsBody> {
       body: BlocConsumer<ReelsCubit, ReelsState>(
         // Build controllers as soon as the feed (or new pages) arrive.
         listenWhen: (prev, curr) => prev.reels.length != curr.reels.length,
-        listener: (_, state) => _syncControllers(state.reels),
+        listener: (_, state) {
+          _syncControllers(state.reels);
+          _seedSavedReels(state.reels);
+        },
         builder: (context, state) {
           if (state.isLoading && state.reels.isEmpty) {
             return const Center(

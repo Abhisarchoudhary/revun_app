@@ -56,7 +56,14 @@ class ReelItem extends StatefulWidget {
 
 class _ReelItemState extends State<ReelItem> {
   bool _manuallyPaused = false;
-  bool _liked = false;
+  late bool _liked;
+
+  @override
+  void initState() {
+    super.initState();
+    // Seed the like icon from the backend's `isLiked`; local taps own it after.
+    _liked = widget.reel.isLiked;
+  }
 
   @override
   void didUpdateWidget(covariant ReelItem oldWidget) {

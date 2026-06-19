@@ -42,4 +42,58 @@ void main() {
       expect(ChottuLinkService.propertyIdFromUrl(url), isNull);
     });
   });
+
+  group('ChottuLinkService.reelIdFromUrl', () {
+    test('reads id from canonical reel path-form short link', () {
+      const url =
+          'https://revun.chottu.link/reel/3a1f789f-a6f8-4f4f-bafb-c5eb116fdb19';
+      expect(
+        ChottuLinkService.reelIdFromUrl(url),
+        '3a1f789f-a6f8-4f4f-bafb-c5eb116fdb19',
+      );
+    });
+
+    test('reads reelId query param', () {
+      const url = 'https://revun.com/reel?reelId=r123&propertyId=p456';
+      expect(ChottuLinkService.reelIdFromUrl(url), 'r123');
+    });
+
+    test('returns null when no reel id present', () {
+      const url = 'https://revun.chottu.link/property/abc';
+      expect(ChottuLinkService.reelIdFromUrl(url), isNull);
+    });
+
+    test('reel link still carries propertyId for fallback', () {
+      const url = 'https://revun.chottu.link/reel/r1?propertyId=p9';
+      expect(ChottuLinkService.reelIdFromUrl(url), 'r1');
+      expect(ChottuLinkService.propertyIdFromUrl(url), 'p9');
+    });
+  });
+
+  group('ChottuLinkService.profileIdFromUrl', () {
+    test('reads id from canonical profile path-form short link', () {
+      const url =
+          'https://revun.chottu.link/profile/a753cce0-6029-43d9-ab6c-b3b1b6c9c90c';
+      expect(
+        ChottuLinkService.profileIdFromUrl(url),
+        'a753cce0-6029-43d9-ab6c-b3b1b6c9c90c',
+      );
+    });
+
+    test('reads profileId / userId query param', () {
+      expect(
+        ChottuLinkService.profileIdFromUrl('https://revun.com/profile?profileId=u1'),
+        'u1',
+      );
+      expect(
+        ChottuLinkService.profileIdFromUrl('https://revun.com/x?userId=u2'),
+        'u2',
+      );
+    });
+
+    test('returns null when no profile id present', () {
+      const url = 'https://revun.chottu.link/reel/r1';
+      expect(ChottuLinkService.profileIdFromUrl(url), isNull);
+    });
+  });
 }

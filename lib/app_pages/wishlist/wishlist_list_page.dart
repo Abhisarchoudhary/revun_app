@@ -1,10 +1,12 @@
 import 'dart:ui';
 
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:revun/api/api_service/reels_service.dart';
 import 'package:revun/app_pages/reels/reels_view.dart';
 import 'package:revun/app_pages/wishlist/cubit/wishlist_cubit.dart';
 import 'package:revun/app_pages/wishlist/cubit/wishlist_state.dart';
@@ -672,10 +674,29 @@ class _WishlistListPageState extends State<WishlistListPage> {
     );
   }
 
-  void _openSingleReel(Reel reel) {
+  Future<void> _openSingleReel(Reel reel) async {
+    // Fetch the full reel by id so the player shows fresh isLiked / isBookmarked
+    // (the wishlist copy can be stale). Fall back to the wishlist reel on
+    // failure. A short loader covers the single round-trip.
+    final id = reel.id ?? '';
+    Reel toOpen = reel;
+    if (id.isNotEmpty) {
+      showDialog<void>(
+        context: context,
+        barrierDismissible: false,
+        barrierColor: Colors.black54,
+        builder: (_) => const Center(
+          child: CupertinoActivityIndicator(color: Colors.white),
+        ),
+      );
+      toOpen = await ReelsService.getReelById(id) ?? reel;
+      if (!mounted) return;
+      Navigator.of(context).pop(); // dismiss loader
+    }
+    if (!mounted) return;
     Navigator.push(
       context,
-      MaterialPageRoute(builder: (_) => ReelsView(initialReels: [reel])),
+      MaterialPageRoute(builder: (_) => ReelsView(initialReels: [toOpen])),
     );
   }
 

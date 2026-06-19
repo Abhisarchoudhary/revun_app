@@ -19,7 +19,7 @@ class ImagePath {
   /// ------------------------- Share Panel (reel share) ----------------
   static const String shareWhatsApp = '$_sharePath/whatsapp.png';
   static const String shareMessages = '$_sharePath/messages.svg';
-  static const String shareInstagram = '$_sharePath/instagram.svg';
+  static const String shareInstagram = '$_sharePath/insta.png';
   static const String shareCopyLink = '$_sharePath/copy_link.svg';
 
   /// ------------------------- Office Images ----------------

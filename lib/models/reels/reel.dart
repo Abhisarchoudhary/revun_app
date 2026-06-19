@@ -10,6 +10,14 @@ class Reel {
   final String? thumbnailUrl;
   final int? duration;
   final int? likeCount;
+
+  /// Whether the current user has liked this reel (backend `isLiked`).
+  final bool isLiked;
+
+  /// Whether the current user has bookmarked/saved this reel (backend
+  /// `isBookmarked`). Seeds the filled bookmark icon in the feed.
+  final bool isBookmarked;
+
   final ReelProperty? property;
 
   const Reel({
@@ -20,6 +28,8 @@ class Reel {
     this.thumbnailUrl,
     this.duration,
     this.likeCount,
+    this.isLiked = false,
+    this.isBookmarked = false,
     this.property,
   });
 
@@ -32,6 +42,8 @@ class Reel {
       thumbnailUrl: json['thumbnail_url'] as String?,
       duration: (json['duration'] as num?)?.toInt(),
       likeCount: (json['like_count'] as num?)?.toInt(),
+      isLiked: json['isLiked'] as bool? ?? false,
+      isBookmarked: json['isBookmarked'] as bool? ?? false,
       property: json['property'] is Map<String, dynamic>
           ? ReelProperty.fromJson(json['property'] as Map<String, dynamic>)
           : null,
@@ -46,10 +58,12 @@ class Reel {
     'thumbnail_url': thumbnailUrl,
     'duration': duration,
     'like_count': likeCount,
+    'isLiked': isLiked,
+    'isBookmarked': isBookmarked,
     'property': property?.toJson(),
   };
 
-  Reel copyWith({int? likeCount}) {
+  Reel copyWith({int? likeCount, bool? isLiked, bool? isBookmarked}) {
     return Reel(
       id: id,
       type: type,
@@ -58,6 +72,8 @@ class Reel {
       thumbnailUrl: thumbnailUrl,
       duration: duration,
       likeCount: likeCount ?? this.likeCount,
+      isLiked: isLiked ?? this.isLiked,
+      isBookmarked: isBookmarked ?? this.isBookmarked,
       property: property,
     );
   }

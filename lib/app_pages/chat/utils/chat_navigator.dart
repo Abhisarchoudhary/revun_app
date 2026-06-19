@@ -24,7 +24,9 @@ class ChatNavigator {
   ) async {
     final chatState = context.read<ChatCubit>().state;
     if (!chatState.isConnected || chatState.client == null) {
-      Fluttertoast.showToast(msg: AppLocalizations.of(context).chatNotConnected);
+      Fluttertoast.showToast(
+        msg: AppLocalizations.of(context).chatNotConnected,
+      );
       return;
     }
 
@@ -86,7 +88,9 @@ class ChatNavigator {
   ) async {
     final chatState = context.read<ChatCubit>().state;
     if (!chatState.isConnected || chatState.client == null) {
-      Fluttertoast.showToast(msg: AppLocalizations.of(context).chatNotConnected);
+      Fluttertoast.showToast(
+        msg: AppLocalizations.of(context).chatNotConnected,
+      );
       return;
     }
     final client = chatState.client!;
@@ -131,7 +135,7 @@ class ChatNavigator {
       );
       return;
     }
-    Navigator.push(
+    Navigator.pushReplacement(
       context,
       MaterialPageRoute(
         builder:

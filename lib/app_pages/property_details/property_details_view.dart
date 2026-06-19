@@ -295,16 +295,18 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
                                               final images =
                                                   data?.imageUrls ?? [];
                                               final link =
-                                                  await ChottuLinkService.createPropertyLink(
-                                                    propertyId:
-                                                        widget.propertyId,
-                                                    title: data?.address,
-                                                    imageUrl:
+                                                  await ChottuLinkService.generateLink(
+                                                    path:
+                                                        'property/${widget.propertyId}',
+                                                    socialTitle: data?.address,
+                                                    socialImageUrl:
                                                         images.isNotEmpty
                                                             ? images.first
                                                             : null,
-                                                    price:
-                                                        data?.price?.toString(),
+                                                    socialDescription:
+                                                        data?.price != null
+                                                            ? '\$${data?.price} / month'
+                                                            : null,
                                                   );
                                               final box =
                                                   context.findRenderObject()

@@ -71,6 +71,7 @@ class ReelsCubit extends Cubit<ReelsState> {
     final current = reel.likeCount ?? 0;
     final updated = reel.copyWith(
       likeCount: liked ? current + 1 : (current > 0 ? current - 1 : 0),
+      isLiked: liked,
     );
     final list = List<Reel>.from(state.reels);
     list[index] = updated;
