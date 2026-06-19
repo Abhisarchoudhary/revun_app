@@ -2457,6 +2457,15 @@ class AppLocalizationsAr extends AppLocalizations {
   String get maintenanceRequestHighPriority => 'أولوية عالية';
 
   @override
+  String get maintenanceRequestLowPriority => 'Low Priority';
+
+  @override
+  String get maintenanceRequestMediumPriority => 'Medium Priority';
+
+  @override
+  String get maintenanceRequestUrgentPriority => 'Urgent Priority';
+
+  @override
   String get maintenanceRequestScopeOfWork => 'نطاق العمل';
 
   @override

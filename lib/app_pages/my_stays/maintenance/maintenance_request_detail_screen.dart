@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:revun/api/api_service/maintenance_service.dart';
 import 'package:revun/app_pages/event_scheduling/cubit/event_scheduling_cubit.dart';
 import 'package:revun/app_pages/my_stays/maintenance/maintenance_payment_screen.dart';
 import 'package:revun/app_pages/my_stays/maintenance/maintenance_schedule_success_sheet.dart';
@@ -49,16 +50,51 @@ class _MaintenanceRequestDetailScreenState
   );
   final ValueNotifier<bool> _isAnalyzing = ValueNotifier<bool>(true);
 
+  // AI analysis results (populated by POST /maintenance/request/:id/analyze).
+  String? _serviceCategory;
+  String? _priority;
+  String? _scopeOfWork;
+  num? _estimatedCost;
+
   @override
   void initState() {
     super.initState();
-    Future.delayed(const Duration(seconds: 1), () {
-      if (mounted) {
-        _isAnalyzing.value = false;
-        WidgetsBinding.instance.addPostFrameCallback((_) {
-          _showSubmittedSheet();
-        });
+    _runAnalysis();
+  }
+
+  /// Calls the AI analysis endpoint, stores the results, then surfaces the
+  /// "request submitted" sheet. Falls back to the static layout if the request
+  /// has no id yet (e.g. the create call earlier returned without one).
+  Future<void> _runAnalysis() async {
+    if (widget.maintenanceRequestId != null) {
+      try {
+        final response = await MaintenanceService.analyzeRequest(
+          widget.maintenanceRequestId!,
+        );
+        final data = response?['data'];
+        if (data is Map<String, dynamic>) {
+          _serviceCategory = data['service_category']?.toString();
+          _priority = data['priority']?.toString();
+          _scopeOfWork = data['scope_of_work']?.toString();
+          final cost = data['estimated_cost'];
+          if (cost is num) {
+            _estimatedCost = cost;
+          } else if (cost != null) {
+            _estimatedCost = num.tryParse(cost.toString());
+          }
+        }
+      } catch (_) {
+        // Keep the fallback static layout on failure.
       }
+    } else {
+      // No id to analyze — give the analyzing state a brief beat for UX parity.
+      await Future.delayed(const Duration(seconds: 1));
+    }
+
+    if (!mounted) return;
+    _isAnalyzing.value = false;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _showSubmittedSheet();
     });
   }
 
@@ -96,7 +132,16 @@ class _MaintenanceRequestDetailScreenState
     if (result == true && context.mounted) {
       final response = await Navigator.push<bool>(
         context,
-        MaterialPageRoute(builder: (_) => const MaintenancePaymentScreen()),
+        MaterialPageRoute(
+          builder: (_) => MaintenancePaymentScreen(
+            maintenanceRequestId: widget.maintenanceRequestId,
+            serviceAmount: _estimatedCost ?? 150,
+            tenantId: widget.tenantId,
+            propertyId: widget.propertyId,
+            ownerId: widget.ownerId,
+            buildingId: widget.buildingId,
+          ),
+        ),
       );
       if (context.mounted) {
         _makeEventAndShowDialog(context, response ?? false);
@@ -511,17 +556,24 @@ class _MaintenanceRequestDetailScreenState
   // ---------------------------------------------------------------------------
 
   Widget _buildCategoryAndPriority(BuildContext context) {
+    final priorityColor = _priorityColor(_priority);
+    final priorityLabel = _priorityLabel(context, _priority);
+    final hex = _colorToHex(priorityColor);
+
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Text(
-          AppLocalizations.of(context).maintenanceRequestCategoryPlumbing,
-          style: AppTextStyleSU.semiBold20(const Color(0xFF727B8C)),
+        Expanded(
+          child: Text(
+            _serviceCategory ??
+                AppLocalizations.of(context).maintenanceRequestCategoryPlumbing,
+            style: AppTextStyleSU.semiBold20(const Color(0xFF727B8C)),
+          ),
         ),
         Container(
           padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 6.h),
           decoration: BoxDecoration(
-            color: AppColors.errorColor.withValues(alpha: 0.08),
+            color: priorityColor.withValues(alpha: 0.08),
             borderRadius: BorderRadius.circular(100.r),
           ),
           child: Row(
@@ -529,22 +581,54 @@ class _MaintenanceRequestDetailScreenState
             children: [
               SvgPicture.string(
                 '''<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-<path d="M7.99967 14.6673C11.6816 14.6673 14.6663 11.6825 14.6663 8.00065C14.6663 4.31875 11.6816 1.33398 7.99967 1.33398C4.31778 1.33398 1.33301 4.31875 1.33301 8.00065C1.33301 11.6825 4.31778 14.6673 7.99967 14.6673Z" stroke="#E7000B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M8 5.33301V7.99967" stroke="#E7000B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M8 10.667H8.00667" stroke="#E7000B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M7.99967 14.6673C11.6816 14.6673 14.6663 11.6825 14.6663 8.00065C14.6663 4.31875 11.6816 1.33398 7.99967 1.33398C4.31778 1.33398 1.33301 4.31875 1.33301 8.00065C1.33301 11.6825 4.31778 14.6673 7.99967 14.6673Z" stroke="$hex" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M8 5.33301V7.99967" stroke="$hex" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M8 10.667H8.00667" stroke="$hex" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
 ''',
               ),
               SizedBox(width: 4.w),
               Text(
-                AppLocalizations.of(context).maintenanceRequestHighPriority,
-                style: AppTextStyleSU.semiBold14(AppColors.errorColor),
+                priorityLabel,
+                style: AppTextStyleSU.semiBold14(priorityColor),
               ),
             ],
           ),
         ),
       ],
     );
+  }
+
+  Color _priorityColor(String? priority) {
+    switch (priority?.toUpperCase()) {
+      case 'LOW':
+        return const Color(0xFF22C55E);
+      case 'MEDIUM':
+        return const Color(0xFFF59E0B);
+      case 'HIGH':
+      case 'URGENT':
+      default:
+        return AppColors.errorColor;
+    }
+  }
+
+  String _priorityLabel(BuildContext context, String? priority) {
+    switch (priority?.toUpperCase()) {
+      case 'LOW':
+        return AppLocalizations.of(context).maintenanceRequestLowPriority;
+      case 'MEDIUM':
+        return AppLocalizations.of(context).maintenanceRequestMediumPriority;
+      case 'URGENT':
+        return AppLocalizations.of(context).maintenanceRequestUrgentPriority;
+      case 'HIGH':
+      default:
+        return AppLocalizations.of(context).maintenanceRequestHighPriority;
+    }
+  }
+
+  String _colorToHex(Color color) {
+    final argb = color.toARGB32();
+    return '#${(argb & 0xFFFFFF).toRadixString(16).padLeft(6, '0').toUpperCase()}';
   }
 
   // ---------------------------------------------------------------------------
@@ -566,7 +650,7 @@ class _MaintenanceRequestDetailScreenState
         ),
         SizedBox(height: 8.h),
         Text(
-          widget.description,
+          _scopeOfWork?.isNotEmpty == true ? _scopeOfWork! : widget.description,
           style: AppTextStyleSU.regular16(
             AppColors.subTextColor,
             textHeight: 20 / 16,
@@ -596,7 +680,9 @@ class _MaintenanceRequestDetailScreenState
           child: _buildInfoCard(
             icon: Icons.attach_money,
             label: AppLocalizations.of(context).maintenanceRequestCost,
-            value: '\$150.00',
+            value: _estimatedCost != null
+                ? '\$${_estimatedCost!.toStringAsFixed(2)}'
+                : '\$150.00',
             unit: '+ HST',
           ),
         ),

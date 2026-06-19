@@ -306,10 +306,18 @@ class _MyStaysViewState extends State<MyStaysView>
     final todayDate = DateTime(today.year, today.month, today.day);
     return _reserves.where((r) {
       if (r.moveInDate == null) return false;
+      // Once a stay reaches its move-out date it leaves Current Stay and shows
+      // under the Moved Out tab instead.
+      if (r.hasMovedOut) return false;
       final moveIn = DateTime(r.moveInDate!.year, r.moveInDate!.month, r.moveInDate!.day);
       return !moveIn.isBefore(todayDate) && r.status?.toUpperCase() == 'ACCEPTED';
     }).toList();
   }
+
+  /// Stays that have reached their move-out date — shown under the Moved Out
+  /// tab. Mirrors the [hasMovedOut] rule used to exclude them from Current Stay.
+  List<Reserve> get _movedOutReserves =>
+      _reserves.where((r) => r.hasMovedOut).toList();
 
   Widget _currentStayView() {
     if (_reservesState == ApiResponseState.loading) {
@@ -421,167 +429,214 @@ class _MyStaysViewState extends State<MyStaysView>
     );
   }
 
-  Widget _movedOutView() => ListView.separated(
-    itemCount: 3,
-    shrinkWrap: false,
-    primary: false,
-    physics: const AlwaysScrollableScrollPhysics(),
-    // padding: EdgeInsets.symmetric(horizontal: 16.w),
-    separatorBuilder: (context, index) => 24.verticalSpace,
-    itemBuilder: (context, index) {
-      return InkResponse(
-        onTap: () {
-          Navigator.push(context, OfferReservationView.route(offers[index].tenantId ?? '', offers[index].propertyId ?? ''));
+  Widget _movedOutView() {
+    if (_reservesState == ApiResponseState.loading) {
+      return const Center(child: CircularProgressIndicator());
+    }
+
+    final movedOut = _movedOutReserves;
+
+    if (movedOut.isEmpty) {
+      return RefreshIndicator(
+        onRefresh: _fetchReserves,
+        child: ListView(
+          physics: const AlwaysScrollableScrollPhysics(),
+          children: [
+            SizedBox(height: 120.h),
+            Center(
+              child: Text(
+                _reservesState == ApiResponseState.error
+                    ? "Couldn't load your stays."
+                    : "No moved out stays.",
+                style: AppTextStyleSU.regular16(AppColors.secondaryText),
+              ),
+            ),
+          ],
+        ),
+      );
+    }
+
+    return RefreshIndicator(
+      onRefresh: _fetchReserves,
+      child: ListView.separated(
+        itemCount: movedOut.length,
+        shrinkWrap: false,
+        primary: false,
+        physics: const AlwaysScrollableScrollPhysics(),
+        separatorBuilder: (context, index) => 24.verticalSpace,
+        itemBuilder: (context, index) {
+          final reserve = movedOut[index];
+          final offer = reserve.toOffer();
+          return InkResponse(
+            onTap: () {
+              Navigator.push(context, CurrentStayView.route(offer));
+            },
+            child: _movedOutCard(reserve),
+          );
         },
-        child: Container(
-          decoration: BoxDecoration(borderRadius: BorderRadius.circular(16.r)),
-          child: Stack(
-            children: [
-              Image.asset(
-                ImagePath.propertyTempImage2,
+      ),
+    );
+  }
+
+  Widget _movedOutCard(Reserve reserve) {
+    final property = reserve.property;
+    return Container(
+      decoration: BoxDecoration(borderRadius: BorderRadius.circular(16.r)),
+      child: Stack(
+        children: [
+          property?.thumbnailUrl == null
+              ? Image.asset(
+                key: Key(reserve.id ?? ""),
+                getShuffledImages().first,
+                height: 393.h,
+                width: double.infinity,
+                fit: BoxFit.fill,
+              )
+              : AppCacheImage(
+                url: property!.thumbnailUrl!,
                 height: 393.h,
                 width: double.infinity,
                 fit: BoxFit.fill,
               ),
-              Positioned(
-                top: 16.h,
-                left: 16.w,
-                child: ClipRRect(
-                  child: BackdropFilter(
-                    filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
-                    child: Container(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: 10.w,
-                        vertical: 5.h,
-                      ),
-                      decoration: BoxDecoration(
-                        color: AppColors.popUpBGColor,
-                        borderRadius: BorderRadius.circular(16.r),
-                      ),
-                      child: Text(
-                        AppLocalizations.of(context).myStaysMovedOutBadge,
-                        style: AppTextStyleSU.semiBold14(
-                          AppColors.textWhiteColor,
-                        ),
-                      ),
+          Positioned(
+            top: 16.h,
+            left: 16.w,
+            child: ClipRRect(
+              child: BackdropFilter(
+                filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
+                child: Container(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: 10.w,
+                    vertical: 5.h,
+                  ),
+                  decoration: BoxDecoration(
+                    color: AppColors.popUpBGColor,
+                    borderRadius: BorderRadius.circular(16.r),
+                  ),
+                  child: Text(
+                    AppLocalizations.of(context).myStaysMovedOutBadge,
+                    style: AppTextStyleSU.semiBold14(
+                      AppColors.textWhiteColor,
                     ),
                   ),
                 ),
               ),
-              Positioned(
-                bottom: 0,
-                child: ClipRRect(
-                  child: BackdropFilter(
-                    filter: ImageFilter.blur(sigmaX: 7.1, sigmaY: 7.1),
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 16,
-                        vertical: 10,
-                      ),
-                      width: MediaQuery.of(context).size.width,
-                      decoration: BoxDecoration(
-                        color: AppColors.iconOverlayColor,
-                      ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
+            ),
+          ),
+          Positioned(
+            bottom: 0,
+            child: ClipRRect(
+              child: BackdropFilter(
+                filter: ImageFilter.blur(sigmaX: 7.1, sigmaY: 7.1),
+                child: Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 10,
+                  ),
+                  width: MediaQuery.of(context).size.width,
+                  decoration: BoxDecoration(
+                    color: AppColors.iconOverlayColor,
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
                         children: [
-                          Row(
-                            children: [
-                              Align(
-                                alignment: Alignment.topRight,
-                                child: Padding(
-                                  padding: EdgeInsets.only(top: 3.6.h),
-                                  child: RichText(
-                                    text: TextSpan(
+                          Align(
+                            alignment: Alignment.topRight,
+                            child: Padding(
+                              padding: EdgeInsets.only(top: 3.6.h),
+                              child: RichText(
+                                text: TextSpan(
+                                  text:
+                                      reserve.monthlyRent == null
+                                          ? "--"
+                                          : "\$${NumberFormat('#,###').format(reserve.monthlyRent)}",
+                                  style: AppTextStyleSU.semiBold18(
+                                    AppColors.textWhiteColor,
+                                  ),
+                                  children: [
+                                    TextSpan(
                                       text:
-                                          "\$${NumberFormat('#,###').format(offers[index].offerAmount)}",
-                                      style: AppTextStyleSU.semiBold18(
+                                          AppLocalizations.of(
+                                            context,
+                                          ).myStaysPerMonth,
+                                      style: AppTextStyleSU.regular12(
                                         AppColors.textWhiteColor,
                                       ),
-                                      children: [
-                                        TextSpan(
-                                          text:
-                                              AppLocalizations.of(
-                                                context,
-                                              ).myStaysPerMonth,
-                                          style: AppTextStyleSU.regular12(
-                                            AppColors.textWhiteColor,
-                                          ),
-                                        ),
-                                      ],
                                     ),
-                                  ),
+                                  ],
                                 ),
                               ),
-                              Spacer(),
-                              SvgPicture.asset(
-                                ImagePath.propertyBadIcon,
-                                height: 32.h,
-                                width: 32.w,
-                              ),
-                              4.horizontalSpace,
-                              Text(
-                                removeTrailingZeros(1),
-                                style: AppTextStyleSU.regular18(
-                                  AppColors.textWhiteColor,
-                                ),
-                              ),
-                              16.horizontalSpace,
-                              SvgPicture.asset(
-                                ImagePath.propertyBathIcon,
-                                height: 32.h,
-                                width: 32.w,
-                              ),
-                              4.horizontalSpace,
-                              Text(
-                                removeTrailingZeros(2),
-                                style: AppTextStyleSU.regular18(
-                                  AppColors.textWhiteColor,
-                                ),
-                              ),
-                            ],
+                            ),
                           ),
-                          Row(
-                            crossAxisAlignment: CrossAxisAlignment.center,
-                            mainAxisAlignment: MainAxisAlignment.start,
-                            children: [
-                              SvgPicture.asset(
-                                ImagePath.mapOutlinePinIcon,
-                                colorFilter: const ColorFilter.mode(
-                                  Colors.white,
-                                  BlendMode.srcIn,
-                                ),
-                                height: 16.h,
-                                width: 16.w,
-                              ),
-                              4.horizontalSpace,
-                              Expanded(
-                                child: Padding(
-                                  padding: const EdgeInsets.only(top: 1.0),
-                                  child: Text(
-                                    "Portland St. Mississauga, ON",
-                                    style: AppTextStyleSU.regular16(
-                                      AppColors.textWhiteColor,
-                                    ),
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
-                                  ),
-                                ),
-                              ),
-                            ],
+                          Spacer(),
+                          SvgPicture.asset(
+                            ImagePath.propertyBadIcon,
+                            height: 32.h,
+                            width: 32.w,
+                          ),
+                          4.horizontalSpace,
+                          Text(
+                            removeTrailingZeros(property?.bedrooms ?? 1),
+                            style: AppTextStyleSU.regular18(
+                              AppColors.textWhiteColor,
+                            ),
+                          ),
+                          16.horizontalSpace,
+                          SvgPicture.asset(
+                            ImagePath.propertyBathIcon,
+                            height: 32.h,
+                            width: 32.w,
+                          ),
+                          4.horizontalSpace,
+                          Text(
+                            removeTrailingZeros(property?.bathrooms ?? 1),
+                            style: AppTextStyleSU.regular18(
+                              AppColors.textWhiteColor,
+                            ),
                           ),
                         ],
                       ),
-                    ),
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        children: [
+                          SvgPicture.asset(
+                            ImagePath.mapOutlinePinIcon,
+                            colorFilter: const ColorFilter.mode(
+                              Colors.white,
+                              BlendMode.srcIn,
+                            ),
+                            height: 16.h,
+                            width: 16.w,
+                          ),
+                          4.horizontalSpace,
+                          Expanded(
+                            child: Padding(
+                              padding: const EdgeInsets.only(top: 1.0),
+                              child: Text(
+                                property?.address ?? "",
+                                style: AppTextStyleSU.regular16(
+                                  AppColors.textWhiteColor,
+                                ),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
                   ),
                 ),
               ),
-            ],
+            ),
           ),
-        ),
-      );
-    },
-  );
+        ],
+      ),
+    );
+  }
 
   Widget _offerView(Offer offer, {String? bedrooms, num? bathrooms}) =>
       Container(

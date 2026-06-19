@@ -2474,6 +2474,15 @@ class AppLocalizationsPa extends AppLocalizations {
   String get maintenanceRequestHighPriority => 'ਉੱਚ ਤਰਜੀਹ';
 
   @override
+  String get maintenanceRequestLowPriority => 'Low Priority';
+
+  @override
+  String get maintenanceRequestMediumPriority => 'Medium Priority';
+
+  @override
+  String get maintenanceRequestUrgentPriority => 'Urgent Priority';
+
+  @override
   String get maintenanceRequestScopeOfWork => 'ਕੰਮ ਦਾ ਦਾਇਰਾ';
 
   @override

@@ -1,12 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl/intl.dart';
-import 'package:revun/app_pages/my_stays/current_stay_view.dart';
 import 'package:revun/app_pages/my_stays/give_notice/choose_notice_type_view.dart';
 import 'package:revun/l10n/gen/app_localizations.dart';
-import 'package:revun/models/offer/offer.dart';
-import 'package:revun/models/tour_and_task/tour_and_task.dart';
-import 'package:revun/routes/app_pages.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
@@ -53,37 +49,7 @@ class NoticeSubmittedDialog {
                   height: 42.h,
                   child: TextButton(
                     onPressed: () {
-                      Navigator.of(context).pushAndRemoveUntil(
-                        CurrentStayView.route(
-                          Offer(
-                            id: "e0fb8cbb-b471-4c3b-8054-19f6c1c79bb2",
-                            createdAt: DateTime.parse(
-                              "2026-01-16T13:06:41.298Z",
-                            ),
-                            moveInDate: DateTime.parse(
-                              "2026-01-16T13:06:41.298Z",
-                            ),
-                            expiresIn: "August 15, 2026",
-                            status:
-                                OfferStatus.noticeGiven.getFormattedStatus(),
-                            agentId: "e0fb8cbb-b471-4c3b-8054-19f6c1c79bb2",
-                            propertyId: "e0fb8cbb-b471-4c3b-8054-19f6c1c79bb2",
-                            offerAmount: 1650,
-                            property: Property(
-                              id: "e0fb8cbb-b471-4c3b-8054-19f6c1c79bb2",
-                              name: "422 Cherry Street, Toronto, ON M5A 4T3",
-                              address: "422 Cherry Street, Toronto, ON M5A 4T3",
-                              latitude: "43.6494",
-                              longitude: "-79.3551",
-                              thumbnailImage:
-                                  "https://res.cloudinary.com/triconresidential/images/f_auto,q_auto/v1744060380/website_uploads/cherry-house-banner/cherry-house-banner.jpg",
-                              city: "Toronto",
-                              isTaskScheduled: false,
-                            ),
-                          ),
-                        ),
-                        (route) => route.settings.name == AppRoutes.myStaysView,
-                      );
+                      Navigator.of(context).pop();
                     },
                     child: Text(
                       AppLocalizations.of(context).done,

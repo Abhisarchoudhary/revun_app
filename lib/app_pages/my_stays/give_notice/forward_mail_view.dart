@@ -6,15 +6,16 @@ import 'package:google_places_flutter/model/place_type.dart';
 import 'package:google_places_flutter/model/prediction.dart';
 import 'package:intl/intl.dart';
 import 'package:revun/api/api_service/my_stays_service.dart';
+import 'package:revun/app_pages/my_stays/current_stay_view.dart';
 import 'package:revun/app_pages/my_stays/give_notice/choose_notice_type_view.dart';
-import 'package:revun/app_pages/my_stays/give_notice/leave_notice_signing_view.dart';
-import 'package:revun/app_pages/my_stays/give_notice/notice_submitted_dialog.dart';
 import 'package:revun/common_widget/app_common_button.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/keyboard_toolbar.dart';
+import 'package:revun/common_widget/show_app_message.dart';
 import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/models/my_stays/leave_notice_request.dart';
 import 'package:revun/models/offer/offer.dart';
+import 'package:revun/routes/app_pages.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/constants.dart' show googleApiKey;
@@ -167,38 +168,46 @@ class _ForwardMailViewState extends State<ForwardMailView> {
 
   Future<void> _onSubmit() async {
     if (_isSubmitting) return;
-    setState(() => _isSubmitting = true);
 
+    // The offer is the live one threaded through the give-notice flow — no
+    // static data. Its id is the tenant_stay_id the leave-notice endpoint keys
+    // off of (property/owner are derived from it server-side).
     final offer = widget.offer;
-    final isN9 = widget.noticeType == NoticeType.n9;
-
-    final request = LeaveNoticeRequest(
-      // The stay id is the upsert key; the backend derives property/owner from it.
-      tenantStayId: offer?.id ?? '',
-      tenantId: offer?.tenantId,
-      propertyId: offer?.propertyId,
-      ownerId: offer?.ownerId,
-      address: _hasAddress ? _addressController.text.trim() : null,
-      aptUnit: _hasAddress ? _unitController.text.trim() : null,
-      moveOutDate: DateFormat('yyyy-MM-dd').format(widget.terminationDate),
-      reasonForLeaving: widget.reasonForLeaving ?? '',
-      writeReason: widget.writeReason,
-      noticeType: isN9 ? 'N9' : 'N11',
-      status: 'PENDING',
-      isN9FormSigned: isN9,
-      isN11FormSigned: !isN9,
-    );
-
-    Map<String, dynamic>? response;
-    try {
-      response = await MyStaysService.submitLeaveNotice(request);
-    } finally {
-      if (mounted) setState(() => _isSubmitting = false);
+    final tenantStayId = offer?.id;
+    if (offer == null || tenantStayId == null || tenantStayId.isEmpty) {
+      ShowAppMessage.showToast(
+        'Missing stay details — cannot submit notice.',
+        type: ToastType.error,
+      );
+      return;
     }
 
-    if (!mounted) return;
+    final isN9 = widget.noticeType == NoticeType.n9;
+    final address = _addressController.text.trim();
+    final aptUnit = _unitController.text.trim();
 
-    final created = response != null &&
+    setState(() => _isSubmitting = true);
+
+    // The notice is signed in the previous step before reaching this screen,
+    // so the relevant form-signed flag is always true here.
+    final response = await MyStaysService.submitLeaveNotice(
+      LeaveNoticeRequest(
+        tenantStayId: tenantStayId,
+        tenantId: offer.tenantId,
+        propertyId: offer.propertyId,
+        ownerId: offer.ownerId,
+        address: address.isEmpty ? null : address,
+        aptUnit: aptUnit.isEmpty ? null : aptUnit,
+        moveOutDate: DateFormat('yyyy-MM-dd').format(widget.terminationDate),
+        reasonForLeaving: widget.reasonForLeaving ?? '',
+        writeReason: widget.writeReason,
+        noticeType: isN9 ? 'N9' : 'N11',
+        isN9FormSigned: isN9,
+        isN11FormSigned: !isN9,
+      ),
+    );
+
+    final success = response != null &&
         (response['success'] == true ||
             response['status'] == true ||
             response['data'] != null ||
@@ -206,46 +215,28 @@ class _ForwardMailViewState extends State<ForwardMailView> {
                 response['statusCode'] >= 200 &&
                 response['statusCode'] < 300));
 
-    // The backend auto-creates a LEAVE_NOTICE signable document — take the
-    // tenant straight into the signing flow. Without a stay (offer) we can't
-    // drive signing, so fall back to the plain confirmation dialog.
-    if (created && offer != null) {
-      Navigator.of(context).pushReplacement(
-        MaterialPageRoute(
-          builder: (_) => LeaveNoticeSigningView(
-            offer: offer,
-            formLabel: isN9 ? 'N9 Form' : 'N11 Form',
-            documentId: _extractSigningDocumentId(response),
-          ),
-        ),
+    if (!mounted) return;
+    setState(() => _isSubmitting = false);
+
+    if (!success) {
+      ShowAppMessage.showToast(
+        response?['message']?.toString() ?? 'Failed to submit notice.',
+        type: ToastType.error,
       );
-    } else {
-      NoticeSubmittedDialog.show(
-        context,
+      return;
+    }
+
+    // Go back to the stay the notice was given on and surface the
+    // notice-submitted confirmation dialog there.
+    Navigator.of(context).pushAndRemoveUntil(
+      CurrentStayView.route(
+        offer,
+        showNoticeSubmittedDialog: true,
         noticeType: widget.noticeType,
         terminationDate: widget.terminationDate,
-      );
-    }
-  }
-
-  /// Pull the freshly-created notice's signing document id out of the create
-  /// response (key name varies), so the signing screen can skip re-resolving it.
-  String? _extractSigningDocumentId(Map<String, dynamic>? response) {
-    if (response == null) return null;
-    final candidates = <dynamic>[
-      response['signing_document_id'],
-      response['document_id'],
-    ];
-    final data = response['data'];
-    if (data is Map<String, dynamic>) {
-      candidates..add(data['signing_document_id'])..add(data['document_id']);
-      final doc = data['signing_document'] ?? data['document'];
-      if (doc is Map<String, dynamic>) candidates.add(doc['id']);
-    }
-    for (final c in candidates) {
-      if (c != null && c.toString().isNotEmpty) return c.toString();
-    }
-    return null;
+      ),
+      (route) => route.settings.name == AppRoutes.myStaysView,
+    );
   }
 
   @override
@@ -296,13 +287,11 @@ class _ForwardMailViewState extends State<ForwardMailView> {
                         width: 243.w,
                         child: AppCommonButton(
                           text: AppLocalizations.of(context).continueButton,
-                          backgroundColor:
-                              _isSubmitting
-                                  ? AppColors.newPrimaryColor
-                                  : AppColors.disableButtonColor,
-                          isDisabled: _isSubmitting,
+                          backgroundColor: AppColors.newPrimaryColor,
+                          isDisabled: !_hasAddress || _isSubmitting,
+                          isLoading: _isSubmitting,
                           onPressed: () {
-                            if (!_isSubmitting) _onSubmit();
+                            if (_hasAddress && !_isSubmitting) _onSubmit();
                           },
                         ),
                       ),

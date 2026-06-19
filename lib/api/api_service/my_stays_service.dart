@@ -444,6 +444,11 @@ class MyStaysService {
 
   /// Fetch leave notices for the current tenant.
   /// `GET /api/v2/my-stays/leave-notices?tenant_id=<id>&property_id=<id>&status=<status>`
+  ///
+  /// Handles both response shapes the backend has used:
+  /// - `data: [ {notice}, ... ]` (flat list), and
+  /// - `data: { leaveNotices: [ [ {notice}, ... ], <count> ] }` (paginated
+  ///   tuple — the notices array followed by a total count).
   static Future<List<LeaveNotice>> getLeaveNotices({
     required String tenantId,
     required String propertyId,
@@ -459,13 +464,25 @@ class MyStaysService {
     );
 
     final data = response?['data'];
+    List? noticesJson;
     if (data is List) {
-      return data
-          .whereType<Map<String, dynamic>>()
-          .map(LeaveNotice.fromJson)
-          .toList();
+      noticesJson = data;
+    } else if (data is Map<String, dynamic>) {
+      final leaveNotices = data['leaveNotices'];
+      if (leaveNotices is List) {
+        // Tuple shape `[ [notices], count ]` → unwrap the inner list; otherwise
+        // treat the list itself as the notices.
+        noticesJson = leaveNotices.isNotEmpty && leaveNotices.first is List
+            ? leaveNotices.first as List
+            : leaveNotices;
+      }
     }
-    return const [];
+
+    if (noticesJson == null) return const [];
+    return noticesJson
+        .whereType<Map<String, dynamic>>()
+        .map(LeaveNotice.fromJson)
+        .toList();
   }
 
   /// Submit a leave notice for the current tenant.

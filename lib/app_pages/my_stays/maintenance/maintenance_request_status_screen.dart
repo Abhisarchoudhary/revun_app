@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:revun/api/api_service/maintenance_service.dart';
 import 'package:revun/app_pages/event_scheduling/cubit/event_scheduling_cubit.dart';
 import 'package:revun/app_pages/my_stays/maintenance/maintenance_rating_view.dart';
 import 'package:revun/app_pages/my_stays/maintenance/maintenance_schedule_success_sheet.dart';
@@ -1326,6 +1327,25 @@ class _MaintenanceRequestStatusScreenState
     );
   }
 
+  /// Owner declines the request — `PATCH /maintenance/request/:id/reject`.
+  Future<void> _onDecline(BuildContext context) async {
+    final id = widget.request.id;
+    if (id != null && id.isNotEmpty) {
+      await MaintenanceService.rejectRequest(id);
+    }
+    if (context.mounted) Navigator.of(context).pop(true);
+  }
+
+  /// Owner approves the request — `PATCH /maintenance/request/:id/approve` —
+  /// then proceeds into the scheduling + payment flow.
+  Future<void> _onApproveAndSchedule(BuildContext context) async {
+    final id = widget.request.id;
+    if (id != null && id.isNotEmpty) {
+      await MaintenanceService.approveRequest(id);
+    }
+    if (context.mounted) _onSchedule(context);
+  }
+
   void _onSchedule(BuildContext context) async {
     context.read<EventSchedulingCubit>().initializeMaintenanceFlow();
     final result = await Navigator.push<bool>(
@@ -1337,7 +1357,11 @@ class _MaintenanceRequestStatusScreenState
           _status == MaintenanceTimelineStatus.declined) {
         final response = await Navigator.push<bool>(
           context,
-          MaterialPageRoute(builder: (_) => const MaintenancePaymentScreen()),
+          MaterialPageRoute(
+            builder: (_) => MaintenancePaymentScreen(
+              maintenanceRequestId: widget.request.id,
+            ),
+          ),
         );
         if (context.mounted) {
           _makeEventAndShowDialog(context, response ?? false);
@@ -1362,7 +1386,7 @@ class _MaintenanceRequestStatusScreenState
           children: [
             Expanded(
               child: TextButton(
-                onPressed: () {},
+                onPressed: () => _onDecline(context),
                 child: Text(
                   AppLocalizations.of(context).maintenanceDecline,
                   style: AppTextStyleSU.semiBold16(AppColors.newPrimaryColor),
@@ -1375,7 +1399,7 @@ class _MaintenanceRequestStatusScreenState
               child: SizedBox(
                 height: 50.h,
                 child: ElevatedButton(
-                  onPressed: () => _onSchedule(context),
+                  onPressed: () => _onApproveAndSchedule(context),
                   style: ElevatedButton.styleFrom(
                     backgroundColor: const Color(0xFF176FEB),
                     shape: RoundedRectangleBorder(

@@ -3,6 +3,7 @@ import 'package:revun/models/lease/lease_model.dart';
 import 'package:revun/models/my_stays/early_access_request.dart';
 import 'package:revun/models/my_stays/key_access.dart';
 import 'package:revun/models/my_stays/key_work_order.dart';
+import 'package:revun/models/my_stays/leave_notice.dart';
 import 'package:revun/models/offer/offer.dart';
 import 'package:revun/models/tour_and_task/tour_and_task.dart' as tt;
 
@@ -57,6 +58,12 @@ class Reserve {
   /// Key work orders (order extra keys / report issue) for this stay.
   final List<KeyWorkOrder> keyWorkOrders;
 
+  /// Leave (move-out) notices attached to this stay, embedded in the
+  /// `/my-stays/reserves` response (with their `counters` negotiation history).
+  /// Lets the Current Stay screen render the notice card / status without a
+  /// separate `GET /my-stays/leave-notices` call.
+  final List<LeaveNotice> leaveNotices;
+
   const Reserve({
     this.id,
     this.tenantId,
@@ -89,6 +96,7 @@ class Reserve {
     this.keyAccess,
     this.earlyAccessRequests = const [],
     this.keyWorkOrders = const [],
+    this.leaveNotices = const [],
   });
 
   factory Reserve.fromJson(Map<String, dynamic> json) => Reserve(
@@ -157,6 +165,12 @@ class Reserve {
             ? (json['key_work_orders'] as List)
                 .whereType<Map<String, dynamic>>()
                 .map(KeyWorkOrder.fromJson)
+                .toList()
+            : const [],
+        leaveNotices: json['leave_notices'] is List
+            ? (json['leave_notices'] as List)
+                .whereType<Map<String, dynamic>>()
+                .map(LeaveNotice.fromJson)
                 .toList()
             : const [],
       );
@@ -255,6 +269,32 @@ class Reserve {
         if (raw == null || raw.isEmpty) return '';
         return raw[0].toUpperCase() + raw.substring(1).toLowerCase();
     }
+  }
+
+  /// The effective move-out date for this stay, taken from the attached leave
+  /// notices. Uses the latest (furthest-out) `move_out_date` across all leave
+  /// notices so the most recently agreed/proposed termination date wins.
+  /// `null` when no leave notice carries a parseable date.
+  DateTime? get moveOutDate {
+    DateTime? latest;
+    for (final notice in leaveNotices) {
+      final parsed = _parseDate(notice.moveOutDate);
+      if (parsed == null) continue;
+      if (latest == null || parsed.isAfter(latest)) latest = parsed;
+    }
+    return latest;
+  }
+
+  /// Whether this stay has reached (or passed) its move-out date. Once `true`
+  /// the stay leaves the Current Stay tab and shows under Moved Out. The
+  /// comparison is date-only, so the stay moves out *on* the move-out date.
+  bool get hasMovedOut {
+    final out = moveOutDate;
+    if (out == null) return false;
+    final today = DateTime.now();
+    final todayDate = DateTime(today.year, today.month, today.day);
+    final outDate = DateTime(out.year, out.month, out.day);
+    return !todayDate.isBefore(outDate);
   }
 
   /// Whether this offer's [offerDeadline] has already passed. Used to auto-flip

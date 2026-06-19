@@ -2498,6 +2498,15 @@ class AppLocalizationsFil extends AppLocalizations {
   String get maintenanceRequestHighPriority => 'Mataas na Priyoridad';
 
   @override
+  String get maintenanceRequestLowPriority => 'Low Priority';
+
+  @override
+  String get maintenanceRequestMediumPriority => 'Medium Priority';
+
+  @override
+  String get maintenanceRequestUrgentPriority => 'Urgent Priority';
+
+  @override
   String get maintenanceRequestScopeOfWork => 'Saklaw ng Trabaho';
 
   @override

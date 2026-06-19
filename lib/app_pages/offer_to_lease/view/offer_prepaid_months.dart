@@ -205,9 +205,11 @@ class _OfferPrepaidMonthsState extends State<OfferPrepaidMonths> {
                       child: TextField(
                         controller: amountController,
                         focusNode: _amountFocusNode,
-                        keyboardType: TextInputType.number,
+                        keyboardType: const TextInputType.numberWithOptions(
+                          decimal: true,
+                        ),
                         inputFormatters: [
-                          FilteringTextInputFormatter.digitsOnly,
+                          FilteringTextInputFormatter.allow(RegExp(r'[0-9.]')),
                           DollarThousandFormatter(),
                         ],
                         style: AppTextStyleSU.regular20(AppColors.primaryText),

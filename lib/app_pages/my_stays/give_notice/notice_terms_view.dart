@@ -1,5 +1,3 @@
-import 'dart:ui';
-
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -144,12 +142,13 @@ class _NoticeTermsViewState extends State<NoticeTermsView> {
                 ),
                 24.verticalSpace,
                 if (isExpanded)
-                  Expanded(child: _buildPdfContainer(isExpanded))
+                  Expanded(child: _buildPdfContainer())
                 else
                   SizedBox(
                     height: 500.h,
-                    child: _buildPdfContainer(isExpanded),
+                    child: _buildPdfContainer(),
                   ),
+                _buildToggleButton(isExpanded),
               ],
             );
           },
@@ -158,62 +157,48 @@ class _NoticeTermsViewState extends State<NoticeTermsView> {
     );
   }
 
-  Widget _buildPdfContainer(bool isExpanded) {
+  Widget _buildPdfContainer() {
     return Container(
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(16.r),
         border: Border.all(color: AppColors.fieldBorderColor, width: 1.5),
       ),
       clipBehavior: Clip.antiAlias,
-      child: Stack(
-        children: [
-          SizedBox(
-            width: double.infinity,
-            child:
-                _isLoading
-                    ? Center(
-                      child: CircularProgressIndicator(
-                        color: AppColors.newPrimaryColor,
-                      ),
-                    )
-                    : ClipRRect(
-                      borderRadius: BorderRadius.circular(16.r),
-                      child: SfPdfViewer.memory(
-                        _pdfBytes!,
-                        key: _pdfViewerKey,
-                        canShowPageLoadingIndicator: true,
-                      ),
-                    ),
-          ),
-          Positioned(
-            left: 0,
-            right: 0,
-            bottom: 0,
-            child: GestureDetector(
-              onTap: () => _isExpanded.value = !_isExpanded.value,
-              child: ClipRRect(
-                borderRadius: BorderRadius.only(
-                  bottomLeft: Radius.circular(16.r),
-                  bottomRight: Radius.circular(16.r),
-                ),
-                child: BackdropFilter(
-                  filter: ImageFilter.blur(sigmaX: 2, sigmaY: 2),
-                  child: Container(
-                    height: 48.h,
-                    color: Colors.white,
-                    alignment: Alignment.center,
-                    child: Text(
-                      isExpanded
-                          ? AppLocalizations.of(context).noticeTermsShowLess
-                          : AppLocalizations.of(context).noticeTermsShowMore,
-                      style: AppTextStyleSU.regular16(AppColors.primaryText),
-                    ),
+      child: SizedBox(
+        width: double.infinity,
+        child:
+            _isLoading
+                ? Center(
+                  child: CircularProgressIndicator(
+                    color: AppColors.newPrimaryColor,
+                  ),
+                )
+                : ClipRRect(
+                  borderRadius: BorderRadius.circular(16.r),
+                  child: SfPdfViewer.memory(
+                    _pdfBytes!,
+                    key: _pdfViewerKey,
+                    canShowPageLoadingIndicator: true,
                   ),
                 ),
-              ),
-            ),
-          ),
-        ],
+      ),
+    );
+  }
+
+  Widget _buildToggleButton(bool isExpanded) {
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: () => _isExpanded.value = !_isExpanded.value,
+      child: Container(
+        width: double.infinity,
+        height: 48.h,
+        alignment: Alignment.center,
+        child: Text(
+          isExpanded
+              ? AppLocalizations.of(context).noticeTermsShowLess
+              : AppLocalizations.of(context).noticeTermsShowMore,
+          style: AppTextStyleSU.regular16(AppColors.newPrimaryColor),
+        ),
       ),
     );
   }

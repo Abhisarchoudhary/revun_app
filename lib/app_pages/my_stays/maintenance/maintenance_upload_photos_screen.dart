@@ -18,6 +18,10 @@ import 'maintenance_request_detail_screen.dart';
 
 class MaintenanceUploadPhotosScreen extends StatefulWidget {
   final String description;
+
+  /// Request id created on the Issue Details step. When present the create
+  /// call is skipped here and this id is reused for the uploads.
+  final String? maintenanceRequestId;
   final String? tenantId;
   final String? propertyId;
   final String? ownerId;
@@ -26,6 +30,7 @@ class MaintenanceUploadPhotosScreen extends StatefulWidget {
   const MaintenanceUploadPhotosScreen({
     super.key,
     required this.description,
+    this.maintenanceRequestId,
     this.tenantId,
     this.propertyId,
     this.ownerId,
@@ -73,7 +78,8 @@ class _MaintenanceUploadPhotosScreenState
   Future<void> _onSubmit() async {
     if (_isLoading.value) return;
 
-    String? maintenanceRequestId;
+    // Reuse the id created on the Issue Details step when available.
+    String? maintenanceRequestId = widget.maintenanceRequestId;
 
     final hasIds = widget.tenantId != null ||
         widget.propertyId != null ||
@@ -83,29 +89,29 @@ class _MaintenanceUploadPhotosScreenState
     if (hasIds) {
       _isLoading.value = true;
       try {
-        final createResponse = await MaintenanceService.createRequest(
-          description: widget.description,
-          tenantId: widget.tenantId,
-          propertyId: widget.propertyId,
-          ownerId: widget.ownerId,
-          buildingId: widget.buildingId,
-        );
-
-        if (createResponse != null) {
+        // Only create here if the request wasn't created earlier.
+        if (maintenanceRequestId == null) {
+          final createResponse = await MaintenanceService.createRequest(
+            description: widget.description,
+            tenantId: widget.tenantId,
+            propertyId: widget.propertyId,
+            ownerId: widget.ownerId,
+            buildingId: widget.buildingId,
+          );
           maintenanceRequestId =
-              createResponse['data']?['id']?.toString() ??
-              createResponse['data']?['_id']?.toString();
+              createResponse?['data']?['id']?.toString() ??
+              createResponse?['data']?['_id']?.toString();
+        }
 
-          if (maintenanceRequestId != null && _selectedImages.value.isNotEmpty) {
-            await MaintenanceService.uploadFiles(
-              referenceId: maintenanceRequestId,
-              files: _selectedImages.value,
-              tenantId: widget.tenantId,
-              propertyId: widget.propertyId,
-              ownerId: widget.ownerId,
-              buildingId: widget.buildingId,
-            );
-          }
+        if (maintenanceRequestId != null && _selectedImages.value.isNotEmpty) {
+          await MaintenanceService.uploadFiles(
+            referenceId: maintenanceRequestId,
+            files: _selectedImages.value,
+            tenantId: widget.tenantId,
+            propertyId: widget.propertyId,
+            ownerId: widget.ownerId,
+            buildingId: widget.buildingId,
+          );
         }
       } finally {
         _isLoading.value = false;

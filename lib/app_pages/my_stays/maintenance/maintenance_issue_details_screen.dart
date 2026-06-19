@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:revun/api/api_service/maintenance_service.dart';
 import 'package:revun/common_widget/app_common_button.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/keyboard_toolbar.dart';
@@ -33,6 +34,7 @@ class _MaintenanceIssueDetailsScreenState
     extends State<MaintenanceIssueDetailsScreen> {
   final TextEditingController _descriptionController = TextEditingController();
   final ValueNotifier<int> _charCount = ValueNotifier<int>(0);
+  final ValueNotifier<bool> _isLoading = ValueNotifier<bool>(false);
   final FocusNode _descriptionFocusNode = FocusNode();
   bool _isKeyboardVisible = false;
 
@@ -56,9 +58,56 @@ class _MaintenanceIssueDetailsScreenState
   void dispose() {
     _descriptionController.dispose();
     _charCount.dispose();
+    _isLoading.dispose();
     _descriptionFocusNode.removeListener(_onFocusChanged);
     _descriptionFocusNode.dispose();
     super.dispose();
+  }
+
+  /// Creates the maintenance request (`POST /maintenance/request`) with the
+  /// entered description, then continues to the upload step carrying the new
+  /// request id. Falls back to plain navigation when there are no IDs to scope
+  /// the request (the upload step then creates it as before).
+  Future<void> _onNext() async {
+    if (_isLoading.value) return;
+
+    String? maintenanceRequestId;
+    final hasIds = widget.tenantId != null ||
+        widget.propertyId != null ||
+        widget.ownerId != null ||
+        widget.buildingId != null;
+
+    if (hasIds) {
+      _isLoading.value = true;
+      try {
+        final response = await MaintenanceService.createRequest(
+          description: _descriptionController.text,
+          tenantId: widget.tenantId,
+          propertyId: widget.propertyId,
+          ownerId: widget.ownerId,
+          buildingId: widget.buildingId,
+        );
+        maintenanceRequestId = response?['data']?['id']?.toString() ??
+            response?['data']?['_id']?.toString();
+      } finally {
+        _isLoading.value = false;
+      }
+    }
+
+    if (!mounted) return;
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => MaintenanceUploadPhotosScreen(
+          description: _descriptionController.text,
+          maintenanceRequestId: maintenanceRequestId,
+          tenantId: widget.tenantId,
+          propertyId: widget.propertyId,
+          ownerId: widget.ownerId,
+          buildingId: widget.buildingId,
+        ),
+      ),
+    );
   }
 
   @override
@@ -97,22 +146,14 @@ class _MaintenanceIssueDetailsScreenState
               child: ValueListenableBuilder<int>(
                 valueListenable: _charCount,
                 builder: (context, count, _) {
-                  return AppCommonButton(
-                    width: double.infinity,
-                    text: AppLocalizations.of(context).next,
-                    isDisabled: count == 0,
-                    onPressed: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) => MaintenanceUploadPhotosScreen(
-                            description: _descriptionController.text,
-                            tenantId: widget.tenantId,
-                            propertyId: widget.propertyId,
-                            ownerId: widget.ownerId,
-                            buildingId: widget.buildingId,
-                          ),
-                        ),
+                  return ValueListenableBuilder<bool>(
+                    valueListenable: _isLoading,
+                    builder: (context, loading, _) {
+                      return AppCommonButton(
+                        width: double.infinity,
+                        text: AppLocalizations.of(context).next,
+                        isDisabled: count == 0 || loading,
+                        onPressed: _onNext,
                       );
                     },
                   );

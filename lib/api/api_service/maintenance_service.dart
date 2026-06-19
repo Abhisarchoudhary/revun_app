@@ -108,6 +108,57 @@ class MaintenanceService {
     return BaseService().post(ApiUrl.maintenanceRequestUrl, data: body);
   }
 
+  /// Run AI analysis on a request (description + uploaded photos).
+  /// `POST /maintenance/request/:id/analyze`
+  ///
+  /// Saves the AI results (service_category, priority, scope_of_work,
+  /// estimated_cost, …) and moves the request to `AWAITING_APPROVAL`.
+  static Future<Map<String, dynamic>?> analyzeRequest(String id) async {
+    return BaseService().post(
+      ApiUrl.maintenanceRequestAnalyzeUrl(id),
+      data: const {},
+    );
+  }
+
+  /// Fetch a single maintenance request (with its `uploads[]`).
+  /// `GET /maintenance/request/:id`
+  static Future<Map<String, dynamic>?> getRequestById(String id) async {
+    return BaseService().get(ApiUrl.maintenanceRequestByIdUrl(id));
+  }
+
+  /// Owner approves a request (optionally overriding scope/cost/promo).
+  /// `PATCH /maintenance/request/:id/approve`
+  static Future<Map<String, dynamic>?> approveRequest(
+    String id, {
+    String? scopeOfWork,
+    num? estimatedCost,
+    String? promo,
+  }) async {
+    final body = <String, dynamic>{
+      if (scopeOfWork != null) 'scope_of_work': scopeOfWork,
+      if (estimatedCost != null) 'estimated_cost': estimatedCost,
+      if (promo != null && promo.isNotEmpty) 'promo': promo,
+    };
+    return BaseService().patch(
+      ApiUrl.maintenanceRequestApproveUrl(id),
+      data: body,
+    );
+  }
+
+  /// Owner rejects a request.
+  /// `PATCH /maintenance/request/:id/reject`
+  static Future<Map<String, dynamic>?> rejectRequest(
+    String id, {
+    String? reason,
+  }) async {
+    return BaseService().patch(
+      ApiUrl.maintenanceRequestRejectUrl(id),
+      data: {
+        if (reason != null && reason.isNotEmpty) 'reason': reason,
+      },
+    );
+  }
+
   static Future<Map<String, dynamic>?> scheduleRequest({
     required String maintenanceRequestId,
     required String date,
