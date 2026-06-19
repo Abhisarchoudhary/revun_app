@@ -243,13 +243,13 @@ class _ContactListScreenBodyState extends State<_ContactListScreenBody> {
               ),
               onTap: _shareViaApps,
             ),
-            16.horizontalSpace,
+            35.horizontalSpace,
             _shareAppButton(
               label: 'Messages',
               child: SvgPicture.asset(ImagePath.shareMessages),
               onTap: _shareViaApps,
             ),
-            16.horizontalSpace,
+            35.horizontalSpace,
             _shareAppButton(
               label: 'Instagram',
               child: Image.asset(
@@ -260,7 +260,7 @@ class _ContactListScreenBodyState extends State<_ContactListScreenBody> {
               ),
               onTap: _shareViaApps,
             ),
-            16.horizontalSpace,
+            35.horizontalSpace,
             _shareAppButton(
               label: AppLocalizations.of(context).reelsShareShareLabel,
               bordered: true,
@@ -273,7 +273,7 @@ class _ContactListScreenBodyState extends State<_ContactListScreenBody> {
               ),
               onTap: _shareViaApps,
             ),
-            16.horizontalSpace,
+            35.horizontalSpace,
             _shareAppButton(
               label: AppLocalizations.of(context).reelsShareCopyLink,
               bordered: true,
