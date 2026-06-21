@@ -11654,7 +11654,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get inviteTenantAddAnPrefix => 'Add An ';
 
   @override
-  String get inviteTenantOccupant => 'Occupants*';
+  String get inviteTenantOccupant => 'Occupants';
 
   @override
   String get inviteTenantChooseOptionSubtitle =>
@@ -14954,10 +14954,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Prepaid months are applied at the end of your lease term. (Separate from first & last month\'s rent.)\n\nThis step is optional and based on your preference.';
 
   @override
-  String get offerToLeaseMakeYour => 'Make your';
+  String get offerToLeaseMakeYour => 'Make Your';
 
   @override
-  String get offerToLeaseOfferSuffix => ' offer!';
+  String get offerToLeaseOfferSuffix => ' Offer!';
 
   @override
   String get offerToLeaseEnterMonthlyRent =>

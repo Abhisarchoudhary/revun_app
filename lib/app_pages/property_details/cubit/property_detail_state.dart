@@ -23,6 +23,13 @@ class PropertyDetailState {
   final PropertyDetailsModel? propertyDetailsModel;
   final SimilarPropertiesModel? similarPropertiesModel;
   final TourDetailsData? scheduledTour;
+
+  /// Whether the logged-in user has already reserved this property (found in
+  /// `GET /my-stays/my-occupants`). Used to hide the Reserve button.
+  ///
+  /// `null` means the check hasn't resolved yet — while unknown, the bottom-bar
+  /// buttons stay hidden so we never flash a Reserve button we may need to hide.
+  final bool? alreadyReserved;
   const PropertyDetailState({
     this.propertyLocation = const LatLng(43.6643, -79.4992),
     this.currentLocation = const LatLng(43.6532, -79.3832),
@@ -38,6 +45,7 @@ class PropertyDetailState {
     this.propertyDetailsModel,
     this.similarPropertiesModel,
     this.scheduledTour,
+    this.alreadyReserved,
   });
 
   factory PropertyDetailState.initial() {
@@ -55,7 +63,8 @@ class PropertyDetailState {
         markers: {},
         propertyDetailsModel: null,
         similarPropertiesModel: null,
-        scheduledTour: null
+        scheduledTour: null,
+        alreadyReserved: null
     );
   }
 
@@ -74,7 +83,8 @@ class PropertyDetailState {
     Object? propertyDetailsModel = _unset,
     // PropertyDetailsModel? propertyDetailsModel,
     SimilarPropertiesModel? similarPropertiesModel,
-    Object? scheduledTour = _unset
+    Object? scheduledTour = _unset,
+    Object? alreadyReserved = _unset,
   }) {
     return PropertyDetailState(
       displayMarkers: displayMarkers ?? this.displayMarkers,
@@ -96,6 +106,9 @@ class PropertyDetailState {
       scheduledTour: identical(scheduledTour, _unset)
           ? this.scheduledTour
           : scheduledTour as TourDetailsData?,
+      alreadyReserved: identical(alreadyReserved, _unset)
+          ? this.alreadyReserved
+          : alreadyReserved as bool?,
     );
   }
 }

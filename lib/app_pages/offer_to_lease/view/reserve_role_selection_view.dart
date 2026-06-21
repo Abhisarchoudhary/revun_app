@@ -166,12 +166,17 @@ class _RoleCard extends StatelessWidget {
         width: double.infinity,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(24.r),
-          border:
-              isSelected
-                  ? Border.all(color: AppColors.newPrimaryColor, width: 3)
-                  : null,
           image: DecorationImage(image: AssetImage(image), fit: BoxFit.cover),
         ),
+        // Paint the selection border on top of the inner gradient overlay so
+        // the dark bottom gradient doesn't cover the bottom edge of the border.
+        foregroundDecoration:
+            isSelected
+                ? BoxDecoration(
+                  borderRadius: BorderRadius.circular(24.r),
+                  border: Border.all(color: AppColors.newPrimaryColor, width: 3),
+                )
+                : null,
         clipBehavior: Clip.antiAlias,
         child: Stack(
           children: [

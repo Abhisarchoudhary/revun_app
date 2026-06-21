@@ -967,13 +967,14 @@ class _OfferInformationViewState extends State<OfferInformationView>
                                   gender: pet.gender ?? '',
                                   neutered:
                                       pet.isNeutered == true ? 'Yes' : 'No',
-                                  imagePath: "assets/images/maxy_cat.png",
+                                  imageUrl: pet.profilePhoto,
                                 ),
                               ),
                             ),
                             child: Row(
                               children: [
-                                pet.profilePhoto != null
+                                pet.profilePhoto != null &&
+                                        pet.profilePhoto!.isNotEmpty
                                     ? ClipRRect(
                                         borderRadius:
                                             BorderRadius.circular(24.r),
@@ -983,16 +984,7 @@ class _OfferInformationViewState extends State<OfferInformationView>
                                           width: 48.w,
                                         ),
                                       )
-                                    : ClipRRect(
-                                        borderRadius:
-                                            BorderRadius.circular(24.r),
-                                        child: Image.asset(
-                                          "assets/images/maxy_cat.png",
-                                          height: 48.h,
-                                          width: 48.w,
-                                          fit: BoxFit.cover,
-                                        ),
-                                      ),
+                                    : _petAvatar(48.w),
                                 10.horizontalSpace,
                                 Expanded(
                                   child: Text(
@@ -1052,6 +1044,22 @@ class _OfferInformationViewState extends State<OfferInformationView>
           Spacer(),
           Icon(Icons.arrow_forward_ios_outlined, size: 16),
         ],
+      ),
+    );
+  }
+
+  // Generic circular pet placeholder (no per-type assets available).
+  Widget _petAvatar(double size) {
+    return Container(
+      height: size,
+      width: size,
+      decoration: const BoxDecoration(
+        color: Color(0xFFF6F7F8),
+        shape: BoxShape.circle,
+      ),
+      child: Padding(
+        padding: EdgeInsets.all(size * 0.24),
+        child: SvgPicture.asset(ImagePath.pets, fit: BoxFit.contain),
       ),
     );
   }
@@ -1240,9 +1248,11 @@ class _OfferInformationViewState extends State<OfferInformationView>
               children: [
                 Text(name,
                     style: AppTextStyleSU.regular16(AppColors.primaryText)),
-                4.verticalSpace,
-                Text(subtitle,
-                    style: AppTextStyleSU.regular14(AppColors.lightText)),
+                if (subtitle.isNotEmpty) ...[
+                  4.verticalSpace,
+                  Text(subtitle,
+                      style: AppTextStyleSU.regular14(AppColors.lightText)),
+                ],
               ],
             ),
           ),

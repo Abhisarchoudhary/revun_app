@@ -252,6 +252,39 @@ class MyStaysService {
     return result;
   }
 
+  /// Return the set of property IDs the logged-in user is already attached to
+  /// (as primary tenant OR as an occupant) via `GET /my-stays/my-occupants`.
+  ///
+  /// Used to hide the Reserve button on a property the user has already
+  /// reserved — each reserve in the response carries a `property_id`.
+  static Future<Set<String>> getReservedPropertyIds({
+    String? tenantId,
+    String type = 'MY_STAYS',
+  }) async {
+    final response = await BaseService().get(
+      ApiUrl.myOccupantsUrl,
+      queryParameters: {
+        if (tenantId != null && tenantId.isNotEmpty) 'tenant_id': tenantId,
+        'type': type,
+      },
+    );
+
+    final data = response?['data'];
+    if (data is! Map<String, dynamic>) return <String>{};
+    final reserves = data['reserves'];
+    if (reserves is! List) return <String>{};
+
+    final ids = <String>{};
+    for (final reserve in reserves.whereType<Map<String, dynamic>>()) {
+      final propertyId = reserve['property_id']?.toString() ??
+          (reserve['property'] is Map<String, dynamic>
+              ? reserve['property']['id']?.toString()
+              : null);
+      if (propertyId != null && propertyId.isNotEmpty) ids.add(propertyId);
+    }
+    return ids;
+  }
+
   /// Discover the reserves the logged-in user belongs to — as primary tenant
   /// OR merely as an occupant — and load each one's FULL data.
   ///
