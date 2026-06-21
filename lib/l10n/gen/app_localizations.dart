@@ -22060,7 +22060,7 @@ abstract class AppLocalizations {
   /// No description provided for @inviteTenantOccupant.
   ///
   /// In en, this message translates to:
-  /// **'Occupants*'**
+  /// **'Occupants'**
   String get inviteTenantOccupant;
 
   /// No description provided for @inviteTenantChooseOptionSubtitle.
@@ -28228,13 +28228,13 @@ abstract class AppLocalizations {
   /// No description provided for @offerToLeaseMakeYour.
   ///
   /// In en, this message translates to:
-  /// **'Make your'**
+  /// **'Make Your'**
   String get offerToLeaseMakeYour;
 
   /// No description provided for @offerToLeaseOfferSuffix.
   ///
   /// In en, this message translates to:
-  /// **' offer!'**
+  /// **' Offer!'**
   String get offerToLeaseOfferSuffix;
 
   /// No description provided for @offerToLeaseEnterMonthlyRent.

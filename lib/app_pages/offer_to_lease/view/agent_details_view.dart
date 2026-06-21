@@ -66,7 +66,9 @@ class _AgentDetailsViewState extends State<AgentDetailsView> {
                     AppLocalizations.of(
                       context,
                     ).offerToLeaseAgentDetailsSubtitle,
-                    style: AppTextStyleSU.regular16(AppColors.textSecondary),
+                    style: AppTextStyleSU.regular16(
+                      AppColors.textSecondary,
+                    ).copyWith(height: 22 / 16, letterSpacing: -0.16),
                   ),
                   32.verticalSpace,
                   _OptionCard(

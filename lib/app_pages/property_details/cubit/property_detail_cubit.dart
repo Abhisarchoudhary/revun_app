@@ -20,6 +20,7 @@ import 'package:revun/models/tour_details_model.dart';
 import 'package:revun/utils/image_path.dart';
 import 'package:widget_to_marker/widget_to_marker.dart';
 
+import '../../../api/api_service/my_stays_service.dart';
 import '../../../api/api_service/property_services.dart';
 import '../../../api/api_service/tour_and_task_services.dart';
 import '../../../common_widget/show_app_message.dart';
@@ -188,6 +189,30 @@ class PropertyDetailCubit extends Cubit<PropertyDetailState> {
       return tourScheduled;
     }
     return null;
+  }
+
+  /// Check whether the logged-in user has already reserved [propertyId] (as
+  /// primary tenant or occupant) and flip `alreadyReserved` so the Reserve
+  /// button can be hidden. No-op for guests.
+  Future<void> checkAlreadyReserved({
+    required String propertyId,
+    String? tenantId,
+  }) async {
+    // Guests can't have reservations — resolve immediately so their buttons show.
+    if (token == null || propertyId.isEmpty) {
+      emit(state.copyWith(alreadyReserved: false));
+      return;
+    }
+    try {
+      final ids = await MyStaysService.getReservedPropertyIds(
+        tenantId: tenantId,
+      );
+      emit(state.copyWith(alreadyReserved: ids.contains(propertyId)));
+    } catch (e) {
+      print("error checking reserved ==> ${e.toString()}");
+      // On failure, fall back to showing the buttons rather than hiding forever.
+      emit(state.copyWith(alreadyReserved: false));
+    }
   }
 
   Future<void> loadSimilarProperties(String propertyId) async {

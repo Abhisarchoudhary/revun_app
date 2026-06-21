@@ -122,13 +122,23 @@ class PropertyActionHelper {
       }
 
       final tenantId = context.read<AuthCubit>().state.userData?.id;
+      // Pull whatever the loaded property already knows so the initial reserve
+      // POST isn't all-null: owner, asking rent, and an offer deadline 48h out.
+      final property = propertyCubit.state.propertyDetailsModel?.data;
+      final ownerId = property?.ownerId;
       final response = await MyStaysService.reserve(
-        ReserveRequest(tenantId: tenantId, propertyId: propertyId),
+        ReserveRequest(
+          tenantId: tenantId,
+          propertyId: propertyId,
+          ownerId: ownerId,
+          monthlyRent: property?.price,
+          moveInDate: property?.availableDate,
+          offerDeadline: DateTime.now().add(const Duration(hours: 48)),
+        ),
       );
       if (!context.mounted) return;
 
       final tenantStayId = response?['data']?['id'] as String?;
-      final ownerId = propertyCubit.state.propertyDetailsModel?.data?.ownerId;
       context.read<ReserveCubit>().start(
         tenantId: tenantId,
         propertyId: propertyId,

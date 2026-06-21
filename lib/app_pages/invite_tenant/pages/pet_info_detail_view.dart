@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/svg.dart';
+import 'package:revun/common_widget/app_cache_image.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
+import 'package:revun/utils/image_path.dart';
 
 class PetInfoDetailView extends StatelessWidget {
   final String name;
@@ -12,7 +15,7 @@ class PetInfoDetailView extends StatelessWidget {
   final String weight;
   final String gender;
   final String neutered;
-  final String? imagePath;
+  final String? imageUrl;
 
   const PetInfoDetailView({
     super.key,
@@ -22,7 +25,7 @@ class PetInfoDetailView extends StatelessWidget {
     this.weight = "",
     this.gender = "",
     this.neutered = "",
-    this.imagePath,
+    this.imageUrl,
   });
 
   @override
@@ -82,18 +85,23 @@ class PetInfoDetailView extends StatelessWidget {
                 }),
               ),
             ),
-            if (imagePath != null) ...[
-              32.verticalSpace,
-              ClipRRect(
-                borderRadius: BorderRadius.circular(14.r),
-                child: Image.asset(
-                  imagePath!,
-                  width: double.infinity,
-                  height: 280.h,
-                  fit: BoxFit.cover,
-                ),
-              ),
-            ],
+            32.verticalSpace,
+            ClipRRect(
+              borderRadius: BorderRadius.circular(14.r),
+              child: imageUrl != null && imageUrl!.isNotEmpty
+                  ? AppCacheImage(
+                      url: imageUrl!,
+                      width: double.infinity,
+                      height: 280.h,
+                    )
+                  : Container(
+                      width: double.infinity,
+                      height: 280.h,
+                      color: const Color(0xFFF6F7F8),
+                      alignment: Alignment.center,
+                      child: SvgPicture.asset(ImagePath.pets, height: 96.h),
+                    ),
+            ),
             32.verticalSpace,
           ],
         ),

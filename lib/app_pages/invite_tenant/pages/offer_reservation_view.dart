@@ -996,7 +996,7 @@ class _OfferReservationViewState extends State<OfferReservationView> {
                       ],
                     ),
                   ),
-                  52.verticalSpace,
+                  68.verticalSpace,
                   if (_offer?.status == "Declined")
                     SizedBox(height: 100.h),
                 ],

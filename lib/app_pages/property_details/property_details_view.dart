@@ -9,6 +9,7 @@ import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:intl/intl.dart' as intl;
 import 'package:revun/api/api_service/auth_services.dart';
 import 'package:revun/app_pages/agreement_dialog/agreement_dialog.dart';
+import 'package:revun/app_pages/auth/cubit/auth_cubit.dart';
 import 'package:revun/app_pages/identity_verification/widgets/tour_confirm_dialog_widget.dart';
 import 'package:revun/app_pages/photos_and_videos/photos_and_videos_view.dart';
 import 'package:revun/app_pages/profile_view/profile_screen.dart';
@@ -82,6 +83,11 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
     context.read<PropertyDetailCubit>().loadProperty(widget.propertyId);
     context.read<PropertyDetailCubit>().loadSimilarProperties(
       widget.propertyId,
+    );
+    // Hide the Reserve button if the user has already reserved this property.
+    context.read<PropertyDetailCubit>().checkAlreadyReserved(
+      propertyId: widget.propertyId,
+      tenantId: context.read<AuthCubit>().state.userData?.id,
     );
     context.read<PropertyDetailCubit>().addPropertyMarker();
     WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
@@ -1931,18 +1937,25 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
 
   Widget _buildBottomBar(BuildContext context) {
     final double screenWidth = MediaQuery.of(context).size.width;
+    final state = context.watch<PropertyDetailCubit>().state;
     final bool showReserveOnly =
-        context
-            .watch<PropertyDetailCubit>()
-            .state
-            .propertyDetailsModel
-            ?.data
-            ?.tourScheduled !=
-        null;
+        state.propertyDetailsModel?.data?.tourScheduled != null;
+    // The Reserve button sits in the first slot in the normal flow and in the
+    // second slot in the reserve-details flow; hide whichever holds it when the
+    // user has already reserved this property.
+    //
+    // `alreadyReserved == null` means the check hasn't resolved yet — keep BOTH
+    // buttons hidden until it does, so we never flash a Reserve we may remove.
+    final bool reserveUnknown = state.alreadyReserved == null;
+    final bool alreadyReserved = state.alreadyReserved == true;
     final bool hideFirst =
-        showReserveOnly && widget.isShowReserveDetails != null;
+        reserveUnknown ||
+        (showReserveOnly && widget.isShowReserveDetails != null) ||
+        (alreadyReserved && widget.isShowReserveDetails == null);
     final bool hideSecond =
-        showReserveOnly && widget.isShowReserveDetails == null;
+        reserveUnknown ||
+        (showReserveOnly && widget.isShowReserveDetails == null) ||
+        (alreadyReserved && widget.isShowReserveDetails != null);
 
     return Stack(
       children: [
