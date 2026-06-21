@@ -353,8 +353,8 @@ class _SourceOfIncomeViewState extends State<SourceOfIncomeView> {
                 Positioned(
                   left: 0,
                   right: 0,
-                  bottom: MediaQuery.of(context).viewInsets.bottom,
-                  child: KeyboardToolbar(
+                  bottom: 0,
+                  child: KeyboardToolbar(inBottomNavigationBar: true, 
                     focusNodes: _activeFocusNodes,
                     showSkip: false,
                     onDone: () => _onKeyboardDone?.call(),
@@ -764,8 +764,8 @@ class _SourceOfIncomeView2State extends State<SourceOfIncomeView2> {
             Positioned(
               left: 0,
               right: 0,
-              bottom: MediaQuery.of(context).viewInsets.bottom,
-              child: KeyboardToolbar(
+              bottom: 0,
+              child: KeyboardToolbar(inBottomNavigationBar: true, 
                 focusNodes: _activeFocusNodes,
                 showSkip: false,
                 doneLabel:
@@ -860,8 +860,8 @@ class _SourceOfIncomeView3State extends State<SourceOfIncomeView3> {
             Positioned(
               left: 0,
               right: 0,
-              bottom: MediaQuery.of(context).viewInsets.bottom,
-              child: KeyboardToolbar(
+              bottom: 0,
+              child: KeyboardToolbar(inBottomNavigationBar: true, 
                 focusNodes: _activeFocusNodes,
                 showSkip: false,
                 doneLabel: AppLocalizations.of(context).sourceSave,

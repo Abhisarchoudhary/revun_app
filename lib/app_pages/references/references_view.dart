@@ -176,11 +176,17 @@ class _ReferencesViewState extends State<ReferencesView> {
       );
     }
 
-    // Load locally saved timeKnown from AccountDetailsCubit state
+    // Prefer the time-known returned by the API; fall back to the locally
+    // saved value if the API didn't send one.
+    final apiTimeKnown = referenceData.timeKnown;
     final savedTimeKnown =
         context.read<AccountDetailsCubit>().getReferenceTimeKnown();
-    if (savedTimeKnown != null && savedTimeKnown.isNotEmpty) {
-      context.read<ReferencesCubit>().onTimeKnownChanged(savedTimeKnown);
+    final timeKnownToApply =
+        (apiTimeKnown != null && apiTimeKnown.isNotEmpty)
+            ? apiTimeKnown
+            : savedTimeKnown;
+    if (timeKnownToApply != null && timeKnownToApply.isNotEmpty) {
+      context.read<ReferencesCubit>().onTimeKnownChanged(timeKnownToApply);
     }
 
     if (referenceData.relationship?.isNotEmpty == true) {
@@ -913,8 +919,13 @@ class _ReferencesViewState extends State<ReferencesView> {
             Positioned(
               left: 0,
               right: 0,
-              bottom: MediaQuery.of(context).viewInsets.bottom,
+              bottom: 0,
               child: KeyboardToolbar(
+                // Scaffold uses resizeToAvoidBottomInset: false, so the body
+                // never shrinks. Let the toolbar lift itself by the keyboard
+                // inset on both platforms instead of also offsetting the
+                // Positioned — offsetting both double-lifts it on iOS.
+                inBottomNavigationBar: true,
                 focusNodes: [
                   firstnameFocusNode,
                   surnameFocusNode,

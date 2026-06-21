@@ -176,15 +176,17 @@ class AccountDetailsCubit extends Cubit<AccountDetailsState> {
   }
 
   void onCurrentResidenceTap() {
-    // If the user already saved an address, show the summary (address + map +
-    // "Update address") so they can edit instead of redoing the whole flow.
-    final residence = getCurrentResidence();
-    final hasAddress = residence?.addressLine1?.isNotEmpty == true;
-    if (hasAddress) {
-      NavigationService.navigateTo(AppRoutes.currentResidenceSummary);
-    } else {
-      NavigationService.navigateTo(AppRoutes.propertyStepOne);
-    }
+    // Always open the property-type step (start of the residence flow).
+    NavigationService.navigateTo(AppRoutes.propertyStepOne);
+
+    // Previous behaviour: show the summary if an address was already saved.
+    // final residence = getCurrentResidence();
+    // final hasAddress = residence?.addressLine1?.isNotEmpty == true;
+    // if (hasAddress) {
+    //   NavigationService.navigateTo(AppRoutes.currentResidenceSummary);
+    // } else {
+    //   NavigationService.navigateTo(AppRoutes.propertyStepOne);
+    // }
   }
 
   void onSourceOfIncomeTap() {

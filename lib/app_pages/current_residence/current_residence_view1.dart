@@ -1326,8 +1326,9 @@ class _CurrentResidenceView1State extends State<CurrentResidenceView1> {
                     Positioned(
                       left: 0,
                       right: 0,
-                      bottom: MediaQuery.of(context).viewInsets.bottom,
+                      bottom: 0,
                       child: KeyboardToolbar(
+                        inBottomNavigationBar: true,
                         focusNodes: [
                           googlePlacesFocusNode,
                           aptOrUnitFocusNode,

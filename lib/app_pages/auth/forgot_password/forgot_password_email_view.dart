@@ -220,8 +220,8 @@ class _ForgotPasswordEmailViewState extends State<ForgotPasswordEmailView> {
             Positioned(
               left: 0,
               right: 0,
-              bottom: MediaQuery.of(context).viewInsets.bottom,
-              child: KeyboardToolbar(focusNodes: [_emailFocusNode]),
+              bottom: 0,
+              child: KeyboardToolbar(inBottomNavigationBar: true, focusNodes: [_emailFocusNode]),
             ),
         ],
       ),

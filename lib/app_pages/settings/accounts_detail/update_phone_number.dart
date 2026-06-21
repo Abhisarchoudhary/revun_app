@@ -429,8 +429,8 @@ class _UpdatePhoneNumberState extends State<UpdatePhoneNumber> {
             Positioned(
               left: 0,
               right: 0,
-              bottom: MediaQuery.of(context).viewInsets.bottom,
-              child: KeyboardToolbar(
+              bottom: 0,
+              child: KeyboardToolbar(inBottomNavigationBar: true, 
                 focusNodes: [phoneFocusNode],
                 onDone: _onContinuePressed,
               ),

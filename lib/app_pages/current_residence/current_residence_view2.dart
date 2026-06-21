@@ -566,8 +566,9 @@ class _CurrentResidenceView2State extends State<CurrentResidenceView2> {
                 Positioned(
                   left: 0,
                   right: 0,
-                  bottom: MediaQuery.of(context).viewInsets.bottom,
+                  bottom: 0,
                   child: KeyboardToolbar(
+                    inBottomNavigationBar: true,
                     focusNodes: [
                       firstNameFocusNode,
                       lastNameFocusNode,

@@ -156,8 +156,8 @@ class _KeyLocationViewState extends State<KeyLocationView> {
             Positioned(
               left: 0,
               right: 0,
-              bottom: MediaQuery.of(context).viewInsets.bottom,
-              child: KeyboardToolbar(focusNodes: [_codeFocusNode]),
+              bottom: 0,
+              child: KeyboardToolbar(inBottomNavigationBar: true, focusNodes: [_codeFocusNode]),
             ),
         ],
       ),
