@@ -180,8 +180,8 @@ class _AddNewUserViewState extends State<AddNewUserView> {
             Positioned(
               left: 0,
               right: 0,
-              bottom: MediaQuery.of(context).viewInsets.bottom,
-              child: KeyboardToolbar(
+              bottom: 0,
+              child: KeyboardToolbar(inBottomNavigationBar: true, 
                 focusNodes: [
                   _firstNameFocusNode,
                   _lastNameFocusNode,

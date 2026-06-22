@@ -21,7 +21,14 @@ import 'package:revun/utils/navigation.dart';
 import 'package:revun/utils/svg_icon.dart';
 
 class AddLocationView extends StatefulWidget {
-  const AddLocationView({super.key});
+  /// When true the screen opens in edit mode (from the address summary's
+  /// "Update address"): the location field is pre-filled from the saved
+  /// residence and pressing Next saves the address via API before continuing
+  /// to the housing-status step — the same behaviour the old multi-field edit
+  /// screen had, but on this single-field page.
+  final bool isEditMode;
+
+  const AddLocationView({super.key, this.isEditMode = false});
 
   @override
   State<AddLocationView> createState() => _AddLocationViewState();
@@ -61,6 +68,12 @@ class _AddLocationViewState extends State<AddLocationView> {
     final locationValid =
         _hasSelectedLocation && _locationController.text.trim().isNotEmpty;
 
+    // In edit mode the property type isn't known, so only require a location;
+    // the user is just updating their existing address.
+    if (widget.isEditMode) {
+      return locationValid;
+    }
+
     // If Apt/Unit is required, check if it's filled
     if (_isAptOrUnitRequired(state)) {
       final aptOrUnitValid = _aptOrUnitController.text.trim().isNotEmpty;
@@ -88,6 +101,37 @@ class _AddLocationViewState extends State<AddLocationView> {
     _initializeMarker();
     _locationController.addListener(_onLocationTextChanged);
     _aptOrUnitController.addListener(_onAptOrUnitTextChanged);
+
+    // Edit mode (from "Update address"): pre-fill the location field from the
+    // already auto-filled cubit state so the user sees their current address.
+    if (widget.isEditMode) {
+      WidgetsBinding.instance.addPostFrameCallback(
+        (_) => _prefillFromSavedResidence(),
+      );
+    }
+  }
+
+  void _prefillFromSavedResidence() {
+    if (!mounted) return;
+    final state = context.read<CurrentResidenceCubit>().state;
+    final parts = <String>[
+      if (state.streetAddress?.isNotEmpty == true) state.streetAddress!,
+      if (state.city?.isNotEmpty == true) state.city!,
+      if (state.province?.isNotEmpty == true) state.province!,
+      if (state.country?.isNotEmpty == true) state.country!,
+    ];
+    if (parts.isNotEmpty) {
+      _locationController.text = parts.join(', ');
+      _selectedLocationDescription = _locationController.text;
+    }
+    if (state.aptOrUnit?.isNotEmpty == true) {
+      _aptOrUnitController.text = state.aptOrUnit!;
+    }
+    setState(() {
+      // Treat the saved address as a valid selection so Next is enabled even
+      // if the user keeps the same address.
+      _hasSelectedLocation = true;
+    });
   }
 
   void _onAptOrUnitTextChanged() {
@@ -220,6 +264,13 @@ class _AddLocationViewState extends State<AddLocationView> {
 
     if (!_isSaveEnabled(state)) return;
     FocusManager.instance.primaryFocus?.unfocus();
+
+    if (widget.isEditMode) {
+      // Persist the updated address via API and continue to the housing-status
+      // step — same flow the old multi-field edit screen used.
+      cubit.onNextButton1Pressed(context);
+      return;
+    }
 
     NavigationService.navigateTo(
       AppRoutes.currentResidenceView3,

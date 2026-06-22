@@ -351,6 +351,7 @@ class Reference {
   final String? mobileNumber;
   final String? countryCode;
   final String? relationship;
+  final String? timeKnown;
   final String? createdAt;
   final String? updatedAt;
 
@@ -363,6 +364,7 @@ class Reference {
     this.mobileNumber,
     this.countryCode,
     this.relationship,
+    this.timeKnown,
     this.createdAt,
     this.updatedAt,
   });
@@ -377,6 +379,7 @@ class Reference {
         mobileNumber: json['mobile_number'] as String?,
         countryCode: json['country_code'] as String?,
         relationship: json['relationship'] as String?,
+        timeKnown: json['time_known'] as String?,
       createdAt: json['created_at'] as String?,
       updatedAt: json['updated_at'] as String?,
     );
@@ -392,6 +395,7 @@ class Reference {
       'mobile_number': mobileNumber,
       'country_code': countryCode,
       'relationship': relationship,
+      'time_known': timeKnown,
       'created_at': createdAt,
       'updated_at': updatedAt,
     };
@@ -407,6 +411,7 @@ class EmergencyContact {
   final String? mobileNumber;
   final String? countryCode;
   final String? relationship;
+  final String? timeKnown;
   final String? createdAt;
   final String? updatedAt;
 
@@ -419,6 +424,7 @@ class EmergencyContact {
     this.mobileNumber,
     this.countryCode,
     this.relationship,
+    this.timeKnown,
     this.createdAt,
     this.updatedAt,
   });
@@ -433,6 +439,7 @@ class EmergencyContact {
       mobileNumber: json['mobile_number'] as String?,
       countryCode: json['country_code'] as String?,
       relationship: json['relationship'] as String?,
+      timeKnown: json['time_known'] as String?,
       createdAt: json['created_at'] as String?,
       updatedAt: json['updated_at'] as String?,
     );
@@ -447,6 +454,7 @@ class EmergencyContact {
     'mobile_number': mobileNumber,
     'country_code': countryCode,
     'relationship': relationship,
+    'time_known': timeKnown,
     'created_at': createdAt,
     'updated_at': updatedAt,
   };

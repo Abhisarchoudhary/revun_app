@@ -128,10 +128,10 @@ class _LoginViewState extends State<LoginView> {
             Positioned(
               left: 0,
               right: 0,
-              bottom: MediaQuery.of(context).viewInsets.bottom,
+              bottom: 0,
               child: BlocBuilder<AuthCubit, AuthState>(
                 builder: (context, state) {
-                  return KeyboardToolbar(
+                  return KeyboardToolbar(inBottomNavigationBar: true, 
                     focusNodes: [phoneFocusNode],
                     doneLabel: AppLocalizations.of(context).continueButton,
                     onDone: () {

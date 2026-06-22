@@ -50,7 +50,7 @@ class CurrentResidenceSummaryView extends StatelessWidget {
     // populated rather than blank, then open the address form in edit mode.
     context.read<CurrentResidenceCubit>().autoFillCurrentResidence(residence);
     NavigationService.navigateTo(
-      AppRoutes.currentResidenceView1,
+      AppRoutes.addLocationView,
       arguments: {'isEditMode': true},
     );
   }

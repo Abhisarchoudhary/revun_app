@@ -4,6 +4,7 @@ class ReferenceData {
   final String? email;
   final String? mobileNumber;
   final String? relationship;
+  final String? timeKnown;
 
   ReferenceData({
     this.firstName,
@@ -11,6 +12,7 @@ class ReferenceData {
     this.email,
     this.mobileNumber,
     this.relationship,
+    this.timeKnown,
   });
 
   factory ReferenceData.fromJson(Map<String, dynamic> json) {
@@ -20,6 +22,7 @@ class ReferenceData {
       email: json['email'],
       mobileNumber: json['mobile_number'],
       relationship: json['relationship'],
+      timeKnown: json['time_known'],
     );
   }
 
@@ -30,6 +33,7 @@ class ReferenceData {
       'email': email,
       'mobile_number': mobileNumber,
       'relationship': relationship,
+      'time_known': timeKnown,
     };
   }
 }

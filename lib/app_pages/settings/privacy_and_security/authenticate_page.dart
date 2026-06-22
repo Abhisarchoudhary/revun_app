@@ -280,8 +280,8 @@ class _AuthenticationScreenState extends State<AuthenticationScreen> {
             Positioned(
               left: 0,
               right: 0,
-              bottom: MediaQuery.of(context).viewInsets.bottom,
-              child: KeyboardToolbar(
+              bottom: 0,
+              child: KeyboardToolbar(inBottomNavigationBar: true, 
                 focusNodes: [_passwordFocusNode],
                 onDone: _handleExport,
               ),

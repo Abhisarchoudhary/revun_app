@@ -1385,8 +1385,12 @@ abstract class AppPages {
               ),
         );
       case AppRoutes.addLocationView:
+        final addLocationArgs = settings.arguments as Map<String, dynamic>?;
         return MaterialPageRoute(
-          builder: (_) => AddLocationView(),
+          builder:
+              (_) => AddLocationView(
+                isEditMode: addLocationArgs?['isEditMode'] == true,
+              ),
           settings: settings,
         );
       case AppRoutes.tourDetailsView:

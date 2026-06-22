@@ -217,8 +217,8 @@ class _TokenAmountViewState extends State<TokenAmountView> {
             Positioned(
               left: 0,
               right: 0,
-              bottom: MediaQuery.of(context).viewInsets.bottom,
-              child: KeyboardToolbar(focusNodes: [_amountFocusNode]),
+              bottom: 0,
+              child: KeyboardToolbar(inBottomNavigationBar: true, focusNodes: [_amountFocusNode]),
             ),
         ],
       ),
