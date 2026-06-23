@@ -2,18 +2,18 @@ import 'dart:io';
 import 'dart:ui' show ImageFilter;
 
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:flutter_cache_manager/flutter_cache_manager.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:revun/app_pages/auth/cubit/auth_cubit.dart';
-import 'package:revun/app_pages/auth/cubit/auth_state.dart';
+import 'package:flutter_cache_manager/flutter_cache_manager.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:revun/app_pages/account_details/cubit/account_details_cubit.dart';
 import 'package:revun/app_pages/account_details/cubit/account_details_state.dart';
 import 'package:revun/app_pages/account_details/widgets/edit_picture_dialog.dart';
-import 'package:revun/app_pages/roomates/screens/profile_camera.dart';
+import 'package:revun/app_pages/auth/cubit/auth_cubit.dart';
+import 'package:revun/app_pages/auth/cubit/auth_state.dart';
 import 'package:revun/app_pages/properties/properties_view.dart';
+import 'package:revun/app_pages/roomates/screens/profile_camera.dart';
 import 'package:revun/common_widget/app_loader.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/profile_photo_shimmer.dart';
@@ -427,7 +427,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
           personalInfo?.surName,
         ].where((e) => e != null && e.trim().isNotEmpty).join(' ').trim();
 
-    final userId = personalInfo?.id ?? '';
+    final userId = personalInfo?.uniqueId ?? '982343242';
 
     return Row(
       crossAxisAlignment: CrossAxisAlignment.center,
