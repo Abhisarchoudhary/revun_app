@@ -413,8 +413,8 @@ class _SignUpEmailViewState extends State<SignUpEmailView> {
             Positioned(
               left: 0,
               right: 0,
-              bottom: MediaQuery.of(context).viewInsets.bottom,
-              child: KeyboardToolbar(
+              bottom: 0,
+              child: KeyboardToolbar(inBottomNavigationBar: true, 
                 focusNodes: [emailFocusNode],
                 doneLabel: AppLocalizations.of(context).signUpEmailVerifyButton,
                 onDone: () {

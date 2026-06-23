@@ -576,6 +576,7 @@ class CurrentResidenceCubit extends Cubit<CurrentResidenceState> {
       Navigator.of(context).pop();
       Navigator.of(context).pop();
       Navigator.of(context).pop();
+      Navigator.of(context).pop();
 
       if (state.selectedPropertyType == "Condominium" ||
           state.selectedPropertyType == "Apartment") {

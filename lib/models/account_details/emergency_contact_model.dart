@@ -4,6 +4,7 @@ class EmergencyContactData {
   final String? email;
   final String? mobileNumber;
   final String? relationship;
+  final String? timeKnown;
 
   EmergencyContactData({
     this.firstName,
@@ -11,6 +12,7 @@ class EmergencyContactData {
     this.email,
     this.mobileNumber,
     this.relationship,
+    this.timeKnown,
   });
 
   factory EmergencyContactData.fromJson(Map<String, dynamic> json) {
@@ -20,6 +22,7 @@ class EmergencyContactData {
       email: json['email'],
       mobileNumber: json['mobile_number'],
       relationship: json['relationship'],
+      timeKnown: json['time_known'],
     );
   }
 
@@ -30,6 +33,7 @@ class EmergencyContactData {
       "email": email,
       "mobile_number": mobileNumber,
       "relationship": relationship,
+      "time_known": timeKnown,
     };
   }
 }

@@ -1,10 +1,14 @@
 import 'dart:ui';
 
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:revun/app_pages/add_property/pages/list_property/list_property_page.dart';
+import 'package:revun/app_pages/auth/cubit/auth_cubit.dart';
+import 'package:revun/app_pages/auth/cubit/auth_state.dart';
+import 'package:revun/common_widget/profile_photo_shimmer.dart';
 import 'package:revun/app_pages/profile/cubit/profile_cubit.dart';
 import 'package:revun/app_pages/profile/login_first.dart';
 import 'package:revun/app_pages/roomates/cubit/roommate_profile_cubit.dart';
@@ -142,9 +146,30 @@ class _ProfileViewState extends State<ProfileView> {
                     height: 120.h,
                     clipBehavior: Clip.antiAlias,
                     decoration: const BoxDecoration(shape: BoxShape.circle),
-                    child: Image.asset(
-                      ImagePath.profileImage2,
-                      fit: BoxFit.cover,
+                    child: BlocBuilder<AuthCubit, AuthState>(
+                      buildWhen:
+                          (a, b) =>
+                              a.userData?.profilePhoto !=
+                              b.userData?.profilePhoto,
+                      builder: (context, state) {
+                        final url = state.userData?.profilePhoto;
+                        if (url != null && url.isNotEmpty) {
+                          return CachedNetworkImage(
+                            imageUrl: url,
+                            fit: BoxFit.cover,
+                            placeholder: (_, __) => const ProfilePhotoShimmer(),
+                            errorWidget:
+                                (_, __, ___) => Image.asset(
+                                  ImagePath.profileImage2,
+                                  fit: BoxFit.cover,
+                                ),
+                          );
+                        }
+                        return Image.asset(
+                          ImagePath.profileImage2,
+                          fit: BoxFit.cover,
+                        );
+                      },
                     ),
                   ),
                   Positioned(
@@ -166,11 +191,24 @@ class _ProfileViewState extends State<ProfileView> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  token == null
-                      ? AppLocalizations.of(context).profileYourName
-                      : 'John D',
-                  style: AppTextStyleSU.semiBold20(AppColors.primaryText),
+                BlocBuilder<AuthCubit, AuthState>(
+                  buildWhen:
+                      (a, b) =>
+                          a.userData?.firstName != b.userData?.firstName ||
+                          a.userData?.lastName != b.userData?.lastName,
+                  builder: (context, state) {
+                    final name =
+                        [state.userData?.firstName, state.userData?.lastName]
+                            .where((e) => e != null && e.trim().isNotEmpty)
+                            .join(' ')
+                            .trim();
+                    return Text(
+                      (token == null || name.isEmpty)
+                          ? AppLocalizations.of(context).profileYourName
+                          : name,
+                      style: AppTextStyleSU.semiBold20(AppColors.primaryText),
+                    );
+                  },
                 ),
                 8.verticalSpace,
                 Center(
@@ -635,16 +673,31 @@ class _ProfileViewState extends State<ProfileView> {
   Widget _buildHorizontalServiceList(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final List<Map<String, String>> services = [
-      {"img": ImagePath.tenantPlacement, "title": l10n.profileServiceTenantPlacement},
-      {"img": ImagePath.propertyManagement, "title": l10n.profileServicePropertyManagement},
+      {
+        "img": ImagePath.tenantPlacement,
+        "title": l10n.profileServiceTenantPlacement,
+      },
+      {
+        "img": ImagePath.propertyManagement,
+        "title": l10n.profileServicePropertyManagement,
+      },
       {"img": ImagePath.maintenance, "title": l10n.profileServiceMaintenance},
-      {"img": ImagePath.rentalGuarantee, "title": l10n.profileServiceRentalGuarantee},
+      {
+        "img": ImagePath.rentalGuarantee,
+        "title": l10n.profileServiceRentalGuarantee,
+      },
       {"img": ImagePath.financing, "title": l10n.profileServiceFinancing},
       {"img": ImagePath.insurance, "title": l10n.profileServiceInsurance},
       {"img": ImagePath.legal, "title": l10n.profileServiceLegal},
       {"img": ImagePath.movers, "title": l10n.profileServiceMovers},
-      {"img": ImagePath.phoneInternetCable, "title": l10n.profileServicePhoneInternetCable},
-      {"img": ImagePath.profileFurniture, "title": l10n.profileServiceFurniture},
+      {
+        "img": ImagePath.phoneInternetCable,
+        "title": l10n.profileServicePhoneInternetCable,
+      },
+      {
+        "img": ImagePath.profileFurniture,
+        "title": l10n.profileServiceFurniture,
+      },
     ];
 
     return SizedBox(

@@ -410,8 +410,9 @@ class _CurrentResidenceView3State extends State<CurrentResidenceView3> {
                 Positioned(
                   left: 0,
                   right: 0,
-                  bottom: MediaQuery.of(context).viewInsets.bottom,
+                  bottom: 0,
                   child: KeyboardToolbar(
+                    inBottomNavigationBar: true,
                     focusNodes: [_rentFocusNode!],
                     doneLabel:
                         context

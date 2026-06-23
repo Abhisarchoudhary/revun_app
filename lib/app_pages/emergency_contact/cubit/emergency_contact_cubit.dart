@@ -97,6 +97,7 @@ class EmergencyContactCubit extends Cubit<EmergencyContactState> {
         email: state.email,
         mobileNumber: state.phoneNumber,
         relationship: state.relationship,
+        timeKnown: state.timeKnown, // map -> time_known
       );
 
       final model = EmergencyContactModel(

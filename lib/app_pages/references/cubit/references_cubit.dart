@@ -150,6 +150,7 @@ class ReferencesCubit extends Cubit<ReferencesState> {
         email: state.email,
         mobileNumber: state.phoneNumber,
         relationship: state.relationship,
+        timeKnown: state.timeKnown, // map -> time_known
       );
 
       // Build ReferenceModel

@@ -183,11 +183,17 @@ class _EmergencyContactViewState extends State<EmergencyContactView> {
       );
     }
 
-    // Load locally saved timeKnown from AccountDetailsCubit state
+    // Prefer the time-known returned by the API; fall back to the locally
+    // saved value if the API didn't send one.
+    final apiTimeKnown = referenceData.timeKnown;
     final savedTimeKnown =
         context.read<AccountDetailsCubit>().getEmergencyTimeKnown();
-    if (savedTimeKnown != null && savedTimeKnown.isNotEmpty) {
-      context.read<EmergencyContactCubit>().onTimeKnownChanged(savedTimeKnown);
+    final timeKnownToApply =
+        (apiTimeKnown != null && apiTimeKnown.isNotEmpty)
+            ? apiTimeKnown
+            : savedTimeKnown;
+    if (timeKnownToApply != null && timeKnownToApply.isNotEmpty) {
+      context.read<EmergencyContactCubit>().onTimeKnownChanged(timeKnownToApply);
     }
 
     if (referenceData.relationship?.isNotEmpty == true) {
@@ -846,8 +852,8 @@ class _EmergencyContactViewState extends State<EmergencyContactView> {
             Positioned(
               left: 0,
               right: 0,
-              bottom: MediaQuery.of(context).viewInsets.bottom,
-              child: KeyboardToolbar(
+              bottom: 0,
+              child: KeyboardToolbar(inBottomNavigationBar: true, 
                 focusNodes: [
                   firstnameFocusNode,
                   surnameFocusNode,
