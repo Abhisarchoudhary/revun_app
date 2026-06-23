@@ -252,6 +252,11 @@ class ApiUrl {
   /// key_work_orders, leave_notices, documents nested per stay).
   static String get ownerReservesUrl => '/my-stays/owner-reserves';
 
+  /// -------------------------  My Investment (owner) -------------------------
+  /// Owner investment summary (counts, occupancy %, leads analytics).
+  /// `GET /my-investment/summary?owner_id=<id>[&property_type=<type>]`
+  static String get investmentSummaryUrl => '/my-investment/summary';
+
   /// -------------------------  Keys & Lockbox -------------------------
   /// Owner key/lockbox media upload (multipart): `file`, `property_id`,
   /// `key_type`, optional `media_type`.

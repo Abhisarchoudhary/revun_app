@@ -1,8 +1,11 @@
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:revun/api/api_service/my_investments_service.dart';
+import 'package:revun/app_pages/auth/cubit/auth_cubit.dart';
 import 'package:revun/app_pages/my_investments/action_pinner_header.dart';
 import 'package:revun/app_pages/my_investments/maintenance/maintenance_screen.dart';
 import 'package:revun/app_pages/my_investments/multi_status_request_indicator.dart';
@@ -10,6 +13,7 @@ import 'package:revun/app_pages/my_investments/properties_listing/properties_lis
 import 'package:revun/app_pages/my_investments/properties_listing/property_listing_detail.dart';
 import 'package:revun/app_pages/my_investments/transactions/transactions_graph.dart';
 import 'package:revun/app_pages/my_investments/transactions/transactions_screen.dart';
+import 'package:revun/app_pages/onboarding/choose_user_type.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/feature_onboarding_overlay.dart';
 import 'package:revun/config/preferences_manager.dart';
@@ -32,17 +36,21 @@ class MyInvestmentsView extends StatefulWidget {
 }
 
 class _MyInvestmentsViewState extends State<MyInvestmentsView> {
-  // Sample data - replace with actual data from API
+  // Portfolio number is not part of the summary API yet — kept as placeholder.
   String portfolioNumber = "89198141";
   int propertyCount = 1;
   int maintenanceCount = 0;
-  double occupancyPercentage = 0.1;
+  double occupancyPercentage = 0;
   int condosCount = 0;
   int housesCount = 0;
-  int apartmentsCount = 1;
+  int apartmentsCount = 0;
+
+  // Net income / income / expenses are not part of the summary API.
   double netIncome = 0.0;
   double income = 0.0;
   double expenses = 0.0;
+
+  bool _isLoading = true;
 
   final ScrollController _scrollController = ScrollController();
   final ValueNotifier<bool> _isCollapsed = ValueNotifier(false);
@@ -57,6 +65,30 @@ class _MyInvestmentsViewState extends State<MyInvestmentsView> {
         _isCollapsed.value = false;
       }
     });
+    WidgetsBinding.instance.addPostFrameCallback((_) => _fetchSummary());
+  }
+
+  /// Load the owner's investment summary and populate the dashboard fields.
+  Future<void> _fetchSummary() async {
+    final ownerId = context.read<AuthCubit>().state.userData?.id;
+    if (ownerId == null || ownerId.isEmpty) {
+      if (mounted) setState(() => _isLoading = false);
+      return;
+    }
+
+    final summary = await MyInvestmentsService.getSummary(ownerId: ownerId);
+    if (!mounted) return;
+
+    setState(() {
+      if (summary != null) {
+        propertyCount = summary.totalProperties;
+        occupancyPercentage = summary.occupancyPercentage;
+        condosCount = summary.condosCount;
+        housesCount = summary.housesCount;
+        apartmentsCount = summary.apartmentsCount;
+      }
+      _isLoading = false;
+    });
   }
 
   @override
@@ -67,6 +99,10 @@ class _MyInvestmentsViewState extends State<MyInvestmentsView> {
 
   @override
   Widget build(BuildContext context) {
+    UserRole userRole = UserRole.fromString(
+      PreferencesManager.getString("userRole") ?? UserRole.tenant.name,
+    );
+
     return FeatureOnboardingOverlay(
       preferencesKey: PreferencesKeys.investmentsOnboardingScreen,
       pages: _investmentOnboardingPages(),
@@ -105,9 +141,10 @@ class _MyInvestmentsViewState extends State<MyInvestmentsView> {
                       return _isCollapsed.value
                           ? RichText(
                             text: TextSpan(
-                              text: AppLocalizations.of(
-                                context,
-                              ).myInvestmentsPortfolioNoPrefix,
+                              text:
+                                  AppLocalizations.of(
+                                    context,
+                                  ).myInvestmentsPortfolioNoPrefix,
                               style: AppTextStyleSU.semiBold16(
                                 AppColors.primaryText,
                               ),
@@ -144,48 +181,58 @@ class _MyInvestmentsViewState extends State<MyInvestmentsView> {
                     12.horizontalSpace,
                   ],
                 ),
-        body: CustomScrollView(
-          controller: _scrollController,
-          slivers: [
-            SliverToBoxAdapter(
-              child: Padding(
-                padding: EdgeInsets.symmetric(horizontal: 12.w),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    if (widget.fromHome) _buildPortfolioCard(),
-                    if (!widget.fromHome) 24.verticalSpace,
-                    if (!widget.fromHome) _buildPortfolioSection(),
-                    30.verticalSpace,
+        body:
+            _isLoading
+                ? Center(
+                  child: CircularProgressIndicator(
+                    color: AppColors.primaryColor,
+                  ),
+                )
+                : CustomScrollView(
+                  controller: _scrollController,
+                  slivers: [
+                    SliverToBoxAdapter(
+                      child: Padding(
+                        padding: EdgeInsets.symmetric(horizontal: 12.w),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            if (userRole == UserRole.owner)
+                              _buildPortfolioCard(),
+                            if (!widget.fromHome) 24.verticalSpace,
+
+                            ///todo: show when portfolio is not empty (properties count > 1)
+                            if (!widget.fromHome) _buildPortfolioSection(),
+                            30.verticalSpace,
+                          ],
+                        ),
+                      ),
+                    ),
+
+                    SliverPersistentHeader(
+                      pinned: true,
+                      delegate: PinnedHeaderDelegate(),
+                    ),
+
+                    SliverToBoxAdapter(
+                      child: Padding(
+                        padding: EdgeInsets.symmetric(horizontal: 16.w),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            30.verticalSpace,
+                            _buildPropertiesSection(),
+                            32.verticalSpace,
+                            _buildMaintenanceSection(),
+                            32.verticalSpace,
+                            _buildTransactionsSection(),
+                            16.verticalSpace,
+                          ],
+                        ),
+                      ),
+                    ),
                   ],
                 ),
-              ),
-            ),
-
-            SliverPersistentHeader(
-              pinned: true,
-              delegate: PinnedHeaderDelegate(),
-            ),
-
-            SliverToBoxAdapter(
-              child: Padding(
-                padding: EdgeInsets.symmetric(horizontal: 16.w),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    30.verticalSpace,
-                    _buildPropertiesSection(),
-                    32.verticalSpace,
-                    _buildMaintenanceSection(),
-                    32.verticalSpace,
-                    _buildTransactionsSection(),
-                    16.verticalSpace,
-                  ],
-                ),
-              ),
-            ),
-          ],
-        ),
       ),
     );
   }
@@ -313,26 +360,33 @@ class _MyInvestmentsViewState extends State<MyInvestmentsView> {
         title: RichText(
           textAlign: TextAlign.center,
           text: TextSpan(
-            text: AppLocalizations.of(context).myInvestmentsOnboardingGlanceTitleYour,
+            text:
+                AppLocalizations.of(
+                  context,
+                ).myInvestmentsOnboardingGlanceTitleYour,
             style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
             children: [
               TextSpan(
-                text: AppLocalizations.of(
-                  context,
-                ).myInvestmentsOnboardingGlanceTitleInvestment,
+                text:
+                    AppLocalizations.of(
+                      context,
+                    ).myInvestmentsOnboardingGlanceTitleInvestment,
                 style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
               ),
               TextSpan(
-                text: AppLocalizations.of(
-                  context,
-                ).myInvestmentsOnboardingGlanceTitleAtAGlance,
+                text:
+                    AppLocalizations.of(
+                      context,
+                    ).myInvestmentsOnboardingGlanceTitleAtAGlance,
                 style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
               ),
             ],
           ),
         ),
         description:
-            AppLocalizations.of(context).myInvestmentsOnboardingGlanceDescription,
+            AppLocalizations.of(
+              context,
+            ).myInvestmentsOnboardingGlanceDescription,
         content: ClipRRect(
           borderRadius: BorderRadius.circular(20.r),
           child: Image.asset('$assetPath/1.png', fit: BoxFit.contain),
@@ -342,22 +396,26 @@ class _MyInvestmentsViewState extends State<MyInvestmentsView> {
         title: RichText(
           textAlign: TextAlign.center,
           text: TextSpan(
-            text: AppLocalizations.of(
-              context,
-            ).myInvestmentsOnboardingEditTitleEdit,
+            text:
+                AppLocalizations.of(
+                  context,
+                ).myInvestmentsOnboardingEditTitleEdit,
             style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
             children: [
               TextSpan(
-                text: AppLocalizations.of(
-                  context,
-                ).myInvestmentsOnboardingEditTitleYourUnit,
+                text:
+                    AppLocalizations.of(
+                      context,
+                    ).myInvestmentsOnboardingEditTitleYourUnit,
                 style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
               ),
             ],
           ),
         ),
         description:
-            AppLocalizations.of(context).myInvestmentsOnboardingEditUnitDescription,
+            AppLocalizations.of(
+              context,
+            ).myInvestmentsOnboardingEditUnitDescription,
         content: ClipRRect(
           borderRadius: BorderRadius.circular(20.r),
           child: Image.asset('$assetPath/2.png', fit: BoxFit.contain),
@@ -367,18 +425,26 @@ class _MyInvestmentsViewState extends State<MyInvestmentsView> {
         title: RichText(
           textAlign: TextAlign.center,
           text: TextSpan(
-            text: AppLocalizations.of(context).myInvestmentsOnboardingToursTitleScheduled,
+            text:
+                AppLocalizations.of(
+                  context,
+                ).myInvestmentsOnboardingToursTitleScheduled,
             style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
             children: [
               TextSpan(
-                text: AppLocalizations.of(context).myInvestmentsOnboardingToursTitleTours,
+                text:
+                    AppLocalizations.of(
+                      context,
+                    ).myInvestmentsOnboardingToursTitleTours,
                 style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
               ),
             ],
           ),
         ),
         description:
-            AppLocalizations.of(context).myInvestmentsOnboardingToursDescription,
+            AppLocalizations.of(
+              context,
+            ).myInvestmentsOnboardingToursDescription,
         content: ClipRRect(
           borderRadius: BorderRadius.circular(20.r),
           child: Image.asset('$assetPath/3.png', fit: BoxFit.contain),
@@ -388,12 +454,15 @@ class _MyInvestmentsViewState extends State<MyInvestmentsView> {
         title: RichText(
           textAlign: TextAlign.center,
           text: TextSpan(
-            text: AppLocalizations.of(context).myInvestmentsOnboardingOffersTitle,
+            text:
+                AppLocalizations.of(context).myInvestmentsOnboardingOffersTitle,
             style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
           ),
         ),
         description:
-            AppLocalizations.of(context).myInvestmentsOnboardingOffersDescription,
+            AppLocalizations.of(
+              context,
+            ).myInvestmentsOnboardingOffersDescription,
         content: ClipRRect(
           borderRadius: BorderRadius.circular(20.r),
           child: Image.asset('$assetPath/4.png', fit: BoxFit.contain),
@@ -403,22 +472,26 @@ class _MyInvestmentsViewState extends State<MyInvestmentsView> {
         title: RichText(
           textAlign: TextAlign.center,
           text: TextSpan(
-            text: AppLocalizations.of(
-              context,
-            ).myInvestmentsOnboardingMaintenanceTitleMaintenance,
+            text:
+                AppLocalizations.of(
+                  context,
+                ).myInvestmentsOnboardingMaintenanceTitleMaintenance,
             style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
             children: [
               TextSpan(
-                text: AppLocalizations.of(
-                  context,
-                ).myInvestmentsOnboardingMaintenanceTitleOverview,
+                text:
+                    AppLocalizations.of(
+                      context,
+                    ).myInvestmentsOnboardingMaintenanceTitleOverview,
                 style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
               ),
             ],
           ),
         ),
         description:
-            AppLocalizations.of(context).myInvestmentsOnboardingMaintenanceDescription,
+            AppLocalizations.of(
+              context,
+            ).myInvestmentsOnboardingMaintenanceDescription,
         content: ClipRRect(
           borderRadius: BorderRadius.circular(20.r),
           child: Image.asset('$assetPath/5.png', fit: BoxFit.contain),
@@ -443,7 +516,9 @@ class _MyInvestmentsViewState extends State<MyInvestmentsView> {
           ),
         ),
         description:
-            AppLocalizations.of(context).myInvestmentsOnboardingFinancialDescription,
+            AppLocalizations.of(
+              context,
+            ).myInvestmentsOnboardingFinancialDescription,
         content: ClipRRect(
           borderRadius: BorderRadius.circular(20.r),
           child: Image.asset('$assetPath/6.png', fit: BoxFit.contain),
@@ -528,10 +603,6 @@ class _MyInvestmentsViewState extends State<MyInvestmentsView> {
   }
 
   Widget _buildPropertiesSection() {
-    occupancyPercentage =
-        condosCount + housesCount + apartmentsCount == 0
-            ? 0
-            : (condosCount + housesCount + apartmentsCount) / 30 * 100;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
