@@ -4,6 +4,9 @@ import 'package:revun/app_pages/account_details/account_detail_flow.dart';
 import 'package:revun/app_pages/account_details/account_details_view.dart';
 import 'package:revun/app_pages/add_event/add_event_view.dart';
 import 'package:revun/app_pages/calls/call_history_screen.dart';
+import 'package:revun/app_pages/events/event_history_screen.dart';
+import 'package:revun/app_pages/transactions/transactions_history_screen.dart';
+import 'package:revun/app_pages/documents_media/documents_media_screen.dart';
 import 'package:revun/app_pages/add_property/pages/add_more_details/add_more_details_page.dart';
 import 'package:revun/app_pages/add_property/pages/add_property/pin_your_property_page.dart';
 import 'package:revun/app_pages/add_property/pages/add_property/what_kind_of_property_page.dart';
@@ -493,6 +496,21 @@ abstract class AppPages {
       case AppRoutes.callHistoryView:
         return MaterialPageRoute(
           builder: (_) => const CallHistoryScreen(),
+          settings: settings,
+        );
+      case AppRoutes.eventHistoryView:
+        return MaterialPageRoute(
+          builder: (_) => const EventHistoryScreen(),
+          settings: settings,
+        );
+      case AppRoutes.transactionsHistoryView:
+        return MaterialPageRoute(
+          builder: (_) => const TransactionsHistoryScreen(),
+          settings: settings,
+        );
+      case AppRoutes.documentsMediaView:
+        return MaterialPageRoute(
+          builder: (_) => const DocumentsMediaScreen(),
           settings: settings,
         );
       case AppRoutes.propertyDetailsView:
