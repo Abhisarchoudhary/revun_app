@@ -37,6 +37,7 @@ class MeData {
     final bool? isEmailVerified;
     final bool? isPhoneVerified;
     final bool? notificationsEnabled;
+    final String? profilePhoto;
     final DateTime? createdAt;
     final DateTime? updatedAt;
     final bool? hasPassword;
@@ -53,6 +54,7 @@ class MeData {
         this.isEmailVerified,
         this.isPhoneVerified,
         this.notificationsEnabled,
+        this.profilePhoto,
         this.createdAt,
         this.updatedAt,
         this.hasPassword,
@@ -70,6 +72,7 @@ class MeData {
         isEmailVerified: json["is_email_verified"],
         isPhoneVerified: json["is_phone_verified"],
         notificationsEnabled: json["notifications_enabled"],
+        profilePhoto: json["profile_photo"],
         createdAt: json["created_at"] == null ? null : DateTime.parse(json["created_at"]),
         updatedAt: json["updated_at"] == null ? null : DateTime.parse(json["updated_at"]),
         hasPassword: json["hasPassword"],
@@ -86,6 +89,7 @@ class MeData {
         "is_email_verified": isEmailVerified,
         "is_phone_verified": isPhoneVerified,
         "notifications_enabled": notificationsEnabled,
+        "profile_photo": profilePhoto,
         "created_at": createdAt?.toIso8601String(),
         "updated_at": updatedAt?.toIso8601String(),
         "hasPassword": hasPassword,
@@ -102,6 +106,7 @@ class MeData {
         bool? isEmailVerified,
         bool? isPhoneVerified,
         bool? notificationsEnabled,
+        String? profilePhoto,
         DateTime? createdAt,
         DateTime? updatedAt,
         bool? hasPassword,
@@ -118,6 +123,7 @@ class MeData {
             isEmailVerified: isEmailVerified ?? this.isEmailVerified,
             isPhoneVerified: isPhoneVerified ?? this.isPhoneVerified,
             notificationsEnabled: notificationsEnabled ?? this.notificationsEnabled,
+            profilePhoto: profilePhoto ?? this.profilePhoto,
             createdAt: createdAt ?? this.createdAt,
             updatedAt: updatedAt ?? this.updatedAt,
             hasPassword: hasPassword ?? this.hasPassword,

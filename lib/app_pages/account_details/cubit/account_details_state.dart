@@ -15,6 +15,9 @@ class AccountDetailsState {
   AccountData? accountData; // Store API data for auto-fill
   String? referenceTimeKnown;
   String? emergencyTimeKnown;
+  String? profilePhotoUrl; // Network URL returned after upload
+  String? localProfilePhotoPath; // Local cropped file path (instant preview)
+  bool isUploadingPhoto;
 
   AccountDetailsState({
     this.personalInfoProgress = 0.0,
@@ -31,6 +34,9 @@ class AccountDetailsState {
     this.accountData,
     this.referenceTimeKnown,
     this.emergencyTimeKnown,
+    this.profilePhotoUrl,
+    this.localProfilePhotoPath,
+    this.isUploadingPhoto = false,
   });
 
   AccountDetailsState copyWith({
@@ -48,6 +54,9 @@ class AccountDetailsState {
     AccountData? accountData,
     String? referenceTimeKnown,
     String? emergencyTimeKnown,
+    String? profilePhotoUrl,
+    String? localProfilePhotoPath,
+    bool? isUploadingPhoto,
   }) {
     return AccountDetailsState(
       personalInfoProgress: personalInfoProgress ?? this.personalInfoProgress,
@@ -67,6 +76,10 @@ class AccountDetailsState {
       accountData: accountData ?? this.accountData,
       referenceTimeKnown: referenceTimeKnown ?? this.referenceTimeKnown,
       emergencyTimeKnown: emergencyTimeKnown ?? this.emergencyTimeKnown,
+      profilePhotoUrl: profilePhotoUrl ?? this.profilePhotoUrl,
+      localProfilePhotoPath:
+          localProfilePhotoPath ?? this.localProfilePhotoPath,
+      isUploadingPhoto: isUploadingPhoto ?? this.isUploadingPhoto,
     );
   }
 }

@@ -47,13 +47,13 @@ class _ProfilePictureCameraViewState extends State<ProfilePictureCameraView>
         return;
       }
 
-      final backCam = cameras!.firstWhere(
-            (cam) => cam.lensDirection == CameraLensDirection.back,
+      final frontCam = cameras!.firstWhere(
+            (cam) => cam.lensDirection == CameraLensDirection.front,
         orElse: () => cameras!.first,
       );
 
       _controller = CameraController(
-        backCam,
+        frontCam,
         ResolutionPreset.high,
         enableAudio: false,
         imageFormatGroup: ImageFormatGroup.yuv420,
@@ -275,7 +275,10 @@ class _ProfilePictureCameraViewState extends State<ProfilePictureCameraView>
                       child: SizedBox(
                         width: 40.w,
                         height: 40.h,
-                        child: SvgIcon(assetPath: ImagePath.backThemeIcon),
+                        child: SvgIcon(
+                          assetPath: ImagePath.backThemeIcon,
+                          color: AppColors.textWhiteColor,
+                        ),
                       ),
                     ),
 
@@ -306,9 +309,9 @@ class _ProfilePictureCameraViewState extends State<ProfilePictureCameraView>
                 child: InkWell(
                   onTap: onFilePickerTap,
                   child: SvgPicture.asset(
-                    ImagePath.pdfIcon2,
-                    width: 32.w,
-                    height: 32.h,
+                    ImagePath.newPdf,
+                    width: 30.w,
+                    height: 30.h,
                   ),
                 ),
               ),

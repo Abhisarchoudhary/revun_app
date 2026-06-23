@@ -13845,6 +13845,15 @@ class AppLocalizationsFil extends AppLocalizations {
   String get accountDetailsMyDetailsTitle => 'Aking mga Detalye';
 
   @override
+  String get accountDetailsEditPhoto => 'Edit';
+
+  @override
+  String get editPictureTitle => 'Edit picture';
+
+  @override
+  String get editPictureAdjustSize => 'Adjust size';
+
+  @override
   String get accountDetailsPersonalInformationRow => 'Personal na impormasyon';
 
   @override

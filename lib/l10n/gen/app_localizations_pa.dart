@@ -13610,6 +13610,15 @@ class AppLocalizationsPa extends AppLocalizations {
   String get accountDetailsMyDetailsTitle => 'ਮੇਰੇ ਵੇਰਵੇ';
 
   @override
+  String get accountDetailsEditPhoto => 'Edit';
+
+  @override
+  String get editPictureTitle => 'Edit picture';
+
+  @override
+  String get editPictureAdjustSize => 'Adjust size';
+
+  @override
   String get accountDetailsPersonalInformationRow => 'ਨਿੱਜੀ ਜਾਣਕਾਰੀ';
 
   @override

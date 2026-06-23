@@ -260,6 +260,8 @@ class ImagePath {
       '$_profileSvgIconPath/Revun Tenant Video.jpg';
   static const String tenantFrame =
       '$_profileSvgIconPath/Revun Tenant Frame.png';
+  static const String tenantEditFrame =
+      '$_profileTempPngImgPath/Revun Tenant Frame.png';
   static const String tenantPoweredBy =
       '$_profileTempPngImgPath/Revun Tenant Powered By.jpg';
   static const String poweredByRevunTenant =
@@ -1331,6 +1333,8 @@ class ImagePath {
       '$_profileTempPngImgPath/tenant_placement.jpg';
   static const String personalDocumentsImage =
       '$_profileTempPngImgPath/RYPM App V2.png';
+  static const String profilePlaceholder =
+      '$_profileTempPngImgPath/Revun Tenant Image (1).png';
 
   ///  -----------------------------  Roommates -----------------------------
   static const String findAroomate = '$_svgIconPath/roomates/handshake.svg';

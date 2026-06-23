@@ -25615,6 +25615,24 @@ abstract class AppLocalizations {
   /// **'My Details'**
   String get accountDetailsMyDetailsTitle;
 
+  /// No description provided for @accountDetailsEditPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get accountDetailsEditPhoto;
+
+  /// No description provided for @editPictureTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit picture'**
+  String get editPictureTitle;
+
+  /// No description provided for @editPictureAdjustSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Adjust size'**
+  String get editPictureAdjustSize;
+
   /// No description provided for @accountDetailsPersonalInformationRow.
   ///
   /// In en, this message translates to:

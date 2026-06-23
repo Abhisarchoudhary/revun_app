@@ -2,10 +2,15 @@
 
 import 'dart:ui';
 
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:circle_nav_bar/circle_nav_bar.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:revun/app_pages/auth/cubit/auth_cubit.dart';
+import 'package:revun/app_pages/auth/cubit/auth_state.dart';
+import 'package:revun/common_widget/profile_photo_shimmer.dart';
 import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
@@ -131,7 +136,7 @@ class CustomBottomNavBar extends StatelessWidget {
 ''',
                         ),
                       ),
-                      _profileNavIcon(isActive: true),
+                      _profileNavIcon(context, isActive: true),
                     ],
                     levels: [
                       AppLocalizations.of(context).commonNavHomes,
@@ -145,7 +150,7 @@ class CustomBottomNavBar extends StatelessWidget {
                       SvgPicture.asset(ImagePath.homeServicesIcon),
                       SvgPicture.asset(ImagePath.rypmBottomIcon),
                       SvgPicture.asset(ImagePath.chatBottomIcon),
-                      _profileNavIcon(isActive: false),
+                      _profileNavIcon(context, isActive: false),
                     ],
                     color: Color(0xFF3D6195).withValues(alpha: 0.5),
                     circleColor: AppColors.newPrimaryColor,
@@ -179,7 +184,7 @@ class CustomBottomNavBar extends StatelessWidget {
     );
   }
 
-  Widget _profileNavIcon({required bool isActive}) {
+  Widget _profileNavIcon(BuildContext context, {required bool isActive}) {
     if (token == null) {
       // Not logged in → default account icon
       return SvgPicture.asset(
@@ -187,15 +192,30 @@ class CustomBottomNavBar extends StatelessWidget {
         height: isActive ? 40.h : 32.h,
         width: isActive ? 40.w : 32.w,
       );
-    } else {
-      // Logged in → show profile image ALWAYS
-      return Container(
-        width: isActive ? 49.w : 32.w,
-        height: isActive ? 40.h : 32.h,
-        clipBehavior: Clip.antiAlias,
-        decoration: const BoxDecoration(shape: BoxShape.circle),
-        child: Image.asset(ImagePath.profileImage2, fit: BoxFit.cover),
-      );
     }
+    // Logged in → show the saved profile photo from AuthCubit (single source
+    // of truth), falling back to the placeholder asset.
+    return Container(
+      width: isActive ? 49.w : 32.w,
+      height: isActive ? 40.h : 32.h,
+      clipBehavior: Clip.antiAlias,
+      decoration: const BoxDecoration(shape: BoxShape.circle),
+      child: BlocBuilder<AuthCubit, AuthState>(
+        buildWhen: (a, b) => a.userData?.profilePhoto != b.userData?.profilePhoto,
+        builder: (context, state) {
+          final url = state.userData?.profilePhoto;
+          if (url != null && url.isNotEmpty) {
+            return CachedNetworkImage(
+              imageUrl: url,
+              fit: BoxFit.cover,
+              placeholder: (_, __) => const ProfilePhotoShimmer(),
+              errorWidget: (_, __, ___) =>
+                  Image.asset(ImagePath.profileImage2, fit: BoxFit.cover),
+            );
+          }
+          return Image.asset(ImagePath.profileImage2, fit: BoxFit.cover);
+        },
+      ),
+    );
   }
 }

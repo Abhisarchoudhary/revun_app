@@ -1,5 +1,8 @@
+import 'dart:io';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:revun/api/api_service/account_details.dart';
+import 'package:revun/api/api_service/auth_services.dart';
 import 'package:revun/app_pages/account_details/cubit/account_details_state.dart';
 import 'package:revun/models/account_details/account_information_model.dart';
 import 'package:revun/models/source_of_income_model.dart';
@@ -133,6 +136,41 @@ class AccountDetailsCubit extends Cubit<AccountDetailsState> {
 
   void onPersonalInformationTap() {
     NavigationService.navigateTo(AppRoutes.personalInformationView);
+  }
+
+  /// Upload the cropped profile photo. Shows the local file instantly for a
+  /// snappy preview, then returns the new network URL from the API so callers
+  /// can propagate it everywhere (e.g. AuthCubit). Returns null on failure.
+  Future<String?> uploadProfilePhoto(File imageFile) async {
+    // Instant local preview while the upload is in flight.
+    emit(
+      state.copyWith(
+        localProfilePhotoPath: imageFile.path,
+        isUploadingPhoto: true,
+      ),
+    );
+
+    try {
+      final response = await AuthServices.uploadProfilePhoto(imageFile);
+      // Backend returns the new URL at data.photo_url (and also
+      // data.tenant.profile_photo) — fall back across both.
+      final data = response?['data'] as Map<String, dynamic>?;
+      final String? url = (data?['photo_url'] ??
+              (data?['tenant'] as Map<String, dynamic>?)?['profile_photo'])
+          as String?;
+
+      emit(
+        state.copyWith(
+          isUploadingPhoto: false,
+          profilePhotoUrl: (url != null && url.isNotEmpty) ? url : null,
+        ),
+      );
+      return (url != null && url.isNotEmpty) ? url : null;
+    } catch (e) {
+      print('Error uploading profile photo: $e');
+      emit(state.copyWith(isUploadingPhoto: false));
+      return null;
+    }
   }
 
   /// Get stored account data for auto-fill purposes
