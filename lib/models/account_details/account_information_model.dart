@@ -63,7 +63,7 @@ class AccountData {
     this.bankDetails,
     this.references,
     this.emergencyContact,
-    this.introductoryVideo
+    this.introductoryVideo,
   });
 
   factory AccountData.fromJson(Map<String, dynamic> json) {
@@ -76,7 +76,12 @@ class AccountData {
           json['current_residence'] != null
               ? CurrentResidence.fromJson(json['current_residence'])
               : null,
-      sourceOfIncome: json['source_of_income'] != null ? (json['source_of_income'] as List).map((e) => SourceOfIncomeModel.fromJson(e)).toList() : [],
+      sourceOfIncome:
+          json['source_of_income'] != null
+              ? (json['source_of_income'] as List)
+                  .map((e) => SourceOfIncomeModel.fromJson(e))
+                  .toList()
+              : [],
       pets: json['pets'] ?? [],
       vehicles: json['vehicles'] ?? [],
       documents: json['documents'] ?? [],
@@ -84,17 +89,20 @@ class AccountData {
           json['bank_details'] != null
               ? BankDetails.fromJson(json['bank_details'])
               : null,
-      references: json['references'] != null
-          ? Reference.fromJson(json['references'])
-          : null
-        ,emergencyContact: json['emergency_contact'] != null
-        ? EmergencyContact.fromJson(json['emergency_contact'])
-        : null,
-      introductoryVideo: json['introductory_video'] != null
-          ? (json['introductory_video'] as List)
-          .map((e) => IntroductoryVideo.fromJson(e))
-          .toList()
-          : [],
+      references:
+          json['references'] != null
+              ? Reference.fromJson(json['references'])
+              : null,
+      emergencyContact:
+          json['emergency_contact'] != null
+              ? EmergencyContact.fromJson(json['emergency_contact'])
+              : null,
+      introductoryVideo:
+          json['introductory_video'] != null
+              ? (json['introductory_video'] as List)
+                  .map((e) => IntroductoryVideo.fromJson(e))
+                  .toList()
+              : [],
     );
   }
 
@@ -115,6 +123,7 @@ class AccountData {
 /// Personal Information
 class PersonalInformation {
   final String? id;
+  final String? uniqueId;
   final String? tenantId;
   final String? firstName;
   final String? middleName;
@@ -133,6 +142,7 @@ class PersonalInformation {
 
   PersonalInformation({
     this.id,
+    this.uniqueId,
     this.tenantId,
     this.firstName,
     this.middleName,
@@ -168,6 +178,7 @@ class PersonalInformation {
       socialInsuranceNumber: json['social_insurance_number'] as String?,
       createdAt: json['created_at'] as String?,
       updatedAt: json['updated_at'] as String?,
+      uniqueId: json['unique_id'] as String?,
     );
   }
 
@@ -188,6 +199,7 @@ class PersonalInformation {
     'social_insurance_number': socialInsuranceNumber,
     'created_at': createdAt,
     'updated_at': updatedAt,
+    'unique_id': uniqueId,
   };
 }
 
@@ -337,11 +349,8 @@ class BankDetails {
       'branch_address': branchAddress,
     };
   }
-
-
-
-
 }
+
 class Reference {
   final String? id;
   final String? tenantId;
@@ -371,15 +380,15 @@ class Reference {
 
   factory Reference.fromJson(Map<String, dynamic> json) {
     return Reference(
-        id: json['id'] as String?,
-        tenantId: json['tenant_id'] as String?,
-        firstName: json['first_name'] as String?,
-        lastName: json['last_name'] as String?,
-        email: json['email'] as String?,
-        mobileNumber: json['mobile_number'] as String?,
-        countryCode: json['country_code'] as String?,
-        relationship: json['relationship'] as String?,
-        timeKnown: json['time_known'] as String?,
+      id: json['id'] as String?,
+      tenantId: json['tenant_id'] as String?,
+      firstName: json['first_name'] as String?,
+      lastName: json['last_name'] as String?,
+      email: json['email'] as String?,
+      mobileNumber: json['mobile_number'] as String?,
+      countryCode: json['country_code'] as String?,
+      relationship: json['relationship'] as String?,
+      timeKnown: json['time_known'] as String?,
       createdAt: json['created_at'] as String?,
       updatedAt: json['updated_at'] as String?,
     );
@@ -460,13 +469,12 @@ class EmergencyContact {
   };
 }
 
-
 class IntroductoryVideo {
   final String? id;
   final String? tenantId;
-  final String? url;        // <-- match API
-  final String? fileName;   // <-- match API
-  final String? status;     // <-- match API
+  final String? url; // <-- match API
+  final String? fileName; // <-- match API
+  final String? status; // <-- match API
   final String? uploadedAt; // <-- match API
 
   IntroductoryVideo({
@@ -482,8 +490,10 @@ class IntroductoryVideo {
     return IntroductoryVideo(
       id: json['id'] as String?,
       tenantId: json['tenant_id'] as String?,
-      url: json['url'] as String?,               // <-- correct key
-      fileName: json['file_name'] as String?,    // <-- correct key
+      url: json['url'] as String?,
+      // <-- correct key
+      fileName: json['file_name'] as String?,
+      // <-- correct key
       status: json['status'] as String?,
       uploadedAt: json['uploaded_at'] as String?,
     );

@@ -1044,10 +1044,18 @@ class _ProfileScreenState extends State<ProfileScreen>
                     _menuItem(
                       AppLocalizations.of(context).profileMenuCalls,
                       ImagePath.callIcon,
+                      onTap: () {
+                        NavigationService.goBack;
+                        NavigationService.navigateTo(AppRoutes.callHistoryView);
+                      },
                     ),
                     _menuItem(
                       AppLocalizations.of(context).profileMenuEvents,
                       ImagePath.ownerCalenderIcon,
+                      onTap: () {
+                        NavigationService.goBack;
+                        NavigationService.navigateTo(AppRoutes.yourTourView);
+                      },
                     ),
                     _menuItem(
                       AppLocalizations.of(context).profileMenuPayments,
@@ -1184,12 +1192,13 @@ class _ProfileScreenState extends State<ProfileScreen>
     );
   }
 
-  Widget _menuItem(String title, String iconPath) {
+  Widget _menuItem(String title, String iconPath, {VoidCallback? onTap}) {
     return InkWell(
-      onTap: () {
-        NavigationService.goBack;
-        print("Tapped → $title");
-      },
+      onTap: onTap ??
+          () {
+            NavigationService.goBack;
+            print("Tapped → $title");
+          },
       child: Padding(
         padding: EdgeInsets.symmetric(horizontal: 16, vertical: 12),
         child: Row(
