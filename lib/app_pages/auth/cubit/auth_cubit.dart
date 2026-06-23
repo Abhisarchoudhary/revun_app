@@ -13,6 +13,7 @@ import 'package:revun/config/preferences_manager.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/constants.dart' show token;
 
+import '../../../models/me_model.dart';
 import '../../../models/toggle_notification_model.dart';
 import '../../../routes/app_pages.dart';
 import '../../../utils/navigation.dart';
@@ -812,5 +813,26 @@ class AuthCubit extends Cubit<AuthState> {
     final current = state.userData;
     if (current == null) return;
     emit(state.copyWith(userData: current.copyWith(hasPassword: true)));
+  }
+
+  /// Updates the profile photo URL in shared user state so it replaces
+  /// everywhere (bottom tab, profile page, account details) immediately.
+  void setProfilePhoto(String url) {
+    final current = state.userData ?? MeData();
+    emit(state.copyWith(userData: current.copyWith(profilePhoto: url)));
+  }
+
+  /// Updates the user's name in shared state so it reflects everywhere
+  /// (profile page, bottom tab) immediately after an edit.
+  void setName({String? firstName, String? lastName}) {
+    final current = state.userData ?? MeData();
+    emit(
+      state.copyWith(
+        userData: current.copyWith(
+          firstName: firstName ?? current.firstName,
+          lastName: lastName ?? current.lastName,
+        ),
+      ),
+    );
   }
 }

@@ -12921,6 +12921,15 @@ class AppLocalizationsZh extends AppLocalizations {
   String get accountDetailsMyDetailsTitle => '我的详细信息';
 
   @override
+  String get accountDetailsEditPhoto => 'Edit';
+
+  @override
+  String get editPictureTitle => 'Edit picture';
+
+  @override
+  String get editPictureAdjustSize => 'Adjust size';
+
+  @override
   String get accountDetailsPersonalInformationRow => '个人信息';
 
   @override

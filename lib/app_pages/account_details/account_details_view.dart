@@ -1,12 +1,22 @@
+import 'dart:io';
+import 'dart:ui' show ImageFilter;
+
+import 'package:cached_network_image/cached_network_image.dart';
+import 'package:flutter_cache_manager/flutter_cache_manager.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:revun/app_pages/auth/cubit/auth_cubit.dart';
+import 'package:revun/app_pages/auth/cubit/auth_state.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:revun/app_pages/account_details/cubit/account_details_cubit.dart';
 import 'package:revun/app_pages/account_details/cubit/account_details_state.dart';
+import 'package:revun/app_pages/account_details/widgets/edit_picture_dialog.dart';
+import 'package:revun/app_pages/roomates/screens/profile_camera.dart';
 import 'package:revun/app_pages/properties/properties_view.dart';
 import 'package:revun/common_widget/app_loader.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/common_widget/profile_photo_shimmer.dart';
 import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
@@ -96,6 +106,8 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
     if (!_hasInitialized) {
       _hasInitialized = true;
       context.read<AccountDetailsCubit>().fetchAccountInformation();
+      // Refresh the shared user data so the saved profile photo is available.
+      context.read<AuthCubit>().getMeData();
     }
   }
 
@@ -139,7 +151,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
               padding: EdgeInsets.all(16.w) + EdgeInsets.only(bottom: 80.h),
               children: [
                 10.verticalSpace,
-                _buildProfileSection(context),
+                _buildProfileSection(context, state),
                 24.verticalSpace,
                 AccountDetailsRow(
                   iconPath: ImagePath.myDetails,
@@ -405,7 +417,18 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
     );
   }
 
-  Widget _buildProfileSection(BuildContext context) {
+  Widget _buildProfileSection(BuildContext context, AccountDetailsState state) {
+    final personalInfo = state.accountData?.personalInformation;
+
+    final fullName =
+        [
+          personalInfo?.firstName,
+          personalInfo?.middleName,
+          personalInfo?.surName,
+        ].where((e) => e != null && e.trim().isNotEmpty).join(' ').trim();
+
+    final userId = personalInfo?.id ?? '';
+
     return Row(
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
@@ -413,18 +436,30 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
         // SizedBox = photo height(100) + edit button overlap(16)
         SizedBox(
           width: 120.w,
-          height: 120.h,
-          child: Stack(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
             children: [
-              Positioned(
-                top: 0,
-                left: 0,
-                child: Container(
-                  width: 120.w,
-                  height: 120.h,
-                  clipBehavior: Clip.antiAlias,
-                  decoration: const BoxDecoration(shape: BoxShape.circle),
-                  child: Image.asset(ImagePath.profile, fit: BoxFit.cover),
+              GestureDetector(
+                onTap: () => _onProfileTap(context, state),
+                // Clip everything to the circle so the "Edit" pill stays inside
+                // the photo — its lower corners follow the circle's curve.
+                child: ClipOval(
+                  child: SizedBox(
+                    width: 120.w,
+                    height: 120.h,
+                    child: Stack(
+                      children: [
+                        Positioned.fill(child: _buildProfileImage(state)),
+                        // "Edit" pill at the bottom, clipped to the circle.
+                        Positioned(
+                          left: 0,
+                          right: 0,
+                          bottom: 0,
+                          child: Center(child: _editPill()),
+                        ),
+                      ],
+                    ),
+                  ),
                 ),
               ),
             ],
@@ -439,19 +474,235 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                "John D",
+                fullName.isNotEmpty ? fullName : '-',
                 style: AppTextStyleSU.semiBold20(AppColors.primaryText),
               ),
               14.verticalSpace,
-              Text(
-                "User ID: 78945612",
-                style: AppTextStyleSU.regular14(AppColors.subTextColor),
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    "User ID : ",
+                    style: AppTextStyleSU.regular14(AppColors.subTextColor),
+                  ),
+                  Expanded(
+                    child: Text(
+                      userId,
+                      style: AppTextStyleSU.regular14(AppColors.subTextColor),
+                    ),
+                  ),
+                ],
               ),
             ],
           ),
         ),
       ],
     );
+  }
+
+  /// Custom "Edit" pill shown over the bottom of the profile photo. Built in
+  /// UI (not an image) so it scales cleanly and never overflows.
+  Widget _editPill() {
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(16.r),
+      child: BackdropFilter(
+        filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12),
+        child: Container(
+          height: 34.h,
+          width: 82.w,
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+            // #FFFFFFA3 → white at 0xA3 (≈64%) alpha.
+            color: const Color(0xA3FFFFFF),
+            borderRadius: BorderRadius.circular(16.r),
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              SvgIcon(
+                assetPath: ImagePath.editIcon,
+                height: 14.h,
+                width: 14.w,
+                color: AppColors.primaryText,
+              ),
+              5.horizontalSpace,
+              Text(
+                "Edit",
+                style: AppTextStyleSU.regular16(AppColors.primaryText),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  /// Local cropped file (instant preview) > shared network URL (AuthCubit) >
+  /// static placeholder.
+  Widget _buildProfileImage(AccountDetailsState state) {
+    final localPath = state.localProfilePhotoPath;
+    if (localPath != null &&
+        localPath.isNotEmpty &&
+        File(localPath).existsSync()) {
+      return Image.file(File(localPath), fit: BoxFit.cover);
+    }
+
+    // Single source of truth for the saved photo: AuthCubit.userData.
+    return BlocBuilder<AuthCubit, AuthState>(
+      buildWhen: (a, b) => a.userData?.profilePhoto != b.userData?.profilePhoto,
+      builder: (context, authState) {
+        final url = authState.userData?.profilePhoto;
+        if (url != null && url.isNotEmpty) {
+          return CachedNetworkImage(
+            imageUrl: url,
+            fit: BoxFit.cover,
+            fadeInDuration: const Duration(milliseconds: 150),
+            placeholder: (context, _) => const ProfilePhotoShimmer(),
+            errorWidget:
+                (context, _, __) => Image.asset(
+                  ImagePath.profilePlaceholder,
+                  fit: BoxFit.cover,
+                ),
+          );
+        }
+        return Image.asset(ImagePath.profilePlaceholder, fit: BoxFit.cover);
+      },
+    );
+  }
+
+  /// Primes the image cache with the just-uploaded local bytes under the new
+  /// network URL, then publishes the URL to shared state — so every avatar
+  /// (bottom tab, profile page, account details) shows the new photo instantly
+  /// without waiting for a network download.
+  Future<void> _propagateNewPhoto(
+    AuthCubit authCubit,
+    File file,
+    String url,
+  ) async {
+    try {
+      await DefaultCacheManager().putFile(
+        url,
+        await file.readAsBytes(),
+        fileExtension: 'png',
+      );
+    } catch (_) {
+      // Cache priming is best-effort; the URL still loads over the network.
+    }
+    // AuthCubit is global — update it regardless of whether this widget is
+    // still mounted (the user may have navigated back during the upload).
+    authCubit.setProfilePhoto(url);
+  }
+
+  /// Tapping the avatar: if a photo already exists, open the edit flow
+  /// (preview current photo, Save disabled until a new image is picked);
+  /// otherwise run the add flow (camera -> crop -> upload).
+  void _onProfileTap(BuildContext context, AccountDetailsState state) {
+    final url = context.read<AuthCubit>().state.userData?.profilePhoto;
+    final localPath = state.localProfilePhotoPath;
+    final hasLocal =
+        localPath != null &&
+        localPath.isNotEmpty &&
+        File(localPath).existsSync();
+    final hasUrl = url != null && url.isNotEmpty;
+
+    if (hasLocal || hasUrl) {
+      _onEditExistingPhoto(
+        context,
+        url: hasUrl ? url : null,
+        localPath: hasLocal ? localPath : null,
+      );
+    } else {
+      _onEditProfilePhoto(context);
+    }
+  }
+
+  /// Edit flow: show the current photo first (Save disabled). The user taps the
+  /// swap icon to pick a new image, which re-opens the dialog with Save enabled.
+  Future<void> _onEditExistingPhoto(
+    BuildContext context, {
+    String? url,
+    String? localPath,
+  }) async {
+    final cubit = context.read<AccountDetailsCubit>();
+    final authCubit = context.read<AuthCubit>();
+
+    EditPictureResult? result = await showDialog<EditPictureResult>(
+      context: context,
+      barrierDismissible: false,
+      builder:
+          (_) =>
+              localPath != null
+                  ? EditPictureDialog(imagePath: localPath, canSave: false)
+                  : EditPictureDialog(imageUrl: url, canSave: false),
+    );
+
+    while (result != null) {
+      if (!mounted) return;
+
+      // Swap -> pick a new image, then re-open with Save enabled.
+      if (result.replace) {
+        final newPath = await Navigator.of(context).push<String>(
+          MaterialPageRoute(builder: (_) => const ProfilePictureCameraView()),
+        );
+        if (newPath == null || newPath.isEmpty || !mounted) return;
+        result = await showDialog<EditPictureResult>(
+          context: context,
+          barrierDismissible: false,
+          builder: (_) => EditPictureDialog(imagePath: newPath, canSave: true),
+        );
+        continue;
+      }
+
+      // Saved a new cropped image.
+      if (result.file != null) {
+        final file = result.file!;
+        final newUrl = await cubit.uploadProfilePhoto(file);
+        if (newUrl != null) {
+          await _propagateNewPhoto(authCubit, file, newUrl);
+        }
+      }
+      return;
+    }
+  }
+
+  /// Camera/gallery -> "Edit picture" crop dialog -> upload.
+  Future<void> _onEditProfilePhoto(BuildContext context) async {
+    final cubit = context.read<AccountDetailsCubit>();
+    final authCubit = context.read<AuthCubit>();
+
+    String? imagePath = await Navigator.of(context).push<String>(
+      MaterialPageRoute(builder: (_) => const ProfilePictureCameraView()),
+    );
+
+    while (imagePath != null && imagePath.isNotEmpty) {
+      if (!mounted) return;
+
+      final result = await showDialog<EditPictureResult>(
+        context: context,
+        barrierDismissible: false,
+        builder: (_) => EditPictureDialog(imagePath: imagePath!),
+      );
+
+      // Cancelled.
+      if (result == null) return;
+
+      // User tapped swap -> re-pick a new image and loop again.
+      if (result.replace) {
+        imagePath = await Navigator.of(context).push<String>(
+          MaterialPageRoute(builder: (_) => const ProfilePictureCameraView()),
+        );
+        continue;
+      }
+
+      if (result.file != null) {
+        final file = result.file!;
+        final newUrl = await cubit.uploadProfilePhoto(file);
+        if (newUrl != null) {
+          await _propagateNewPhoto(authCubit, file, newUrl);
+        }
+      }
+      return;
+    }
   }
 
   void _showProfileMenu(BuildContext context) {

@@ -6,6 +6,7 @@ import 'package:google_places_flutter/google_places_flutter.dart';
 import 'package:google_places_flutter/model/place_type.dart';
 import 'package:google_places_flutter/model/prediction.dart';
 import 'package:widget_to_marker/widget_to_marker.dart';
+import 'package:revun/app_pages/account_details/cubit/account_details_cubit.dart';
 import 'package:revun/app_pages/current_residence/cubit/current_residence_cubit.dart';
 import 'package:revun/app_pages/current_residence/cubit/current_residence_state.dart';
 import 'package:revun/common_widget/app_common_button_container.dart';
@@ -102,24 +103,33 @@ class _AddLocationViewState extends State<AddLocationView> {
     _locationController.addListener(_onLocationTextChanged);
     _aptOrUnitController.addListener(_onAptOrUnitTextChanged);
 
-    // Edit mode (from "Update address"): pre-fill the location field from the
-    // already auto-filled cubit state so the user sees their current address.
-    if (widget.isEditMode) {
-      WidgetsBinding.instance.addPostFrameCallback(
-        (_) => _prefillFromSavedResidence(),
-      );
-    }
+    // Pre-fill the address from the saved residence whenever data exists — not
+    // only in "Update address" edit mode — so opening the flow from account
+    // details shows the current address. (No-op for a fresh add.)
+    WidgetsBinding.instance.addPostFrameCallback(
+      (_) => _prefillFromSavedResidence(),
+    );
   }
 
   void _prefillFromSavedResidence() {
     if (!mounted) return;
-    final state = context.read<CurrentResidenceCubit>().state;
+    final cubit = context.read<CurrentResidenceCubit>();
+    // Populate the cubit from the saved API residence first (same pattern the
+    // later detail pages use), then read it back to fill the fields.
+    final saved = context.read<AccountDetailsCubit>().getCurrentResidence();
+    if (saved != null) {
+      cubit.autoFillCurrentResidence(saved);
+    }
+    final state = cubit.state;
     final parts = <String>[
       if (state.streetAddress?.isNotEmpty == true) state.streetAddress!,
       if (state.city?.isNotEmpty == true) state.city!,
       if (state.province?.isNotEmpty == true) state.province!,
       if (state.country?.isNotEmpty == true) state.country!,
     ];
+    // Nothing saved → leave the page empty (fresh add).
+    if (parts.isEmpty && (state.aptOrUnit?.isNotEmpty != true)) return;
+
     if (parts.isNotEmpty) {
       _locationController.text = parts.join(', ');
       _selectedLocationDescription = _locationController.text;

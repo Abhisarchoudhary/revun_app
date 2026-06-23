@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:revun/api/api_service/account_details.dart';
 import 'package:revun/api/api_service/singlekey_service.dart';
+import 'package:revun/app_pages/auth/cubit/auth_cubit.dart';
 import 'package:revun/app_pages/schedule_tour/widgets/screening_webview_page.dart';
 import 'package:revun/models/account_details/personal_information_step1_model.dart';
 import 'package:revun/models/account_details/personal_information_step2_model.dart';
@@ -451,6 +452,12 @@ class PersonalInformationCubit extends Cubit<PersonalInformationState> {
       if (response != null) {
         if (response.success == true) {
           context.read<AccountDetailsCubit>().fetchAccountInformation();
+          // Push the new name into shared state so the profile page and bottom
+          // tab update immediately (same single source as the photo).
+          context.read<AuthCubit>().setName(
+            firstName: state.firstName,
+            lastName: state.surname,
+          );
 
           log('Personal information saved successfully: ${response.message}');
         } else {

@@ -13932,6 +13932,15 @@ class AppLocalizationsFr extends AppLocalizations {
   String get accountDetailsMyDetailsTitle => 'Mes informations';
 
   @override
+  String get accountDetailsEditPhoto => 'Edit';
+
+  @override
+  String get editPictureTitle => 'Edit picture';
+
+  @override
+  String get editPictureAdjustSize => 'Adjust size';
+
+  @override
   String get accountDetailsPersonalInformationRow =>
       'Renseignements personnels';
 
