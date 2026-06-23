@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:revun/app_pages/profile/widgets/privacy_security_sheet.dart';
+import 'package:revun/app_pages/profile_view/widgets/mute_notifications_dialog.dart';
 import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:revun/api/api_service/chat_services.dart';
@@ -25,6 +26,8 @@ import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
 import 'package:revun/utils/navigation.dart';
 import 'package:revun/utils/svg_icon.dart';
+import 'package:revun/services/chottu_link_service.dart';
+import 'package:share_plus/share_plus.dart';
 import 'package:stream_chat_flutter/stream_chat_flutter.dart';
 
 class ProfileScreen extends StatefulWidget {
@@ -51,7 +54,13 @@ class _ProfileScreenState extends State<ProfileScreen>
   bool isShowVideo = false;
   bool isExpanded = false;
   bool _isReported = false;
+  bool _isMuted = false;
   bool showMore = false;
+
+  static const String _unmuteIconSvg =
+      '<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">'
+      '<path d="M11.667 17.4993H8.33363M15.0003 6.66602C15.0003 5.33993 14.4735 4.06816 13.5358 3.13048C12.5982 2.1928 11.3264 1.66602 10.0003 1.66602C8.67422 1.66602 7.40245 2.1928 6.46477 3.13048C5.52708 4.06816 5.0003 5.33993 5.0003 6.66602C5.0003 9.24117 4.35069 11.0043 3.62502 12.1705C3.01291 13.1542 2.70685 13.6461 2.71807 13.7833C2.7305 13.9352 2.76268 13.9932 2.88511 14.084C2.99568 14.166 3.49413 14.166 4.49101 14.166H15.5096C16.5065 14.166 17.0049 14.166 17.1155 14.084C17.2379 13.9932 17.2701 13.9352 17.2825 13.7833C17.2938 13.6461 16.9877 13.1542 16.3756 12.1705C15.6499 11.0043 15.0003 9.24117 15.0003 6.66602Z" stroke="#001D3D" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>'
+      '</svg>';
 
   AgentRatingsData? _ratings;
   bool _isLoadingRatings = false;
@@ -1044,26 +1053,79 @@ class _ProfileScreenState extends State<ProfileScreen>
                     _menuItem(
                       AppLocalizations.of(context).profileMenuCalls,
                       ImagePath.callIcon,
+                      onTap: () {
+                        NavigationService.goBack;
+                        NavigationService.navigateTo(AppRoutes.callHistoryView);
+                      },
                     ),
                     _menuItem(
                       AppLocalizations.of(context).profileMenuEvents,
                       ImagePath.ownerCalenderIcon,
+                      onTap: () {
+                        NavigationService.goBack;
+                        NavigationService.navigateTo(
+                          AppRoutes.eventHistoryView,
+                        );
+                      },
                     ),
                     _menuItem(
                       AppLocalizations.of(context).profileMenuPayments,
                       ImagePath.paymentsIcon,
+                      onTap: () {
+                        NavigationService.goBack;
+                        NavigationService.navigateTo(
+                          AppRoutes.transactionsHistoryView,
+                        );
+                      },
                     ),
                     _menuItem(
                       AppLocalizations.of(context).profileMenuDocumentsMedia,
                       ImagePath.documentAndMediaIcon,
+                      onTap: () {
+                        NavigationService.goBack;
+                        NavigationService.navigateTo(
+                          AppRoutes.documentsMediaView,
+                        );
+                      },
                     ),
                     _menuItem(
-                      AppLocalizations.of(context).profileMenuMute,
+                      _isMuted
+                          ? 'Unmute'
+                          : AppLocalizations.of(context).profileMenuMute,
                       ImagePath.muteIcon,
+                      iconWidget: _isMuted
+                          ? SvgPicture.string(
+                              _unmuteIconSvg,
+                              width: 20,
+                              height: 20,
+                            )
+                          : null,
+                      onTap: () async {
+                        NavigationService.goBack;
+                        if (_isMuted) {
+                          setState(() => _isMuted = false);
+                          ShowAppMessage.showToast('Notifications unmuted');
+                          return;
+                        }
+                        final period = await MuteNotificationsDialog.show(
+                          NavigationService.context,
+                        );
+                        if (period == null) return;
+                        setState(() => _isMuted = true);
+                        ShowAppMessage.showToast(
+                          period == 'Forever'
+                              ? 'Notifications muted'
+                              : 'Notifications muted for $period',
+                        );
+                      },
                     ),
                     _menuItem(
                       AppLocalizations.of(context).profileMenuShareProfile,
                       ImagePath.shareIcon,
+                      onTap: () {
+                        NavigationService.goBack;
+                        _shareProfile();
+                      },
                     ),
                     Container(
                       height: 3.h,
@@ -1184,17 +1246,52 @@ class _ProfileScreenState extends State<ProfileScreen>
     );
   }
 
-  Widget _menuItem(String title, String iconPath) {
+  /// Shares the viewed agent's profile via a Chottu deep link
+  /// (`revun.chottu.link/profile/<userId>?name=<displayName>`).
+  void _shareProfile() {
+    final userId = widget.userId;
+    if (userId == null || userId.isEmpty) {
+      ShowAppMessage.showToast(
+        AppLocalizations.of(context).profileUnavailable,
+        type: ToastType.error,
+      );
+      return;
+    }
+    final query = {'name': _profiledUserName};
+    // Canonical short link is built synchronously (instant share)...
+    final link = Uri.parse(ChottuLinkService.shortLink('profile/$userId'))
+        .replace(queryParameters: query)
+        .toString();
+    // ...and registered with Chottu in the background (best-effort).
+    ChottuLinkService.generateLink(path: 'profile/$userId', queryParams: query);
+    // iOS needs a non-zero source rect for the share popover.
+    final box = context.findRenderObject() as RenderBox?;
+    SharePlus.instance.share(
+      ShareParams(
+        text: "Check out $_profiledUserName's profile on Revun\n$link",
+        sharePositionOrigin:
+            box != null ? box.localToGlobal(Offset.zero) & box.size : null,
+      ),
+    );
+  }
+
+  Widget _menuItem(
+    String title,
+    String iconPath, {
+    VoidCallback? onTap,
+    Widget? iconWidget,
+  }) {
     return InkWell(
-      onTap: () {
-        NavigationService.goBack;
-        print("Tapped → $title");
-      },
+      onTap: onTap ??
+          () {
+            NavigationService.goBack;
+            print("Tapped → $title");
+          },
       child: Padding(
         padding: EdgeInsets.symmetric(horizontal: 16, vertical: 12),
         child: Row(
           children: [
-            SvgPicture.asset(iconPath, width: 20, height: 20),
+            iconWidget ?? SvgPicture.asset(iconPath, width: 20, height: 20),
             8.horizontalSpace,
             Text(title, style: AppTextStyleSU.regular16(AppColors.primaryText)),
           ],

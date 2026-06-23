@@ -26,6 +26,10 @@ abstract class AppRoutes {
   static const propertiesMapView = '/properties_map_view';
   static const bottomNavigationBarView = '/bottom_navigation_bar_view';
   static const propertyDetailsView = '/property_details_view';
+  static const callHistoryView = '/call_history_view';
+  static const eventHistoryView = '/event_history_view';
+  static const transactionsHistoryView = '/transactions_history_view';
+  static const documentsMediaView = '/documents_media_view';
   static const rentalPreferencesView = '/rental_preferences_view';
   static const photosAndVideosView = '/photos_and_videos_view';
   static const propertyGoogleMapView = '/property_google_map_view';
