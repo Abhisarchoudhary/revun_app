@@ -59,7 +59,7 @@ class ReserveRequest {
   /// accepts. Null fields are omitted so the backend keeps their existing
   /// values instead of receiving (and rejecting) nulls.
   Map<String, dynamic> toUpdateJson() => {
-    "stay_id": stayId,
+    if (stayId != null) "stay_id": stayId,
     if (monthlyRent != null) "monthly_rent": monthlyRent,
     if (moveInDate != null)
       "move_in_date": moveInDate!.toUtc().toIso8601String(),
@@ -68,6 +68,7 @@ class ReserveRequest {
     if (additionalNotes != null) "additional_notes": additionalNotes,
     if (contingencies != null) "contingencies": contingencies,
     if (noOfOccupants != null) "no_of_occupants": noOfOccupants,
+    if (depositAmount != null) "deposit_amount": depositAmount,
     "terms_and_conditions": termsAndConditions,
     if (howYouAddOccupants != null) "how_you_add_occupants": howYouAddOccupants,
     "offer_cancellation_policy": offerCancellationPolicy,

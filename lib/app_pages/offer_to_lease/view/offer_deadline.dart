@@ -66,7 +66,10 @@ class _OfferDeadlineState extends State<OfferDeadline> {
                 selectedTime.hour,
                 selectedTime.minute,
               );
-              context.read<ReserveCubit>().setOfferDeadline(deadline);
+              final reserveCubit = context.read<ReserveCubit>();
+              reserveCubit.setOfferDeadline(deadline);
+              // Persist the offer deadline via PUT /my-stays/reserves.
+              reserveCubit.submit();
               NavigationService.navigateTo(AppRoutes.inviteTenantView);
             },
             text: AppLocalizations.of(context).offerToLeaseContinue,

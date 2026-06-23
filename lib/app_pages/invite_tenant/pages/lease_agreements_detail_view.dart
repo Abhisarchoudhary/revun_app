@@ -300,7 +300,7 @@ class _LeaseAgreementsDetailViewState extends State<LeaseAgreementsDetailView> {
                             ),
                             10.horizontalSpace,
                             Text(
-                              signer.name ?? '-',
+                              signer.displayNameShort ?? '-',
                               style: AppTextStyleSU.regular18(
                                 AppColors.primaryText,
                               ),

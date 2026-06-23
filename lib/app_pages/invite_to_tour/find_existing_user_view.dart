@@ -239,7 +239,7 @@ class _FindExistingUserViewState extends State<FindExistingUserView> {
           return Padding(
             padding: EdgeInsets.only(bottom: 8.h),
             child: SearchResultItem(
-              name: tenant.displayName,
+              name: tenant.displayNameShort,
               imageUrl: tenant.profilePhoto,
               isVerified: tenant.isVerified,
               onInviteTap:

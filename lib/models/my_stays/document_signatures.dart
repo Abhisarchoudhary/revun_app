@@ -92,6 +92,17 @@ class DocumentSigner {
 
   bool get isSigned => status?.toUpperCase() == 'SIGNED';
 
+  /// [name] with the last name abbreviated to its first letter,
+  /// e.g. "Paramveer Singh" -> "Paramveer S". Returns null when [name] is null.
+  String? get displayNameShort {
+    final full = name?.trim();
+    if (full == null || full.isEmpty) return name;
+    final parts = full.split(RegExp(r'\s+'));
+    if (parts.length < 2 || parts.last.isEmpty) return full;
+    final last = parts.removeLast();
+    return '${parts.join(' ')} ${last[0]}';
+  }
+
   /// Human-readable progress label for the signer, mirroring the audit trail.
   /// Title-cased (first letter capital): a signer who hasn't signed yet shows
   /// "Viewed" once they've opened it, otherwise "Received" (never "PENDING").

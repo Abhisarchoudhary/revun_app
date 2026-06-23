@@ -93,6 +93,7 @@ class _CurrentStayViewState extends State<CurrentStayView> {
   /// is read from here instead.
   DocumentSignatures? _noticeSignatures;
   bool _isNoticeSignaturesLoading = false;
+  bool _isSendingReminder = false;
 
   static const String _kNoticeDocumentType = 'LEAVE_NOTICE';
 
@@ -221,6 +222,37 @@ class _CurrentStayViewState extends State<CurrentStayView> {
       _noticeSignatures = signatures;
       _isNoticeSignaturesLoading = false;
     });
+  }
+
+  /// Remind all parties to sign the leave notice via
+  /// `POST /my-stays/documents/{documentId}/notify-signature`.
+  Future<void> _sendNoticeReminder() async {
+    final documentId = _noticeSignatures?.documentId;
+    if (_isSendingReminder) return;
+    if (documentId == null || documentId.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('No document is ready for reminders yet.')),
+      );
+      return;
+    }
+
+    setState(() => _isSendingReminder = true);
+    final response = await MyStaysService.notifyPendingSigners(documentId);
+    if (!mounted) return;
+    setState(() => _isSendingReminder = false);
+
+    final success = response != null &&
+        (response['success'] == true || response['status'] == true);
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(
+          response?['message']?.toString() ??
+              (success
+                  ? 'Reminder sent to all pending signers.'
+                  : 'Failed to send reminder.'),
+        ),
+      ),
+    );
   }
 
   @override
@@ -618,6 +650,9 @@ class _CurrentStayViewState extends State<CurrentStayView> {
                                           builder:
                                               (context) => TenantProfileScreen(
                                                 profileName: occupant.displayName,
+                                                documentId:
+                                                    _noticeSignatures?.documentId,
+                                                tenantId: occupant.id,
                                               ),
                                         ),
                                       );
@@ -666,7 +701,7 @@ class _CurrentStayViewState extends State<CurrentStayView> {
                                       ),
                                       8.verticalSpace,
                                       Text(
-                                        occupant.displayName,
+                                        occupant.displayNameShort,
                                         style: AppTextStyleSU.regular16(
                                           AppColors.primaryText,
                                         ),
@@ -750,7 +785,7 @@ class _CurrentStayViewState extends State<CurrentStayView> {
                             Text(
                               _isLoading
                                   ? "Monica Smith"
-                                  : (_agent?.displayName ?? "Monica S"),
+                                  : (_agent?.displayNameShort ?? "Monica S"),
                               style: AppTextStyleSU.semiBold20(
                                 AppColors.primaryColor,
                               ),
@@ -1002,7 +1037,7 @@ class _CurrentStayViewState extends State<CurrentStayView> {
             ),
             16.verticalSpace,
             GestureDetector(
-              onTap: () {},
+              onTap: _isSendingReminder ? null : _sendNoticeReminder,
               child: Container(
                 height: 50.h,
                 width: double.infinity,

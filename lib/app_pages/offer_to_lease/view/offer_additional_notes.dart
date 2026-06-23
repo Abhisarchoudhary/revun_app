@@ -92,9 +92,10 @@ class _OfferAdditionalNotesState extends State<OfferAdditionalNotes> {
                 doneLabel: 'Next',
                 doneEnabled: hasValue,
                 onDone: () {
-                  context.read<ReserveCubit>().setAdditionalNotes(
-                    notesController.text,
-                  );
+                  final reserveCubit = context.read<ReserveCubit>();
+                  reserveCubit.setAdditionalNotes(notesController.text);
+                  // Persist the notes via PUT /my-stays/reserves.
+                  reserveCubit.submit();
                   Navigator.push(
                     context,
                     MaterialPageRoute(
@@ -111,7 +112,10 @@ class _OfferAdditionalNotesState extends State<OfferAdditionalNotes> {
                       Expanded(
                         child: AppCommonButtonContainer(
                           onPressed: () {
-                            context.read<ReserveCubit>().setAdditionalNotes('');
+                            final reserveCubit = context.read<ReserveCubit>();
+                            reserveCubit.setAdditionalNotes('');
+                            // Persist the notes via PUT /my-stays/reserves.
+                            reserveCubit.submit();
                             Navigator.push(
                               context,
                               MaterialPageRoute(
@@ -143,9 +147,10 @@ class _OfferAdditionalNotesState extends State<OfferAdditionalNotes> {
                         width: 173.w,
                         child: AppCommonButtonContainer(
                           onPressed: () {
-                            context
-                                .read<ReserveCubit>()
-                                .setAdditionalNotes(notesController.text);
+                            final reserveCubit = context.read<ReserveCubit>();
+                            reserveCubit.setAdditionalNotes(notesController.text);
+                            // Persist the notes via PUT /my-stays/reserves.
+                            reserveCubit.submit();
                             Navigator.push(
                               context,
                               MaterialPageRoute(

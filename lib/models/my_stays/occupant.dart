@@ -83,6 +83,17 @@ class Occupant {
     return '$first $last';
   }
 
+  /// Like [displayName] but abbreviates the last name to its first letter,
+  /// e.g. "John Doe" -> "John D".
+  String get displayNameShort {
+    final first = firstName?.trim() ?? '';
+    final last = lastName?.trim() ?? '';
+    if (first.isEmpty && last.isEmpty) return 'Unknown';
+    if (last.isEmpty) return first;
+    if (first.isEmpty) return last;
+    return '$first ${last[0]}';
+  }
+
   factory Occupant.fromJson(Map<String, dynamic> json) {
     final addedBy = json['added_by'];
     String? addedById;
@@ -107,7 +118,7 @@ class Occupant {
       profilePhoto: json['profile_photo']?.toString(),
       isPrimary: json['is_primary'] == true,
       isTenant: json['is_tenant'] == true,
-      isVerified: json['is_email_verified'] == true && json['is_phone_verified'] == true,
+      isVerified: json['is_verified'] == true,
       isEmailVerified: json['is_email_verified'] == true,
       isPhoneVerified: json['is_phone_verified'] == true,
       notificationsEnabled: json['notifications_enabled'] == true,

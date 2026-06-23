@@ -97,6 +97,7 @@ class _OfferReservationViewState extends State<OfferReservationView> {
   bool _isResponding = false;
 
   DocumentSignatures? _signatures;
+  bool _isSendingReminder = false;
 
   AgentItem? _agent;
   bool _isAgentLoading = false;
@@ -120,6 +121,35 @@ class _OfferReservationViewState extends State<OfferReservationView> {
     final sigs = await MyStaysService.getDocumentSignatures(docs.first.id!);
     if (!mounted) return;
     setState(() => _signatures = sigs);
+  }
+
+  /// Remind all parties to sign the lease agreement via
+  /// `POST /my-stays/documents/{documentId}/notify-signature`.
+  Future<void> _sendReminder() async {
+    final documentId = _signatures?.documentId;
+    if (_isSendingReminder) return;
+    if (documentId == null || documentId.isEmpty) {
+      ShowAppMessage.showToast(
+        "No document is ready for reminders yet.",
+        type: ToastType.error,
+      );
+      return;
+    }
+
+    setState(() => _isSendingReminder = true);
+    final response = await MyStaysService.notifyPendingSigners(documentId);
+    if (!mounted) return;
+    setState(() => _isSendingReminder = false);
+
+    final success = response != null &&
+        (response['success'] == true || response['status'] == true);
+    ShowAppMessage.showToast(
+      response?['message']?.toString() ??
+          (success
+              ? "Reminder sent to all pending signers."
+              : "Failed to send reminder."),
+      type: success ? ToastType.success : ToastType.error,
+    );
   }
 
   Future<void> _fetchReserve() async {
@@ -668,6 +698,8 @@ class _OfferReservationViewState extends State<OfferReservationView> {
                                   builder: (context) => TenantProfileScreen(
                                     profileName: occupant.displayName,
                                     image: occupant.profilePhoto,
+                                    documentId: _signatures?.documentId,
+                                    tenantId: occupant.id,
                                   ),
                                 ),
                               );
@@ -715,7 +747,7 @@ class _OfferReservationViewState extends State<OfferReservationView> {
                               ),
                               8.verticalSpace,
                               Text(
-                                occupant.displayName,
+                                occupant.displayNameShort,
                                 style: AppTextStyleSU.regular16(
                                   AppColors.primaryText,
                                 ),
@@ -794,7 +826,7 @@ class _OfferReservationViewState extends State<OfferReservationView> {
                           Text(
                             _isAgentLoading && _agent == null
                                 ? "Loading..."
-                                : (_agent?.displayName ?? "Monica Smith"),
+                                : (_agent?.displayNameShort ?? "Monica S"),
                             style: AppTextStyleSU.semiBold20(
                               AppColors.primaryColor,
                             ),
@@ -1185,14 +1217,16 @@ class _OfferReservationViewState extends State<OfferReservationView> {
                     ),
                     12.horizontalSpace,
                     Text(
-                      "Send reminder",
+                      _isSendingReminder ? "Sending..." : "Send reminder",
                       style: AppTextStyleSU.semiBold18(
                         AppColors.newPrimaryColor,
                       ),
                     ),
                   ],
                 ),
-                onPressed: () {},
+                onPressed: () {
+                  if (!_isSendingReminder) _sendReminder();
+                },
               ),
               32.verticalSpace,
             ],

@@ -101,8 +101,15 @@ class _FindYourAgentBodyState extends State<_FindYourAgentBody> {
     return buf.toString();
   }
 
-  void _continue(AgentItem agent) {
-    context.read<ReserveCubit>().setAgentId(agent.id);
+  Future<void> _continue(AgentItem agent) async {
+    final reserveCubit = context.read<ReserveCubit>();
+    reserveCubit.setAgentId(agent.id);
+
+    // Persist the selected agent right away via PUT /my-stays/reserves.
+    // Navigation continues regardless — the full offer is submitted again at
+    // the end of the flow, so an early failure here isn't blocking.
+    await reserveCubit.submit();
+
     if (agent.isRevunBrokerage) {
       NavigationService.navigateTo(
         AppRoutes.offerMoveInSelectionView,

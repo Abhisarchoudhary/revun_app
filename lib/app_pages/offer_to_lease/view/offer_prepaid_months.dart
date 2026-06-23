@@ -67,9 +67,10 @@ class _OfferPrepaidMonthsState extends State<OfferPrepaidMonths> {
               doneLabel: 'Next',
               doneEnabled: hasValue,
               onDone: () {
-                context
-                    .read<ReserveCubit>()
-                    .setAdditionalMonthlyRent(amount ?? 0);
+                final reserveCubit = context.read<ReserveCubit>();
+                reserveCubit.setAdditionalMonthlyRent(amount ?? 0);
+                // Persist the prepaid rent via PUT /my-stays/reserves.
+                reserveCubit.submit();
                 Navigator.push(
                   context,
                   MaterialPageRoute(
@@ -86,7 +87,10 @@ class _OfferPrepaidMonthsState extends State<OfferPrepaidMonths> {
                     Expanded(
                       child: AppCommonButtonContainer(
                         onPressed: () {
-                          context.read<ReserveCubit>().setAdditionalMonthlyRent(0);
+                          final reserveCubit = context.read<ReserveCubit>();
+                          reserveCubit.setAdditionalMonthlyRent(0);
+                          // Persist the prepaid rent via PUT /my-stays/reserves.
+                          reserveCubit.submit();
                           Navigator.push(
                             context,
                             MaterialPageRoute(
@@ -115,9 +119,10 @@ class _OfferPrepaidMonthsState extends State<OfferPrepaidMonths> {
                       width: 173.w,
                       child: AppCommonButtonContainer(
                         onPressed: () {
-                          context
-                              .read<ReserveCubit>()
-                              .setAdditionalMonthlyRent(amount ?? 0);
+                          final reserveCubit = context.read<ReserveCubit>();
+                          reserveCubit.setAdditionalMonthlyRent(amount ?? 0);
+                          // Persist the prepaid rent via PUT /my-stays/reserves.
+                          reserveCubit.submit();
                           Navigator.push(
                             context,
                             MaterialPageRoute(

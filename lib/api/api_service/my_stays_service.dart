@@ -375,16 +375,21 @@ class MyStaysService {
     return null;
   }
 
-  /// Remind all pending signers of a document to sign.
+  /// Remind a document's pending signers to sign.
   /// `POST /my-stays/documents/{documentId}/notify-signature`
   ///
-  /// Returns the raw response so callers can read the success flag / message.
+  /// Pass [tenantId] to remind a single signer; omit it to remind everyone who
+  /// is still pending. Returns the raw response so callers can read the success
+  /// flag / message.
   static Future<Map<String, dynamic>?> notifyPendingSigners(
-    String documentId,
-  ) async {
+    String documentId, {
+    String? tenantId,
+  }) async {
     return BaseService().post(
       ApiUrl.documentNotifySignatureUrl(documentId),
-      data: const {},
+      data: {
+        if (tenantId != null && tenantId.isNotEmpty) 'tenant_id': tenantId,
+      },
       isShowMessage: false,
     );
   }

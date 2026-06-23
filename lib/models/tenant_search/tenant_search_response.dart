@@ -53,6 +53,17 @@ class TenantSearchItem {
     return 'Unknown user';
   }
 
+  /// Like [displayName] but abbreviates the last name to its first letter,
+  /// e.g. "Paramveer Singh" -> "Paramveer S".
+  String get displayNameShort {
+    final first = firstName.trim();
+    final last = lastName.trim();
+    if (first.isEmpty && last.isEmpty) return displayName;
+    if (last.isEmpty) return first;
+    if (first.isEmpty) return last;
+    return '$first ${last[0]}';
+  }
+
   bool get isVerified => isEmailVerified || isPhoneVerified;
 
   factory TenantSearchItem.fromJson(Map<String, dynamic> json) {

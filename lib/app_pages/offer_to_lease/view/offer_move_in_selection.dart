@@ -126,9 +126,10 @@ class _OfferMoveInSelectionState extends State<OfferMoveInSelection> {
                 child: AppCommonButtonContainer(
                   onPressed: () async {
                     if (preferredMoveInDate != null) {
-                      context.read<ReserveCubit>().setMoveInDate(
-                            preferredMoveInDate!,
-                          );
+                      final reserveCubit = context.read<ReserveCubit>();
+                      reserveCubit.setMoveInDate(preferredMoveInDate!);
+                      // Persist the move-in date via PUT /my-stays/reserves.
+                      reserveCubit.submit();
                     }
                     NavigationService.navigateTo(
                       AppRoutes.offerRentSelectionView,

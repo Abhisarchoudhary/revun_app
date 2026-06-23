@@ -83,7 +83,13 @@ class OfferInformationView extends StatefulWidget {
 class _OfferInformationViewState extends State<OfferInformationView>
     with TickerProviderStateMixin {
   late TabController _tabController;
-  String notify = "notify";
+
+  // --- Notify-to-sign (lease agreement) ---
+  // The lease agreement document whose pending signers we remind, plus per-person
+  // notify state (keyed by occupant id) so each row tracks its own progress.
+  String? _leaseDocumentId;
+  final Set<String> _notifyingKeys = {};
+  final Set<String> _notifiedKeys = {};
 
   // --- loading states ---
   bool _infoLoading = true;
@@ -126,6 +132,71 @@ class _OfferInformationViewState extends State<OfferInformationView>
     _loadInfo();
     _loadDocuments();
     _loadPeopleAndPets();
+    _loadSigningDocument();
+  }
+
+  /// Resolve the lease agreement document id so the per-tenant "Notify" buttons
+  /// can remind pending signers via `POST /my-stays/documents/{id}/notify-signature`.
+  Future<void> _loadSigningDocument() async {
+    final pid = widget.propertyId;
+    if (pid == null || pid.isEmpty) return;
+    try {
+      final docs = await MyStaysService.getDocumentsForSigning(
+        documentType: 'LEASE_AGREEMENT',
+        propertyId: pid,
+      );
+      if (mounted && docs.isNotEmpty) {
+        setState(() => _leaseDocumentId = docs.first.id);
+      }
+    } catch (_) {/* leave _leaseDocumentId null; notify guards against it */}
+  }
+
+  String _personKey(Occupant person) =>
+      person.id?.isNotEmpty == true ? person.id! : person.displayName;
+
+  /// Action label for a person's notify button: "notify", in-flight
+  /// ("notifying"), or "notified" once the reminder has been sent.
+  String _notifyActionFor(Occupant person) {
+    final key = _personKey(person);
+    if (_notifyingKeys.contains(key)) return "notifying";
+    if (_notifiedKeys.contains(key)) return "notified";
+    return "notify";
+  }
+
+  /// Remind the lease agreement's pending signers to sign.
+  Future<void> _notifyToSign(Occupant person) async {
+    final docId = _leaseDocumentId;
+    final key = _personKey(person);
+    if (_notifyingKeys.contains(key)) return;
+    if (docId == null || docId.isEmpty) {
+      ShowAppMessage.showToast(
+        "No lease agreement is ready for reminders yet.",
+        type: ToastType.error,
+      );
+      return;
+    }
+
+    setState(() => _notifyingKeys.add(key));
+    final response = await MyStaysService.notifyPendingSigners(
+      docId,
+      tenantId: person.id,
+    );
+    if (!mounted) return;
+
+    final success = response != null &&
+        (response['success'] == true || response['status'] == true);
+    setState(() {
+      _notifyingKeys.remove(key);
+      if (success) _notifiedKeys.add(key);
+    });
+
+    ShowAppMessage.showToast(
+      response?['message']?.toString() ??
+          (success
+              ? "Reminder sent to ${person.displayName}."
+              : "Failed to send reminder."),
+      type: success ? ToastType.success : ToastType.error,
+    );
   }
 
   Future<void> _loadInfo() async {
@@ -694,31 +765,24 @@ class _OfferInformationViewState extends State<OfferInformationView>
                       if (e.key > 0) 24.verticalSpace,
                       _buildTenantDocRow(
                         profileUrl: e.value.profilePhoto,
-                        name: e.value.displayName,
+                        name: e.value.displayNameShort,
                         hasVerifyTick: e.value.isVerified,
-                        actionType: e.key == 0 ? "upload" : notify,
+                        actionType:
+                            e.key == 0 ? "upload" : _notifyActionFor(e.value),
                         onAction: e.key == 0
                             ? () => NavigationService.navigateTo(
                                 AppRoutes.documentsView)
-                            : () {
-                                setState(() => notify = "notified");
-                                ShowAppMessage.showToast(
-                                    "Notification sent to ${e.value.displayName}");
-                              },
+                            : () => _notifyToSign(e.value),
                       ),
                     ])),
                 ..._occupants.map((o) => Column(children: [
                       24.verticalSpace,
                       _buildTenantDocRow(
                         profileUrl: o.profilePhoto,
-                        name: o.displayName,
+                        name: o.displayNameShort,
                         hasVerifyTick: o.isVerified,
-                        actionType: notify,
-                        onAction: () {
-                          setState(() => notify = "notified");
-                          ShowAppMessage.showToast(
-                              "Notification sent to ${o.displayName}");
-                        },
+                        actionType: _notifyActionFor(o),
+                        onAction: () => _notifyToSign(o),
                       ),
                     ])),
               ],
@@ -778,31 +842,24 @@ class _OfferInformationViewState extends State<OfferInformationView>
                       if (e.key > 0) 24.verticalSpace,
                       _buildTenantDocRow(
                         profileUrl: e.value.profilePhoto,
-                        name: e.value.displayName,
+                        name: e.value.displayNameShort,
                         hasVerifyTick: e.value.isVerified,
-                        actionType: e.key == 0 ? "upload" : notify,
+                        actionType:
+                            e.key == 0 ? "upload" : _notifyActionFor(e.value),
                         onAction: e.key == 0
                             ? () => NavigationService.navigateTo(
                                 AppRoutes.documentsView)
-                            : () {
-                                setState(() => notify = "notified");
-                                ShowAppMessage.showToast(
-                                    "Notification sent to ${e.value.displayName}");
-                              },
+                            : () => _notifyToSign(e.value),
                       ),
                     ])),
                 ..._occupants.map((o) => Column(children: [
                       24.verticalSpace,
                       _buildTenantDocRow(
                         profileUrl: o.profilePhoto,
-                        name: o.displayName,
+                        name: o.displayNameShort,
                         hasVerifyTick: o.isVerified,
-                        actionType: notify,
-                        onAction: () {
-                          setState(() => notify = "notified");
-                          ShowAppMessage.showToast(
-                              "Notification sent to ${o.displayName}");
-                        },
+                        actionType: _notifyActionFor(o),
+                        onAction: () => _notifyToSign(o),
                       ),
                     ])),
               ],
@@ -914,7 +971,7 @@ class _OfferInformationViewState extends State<OfferInformationView>
                           padding: EdgeInsets.only(bottom: 24.h),
                           child: _buildTenantRow(
                             profileUrl: t.profilePhoto,
-                            name: t.displayName,
+                            name: t.displayNameShort,
                             hasVerifyTick: t.isVerified,
                             onTap: () => NavigationService.navigateTo(
                               AppRoutes.accountDetailsView,
@@ -937,7 +994,7 @@ class _OfferInformationViewState extends State<OfferInformationView>
                           padding: EdgeInsets.only(bottom: 16.h),
                           child: _buildTenantRow(
                             profileUrl: o.profilePhoto,
-                            name: o.displayName,
+                            name: o.displayNameShort,
                             hasVerifyTick: o.isVerified,
                             onTap: () {},
                           ),
@@ -1190,6 +1247,22 @@ class _OfferInformationViewState extends State<OfferInformationView>
 </svg>''',
               height: 20.h,
               width: 20.w,
+            ),
+            8.horizontalSpace,
+            Text("Notify",
+                style: AppTextStyleSU.regular16(AppColors.newPrimaryColor)),
+          ],
+        );
+      case "notifying":
+        return Row(
+          children: [
+            SizedBox(
+              height: 20.h,
+              width: 20.w,
+              child: CircularProgressIndicator(
+                strokeWidth: 2,
+                color: AppColors.newPrimaryColor,
+              ),
             ),
             8.horizontalSpace,
             Text("Notify",

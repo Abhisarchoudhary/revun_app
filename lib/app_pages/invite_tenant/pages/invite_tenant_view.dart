@@ -12,6 +12,7 @@ import 'package:revun/common_widget/app_dialog_loader.dart';
 import 'package:revun/config/preferences_manager.dart';
 import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/models/account_details/account_information_model.dart';
+import 'package:revun/models/my_stays/occupant.dart';
 import 'package:revun/app_pages/invite_tenant/pages/invite_tenant_info.dart';
 import 'package:revun/app_pages/schedule_tour/widgets/credit_generating_dialog.dart';
 import 'package:revun/app_pages/schedule_tour/widgets/credit_report_widget.dart';
@@ -82,6 +83,12 @@ class _InviteTenantViewState extends State<InviteTenantView> {
   // the account detail flow.
   AccountData? _accountData;
 
+  // The logged-in user's `is_verified` flag taken from the my-occupants API
+  // (data.tenant). Drives whether the identity-verify step is required before
+  // continuing, in place of the local face-verification flag.
+  // ignore: non_constant_identifier_names
+  bool is_verified = false;
+
   // True only when every required account section is present. `source_of_income`
   // is a list (defaults to empty), so we treat an empty list as "not filled".
   bool get _hasAllAccountDetails {
@@ -141,7 +148,18 @@ class _InviteTenantViewState extends State<InviteTenantView> {
     );
     if (!mounted) return;
 
+    // Capture the logged-in user's verification status from the occupants
+    // payload — the user appears as data.tenant (prepended first), matched by id.
+    final userId =
+        widget.tenantId ?? context.read<AuthCubit>().state.userData?.id;
+    final self = apiOccupants.firstWhere(
+      (o) => o.id == userId,
+      orElse: () =>
+          apiOccupants.isNotEmpty ? apiOccupants.first : const Occupant(),
+    );
+
     setState(() {
+      is_verified = self.isVerified;
       _tenantStayId = apiOccupants
           .map((o) => o.tenantStayId)
           .firstWhere(
@@ -155,9 +173,9 @@ class _InviteTenantViewState extends State<InviteTenantView> {
         ...apiOccupants.map(
           (o) => {
             'id': o.id,
-            'name': o.displayName,
+            'name': o.displayNameShort,
             'imageUrl': o.profilePhoto,
-            'isCompleted': o.isVerified,
+            'is_verified': o.isVerified,
             'isPrimary': o.isPrimary,
             'canDelete': o.canDelete,
             'tenantStayId': o.tenantStayId,
@@ -352,8 +370,8 @@ class _InviteTenantViewState extends State<InviteTenantView> {
   Widget _buildOccupantCard(Map<String, dynamic> occupant, int index) {
     return GestureDetector(
       onTap: () {
-        if (occupant["isCompleted"] == true) {
-          // Already completed — no action for now
+        if (occupant["is_verified"] == true) {
+          // Already verified — no action for now
           return;
         }
         // Incomplete occupant — go to invite option
@@ -407,7 +425,7 @@ class _InviteTenantViewState extends State<InviteTenantView> {
               ),
 
               // Status badge
-              if (occupant["isCompleted"] == true)
+              if (occupant["is_verified"] == true)
                 Positioned(
                   bottom: 5,
                   right: 5,
@@ -643,7 +661,7 @@ class _InviteTenantViewState extends State<InviteTenantView> {
               AppDialogLoader.show();
               await context.read<ReserveCubit>().submit();
               await AppDialogLoader.hide();
-              if (!isUserFaceVerified) {
+              if (is_verified == false) {
                 isFromInviteTenantFlow = true;
                 await showDialog(
                   context: NavigationService.context,

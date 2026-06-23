@@ -85,6 +85,19 @@ class AgentItem {
     return 'Unknown agent';
   }
 
+  /// Like [displayName] but abbreviates the last name to its first letter,
+  /// e.g. "Paramveer Singh" -> "Paramveer S".
+  String get displayNameShort {
+    final first = firstName.trim();
+    final last = lastName.trim();
+    if (first.isEmpty && last.isEmpty) {
+      return email.isNotEmpty ? email : 'Unknown agent';
+    }
+    if (last.isEmpty) return first;
+    if (first.isEmpty) return last;
+    return '$first ${last[0]}';
+  }
+
   bool get hasPhoto => avatar != null && avatar!.isNotEmpty;
 
   factory AgentItem.fromJson(Map<String, dynamic> json) {

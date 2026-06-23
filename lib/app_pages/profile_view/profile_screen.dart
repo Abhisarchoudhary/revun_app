@@ -64,6 +64,15 @@ class _ProfileScreenState extends State<ProfileScreen>
     return widget.userName ?? 'Andres H';
   }
 
+  /// [_profiledUserName] with the last name abbreviated to its first letter,
+  /// e.g. "Paramveer Singh" -> "Paramveer S".
+  String get _profiledUserNameShort {
+    final parts = _profiledUserName.trim().split(RegExp(r'\s+'));
+    if (parts.length < 2 || parts.last.isEmpty) return _profiledUserName.trim();
+    final last = parts.removeLast();
+    return '${parts.join(' ')} ${last[0]}';
+  }
+
   @override
   void initState() {
     _controller = TabController(length: 2, vsync: this);
@@ -298,7 +307,7 @@ class _ProfileScreenState extends State<ProfileScreen>
             children: [
               26.verticalSpace,
               Text(
-                _profiledUserName,
+                _profiledUserNameShort,
                 style: AppTextStyleSU.semiBold20(AppColors.primaryColor),
               ),
               8.verticalSpace,

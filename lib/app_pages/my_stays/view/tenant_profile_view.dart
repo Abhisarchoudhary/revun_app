@@ -7,8 +7,10 @@ import 'package:revun/app_pages/photos_and_videos/photo_details_view.dart';
 import 'package:revun/app_pages/profile/widgets/privacy_security_sheet.dart';
 import 'package:revun/app_pages/property_details/video_details_view.dart';
 import 'package:revun/app_pages/property_details/widgets/review_dialog_widget.dart';
+import 'package:revun/api/api_service/my_stays_service.dart';
 import 'package:revun/common_widget/app_common_text_button.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/common_widget/show_app_message.dart';
 import 'package:revun/extensions/screen_dimensions.dart';
 import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
@@ -22,11 +24,19 @@ class TenantProfileScreen extends StatefulWidget {
   final bool signed;
   final String? image;
 
+  /// Document whose pending signers the "Send Reminder" button reminds, and the
+  /// id of the tenant shown on this profile. Both must be set for the button to
+  /// call `POST /my-stays/documents/{documentId}/notify-signature`.
+  final String? documentId;
+  final String? tenantId;
+
   const TenantProfileScreen({
     super.key,
     required this.profileName,
     this.signed = true,
     this.image,
+    this.documentId,
+    this.tenantId,
   });
 
   @override
@@ -40,10 +50,43 @@ class _TenantProfileScreenState extends State<TenantProfileScreen>
   bool isShowVideo = false;
   final ValueNotifier<bool> _showIntroBanner = ValueNotifier(true);
   bool isExpanded = false;
+  bool _isSendingReminder = false;
 
   @override
   void initState() {
     super.initState();
+  }
+
+  /// Remind this tenant to sign via
+  /// `POST /my-stays/documents/{documentId}/notify-signature`.
+  Future<void> _sendReminder() async {
+    final documentId = widget.documentId;
+    if (_isSendingReminder) return;
+    if (documentId == null || documentId.isEmpty) {
+      ShowAppMessage.showToast(
+        "No document is ready for reminders yet.",
+        type: ToastType.error,
+      );
+      return;
+    }
+
+    setState(() => _isSendingReminder = true);
+    final response = await MyStaysService.notifyPendingSigners(
+      documentId,
+      tenantId: widget.tenantId,
+    );
+    if (!mounted) return;
+    setState(() => _isSendingReminder = false);
+
+    final success = response != null &&
+        (response['success'] == true || response['status'] == true);
+    ShowAppMessage.showToast(
+      response?['message']?.toString() ??
+          (success
+              ? "Reminder sent to ${widget.profileName}."
+              : "Failed to send reminder."),
+      type: success ? ToastType.success : ToastType.error,
+    );
   }
 
   @override
@@ -104,7 +147,7 @@ class _TenantProfileScreenState extends State<TenantProfileScreen>
                 ),
               Expanded(
                 child: GestureDetector(
-                  onTap: () {},
+                  onTap: _isSendingReminder ? null : _sendReminder,
                   child: Container(
                     height: 50.h,
                     decoration: BoxDecoration(

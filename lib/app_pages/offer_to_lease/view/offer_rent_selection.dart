@@ -83,7 +83,10 @@ class _OfferRentSelectionState extends State<OfferRentSelection> {
                       doneLabel: 'Next',
                       doneEnabled: isRentValid,
                       onDone: () {
-                        context.read<ReserveCubit>().setMonthlyRent(rent!);
+                        final reserveCubit = context.read<ReserveCubit>();
+                        reserveCubit.setMonthlyRent(rent!);
+                        // Persist the rent via PUT /my-stays/reserves.
+                        reserveCubit.submit();
                         Navigator.push(
                           context,
                           MaterialPageRoute(
@@ -110,9 +113,11 @@ class _OfferRentSelectionState extends State<OfferRentSelection> {
                             padding: EdgeInsets.symmetric(horizontal: 16),
                             child: AppCommonButtonContainer(
                               onPressed: () async {
-                                context
-                                    .read<ReserveCubit>()
-                                    .setMonthlyRent(rent!);
+                                final reserveCubit =
+                                    context.read<ReserveCubit>();
+                                reserveCubit.setMonthlyRent(rent!);
+                                // Persist the rent via PUT /my-stays/reserves.
+                                reserveCubit.submit();
                                 Navigator.push(
                                   context,
                                   MaterialPageRoute(
