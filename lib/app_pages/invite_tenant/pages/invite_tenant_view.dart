@@ -667,6 +667,16 @@ class _InviteTenantViewState extends State<InviteTenantView> {
                   context: NavigationService.context,
                   builder: (context) => VerifyIdentityDialogWidget(),
                 );
+                // After verification pops back here, reflect the completed
+                // flow locally. Only flip `is_verified` to true when the
+                // verification actually completed (the global face-verified
+                // flag is set on success in you_are_verified_view), so an
+                // abandoned/cancelled flow leaves it false.
+                if (isUserFaceVerified && mounted) {
+                  setState(() {
+                    is_verified = true;
+                  });
+                }
                 // After verification pops back here, navigate to the account
                 // detail flow only when every required section is present.
                 // If personal_information, current_residence, source_of_income

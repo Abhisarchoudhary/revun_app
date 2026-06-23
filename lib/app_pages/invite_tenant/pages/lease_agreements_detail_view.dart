@@ -35,6 +35,10 @@ class _LeaseAgreementsDetailViewState extends State<LeaseAgreementsDetailView> {
   bool _isLoading = true;
   bool _isSendingReminder = false;
 
+  /// True once a signature was submitted from this screen, so the previous
+  /// screen can refresh its signing-progress indicator when this one pops.
+  bool _didSign = false;
+
   final Map<int, bool> _expandedSigners = {};
 
   static final _dateFmt = DateFormat('MMM d, yyyy h:mm a');
@@ -109,7 +113,13 @@ class _LeaseAgreementsDetailViewState extends State<LeaseAgreementsDetailView> {
   Widget build(BuildContext context) {
     final signers = _signaturesData?.signatures ?? [];
 
-    return Scaffold(
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, result) {
+        if (didPop) return;
+        Navigator.pop(context, _didSign);
+      },
+      child: Scaffold(
       appBar: CommonAppbar(
         title: AppLocalizations.of(context).inviteTenantLeaseAgreementsTitle,
       ),
@@ -354,6 +364,7 @@ class _LeaseAgreementsDetailViewState extends State<LeaseAgreementsDetailView> {
               ],
             ),
           ),
+      ),
     );
   }
 
@@ -385,7 +396,7 @@ class _LeaseAgreementsDetailViewState extends State<LeaseAgreementsDetailView> {
           padding: EdgeInsets.symmetric(vertical: 8.h),
           child: GestureDetector(
             onTap: () async {
-              await Navigator.push(
+              final didSign = await Navigator.push<bool>(
                 context,
                 MaterialPageRoute(
                   builder:
@@ -400,6 +411,13 @@ class _LeaseAgreementsDetailViewState extends State<LeaseAgreementsDetailView> {
                       ),
                 ),
               );
+              // Came back from signing: refresh the signer list so the person
+              // who just signed flips to "Signed", and remember that signing
+              // happened so the previous screen can refresh its progress too.
+              if (didSign == true && mounted) {
+                _didSign = true;
+                await _loadData();
+              }
             },
             child: Row(
               children: [

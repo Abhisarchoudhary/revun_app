@@ -1165,7 +1165,14 @@ class _OfferReservationViewState extends State<OfferReservationView> {
     if (_pendingInvite != null) {
       return _buildAcceptDeclineBar();
     }
-    if (_offer?.status == "Pending") {
+    // Hide the "Send Reminder" bar when there is nobody left to remind:
+    // either every party has already signed, or the user is the only tenant.
+    final bool allSigned = _signatures?.isCompleted == true ||
+        (_signatures != null &&
+            _signatures!.totalSigners > 0 &&
+            _signatures!.signedCount >= _signatures!.totalSigners);
+    final bool singleTenant = _occupants.length <= 1;
+    if (_offer?.status == "Pending" && !allSigned && !singleTenant) {
       return Container(
         padding: EdgeInsets.fromLTRB(16.w, 16.h, 16.w, 16.h),
         decoration: BoxDecoration(
@@ -1397,8 +1404,8 @@ class _OfferReservationViewState extends State<OfferReservationView> {
       return _buildApprovedSection();
     } else {
       return GestureDetector(
-        onTap: () {
-          Navigator.push(
+        onTap: () async {
+          await Navigator.push(
             context,
             MaterialPageRoute(
               builder: (context) => LeaseAgreementsDetailView(
@@ -1407,6 +1414,9 @@ class _OfferReservationViewState extends State<OfferReservationView> {
               ),
             ),
           );
+          // Refresh the signing-progress indicator: a signature may have been
+          // submitted on the detail screen while we were away.
+          if (mounted) _fetchSignatures();
         },
         child: Container(
           padding: EdgeInsets.all(16),

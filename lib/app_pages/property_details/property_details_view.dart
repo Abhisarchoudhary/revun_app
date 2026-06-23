@@ -1956,6 +1956,13 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
         reserveUnknown ||
         (showReserveOnly && widget.isShowReserveDetails == null) ||
         (alreadyReserved && widget.isShowReserveDetails != null);
+    // When BOTH buttons are hidden there is nothing to show in the normal flow,
+    // so drop the whole bar (blur backdrop + container) — but keep the compare
+    // selection bar, which is a separate mode.
+    final bool hideBoth = hideFirst && hideSecond;
+    if (hideBoth && !isCompareActive) {
+      return const SizedBox.shrink();
+    }
 
     return Stack(
       children: [
