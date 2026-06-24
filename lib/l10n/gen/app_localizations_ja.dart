@@ -16581,6 +16581,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get sourceEmployerWhoYouWorkFor => '雇用主（どこで働いていますか？）';
 
   @override
+  String get sourceEmployerCompanyName => 'Company name';
+
+  @override
   String get sourceManagersName => 'マネージャーの名前';
 
   @override

@@ -17590,6 +17590,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get sourceEmployerWhoYouWorkFor => 'Empleador (¿Para quién trabaja?)';
 
   @override
+  String get sourceEmployerCompanyName => 'Company name';
+
+  @override
   String get sourceManagersName => 'Nombre del gerente';
 
   @override

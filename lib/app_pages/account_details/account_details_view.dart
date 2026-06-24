@@ -420,12 +420,18 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
   Widget _buildProfileSection(BuildContext context, AccountDetailsState state) {
     final personalInfo = state.accountData?.personalInformation;
 
+    // Show the first name plus the first letter of the middle name if a
+    // middle name exists, otherwise the first letter of the surname.
+    // "John Smith" -> "John S", "John Robert Smith" -> "John R".
+    final first = personalInfo?.firstName?.trim() ?? '';
+    final middle = personalInfo?.middleName?.trim() ?? '';
+    final surname = personalInfo?.surName?.trim() ?? '';
+    final second = middle.isNotEmpty ? middle : surname;
     final fullName =
         [
-          personalInfo?.firstName,
-          personalInfo?.middleName,
-          personalInfo?.surName,
-        ].where((e) => e != null && e.trim().isNotEmpty).join(' ').trim();
+          first,
+          if (second.isNotEmpty) second[0],
+        ].where((e) => e.isNotEmpty).join(' ').trim();
 
     final userId = personalInfo?.uniqueId ?? '982343242';
 

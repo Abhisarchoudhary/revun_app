@@ -17277,6 +17277,9 @@ class AppLocalizationsPa extends AppLocalizations {
   String get sourceEmployerWhoYouWorkFor => 'ਮਾਲਕ (ਤੁਸੀਂ ਕਿਸ ਲਈ ਕੰਮ ਕਰਦੇ ਹੋ?)';
 
   @override
+  String get sourceEmployerCompanyName => 'Company name';
+
+  @override
   String get sourceManagersName => 'ਮੈਨੇਜਰ ਦਾ ਨਾਮ';
 
   @override

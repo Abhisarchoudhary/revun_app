@@ -276,9 +276,7 @@ class _EditPictureDialogState extends State<EditPictureDialog> {
                             : Text(
                               l10n.save,
                               style: AppTextStyleSU.semiBold18(
-                                widget.canSave
-                                    ? AppColors.newPrimaryColor
-                                    : AppColors.subTextColor,
+                                AppColors.newPrimaryColor,
                               ),
                             ),
                   ),

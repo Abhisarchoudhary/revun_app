@@ -17113,6 +17113,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get sourceEmployerWhoYouWorkFor => 'صاحب العمل (لمن تعمل؟)';
 
   @override
+  String get sourceEmployerCompanyName => 'Company name';
+
+  @override
   String get sourceManagersName => 'اسم المدير';
 
   @override

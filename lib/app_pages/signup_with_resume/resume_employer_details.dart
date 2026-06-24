@@ -110,9 +110,10 @@ class _ResumeEmployerDetailsState extends State<ResumeEmployerDetails> {
     if (!_isFormValid() || _isLoading.value) return;
 
     _isLoading.value = true;
-    final managerPhoneDigits = phoneMaskFormatter
-        .getUnmaskedText()
-        .replaceAll(RegExp(r'\D'), '');
+    final managerPhoneDigits = phoneMaskFormatter.getUnmaskedText().replaceAll(
+      RegExp(r'\D'),
+      '',
+    );
     final response = await AccountDetailsService.postAccountInfo({
       'type': 'SOURCE_OF_INCOME',
       'data': [
@@ -159,7 +160,12 @@ class _ResumeEmployerDetailsState extends State<ResumeEmployerDetails> {
         assetPath: ImagePath.backThemeIcon,
         iconHeight: 40.h,
         titleText: AppLocalizations.of(context).personalInformationTitle,
-        onSkip: () => Navigator.pushNamedAndRemoveUntil(context, AppRoutes.resumeJobBoard, (route) => false),
+        onSkip:
+            () => Navigator.pushNamedAndRemoveUntil(
+              context,
+              AppRoutes.resumeJobBoard,
+              (route) => false,
+            ),
       ),
       body: Column(
         children: [
@@ -177,9 +183,11 @@ class _ResumeEmployerDetailsState extends State<ResumeEmployerDetails> {
                     notifier: _employer,
                     focusNode: _employerFocusNode,
                     textInputAction: TextInputAction.next,
-                    onSubmitted: (_) => FocusScope.of(
-                      context,
-                    ).requestFocus(_managerNameFocusNode),
+
+                    onSubmitted:
+                        (_) => FocusScope.of(
+                          context,
+                        ).requestFocus(_managerNameFocusNode),
                   ),
                   24.verticalSpace,
                   _buildTextField(
@@ -189,9 +197,10 @@ class _ResumeEmployerDetailsState extends State<ResumeEmployerDetails> {
                     notifier: _managerName,
                     focusNode: _managerNameFocusNode,
                     textInputAction: TextInputAction.next,
-                    onSubmitted: (_) => FocusScope.of(
-                      context,
-                    ).requestFocus(_managerPhoneFocusNode),
+                    onSubmitted:
+                        (_) => FocusScope.of(
+                          context,
+                        ).requestFocus(_managerPhoneFocusNode),
                   ),
                   24.verticalSpace,
                   _buildManagerPhoneField(),
@@ -295,9 +304,9 @@ class _ResumeEmployerDetailsState extends State<ResumeEmployerDetails> {
           controller: _managerPhoneController,
           focusNode: _managerPhoneFocusNode,
           textInputAction: TextInputAction.next,
-          onSubmitted: (_) => FocusScope.of(
-            context,
-          ).requestFocus(_managerEmailFocusNode),
+          onSubmitted:
+              (_) =>
+                  FocusScope.of(context).requestFocus(_managerEmailFocusNode),
           inputFormatters: [phoneMaskFormatter],
           pickerDialogStyle: PickerDialogStyle(
             backgroundColor: AppColors.textWhiteColor,
@@ -471,34 +480,38 @@ class _ResumeEmployerDetailsState extends State<ResumeEmployerDetails> {
                                   child: Container(
                                     height: 50.h,
                                     decoration: BoxDecoration(
-                                      color: tappable
-                                          ? AppColors.newPrimaryColor
-                                          : AppColors.disableButtonColor,
+                                      color:
+                                          tappable
+                                              ? AppColors.newPrimaryColor
+                                              : AppColors.disableButtonColor,
                                       borderRadius: BorderRadius.circular(16.r),
                                     ),
                                     alignment: Alignment.center,
-                                    child: isLoading
-                                        ? SizedBox(
-                                            width: 20.w,
-                                            height: 20.w,
-                                            child:
-                                                const CircularProgressIndicator(
-                                              strokeWidth: 2,
-                                              valueColor:
-                                                  AlwaysStoppedAnimation<Color>(
-                                                Colors.white,
+                                    child:
+                                        isLoading
+                                            ? SizedBox(
+                                              width: 20.w,
+                                              height: 20.w,
+                                              child:
+                                                  const CircularProgressIndicator(
+                                                    strokeWidth: 2,
+                                                    valueColor:
+                                                        AlwaysStoppedAnimation<
+                                                          Color
+                                                        >(Colors.white),
+                                                  ),
+                                            )
+                                            : Text(
+                                              AppLocalizations.of(
+                                                context,
+                                              ).commonNext,
+                                              style: AppTextStyleSU.semiBold18(
+                                                tappable
+                                                    ? Colors.white
+                                                    : AppColors
+                                                        .disableButtonTextColor,
                                               ),
                                             ),
-                                          )
-                                        : Text(
-                                            AppLocalizations.of(context).commonNext,
-                                            style: AppTextStyleSU.semiBold18(
-                                              tappable
-                                                  ? Colors.white
-                                                  : AppColors
-                                                      .disableButtonTextColor,
-                                            ),
-                                          ),
                                   ),
                                 );
                               },

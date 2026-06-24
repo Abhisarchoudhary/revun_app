@@ -200,14 +200,7 @@ class _SourceOfIncomeListViewState extends State<SourceOfIncomeListView> {
         elevation: 0,
         leading:
             isSelectionMode
-                ? IconButton(
-                  icon: Icon(Icons.clear),
-                  onPressed: () {
-                    setState(() {
-                      isSelectionMode = false;
-                    });
-                  },
-                )
+                ? IconButton(icon: Icon(Icons.clear), onPressed: clearSelection)
                 : IconButton(
                   icon: SvgIcon(
                     assetPath: ImagePath.backThemeIcon,
@@ -419,9 +412,19 @@ class _SourceOfIncomeListViewState extends State<SourceOfIncomeListView> {
                                             onChanged:
                                                 (value) =>
                                                     toggleSelection(index),
-                                            activeColor: AppColors.primaryColor,
+                                            activeColor:
+                                                AppColors.newPrimaryColor,
 
                                             checkColor: Colors.white,
+                                            side:
+                                                MaterialStateBorderSide.resolveWith(
+                                                  (states) => BorderSide(
+                                                    color:
+                                                        AppColors
+                                                            .newPrimaryColor,
+                                                    width: 2,
+                                                  ),
+                                                ),
                                             shape: RoundedRectangleBorder(
                                               borderRadius:
                                                   BorderRadius.circular(2.r),
@@ -441,6 +444,9 @@ class _SourceOfIncomeListViewState extends State<SourceOfIncomeListView> {
                                     //   ),
                                     // ),
                                     child: ListTile(
+                                      visualDensity: const VisualDensity(
+                                        vertical: 1.0,
+                                      ),
                                       contentPadding: EdgeInsets.only(
                                         left: 16.w,
                                         right: 16.h,
@@ -454,11 +460,12 @@ class _SourceOfIncomeListViewState extends State<SourceOfIncomeListView> {
                                         maxLines: 1,
                                         overflow: TextOverflow.ellipsis,
                                       ),
+
                                       subtitle: Text(
                                         getIncomeTypeLabel(
                                           income.sourceOfIncomeType,
                                         ),
-                                        style: AppTextStyleSU.regular14(
+                                        style: AppTextStyleSU.regular16(
                                           AppColors.lightText,
                                         ),
                                       ),
@@ -557,16 +564,16 @@ class _SourceOfIncomeListViewState extends State<SourceOfIncomeListView> {
                           AppLocalizations.of(context).sourceIncomeDeleteIncome,
                       borderWidth: 1.5,
                       fontStyle: AppTextStyleSU.semiBold14(
-                        AppColors.primaryColor,
+                        AppColors.errorColor,
                       ),
-                      borderColor: AppColors.primaryColor,
-                      textColor: AppColors.primaryColor,
+                      borderColor: AppColors.errorColor,
+                      textColor: AppColors.errorColor,
                       backgroundColor: AppColors.textWhiteColor,
                       prefixIcon: SvgIcon(
                         assetPath: ImagePath.deleteIcon2,
-                        height: 18.h,
-                        width: 18.w,
-                        color: AppColors.primaryColor,
+                        height: 19.h,
+                        width: 19.w,
+                        color: AppColors.errorColor,
                       ),
                     ),
                   )
@@ -591,7 +598,7 @@ class _SourceOfIncomeListViewState extends State<SourceOfIncomeListView> {
                           },
                         );
                       },
-                      borderRadius: BorderRadius.circular(50.r),
+                      borderRadius: BorderRadius.circular(16.r),
                       text:
                           AppLocalizations.of(
                             context,
@@ -602,15 +609,16 @@ class _SourceOfIncomeListViewState extends State<SourceOfIncomeListView> {
                       // height: 32.h,
                       borderWidth: 1.5,
                       fontStyle: AppTextStyleSU.semiBold14(
-                        AppColors.primaryColor,
+                        AppColors.newPrimaryColor,
                       ),
-                      borderColor: AppColors.primaryColor,
-                      textColor: AppColors.primaryColor,
+                      borderColor: AppColors.newPrimaryColor,
+                      textColor: AppColors.newPrimaryColor,
                       backgroundColor: AppColors.textWhiteColor,
                       prefixIcon: SvgPicture.asset(
                         ImagePath.additionalIcon,
                         height: 16.h,
                         width: 16.h,
+                        color: AppColors.newPrimaryColor,
                       ),
                     ),
                   ),

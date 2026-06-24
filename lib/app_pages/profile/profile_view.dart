@@ -197,11 +197,26 @@ class _ProfileViewState extends State<ProfileView> {
                           a.userData?.firstName != b.userData?.firstName ||
                           a.userData?.lastName != b.userData?.lastName,
                   builder: (context, state) {
-                    final name =
+                    final fullName =
                         [state.userData?.firstName, state.userData?.lastName]
                             .where((e) => e != null && e.trim().isNotEmpty)
                             .join(' ')
                             .trim();
+                    // Show the first name plus the first letter of the
+                    // middle name if a middle name exists, otherwise the
+                    // first letter of the last name.
+                    // "John Smith" -> "John S", "John Robert Smith" -> "John R".
+                    final words =
+                        fullName
+                            .split(RegExp(r'\s+'))
+                            .where((e) => e.isNotEmpty)
+                            .toList();
+                    final name =
+                        words.isEmpty
+                            ? ''
+                            : words.length == 1
+                            ? words.first
+                            : '${words[0]} ${words[1][0]}';
                     return Text(
                       (token == null || name.isEmpty)
                           ? AppLocalizations.of(context).profileYourName
