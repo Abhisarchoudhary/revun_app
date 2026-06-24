@@ -5391,6 +5391,7 @@
   "sourceSaveContinue": "Save & Continue",
   "sourceInvalidMobileNumber": "Invalid mobile number. Please enter a valid 10-digit phone number.",
   "sourceEmployerWhoYouWorkFor": "Employer (Who you work for?)",
+  "sourceEmployerCompanyName": "Company name",
   "sourceManagersName": "Manager's name",
   "sourceManagersPhoneNumber": "Manager's phone number",
   "sourceManagersEmail": "Manager's email",

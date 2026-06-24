@@ -17581,6 +17581,9 @@ class AppLocalizationsFil extends AppLocalizations {
       'Employer (Para kanino ka nagtatrabaho?)';
 
   @override
+  String get sourceEmployerCompanyName => 'Company name';
+
+  @override
   String get sourceManagersName => 'Pangalan ng manager';
 
   @override

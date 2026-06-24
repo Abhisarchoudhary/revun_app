@@ -16392,6 +16392,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get sourceEmployerWhoYouWorkFor => '雇主（您为谁工作？）';
 
   @override
+  String get sourceEmployerCompanyName => 'Company name';
+
+  @override
   String get sourceManagersName => '经理姓名';
 
   @override

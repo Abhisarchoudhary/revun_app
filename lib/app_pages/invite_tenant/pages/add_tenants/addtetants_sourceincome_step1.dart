@@ -63,12 +63,16 @@ class _AddTetantStep1SourceOfIncomeViewState
                 children: [
                   24.verticalSpace,
                   Text(
-                    AppLocalizations.of(context).inviteTenantSourceOfIncomeHeading,
+                    AppLocalizations.of(
+                      context,
+                    ).inviteTenantSourceOfIncomeHeading,
                     style: AppTextStyleSU.semiBold18(AppColors.primaryText),
                   ),
                   12.verticalSpace,
                   Text(
-                    AppLocalizations.of(context).inviteTenantFinancialSourceSubtitle,
+                    AppLocalizations.of(
+                      context,
+                    ).inviteTenantFinancialSourceSubtitle,
                     style: AppTextStyleSU.regular14(AppColors.lightText),
                   ),
                   4.verticalSpace,
@@ -131,7 +135,9 @@ class _AddTetantStep1SourceOfIncomeViewState
                                       .toList(),
                               validator: (value) {
                                 if (value == null) {
-                                  return AppLocalizations.of(context).inviteTenantSelectSourceOfIncomeError;
+                                  return AppLocalizations.of(
+                                    context,
+                                  ).inviteTenantSelectSourceOfIncomeError;
                                 }
                                 return null;
                               },
@@ -185,7 +191,11 @@ class _AddTetantStep1SourceOfIncomeViewState
                     if (state.sourceOfIncomeType == null) {
                       ScaffoldMessenger.of(context).showSnackBar(
                         SnackBar(
-                          content: Text(AppLocalizations.of(context).inviteTenantSelectSourceOfIncomeMessage),
+                          content: Text(
+                            AppLocalizations.of(
+                              context,
+                            ).inviteTenantSelectSourceOfIncomeMessage,
+                          ),
                         ),
                       );
                       return;
@@ -343,7 +353,9 @@ class _AddTetantStep1SourceOfIncomeViewState
                       .toList(),
               validator: (value) {
                 if (value == null) {
-                  return AppLocalizations.of(context).inviteTenantSelectOccupationError;
+                  return AppLocalizations.of(
+                    context,
+                  ).inviteTenantSelectOccupationError;
                 }
                 return null;
               },
@@ -457,7 +469,10 @@ class _AddTetantStep1SourceOfIncomeViewState
                 focusedErrorBorder: border,
               ),
               value: state.serviceProvider,
-              hint: Text(AppLocalizations.of(context).inviteTenantSelect, style: const TextStyle(fontSize: 14)),
+              hint: Text(
+                AppLocalizations.of(context).inviteTenantSelect,
+                style: const TextStyle(fontSize: 14),
+              ),
               selectedItemBuilder: (context) {
                 final items =
                     context
@@ -497,7 +512,9 @@ class _AddTetantStep1SourceOfIncomeViewState
                       .toList(),
               validator: (value) {
                 if (value == null) {
-                  return AppLocalizations.of(context).inviteTenantSelectServiceProviderError;
+                  return AppLocalizations.of(
+                    context,
+                  ).inviteTenantSelectServiceProviderError;
                 }
                 return null;
               },
@@ -618,7 +635,9 @@ class _AddTetantStep1SourceOfIncomeViewState
                       .toList(),
               validator: (value) {
                 if (value == null) {
-                  return AppLocalizations.of(context).inviteTenantSelectGovernmentProgramError;
+                  return AppLocalizations.of(
+                    context,
+                  ).inviteTenantSelectGovernmentProgramError;
                 }
                 return null;
               },

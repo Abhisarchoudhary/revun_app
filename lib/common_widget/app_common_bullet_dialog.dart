@@ -76,6 +76,8 @@ class AppCommonBulletDialog extends StatelessWidget {
                   ..._buildBulletList(bulletPoints),
                   24.verticalSpace,
                   Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
                       AppCommonTextButton(
                         height: 53.h,
@@ -91,26 +93,30 @@ class AppCommonBulletDialog extends StatelessWidget {
                       AppCommonTextButton(
                         onPressed: onPrimaryPressed,
                         text: '',
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          crossAxisAlignment: CrossAxisAlignment.center,
-                          children: [
-                            if (addition == true)
-                              SvgPicture.asset(
-                                ImagePath.addIcon,
-                                height: 20.h,
-                                width: 20.w,
-                                fit: BoxFit.cover,
-                                color: AppColors.newPrimaryColor,
+                        child: Padding(
+                          padding: const EdgeInsets.only(bottom: 2.0),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            crossAxisAlignment: CrossAxisAlignment.center,
+                            children: [
+                              if (addition == true)
+                                SvgPicture.asset(
+                                  ImagePath.addIcon,
+                                  height: 20.h,
+                                  width: 20.w,
+                                  fit: BoxFit.cover,
+                                  color: AppColors.newPrimaryColor,
+                                ),
+                              if (addition == true) 8.horizontalSpace,
+                              Text(
+                                primaryButtonText,
+                                style: AppTextStyleSU.semiBold18(
+                                  AppColors.newPrimaryColor,
+                                ),
                               ),
-                            if (addition == true) 5.horizontalSpace,
-                            Text(
-                              primaryButtonText,
-                              style: AppTextStyleSU.semiBold18(
-                                AppColors.newPrimaryColor,
-                              ),
-                            ),
-                          ],
+                              2.verticalSpace,
+                            ],
+                          ),
                         ),
                       ),
                     ],

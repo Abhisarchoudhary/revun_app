@@ -17224,6 +17224,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sourceEmployerWhoYouWorkFor => 'Employer (Who you work for?)';
 
   @override
+  String get sourceEmployerCompanyName => 'Company name';
+
+  @override
   String get sourceManagersName => 'Manager\'s name';
 
   @override

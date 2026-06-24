@@ -32443,6 +32443,12 @@ abstract class AppLocalizations {
   /// **'Employer (Who you work for?)'**
   String get sourceEmployerWhoYouWorkFor;
 
+  /// No description provided for @sourceEmployerCompanyName.
+  ///
+  /// In en, this message translates to:
+  /// **'Company name'**
+  String get sourceEmployerCompanyName;
+
   /// No description provided for @sourceManagersName.
   ///
   /// In en, this message translates to:

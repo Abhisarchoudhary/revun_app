@@ -357,6 +357,13 @@ class _Step3SourceOfIncomeViewState extends State<Step3SourceOfIncomeView> {
                                       context,
                                     ).requestFocus(managerNameFocusNode);
                                   },
+                                  hintText:
+                                      AppLocalizations.of(
+                                        context,
+                                      ).sourceEmployerCompanyName,
+                                  hintStyle: AppTextStyleSU.regular18(
+                                    AppColors.buttonDisabledColor,
+                                  ),
                                   labelWidget: RichText(
                                     text: TextSpan(
                                       text:
@@ -705,7 +712,8 @@ class _Step3SourceOfIncomeViewState extends State<Step3SourceOfIncomeView> {
         16.verticalSpace,
         MyAccountTextField(
           focusNode: businessRegFocusNode,
-          labelText: AppLocalizations.of(context).sourceBusinessRegistrationNumber,
+          labelText:
+              AppLocalizations.of(context).sourceBusinessRegistrationNumber,
           textInputAction: TextInputAction.done,
           onSubmitted: (_) {
             // Submit form when done is pressed
@@ -742,9 +750,10 @@ class _Step3SourceOfIncomeViewState extends State<Step3SourceOfIncomeView> {
         16.verticalSpace,
         MyAccountTextField(
           focusNode: programRefFocusNode,
-          labelText: AppLocalizations.of(
-            context,
-          ).sourceEnterYourProgramReferenceNumber,
+          labelText:
+              AppLocalizations.of(
+                context,
+              ).sourceEnterYourProgramReferenceNumber,
           textInputAction: TextInputAction.done,
           onSubmitted: (_) {
             // Submit form when done is pressed
@@ -768,7 +777,9 @@ class _Step3SourceOfIncomeViewState extends State<Step3SourceOfIncomeView> {
         ),
         16.verticalSpace,
         Text(
-          AppLocalizations.of(context).sourceAdditionalDetailsAboutStudentStatus,
+          AppLocalizations.of(
+            context,
+          ).sourceAdditionalDetailsAboutStudentStatus,
           style: AppTextStyleSU.regular12(AppColors.lightText),
         ),
         16.verticalSpace,
@@ -779,9 +790,8 @@ class _Step3SourceOfIncomeViewState extends State<Step3SourceOfIncomeView> {
         16.verticalSpace,
         MyAccountTextField(
           focusNode: studentIdFocusNode,
-          labelText: AppLocalizations.of(
-            context,
-          ).sourceEnterYourStudentIdNumber,
+          labelText:
+              AppLocalizations.of(context).sourceEnterYourStudentIdNumber,
           textInputAction: TextInputAction.done,
           onSubmitted: (_) {
             // Submit form when done is pressed
