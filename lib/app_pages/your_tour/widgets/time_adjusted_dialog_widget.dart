@@ -59,9 +59,7 @@ class TimeAdjustedDialogWidget extends StatelessWidget {
                   children: [
                     TextSpan(
                       text:
-                          AppLocalizations.of(
-                            context,
-                          ).tourRescheduledByPrefix,
+                          AppLocalizations.of(context).tourRescheduledByPrefix,
                       style: AppTextStyleSU.regular16(
                         AppColors.primaryText,
                         textHeight: 20 / 16,
@@ -69,7 +67,7 @@ class TimeAdjustedDialogWidget extends StatelessWidget {
                     ),
                     TextSpan(
                       text:
-                          "${newDateTime.difference(tour.date ?? DateTime.now()).inMinutes.abs()} minutes ",
+                          " ${newDateTime.difference(tour.date ?? DateTime.now()).inMinutes.abs()} minutes ",
                       style: AppTextStyleSU.semiBold16(
                         AppColors.primaryText,
                         textHeight: 20 / 16,

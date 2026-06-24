@@ -176,12 +176,11 @@ class _YourTourViewState extends State<YourTourView> {
                     16.horizontalSpace,
                     BlocBuilder<YourTourCubit, YourTourState>(
                       builder: (context, state) {
-                        // Enable Apply once a date range is chosen or a filter
-                        // tab other than the default (All) is selected.
+                        // Enable Apply only once a date range is chosen.
+                        // Switching filter tabs alone must NOT enable Apply.
                         final bool canApply =
-                            (fromDateController.text.isNotEmpty &&
-                                    toDateController.text.isNotEmpty) ||
-                                state.selectedFilter != TourAndTaskFilter.all;
+                            fromDateController.text.isNotEmpty &&
+                                toDateController.text.isNotEmpty;
                         return InkResponse(
                           onTap: () {
                             if (!canApply) return;
