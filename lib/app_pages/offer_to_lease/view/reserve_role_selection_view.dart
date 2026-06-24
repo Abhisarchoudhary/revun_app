@@ -35,11 +35,11 @@ class _ReserveRoleSelectionViewState extends State<ReserveRoleSelectionView> {
       final existingTenantStayId =
           context.read<ReserveCubit>().state.tenantStayId;
       context.read<ReserveCubit>().start(
-            tenantId: context.read<AuthCubit>().state.userData?.id,
-            propertyId: property?.id,
-            ownerId: property?.ownerId,
-            tenantStayId: existingTenantStayId,
-          );
+        tenantId: context.read<AuthCubit>().state.userData?.id,
+        propertyId: property?.id,
+        ownerId: property?.ownerId,
+        tenantStayId: existingTenantStayId,
+      );
     });
   }
 
@@ -66,9 +66,10 @@ class _ReserveRoleSelectionViewState extends State<ReserveRoleSelectionView> {
                     style: AppTextStyleSU.semiBold24(AppColors.primaryText),
                     children: [
                       TextSpan(
-                        text: AppLocalizations.of(
-                          context,
-                        ).reserveRoleTitleProperty,
+                        text:
+                            AppLocalizations.of(
+                              context,
+                            ).reserveRoleTitleProperty,
                         style: AppTextStyleSU.semiBold24(
                           AppColors.newPrimaryColor,
                         ),
@@ -79,7 +80,9 @@ class _ReserveRoleSelectionViewState extends State<ReserveRoleSelectionView> {
                 16.verticalSpace,
                 Text(
                   AppLocalizations.of(context).reserveRoleSubtitle,
-                  style: AppTextStyleSU.regular16(AppColors.subTextColor),
+                  style: AppTextStyleSU.regular16(
+                    AppColors.subTextColor,
+                  ).copyWith(height: 1.2),
                 ),
               ],
             ),
@@ -93,9 +96,10 @@ class _ReserveRoleSelectionViewState extends State<ReserveRoleSelectionView> {
                   _RoleCard(
                     title: AppLocalizations.of(context).reserveRoleTenantTitle,
                     image: "assets/images/im_tenant.png",
-                    description: AppLocalizations.of(
-                      context,
-                    ).reserveRoleTenantDescription,
+                    description:
+                        AppLocalizations.of(
+                          context,
+                        ).reserveRoleTenantDescription,
                     isSelected: selectedRole == 'tenant',
                     onTap: () {
                       setState(() => selectedRole = 'tenant');
@@ -106,9 +110,10 @@ class _ReserveRoleSelectionViewState extends State<ReserveRoleSelectionView> {
                   _RoleCard(
                     title: AppLocalizations.of(context).reserveRoleAgentTitle,
                     image: "assets/images/im_agent.png",
-                    description: AppLocalizations.of(
-                      context,
-                    ).reserveRoleAgentDescription,
+                    description:
+                        AppLocalizations.of(
+                          context,
+                        ).reserveRoleAgentDescription,
                     isSelected: selectedRole == 'agent',
                     onTap: () {
                       setState(() => selectedRole = 'agent');
@@ -174,7 +179,10 @@ class _RoleCard extends StatelessWidget {
             isSelected
                 ? BoxDecoration(
                   borderRadius: BorderRadius.circular(24.r),
-                  border: Border.all(color: AppColors.newPrimaryColor, width: 3),
+                  border: Border.all(
+                    color: AppColors.newPrimaryColor,
+                    width: 3,
+                  ),
                 )
                 : null,
         clipBehavior: Clip.antiAlias,

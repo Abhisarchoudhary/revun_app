@@ -4,9 +4,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
-import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/app_pages/invite_to_tour/hole_clipper.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
@@ -52,7 +52,9 @@ class _ScanQrViewState extends State<ScanQrView> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      appBar: CommonAppbar(title: AppLocalizations.of(context).inviteToTourScanQr),
+      appBar: CommonAppbar(
+        title: AppLocalizations.of(context).inviteToTourScanQr,
+      ),
       body: Stack(
         children: [
           // Camera placeholder
@@ -95,7 +97,7 @@ class _ScanQrViewState extends State<ScanQrView> {
             child: Center(
               child: GestureDetector(
                 onTap: () {
-                  // TODO: Show user's own QR code
+                  Navigator.of(context).pop();
                 },
                 child: Container(
                   constraints: BoxConstraints(maxWidth: 205),
@@ -127,9 +129,10 @@ class _ScanQrViewState extends State<ScanQrView> {
           controller: cameraController,
           onDetect: (BarcodeCapture data) {
             if (_detectionHandled || widget.onDetected == null) return;
-            final code = data.barcodes.isNotEmpty
-                ? (data.barcodes.first.rawValue ?? '')
-                : '';
+            final code =
+                data.barcodes.isNotEmpty
+                    ? (data.barcodes.first.rawValue ?? '')
+                    : '';
             _detectionHandled = true;
             cameraController.stop();
             widget.onDetected!(context, code);

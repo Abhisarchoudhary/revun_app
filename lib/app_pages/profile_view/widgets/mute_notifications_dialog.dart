@@ -72,7 +72,7 @@ class _MuteNotificationsDialogState extends State<MuteNotificationsDialog> {
                           textAlign: TextAlign.center,
                           style: AppTextStyleSU.regular16(
                             AppColors.primaryText,
-                          ),
+                          ).copyWith(height: 1.2),
                         ),
                       ],
                     ),
@@ -82,9 +82,11 @@ class _MuteNotificationsDialogState extends State<MuteNotificationsDialog> {
                     padding: EdgeInsets.symmetric(horizontal: 16.w),
                     child: Column(
                       children: [
-                        for (int i = 0;
-                            i < MuteNotificationsDialog.options.length;
-                            i++)
+                        for (
+                          int i = 0;
+                          i < MuteNotificationsDialog.options.length;
+                          i++
+                        )
                           _radioRow(MuteNotificationsDialog.options[i], i),
                       ],
                     ),
@@ -112,9 +114,10 @@ class _MuteNotificationsDialogState extends State<MuteNotificationsDialog> {
                                   ? AppColors.buttonDisabledColor
                                   : AppColors.primaryText,
                             ),
-                            onTap: _selected == null
-                                ? null
-                                : () => Navigator.of(context).pop(
+                            onTap:
+                                _selected == null
+                                    ? null
+                                    : () => Navigator.of(context).pop(
                                       MuteNotificationsDialog
                                           .options[_selected!],
                                     ),
@@ -149,16 +152,17 @@ class _MuteNotificationsDialogState extends State<MuteNotificationsDialog> {
                 shape: BoxShape.circle,
                 border: Border.all(color: AppColors.primaryText, width: 2),
               ),
-              child: selected
-                  ? Container(
-                      width: 10.w,
-                      height: 10.w,
-                      decoration: const BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: AppColors.primaryText,
-                      ),
-                    )
-                  : null,
+              child:
+                  selected
+                      ? Container(
+                        width: 10.w,
+                        height: 10.w,
+                        decoration: const BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: AppColors.primaryText,
+                        ),
+                      )
+                      : null,
             ),
             8.horizontalSpace,
             Expanded(
