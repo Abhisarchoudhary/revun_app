@@ -352,7 +352,17 @@ class _PersonalInformationAdultsFormState
         return Stack(
           children: [
             Padding(
-              padding: EdgeInsets.symmetric(horizontal: 16.w),
+              // Lift the whole form above the keyboard + floating toolbar
+              // (the Scaffold uses resizeToAvoidBottomInset: false). The extra
+              // 60.h clears the KeyboardToolbar height so focused fields and the
+              // last field scroll fully above it, with no white gap.
+              padding: EdgeInsets.only(
+                left: 16.w,
+                right: 16.w,
+                bottom: MediaQuery.of(context).viewInsets.bottom > 0
+                    ? MediaQuery.of(context).viewInsets.bottom + 60.h
+                    : 0,
+              ),
               child: Column(
                 children: [
                   Expanded(
@@ -768,6 +778,9 @@ class _PersonalInformationAdultsFormState
                       ],
                     ),
                   ),
+                  // Hide the Continue button while typing — the floating
+                  // toolbar's Done/Next handles navigation then.
+                  if (MediaQuery.of(context).viewInsets.bottom == 0) ...[
                   16.verticalSpace,
                   AppCommonButtonContainer(
                     height: 50.h,
@@ -806,6 +819,7 @@ class _PersonalInformationAdultsFormState
                     borderRadius: BorderRadius.circular(16.r),
                   ),
                   24.verticalSpace,
+                  ],
                 ],
               ),
             ),

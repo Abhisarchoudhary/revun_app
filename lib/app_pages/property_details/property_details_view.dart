@@ -1938,6 +1938,12 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
   Widget _buildBottomBar(BuildContext context) {
     final double screenWidth = MediaQuery.of(context).size.width;
     final state = context.watch<PropertyDetailCubit>().state;
+    // Until the property-details API responds (`propertyDetailsModel == null`)
+    // we have nothing to base the bar on — hide the whole bottom bar so it never
+    // flashes before the result arrives. The compare bar is a separate mode.
+    if (state.propertyDetailsModel == null && !isCompareActive) {
+      return const SizedBox.shrink();
+    }
     final bool showReserveOnly =
         state.propertyDetailsModel?.data?.tourScheduled != null;
     // The Reserve button sits in the first slot in the normal flow and in the

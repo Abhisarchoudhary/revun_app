@@ -1034,11 +1034,15 @@ class _OfferReservationViewState extends State<OfferReservationView> {
                 ],
               ),
             ),
-            _offer?.status == "Pending" ||
+            // Reserve room for the bottom bar only when one is actually shown.
+            // For a Pending offer whose reminder bar is hidden (everyone has
+            // signed), there is no bar — so keep the trailing gap small.
+            (_isReminderBarVisible ||
+                    _pendingInvite != null ||
                     _offer?.status == "Declined" ||
-                    _offer?.status == "Counter-Offer Received"
+                    _offer?.status == "Counter-Offer Received")
                 ? 110.verticalSpace
-                : 0.verticalSpace,
+                : 20.verticalSpace,
           ],
         ),
       ),
@@ -1161,18 +1165,27 @@ class _OfferReservationViewState extends State<OfferReservationView> {
     }
   }
 
+  /// Whether the "Send Reminder" bar should be shown: the offer is still
+  /// Pending and at least one tenant/occupant (not the owner) hasn't signed.
+  bool get _isReminderBarVisible {
+    final tenantOccupantSigners = _signatures?.signatures.where((s) {
+      final type = s.signerType?.toUpperCase();
+      return type == 'TENANT' || type == 'OCCUPANT';
+    }).toList() ?? const <DocumentSigner>[];
+    final bool allSigned = tenantOccupantSigners.isNotEmpty &&
+        tenantOccupantSigners.every((s) => s.isSigned);
+    final bool singleTenant = _occupants.length <= 1;
+    return _offer?.status == "Pending" && !allSigned && !singleTenant;
+  }
+
   Widget? _bottomNavigationBar() {
     if (_pendingInvite != null) {
       return _buildAcceptDeclineBar();
     }
-    // Hide the "Send Reminder" bar when there is nobody left to remind:
-    // either every party has already signed, or the user is the only tenant.
-    final bool allSigned = _signatures?.isCompleted == true ||
-        (_signatures != null &&
-            _signatures!.totalSigners > 0 &&
-            _signatures!.signedCount >= _signatures!.totalSigners);
-    final bool singleTenant = _occupants.length <= 1;
-    if (_offer?.status == "Pending" && !allSigned && !singleTenant) {
+    // Keep the "Send Reminder" bar up until BOTH the tenant and every occupant
+    // have signed. The owner's signature is not part of this gate — once all
+    // tenant/occupant parties have signed there is nobody left to remind.
+    if (_isReminderBarVisible) {
       return Container(
         padding: EdgeInsets.fromLTRB(16.w, 16.h, 16.w, 16.h),
         decoration: BoxDecoration(
