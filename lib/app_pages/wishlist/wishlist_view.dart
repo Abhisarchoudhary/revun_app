@@ -52,7 +52,7 @@ class _WishlistViewState extends State<WishlistView> {
               appBar:
                   (token == null)
                       ? null
-                      : (tabIndex == 0 && state.showWishlistDelete)
+                      : (state.showWishlistDelete)
                       ? AppBar(
                         backgroundColor: Colors.white,
                         leading: GestureDetector(
@@ -102,11 +102,10 @@ class _WishlistViewState extends State<WishlistView> {
                             (token == null)
                                 ? []
                                 : [
-                                  if (tabIndex == 0 &&
-                                      state.getAllWishlistModel?.data
-                                              ?.skip(1)
-                                              .isNotEmpty ==
-                                          true)
+                                  if (state.getAllWishlistModel?.data
+                                          ?.skip(1)
+                                          .isNotEmpty ==
+                                      true)
                                     GestureDetector(
                                       onTapDown: (details) {
                                         context
@@ -333,7 +332,18 @@ class _WishlistViewState extends State<WishlistView> {
 
               return Expanded(
                 child: GestureDetector(
-                  onTap: () => _selectedIndex.value = index,
+                  onTap: () {
+                    if (_selectedIndex.value == index) return;
+                    // Leaving delete mode on tab switch — selection indexes
+                    // belong to the previous tab's list and would be stale.
+                    context.read<WishListCubit>().updateShowWishlistDelete(
+                      false,
+                    );
+                    context.read<WishListCubit>().updateLastSelectedMenuOption(
+                      '',
+                    );
+                    _selectedIndex.value = index;
+                  },
                   child: SizedBox(
                     height: 48,
                     child: Column(
