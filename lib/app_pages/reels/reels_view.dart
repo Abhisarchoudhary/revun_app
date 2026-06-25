@@ -29,7 +29,12 @@ class ReelsView extends StatelessWidget {
   /// full paginated feed.
   final List<Reel>? initialReels;
 
-  const ReelsView({super.key, this.initialReels});
+  /// Invoked when back is pressed while the feed is shown as a bottom-nav tab
+  /// (the tab has no route to pop, so the host swaps to the Home tab instead).
+  /// Null for a standalone reel, where back falls back to a normal route pop.
+  final VoidCallback? onBack;
+
+  const ReelsView({super.key, this.initialReels, this.onBack});
 
   @override
   Widget build(BuildContext context) {
@@ -50,15 +55,16 @@ class ReelsView extends StatelessWidget {
         }
         return cubit;
       },
-      child: _ReelsBody(enablePagination: !single),
+      child: _ReelsBody(enablePagination: !single, onBack: onBack),
     );
   }
 }
 
 class _ReelsBody extends StatefulWidget {
   final bool enablePagination;
+  final VoidCallback? onBack;
 
-  const _ReelsBody({this.enablePagination = true});
+  const _ReelsBody({this.enablePagination = true, this.onBack});
 
   @override
   State<_ReelsBody> createState() => _ReelsBodyState();
@@ -332,6 +338,22 @@ class _ReelsBodyState extends State<_ReelsBody> {
 
   @override
   Widget build(BuildContext context) {
+    final scaffold = _buildScaffold(context);
+    // As a bottom-nav tab there is no route to pop, so back (arrow OR system)
+    // returns to Home instead of tearing down the whole nav. Standalone reels
+    // have no onBack and fall through to a normal pop.
+    if (widget.onBack == null) return scaffold;
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, _) {
+        if (didPop) return;
+        widget.onBack!();
+      },
+      child: scaffold,
+    );
+  }
+
+  Widget _buildScaffold(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.blackColor,
       body: BlocConsumer<ReelsCubit, ReelsState>(
@@ -418,7 +440,10 @@ class _ReelsBodyState extends State<_ReelsBody> {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               InkResponse(
-                onTap: () => Navigator.of(context).maybePop(),
+                onTap: () =>
+                    widget.onBack != null
+                        ? widget.onBack!()
+                        : Navigator.of(context).maybePop(),
                 radius: 24.r,
                 child: Icon(
                   Icons.arrow_back_ios_new,

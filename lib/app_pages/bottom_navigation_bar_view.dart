@@ -122,7 +122,13 @@ class _BottomNavigationBarViewState extends State<BottomNavigationBarView> {
             calendarButtonKey: _calendarButtonKey,
           ),
       ServicesView(showAppBar: false),
-      const ReelsView(),
+      ReelsView(
+        // Back on the Reels tab returns to Home rather than popping the nav.
+        onBack: () {
+          if (_currentPageIndex == 0) return;
+          setState(() => _currentPageIndex = 0);
+        },
+      ),
       ChatView(),
       ProfileView(),
     ];

@@ -87,11 +87,7 @@ class _ProfileScreenState extends State<ProfileScreen>
     _controller = TabController(length: 2, vsync: this);
     WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
       if (widget.isReviews) {
-        _scrollController.animateTo(
-          400,
-          duration: Duration(milliseconds: 200),
-          curve: Curves.bounceIn,
-        );
+        _maybeScrollToReviews();
       }
     });
     _fetchAgentRatings();
@@ -109,6 +105,22 @@ class _ProfileScreenState extends State<ProfileScreen>
       _ratings = response?.data;
       _isLoadingRatings = false;
     });
+    // Loader is gone and the scroll view is built now — honor a
+    // deep-link-to-reviews entry once the new frame is laid out.
+    if (widget.isReviews) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        _maybeScrollToReviews();
+      });
+    }
+  }
+
+  void _maybeScrollToReviews() {
+    if (!_scrollController.hasClients) return;
+    _scrollController.animateTo(
+      400,
+      duration: const Duration(milliseconds: 200),
+      curve: Curves.bounceIn,
+    );
   }
 
   Future<void> _openProfileChat() async {
@@ -203,26 +215,30 @@ class _ProfileScreenState extends State<ProfileScreen>
         ],
       ),
 
-      body: SingleChildScrollView(
-        controller: _scrollController,
-        child: Column(
-          children: [
-            16.verticalSpace,
-            _buildHeader(),
-            24.verticalSpace,
-            _disclaimer(),
-            32.verticalSpace,
-            _statItem(),
-            40.verticalSpace,
-            _buildIntroductionTab(),
-            40.verticalSpace,
-            _tours(),
-            40.verticalSpace,
-            _buildReviewsTab(),
-            42.verticalSpace,
-          ],
-        ),
-      ),
+      // Fetch the agent profile first; show a loader until it returns so the
+      // UI never flashes placeholder data before the real values arrive.
+      body: _isLoadingRatings
+          ? const AppLoader()
+          : SingleChildScrollView(
+              controller: _scrollController,
+              child: Column(
+                children: [
+                  16.verticalSpace,
+                  _buildHeader(),
+                  24.verticalSpace,
+                  _disclaimer(),
+                  32.verticalSpace,
+                  _statItem(),
+                  40.verticalSpace,
+                  _buildIntroductionTab(),
+                  40.verticalSpace,
+                  _tours(),
+                  40.verticalSpace,
+                  _buildReviewsTab(),
+                  42.verticalSpace,
+                ],
+              ),
+            ),
     );
   }
 
