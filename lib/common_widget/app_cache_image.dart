@@ -1,5 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/image_path.dart';
 
 class AppCacheImage extends StatelessWidget {
@@ -27,8 +29,19 @@ class AppCacheImage extends StatelessWidget {
       fit: fit,
       height: height,
       width: width,
-      placeholder:
-          (context, url) => const Center(child: CircularProgressIndicator()),
+      // Show a loader (with download progress) in the image area until the
+      // image is ready — matches the loader used for the other profile images.
+      progressIndicatorBuilder: (context, url, downloadProgress) => Center(
+        child: SizedBox(
+          height: 24.h,
+          width: 24.w,
+          child: CircularProgressIndicator(
+            strokeWidth: 2,
+            color: AppColors.newPrimaryColor,
+            value: downloadProgress.progress,
+          ),
+        ),
+      ),
       errorWidget:
           (context, url, error) => Image.asset(
             ImagePath.propertyTempImage,

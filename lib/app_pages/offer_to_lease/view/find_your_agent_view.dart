@@ -15,6 +15,7 @@ import 'package:revun/models/agent_search/agent_search_response.dart';
 import 'package:revun/routes/app_pages.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
+import 'package:revun/utils/stack_dialog_loader.dart';
 import 'package:revun/utils/image_path.dart';
 import 'package:revun/utils/navigation.dart';
 
@@ -108,7 +109,9 @@ class _FindYourAgentBodyState extends State<_FindYourAgentBody> {
     // Persist the selected agent right away via PUT /my-stays/reserves.
     // Navigation continues regardless — the full offer is submitted again at
     // the end of the flow, so an early failure here isn't blocking.
+    StackDialogLoader.show();
     await reserveCubit.submit();
+    StackDialogLoader.hide();
 
     if (agent.isRevunBrokerage) {
       NavigationService.navigateTo(

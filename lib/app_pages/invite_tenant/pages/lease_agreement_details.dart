@@ -9,7 +9,9 @@ import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
 
 class LeaseAgreementDetails extends StatelessWidget {
-  const LeaseAgreementDetails({super.key});
+  final String? propertyId;
+
+  const LeaseAgreementDetails({this.propertyId, super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -68,7 +70,7 @@ class LeaseAgreementDetails extends StatelessWidget {
                   context,
                   OfferReservationView.route(
                     '',
-                    'e0fb8cbb-b471-4c3b-8054-19f6c1c79bb2',
+                    propertyId ?? '',
                   ),
                   (route) =>
                       route.settings.name == AppRoutes.bottomNavigationBarView,

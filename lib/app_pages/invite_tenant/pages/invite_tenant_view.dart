@@ -351,9 +351,12 @@ class _InviteTenantViewState extends State<InviteTenantView> {
                     arguments: {'tenantStayId': _tenantStayId},
                   );
                   if (result is Map<String, dynamic>) {
-                    setState(() {
-                      occupants.add(result);
-                    });
+                    // Re-fetch from the server so the newly added occupant
+                    // carries its real `id` (and tenantStayId / isPrimary /
+                    // canDelete). The add result maps don't include the
+                    // occupant id, so without this re-fetch the delete API
+                    // could never fire for a freshly added occupant.
+                    await _fetchOccupants();
                   }
                 },
                 child: _buildAddNewOccupantCard(),
@@ -410,6 +413,30 @@ class _InviteTenantViewState extends State<InviteTenantView> {
                           child: Image.network(
                             occupant["imageUrl"],
                             fit: BoxFit.cover,
+                            width: 108.w,
+                            height: 108.h,
+                            // While the network image is downloading, show a
+                            // loader in the image area instead of a blank/jumpy
+                            // circle.
+                            loadingBuilder: (context, child, loadingProgress) {
+                              if (loadingProgress == null) return child;
+                              return Center(
+                                child: SizedBox(
+                                  height: 24.h,
+                                  width: 24.w,
+                                  child: CircularProgressIndicator(
+                                    strokeWidth: 2,
+                                    color: AppColors.newPrimaryColor,
+                                    value: loadingProgress.expectedTotalBytes !=
+                                            null
+                                        ? loadingProgress
+                                                .cumulativeBytesLoaded /
+                                            loadingProgress.expectedTotalBytes!
+                                        : null,
+                                  ),
+                                ),
+                              );
+                            },
                             errorBuilder: (_, __, ___) =>
                                 SvgIcon(assetPath: ImagePath.addDetails),
                           ),
@@ -434,22 +461,26 @@ class _InviteTenantViewState extends State<InviteTenantView> {
                     height: 24.h,
                     width: 24.w,
                   ),
-                )
-              else
-                Positioned(
-                  bottom: 5,
-                  right: 5,
-                  child: SizedBox(
-                    height: 24.h,
-                    width: 24.w,
-                    child: SvgIcon(
-                      assetPath: ImagePath.edit,
-                      height: 24.h,
-                      width: 24.w,
-                    ),
-                  ),
                 ),
-              if (occupant["canDelete"] == true)
+              // Edit icon hidden per requirement — nothing is shown when the
+              // occupant is not verified.
+              // else
+              //   Positioned(
+              //     bottom: 5,
+              //     right: 5,
+              //     child: SizedBox(
+              //       height: 24.h,
+              //       width: 24.w,
+              //       child: SvgIcon(
+              //         assetPath: ImagePath.edit,
+              //         height: 24.h,
+              //         width: 24.w,
+              //       ),
+              //     ),
+              //   ),
+              // Show the delete button on every occupant except the primary
+              // tenant (the logged-in user who is adding occupants).
+              if (occupant["isPrimary"] != true)
                 Positioned(
                   top: 0,
                   right: 0,
@@ -651,7 +682,7 @@ class _InviteTenantViewState extends State<InviteTenantView> {
                   arguments: {
                     'directlyOpenOfferDetail': false,
                     'propertyId': reservePropertyId,
-                    'documentType': 'OFFER_TO_LEASE',
+                    'documentType': 'LEASE_AGREEMENT',
                   },
                 );
                 return;
@@ -724,7 +755,7 @@ class _InviteTenantViewState extends State<InviteTenantView> {
                       arguments: {
                         'directlyOpenOfferDetail': false,
                         'propertyId': reservePropertyId,
-                        'documentType': 'OFFER_TO_LEASE',
+                        'documentType': 'LEASE_AGREEMENT',
                       },
                     );
                   },
@@ -735,7 +766,7 @@ class _InviteTenantViewState extends State<InviteTenantView> {
                   arguments: {
                     'directlyOpenOfferDetail': false,
                     'propertyId': reservePropertyId,
-                    'documentType': 'OFFER_TO_LEASE',
+                    'documentType': 'LEASE_AGREEMENT',
                   },
                 );
               }

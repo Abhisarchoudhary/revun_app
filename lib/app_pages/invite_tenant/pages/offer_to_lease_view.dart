@@ -1,3 +1,4 @@
+import 'dart:typed_data';
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
@@ -16,6 +17,7 @@ import 'package:revun/routes/app_pages.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
+import 'package:revun/utils/lease_signature_overlay.dart';
 import 'package:syncfusion_flutter_pdfviewer/pdfviewer.dart';
 
 import '../../../utils/svg_icon.dart';
@@ -36,7 +38,7 @@ class OfferToLeaseView extends StatefulWidget {
     this.offerStatus = "Pending",
     this.documentId,
     this.propertyId,
-    this.documentType = "OFFER_TO_LEASE",
+    this.documentType = "LEASE_AGREEMENT",
     super.key,
   });
 
@@ -50,10 +52,17 @@ class _OfferToLeaseViewState extends State<OfferToLeaseView> {
   final ValueNotifier<bool> _isExpanded = ValueNotifier<bool>(false);
   late final DocumentSignCubit _cubit;
 
+  /// Lease PDF bytes shown in the viewer, with any submitted signatures drawn
+  /// in. Null while the initial bytes are still loading.
+  Uint8List? _pdfBytes;
+
   @override
   void initState() {
     super.initState();
     _cubit = DocumentSignCubit();
+    // Show the unsigned lease immediately; signatures are overlaid once the
+    // all-signatures response arrives (see the BlocListener in build()).
+    _loadPdf(null);
     if (widget._useApi) {
       _cubit.load(
         documentId: widget.documentId,
@@ -61,6 +70,16 @@ class _OfferToLeaseViewState extends State<OfferToLeaseView> {
         documentType: widget.documentType,
       );
     }
+  }
+
+  /// (Re)builds the PDF shown in the viewer, overlaying the signatures of
+  /// [signatures] when provided.
+  Future<void> _loadPdf(DocumentSignatures? signatures) async {
+    final bytes = signatures == null
+        ? await LeaseSignatureOverlay.loadRawPdf()
+        : await LeaseSignatureOverlay.loadSignedPdf(signatures.signatures);
+    if (!mounted) return;
+    setState(() => _pdfBytes = bytes);
   }
 
   @override
@@ -77,14 +96,17 @@ class _OfferToLeaseViewState extends State<OfferToLeaseView> {
         context,
         OfferReservationView.route(
           '',
-          'e0fb8cbb-b471-4c3b-8054-19f6c1c79bb2',
+          widget.propertyId ?? '',
         ),
         (route) => route.settings.name == AppRoutes.bottomNavigationBarView,
       );
     } else {
       Navigator.push(
         context,
-        MaterialPageRoute(builder: (ctx) => LeaseAgreementDetails()),
+        MaterialPageRoute(
+          builder: (ctx) =>
+              LeaseAgreementDetails(propertyId: widget.propertyId),
+        ),
       );
     }
   }
@@ -111,7 +133,10 @@ class _OfferToLeaseViewState extends State<OfferToLeaseView> {
             if (success) {
               Navigator.push(
                 context,
-                MaterialPageRoute(builder: (ctx) => LeaseAgreementDetails()),
+                MaterialPageRoute(
+          builder: (ctx) =>
+              LeaseAgreementDetails(propertyId: widget.propertyId),
+        ),
               );
             }
           },
@@ -124,7 +149,12 @@ class _OfferToLeaseViewState extends State<OfferToLeaseView> {
   Widget build(BuildContext context) {
     return BlocProvider.value(
       value: _cubit,
-      child: Scaffold(
+      child: BlocListener<DocumentSignCubit, DocumentSignState>(
+        // Re-render the lease with the latest signatures whenever the
+        // all-signatures response changes (initial load + after a submit).
+        listenWhen: (prev, curr) => prev.signatures != curr.signatures,
+        listener: (context, state) => _loadPdf(state.signatures),
+        child: Scaffold(
         appBar: CommonAppbar(
           titleWidget: Text(
             AppLocalizations.of(context).offerToLeaseAgreementToLease,
@@ -221,6 +251,7 @@ class _OfferToLeaseViewState extends State<OfferToLeaseView> {
             },
           ),
         ),
+      ),
       ),
     );
   }
@@ -326,10 +357,16 @@ class _OfferToLeaseViewState extends State<OfferToLeaseView> {
             width: double.infinity,
             child: ClipRRect(
               borderRadius: BorderRadius.circular(16.r),
-              child: SfPdfViewer.asset(
-                'assets/legal/ontario_agreement_to_lease_res.pdf',
-                canShowPageLoadingIndicator: true,
-              ),
+              child: _pdfBytes == null
+                  ? Center(
+                      child: CircularProgressIndicator(
+                        color: AppColors.newPrimaryColor,
+                      ),
+                    )
+                  : SfPdfViewer.memory(
+                      _pdfBytes!,
+                      canShowPageLoadingIndicator: true,
+                    ),
             ),
           ),
           // Fade "Show More" peek only while collapsed. When expanded the
