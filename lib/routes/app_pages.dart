@@ -921,8 +921,11 @@ abstract class AppPages {
           settings: settings,
         );
       case AppRoutes.reserveRoleSelectionView:
+        final args = settings.arguments as Map<String, dynamic>? ?? {};
         return MaterialPageRoute(
-          builder: (_) => const ReserveRoleSelectionView(),
+          builder: (_) => ReserveRoleSelectionView(
+            reserveId: args['reserveId'] as String?,
+          ),
           settings: settings,
         );
       case AppRoutes.agentDetailsView:

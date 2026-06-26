@@ -1307,7 +1307,11 @@ class _TourDetailsViewState extends State<TourDetailsView> {
                     Navigator.push(
                       context,
                       MaterialPageRoute(
-                        builder: (context) => ProfileScreen(isReviews: true),
+                        builder: (context) => ProfileScreen(
+                        isReviews: true,
+                        userId: tourDetailsData?.agent?.id,
+                        userName: tourDetailsData?.agent?.name,
+                      ),
                       ),
                     );
                   },

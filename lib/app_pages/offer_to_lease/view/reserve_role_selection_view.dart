@@ -14,7 +14,11 @@ import 'package:revun/utils/image_path.dart';
 import 'package:revun/utils/navigation.dart';
 
 class ReserveRoleSelectionView extends StatefulWidget {
-  const ReserveRoleSelectionView({super.key});
+  /// Existing reserve (tenant_stay_id) to update, when re-entering the flow
+  /// from an offer screen. Null for a brand-new reservation.
+  final String? reserveId;
+
+  const ReserveRoleSelectionView({super.key, this.reserveId});
 
   @override
   State<ReserveRoleSelectionView> createState() =>
@@ -33,7 +37,7 @@ class _ReserveRoleSelectionViewState extends State<ReserveRoleSelectionView> {
       final property =
           context.read<PropertyDetailCubit>().state.propertyDetailsModel?.data;
       final existingTenantStayId =
-          context.read<ReserveCubit>().state.tenantStayId;
+          widget.reserveId ?? context.read<ReserveCubit>().state.tenantStayId;
       context.read<ReserveCubit>().start(
         tenantId: context.read<AuthCubit>().state.userData?.id,
         propertyId: property?.id,
