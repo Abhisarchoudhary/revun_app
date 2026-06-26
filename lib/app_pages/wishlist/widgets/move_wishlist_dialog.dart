@@ -76,7 +76,11 @@ class _MoveWishlistDialogState extends State<MoveWishlistDialog> {
                     Expanded(
                       child: Text(
                         widget.isFromAdd
-                            ? AppLocalizations.of(context).wishlistAddToYourWishlist
+                            ? (widget.isReel
+                                ? "Choose a library"
+                                : AppLocalizations.of(
+                                  context,
+                                ).wishlistAddToYourWishlist)
                             : AppLocalizations.of(context).wishlistMoveTo,
                         style: AppTextStyleSU.semiBold20(
                           AppColors.textBlackColor,
@@ -91,6 +95,7 @@ class _MoveWishlistDialogState extends State<MoveWishlistDialog> {
                           context: context,
                           builder:
                               (context) => CreateWishlistPopWidget(
+                                isReel: widget.isReel,
                                 onCreatePressed: (value) async {
                                   print("Hello ==> $value");
                                   if (value != null || value!.isNotEmpty) {
@@ -364,7 +369,11 @@ class _MoveWishlistDialogState extends State<MoveWishlistDialog> {
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
                       Text(
-                        AppLocalizations.of(context).wishlistRemoveFromThisWishlist,
+                        widget.isReel
+                            ? "Remove from this library"
+                            : AppLocalizations.of(
+                              context,
+                            ).wishlistRemoveFromThisWishlist,
                         style: AppTextStyleSU.semiBold20(
                           AppColors.textBlackColor,
                         ),
@@ -391,8 +400,9 @@ class _MoveWishlistDialogState extends State<MoveWishlistDialog> {
                               ),
                             ),
                             TextSpan(
-                              text:
-                                  " ${AppLocalizations.of(context).wishlistWishlistSuffix}",
+                              text: widget.isReel
+                                  ? " library."
+                                  : " ${AppLocalizations.of(context).wishlistWishlistSuffix}",
                               style: AppTextStyleSU.regular16(
                                 AppColors.textBlackColor,
                                 textHeight: 1.25,

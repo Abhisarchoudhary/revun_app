@@ -53,6 +53,25 @@ class ReelsPreloadService {
     }
   }
 
+  /// Reflect a save/unsave on the cached reel so re-seeding the feed (when the
+  /// Reels tab is torn down and rebuilt) shows the latest bookmark state instead
+  /// of the stale launch snapshot. No-op if the reel isn't in the cache (a later
+  /// page reel is re-fetched fresh from the API on reload anyway).
+  void setBookmarked(String reelId, bool bookmarked) {
+    final index = reels.indexWhere((r) => r.id == reelId);
+    if (index == -1) return;
+    reels[index] = reels[index].copyWith(isBookmarked: bookmarked);
+  }
+
+  /// Reflect a like/unlike on the cached reel so re-seeding the feed keeps the
+  /// latest like state + count instead of the stale launch snapshot. No-op if
+  /// the reel isn't cached (later-page reels reload fresh from the API).
+  void setLiked(String reelId, bool liked, int? likeCount) {
+    final index = reels.indexWhere((r) => r.id == reelId);
+    if (index == -1) return;
+    reels[index] = reels[index].copyWith(isLiked: liked, likeCount: likeCount);
+  }
+
   /// Borrow a warmed controller for [index] (service retains ownership).
   VideoPlayerController? take(int index) => _warm[index];
 

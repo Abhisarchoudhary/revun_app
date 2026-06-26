@@ -1176,7 +1176,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get wishlistNoSavedReels => 'No Saved Reels Yet';
 
   @override
-  String get wishlistAddToYourWishlist => 'Add to your wishlist';
+  String get wishlistAddToYourWishlist => 'Add to wishlist';
 
   @override
   String get wishlistMoveTo => 'Move to';

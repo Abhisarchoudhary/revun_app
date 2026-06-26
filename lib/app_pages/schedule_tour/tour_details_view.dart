@@ -1403,6 +1403,8 @@ class _TourDetailsViewState extends State<TourDetailsView> {
                     ),
                     8.verticalSpace,
                     Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
                         SvgPicture.string(
                           '''<svg width="15" height="15" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -2330,13 +2332,8 @@ class BottomTourButton extends StatelessWidget {
                         final timeDifference = tourDetails.date?.difference(
                           DateTime.now(),
                         );
-                        if (!isUserFaceVerified) {
-                          await showDialog(
-                            context: NavigationService.context,
-                            builder: (context) => VerifyIdentityDialogWidget(),
-                          );
-                          return;
-                        }
+
+                        ///not needed here because verification was done earlier during confirm
                         if (timeDifference!.inHours >= 24 ||
                             timeDifference.inHours <= 4) {
                           showDialog(
@@ -2348,23 +2345,10 @@ class BottomTourButton extends StatelessWidget {
                           );
                           return;
                         }
-                        final tour = Tour(
-                          id: tourDetails.id,
+                        PropertyActionHelper.reserve(
+                          context,
                           propertyId:
                               tourDetails.propertyId ?? staticPropertyID!,
-                          date: tourDetails.date,
-                          property: Property(
-                            thumbnailImage: tourDetails.property?.thumbnailUrl,
-                            id: tourDetails.property?.id,
-                            latitude: tourDetails.property?.latitude,
-                            longitude: tourDetails.property?.longitude,
-                            address: tourDetails.property?.address,
-                          ),
-                          // propertyScheduleStatus: PropertyScheduleStatus.confirmed,
-                        );
-                        context.read<YourTourCubit>().confirmTour(
-                          tour,
-                          context,
                         );
                       },
                     ),

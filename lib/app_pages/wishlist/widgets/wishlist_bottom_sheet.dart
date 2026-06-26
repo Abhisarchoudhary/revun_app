@@ -521,9 +521,11 @@ class _WishlistBottomSheetState extends State<WishlistBottomSheet> {
                             if (allProperties?.length != 1) 24.verticalSpace,
                             if (allProperties?.length != 1)
                               Text(
-                                AppLocalizations.of(
-                                  context,
-                                ).wishlistAddToYourWishlist,
+                                _type == WishlistType.REEL
+                                    ? "Choose a library"
+                                    : AppLocalizations.of(
+                                      context,
+                                    ).wishlistAddToYourWishlist,
                                 style: AppTextStyleSU.semiBold18(
                                   AppColors.textBlackColor,
                                 ),

@@ -134,15 +134,16 @@ class _ReelsPreferencesViewState extends State<ReelsPreferencesView> {
                   color: value ? AppColors.blueSegment : Colors.white,
                   shape: BoxShape.circle,
                 ),
-                child: value
-                    ? Center(
-                        child: Icon(
-                          Icons.check,
-                          color: AppColors.textWhiteColor,
-                          size: 16,
-                        ),
-                      )
-                    : null,
+                child:
+                    value
+                        ? Center(
+                          child: Icon(
+                            Icons.check,
+                            color: AppColors.textWhiteColor,
+                            size: 16,
+                          ),
+                        )
+                        : null,
               ),
             ),
           ],
@@ -184,7 +185,9 @@ class _ReelsPreferencesViewState extends State<ReelsPreferencesView> {
         8.verticalSpace,
         Text(
           description,
-          style: AppTextStyleSU.regular14(AppColors.secondaryText),
+          style: AppTextStyleSU.regular14(
+            AppColors.secondaryText,
+          ).copyWith(height: 1.2),
         ),
       ],
     );

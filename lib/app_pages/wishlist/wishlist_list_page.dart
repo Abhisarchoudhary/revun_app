@@ -120,10 +120,7 @@ class _WishlistListPageState extends State<WishlistListPage> {
                       if (_isReel
                           ? (widget.wishListIndex == 0
                               ? state.likedReelsList?.isNotEmpty == true
-                              : state
-                                      .wishlistDetailsModel
-                                      ?.reels
-                                      ?.isNotEmpty ==
+                              : state.wishlistDetailsModel?.reels?.isNotEmpty ==
                                   true)
                           : (widget.wishListIndex == 0
                               ? state.likedPropertiesList?.isNotEmpty == true
@@ -415,9 +412,11 @@ class _WishlistListPageState extends State<WishlistListPage> {
                                               mainAxisSize: MainAxisSize.min,
                                               children: [
                                                 Text(
-                                                  AppLocalizations.of(
-                                                    context,
-                                                  ).wishlistEmptyAllSavedHint,
+                                                  _isReel
+                                                      ? "Start saving properties to see them in All saved.\nOnce you've saved some, you can create libraries\nto keep them organized."
+                                                      : AppLocalizations.of(
+                                                        context,
+                                                      ).wishlistEmptyAllSavedHint,
                                                   style:
                                                       AppTextStyleSU.regular16(
                                                         AppColors.subTextColor,
@@ -501,7 +500,7 @@ class _WishlistListPageState extends State<WishlistListPage> {
       alignment: Alignment.bottomCenter,
       children: [
         GridView.builder(
-          padding: EdgeInsets.only(bottom: 12.h),
+          padding: EdgeInsets.only(top: 20.h, bottom: 12.h),
           physics: const BouncingScrollPhysics(),
           itemCount: reels.length,
           gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
@@ -517,10 +516,11 @@ class _WishlistListPageState extends State<WishlistListPage> {
             bottom: 40.h,
             child: SafeArea(
               child: GestureDetector(
-                onTap: () => context.read<WishListCubit>().onTapReelBottomButton(
-                  widget.wishListIndex,
-                  widget.id,
-                ),
+                onTap:
+                    () => context.read<WishListCubit>().onTapReelBottomButton(
+                      widget.wishListIndex,
+                      widget.id,
+                    ),
                 child: ClipRRect(
                   borderRadius: BorderRadius.circular(16.r),
                   child: BackdropFilter(
@@ -662,9 +662,10 @@ class _WishlistListPageState extends State<WishlistListPage> {
                       color: AppColors.newPrimaryColor,
                       width: 2,
                     ),
-                    onChanged: (_) => context
-                        .read<WishListCubit>()
-                        .updateSelectedReelItems(reel),
+                    onChanged:
+                        (_) => context
+                            .read<WishListCubit>()
+                            .updateSelectedReelItems(reel),
                   ),
                 ),
               ),
@@ -685,9 +686,10 @@ class _WishlistListPageState extends State<WishlistListPage> {
         context: context,
         barrierDismissible: false,
         barrierColor: Colors.black54,
-        builder: (_) => const Center(
-          child: CupertinoActivityIndicator(color: Colors.white),
-        ),
+        builder:
+            (_) => const Center(
+              child: CupertinoActivityIndicator(color: Colors.white),
+            ),
       );
       toOpen = await ReelsService.getReelById(id) ?? reel;
       if (!mounted) return;
@@ -737,7 +739,10 @@ class _WishlistListPageState extends State<WishlistListPage> {
           widget.wishListIndex == 0
               ? [
                 _buildPopupMenuItem(
-                  title: AppLocalizations.of(context).wishlistAddToWishlist,
+                  title:
+                      _isReel
+                          ? "Add to library"
+                          : AppLocalizations.of(context).wishlistAddToWishlist,
                   icon: ImagePath.addIcon,
                   value: 'add to wishlist',
                   isSelected: currentSelection == 'add to wishlist',
@@ -813,6 +818,11 @@ class _WishlistListPageState extends State<WishlistListPage> {
             context: NavigationService.context,
             builder:
                 (context) => RenameWishlistDialog(
+                  dialogTitle: _isReel ? "Rename this library" : "Rename This Wishlist",
+                  hintText: _isReel ? "Rename library" : "Rename Wishlist",
+                  emptyErrorText: _isReel
+                      ? "Please enter library name"
+                      : "Please enter wishlist name",
                   onCreatePressed: (value) {
                     if (value != null) {
                       context.read<WishListCubit>().updateWishlistTitle(

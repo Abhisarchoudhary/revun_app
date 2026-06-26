@@ -1,6 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:revun/api/api_service/reels_service.dart';
 import 'package:revun/app_pages/reels/cubit/reels_state.dart';
+import 'package:revun/app_pages/reels/reels_preload_service.dart';
 import 'package:revun/models/reels/reel.dart';
 
 class ReelsCubit extends Cubit<ReelsState> {
@@ -63,18 +64,38 @@ class ReelsCubit extends Cubit<ReelsState> {
     }
   }
 
-  /// Optimistic local like toggle. No like endpoint is exposed yet, so this
-  /// only updates the in-memory count for immediate UI feedback.
-  void toggleLike(int index, bool liked) {
+  /// Optimistic like toggle backed by `POST /reels/like`. Updates the in-memory
+  /// feed and the launch cache right away (so the state survives a Reels-tab
+  /// rebuild), persists via the API, then reverts both on failure.
+  Future<void> toggleLike(int index, bool liked) async {
     if (index < 0 || index >= state.reels.length) return;
     final reel = state.reels[index];
+    final reelId = reel.id;
     final current = reel.likeCount ?? 0;
     final updated = reel.copyWith(
       likeCount: liked ? current + 1 : (current > 0 ? current - 1 : 0),
       isLiked: liked,
     );
+    _replaceReel(index, updated);
+    if (reelId == null || reelId.isEmpty) return;
+
+    // Keep the launch cache in sync so a tab rebuild re-seeds the like state,
+    // and the backend now persists it for the next app start.
+    ReelsPreloadService.instance.setLiked(reelId, liked, updated.likeCount);
+
+    final ok = await ReelsService.likeReel(reelId, liked);
+    if (ok) return;
+
+    // Revert UI + cache if the request failed.
+    final at = state.reels.indexWhere((r) => r.id == reelId);
+    if (at != -1) _replaceReel(at, reel);
+    ReelsPreloadService.instance.setLiked(reelId, reel.isLiked, reel.likeCount);
+  }
+
+  void _replaceReel(int index, Reel reel) {
+    if (index < 0 || index >= state.reels.length) return;
     final list = List<Reel>.from(state.reels);
-    list[index] = updated;
+    list[index] = reel;
     emit(state.copyWith(reels: list));
   }
 }

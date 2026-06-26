@@ -256,6 +256,8 @@ class _ReelsBodyState extends State<_ReelsBody> {
     final reelId = reel.id;
     if (reelId == null || reelId.isEmpty) return;
     setState(() => _savedReelIds.add(reelId));
+    // Keep the launch cache in sync so a tab rebuild re-seeds the saved state.
+    ReelsPreloadService.instance.setBookmarked(reelId, true);
     await context.read<WishListCubit>().addToLikedApiCall(
       reelId,
       type: WishlistType.REEL,
@@ -284,6 +286,7 @@ class _ReelsBodyState extends State<_ReelsBody> {
   Future<void> _unsaveReel(Reel reel) async {
     final reelId = reel.id!;
     setState(() => _savedReelIds.remove(reelId));
+    ReelsPreloadService.instance.setBookmarked(reelId, false);
     await context.read<WishListCubit>().removeLikedApiCall(
       [reelId],
       type: WishlistType.REEL,
@@ -301,6 +304,7 @@ class _ReelsBodyState extends State<_ReelsBody> {
   Future<void> _resaveReel(Reel reel) async {
     final reelId = reel.id!;
     setState(() => _savedReelIds.add(reelId));
+    ReelsPreloadService.instance.setBookmarked(reelId, true);
     await context.read<WishListCubit>().addToLikedApiCall(
       reelId,
       type: WishlistType.REEL,

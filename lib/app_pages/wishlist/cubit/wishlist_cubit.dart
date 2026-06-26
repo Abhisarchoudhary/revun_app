@@ -396,8 +396,8 @@ class WishListCubit extends Cubit<WishListState> {
         context: NavigationService.context,
         builder: (context) => DeleteFromWishlistDialog(
           confirmSubText:
-              "Are you sure you want to remove the selected item from your wishlist?",
-          titleText: "Delete From Wishlist",
+              "Are you sure you want to remove the selected item from your library?",
+          titleText: "Delete from library",
           onCancelPressed: () {
             emit(
               state.copyWith(

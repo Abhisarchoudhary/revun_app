@@ -2368,7 +2368,7 @@ abstract class AppLocalizations {
   /// No description provided for @wishlistAddToYourWishlist.
   ///
   /// In en, this message translates to:
-  /// **'Add to your wishlist'**
+  /// **'Add to wishlist'**
   String get wishlistAddToYourWishlist;
 
   /// No description provided for @wishlistMoveTo.

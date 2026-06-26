@@ -9,7 +9,15 @@ import 'package:revun/utils/navigation.dart';
 
 class CreateWishlistPopWidget extends StatefulWidget {
   final Function(String?) onCreatePressed;
-  const CreateWishlistPopWidget({super.key, required this.onCreatePressed});
+
+  /// When true the copy reads "Library" instead of "Wishlist" — used by the
+  /// Tours (reel) tab, which calls saved sets "libraries".
+  final bool isReel;
+  const CreateWishlistPopWidget({
+    super.key,
+    required this.onCreatePressed,
+    this.isReel = false,
+  });
   @override
   State<CreateWishlistPopWidget> createState() =>
       _CreateWishlistPopWidgetState();
@@ -60,7 +68,9 @@ class _CreateWishlistPopWidgetState extends State<CreateWishlistPopWidget> {
                 child: Column(
                   children: [
                     Text(
-                      AppLocalizations.of(context).commonCreateWishlist,
+                      widget.isReel
+                          ? "Create Library"
+                          : AppLocalizations.of(context).commonCreateWishlist,
                       style: AppTextStyleSU.semiBold20(
                         AppColors.textBlackColor,
                       ),
@@ -68,7 +78,9 @@ class _CreateWishlistPopWidgetState extends State<CreateWishlistPopWidget> {
                     40.verticalSpace,
                     AppTextField(
                       controller: wishListNameController,
-                      hintText: AppLocalizations.of(context).commonWishlistName,
+                      hintText: widget.isReel
+                          ? "Library name"
+                          : AppLocalizations.of(context).commonWishlistName,
                       borderColor: AppColors.backButtonBorderColor,
                       focusedColor: AppColors.backButtonBGColor,
                       fillColor: AppColors.textWhiteColor,

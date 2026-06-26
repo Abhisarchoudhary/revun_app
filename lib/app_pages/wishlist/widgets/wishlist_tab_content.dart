@@ -36,6 +36,9 @@ class WishlistTabContent extends StatefulWidget {
 }
 
 class _WishlistTabContentState extends State<WishlistTabContent> {
+  /// Tours tab (reel libraries) — copy says "Library", not "Wishlist".
+  bool get _isReel => widget.type == WishlistType.REEL;
+
   /// True while this tab's library set is being fetched. The widget remounts
   /// on every tab switch (keyed by tab index), so this resets to true and shows
   /// a loader for each switch until that tab's API call returns.
@@ -208,6 +211,7 @@ class _WishlistTabContentState extends State<WishlistTabContent> {
                                 context: context,
                                 builder:
                                     (context) => CreateWishlistPopWidget(
+                                      isReel: _isReel,
                                       onCreatePressed: (value) async {
                                         if (value != null ||
                                             value!.isNotEmpty) {
@@ -288,9 +292,11 @@ class _WishlistTabContentState extends State<WishlistTabContent> {
                                               .withValues(alpha: 0.3),
                                         ),
                                         child: Text(
-                                          AppLocalizations.of(
-                                            context,
-                                          ).wishlistCreateWishlist,
+                                          _isReel
+                                              ? "Create Library"
+                                              : AppLocalizations.of(
+                                                context,
+                                              ).wishlistCreateWishlist,
                                           style: AppTextStyleSU.semiBold18(
                                             AppColors.textWhiteColor,
                                           ),
@@ -337,7 +343,9 @@ class _WishlistTabContentState extends State<WishlistTabContent> {
                     child: Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 16.0),
                       child: Text(
-                        AppLocalizations.of(context).wishlistWishlists,
+                        widget.type == WishlistType.PROPERTY
+                            ? AppLocalizations.of(context).wishlistWishlists
+                            : "Libraries",
                         style: AppTextStyleSU.semiBold18(AppColors.primaryText),
                       ),
                     ),
@@ -353,9 +361,11 @@ class _WishlistTabContentState extends State<WishlistTabContent> {
                           Visibility(
                             visible: fullWishList.first.count == 0,
                             child: Text(
-                              AppLocalizations.of(
-                                context,
-                              ).wishlistEmptyCreateHint,
+                              _isReel
+                                  ? "You need to save properties before you can create\na library. Once you've saved some, you can\norganize them into libraries."
+                                  : AppLocalizations.of(
+                                    context,
+                                  ).wishlistEmptyCreateHint,
                               style: AppTextStyleSU.regular16(
                                 AppColors.subTextColor,
                               ).copyWith(height: 1.3),
@@ -408,9 +418,11 @@ class _WishlistTabContentState extends State<WishlistTabContent> {
                   onTap: () {
                     if (state.selectedWishlistItemsList.isEmpty) {
                       ShowAppMessage.showToast(
-                        AppLocalizations.of(
-                          context,
-                        ).wishlistSelectAtLeastOneToDelete,
+                        _isReel
+                            ? "Please select at least one library to delete"
+                            : AppLocalizations.of(
+                              context,
+                            ).wishlistSelectAtLeastOneToDelete,
                         type: ToastType.error,
                       );
                       return;
@@ -420,9 +432,11 @@ class _WishlistTabContentState extends State<WishlistTabContent> {
                       builder:
                           (context) => DeleteFromWishlistDialog(
                             titleText:
-                                AppLocalizations.of(
-                                  context,
-                                ).wishlistDeleteSelectedTitle,
+                                _isReel
+                                    ? "Delete selected library"
+                                    : AppLocalizations.of(
+                                      context,
+                                    ).wishlistDeleteSelectedTitle,
                             onDeletePressed: () {
                               context
                                   .read<WishListCubit>()
@@ -496,7 +510,7 @@ class _WishlistTabContentState extends State<WishlistTabContent> {
         alignment: Alignment.center,
         width: getScreenWidth(),
         child: Text(
-          "No Wishlist Created Yet",
+          _isReel ? "No Library Created Yet" : "No Wishlist Created Yet",
           style: AppTextStyleSU.semiBold20(AppColors.activeBorderColor),
         ),
       );

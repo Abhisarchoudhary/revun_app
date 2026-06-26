@@ -19,6 +19,7 @@ class ApiUrl {
 
   /// -------------------------  Reels -------------------------
   static String get reelsUrl => '/reels';
+  static String get reelsLikeUrl => '/reels/like';
 
   /// -------------------------  Likes -------------------------
   static String get addToLikedUrl => '/liked';
