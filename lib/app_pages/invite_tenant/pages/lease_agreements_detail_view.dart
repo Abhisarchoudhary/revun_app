@@ -303,6 +303,35 @@ class _LeaseAgreementsDetailViewState extends State<LeaseAgreementsDetailView> {
                                     height: 88.h,
                                     width: 88.w,
                                     fit: BoxFit.cover,
+                                    // While the network image is downloading,
+                                    // show a loader in the avatar area instead
+                                    // of a blank space.
+                                    loadingBuilder:
+                                        (context, child, loadingProgress) {
+                                      if (loadingProgress == null) return child;
+                                      return SizedBox(
+                                        height: 88.h,
+                                        width: 88.w,
+                                        child: Center(
+                                          child: SizedBox(
+                                            height: 24.h,
+                                            width: 24.w,
+                                            child: CircularProgressIndicator(
+                                              strokeWidth: 2,
+                                              color: AppColors.newPrimaryColor,
+                                              value: loadingProgress
+                                                          .expectedTotalBytes !=
+                                                      null
+                                                  ? loadingProgress
+                                                          .cumulativeBytesLoaded /
+                                                      loadingProgress
+                                                          .expectedTotalBytes!
+                                                  : null,
+                                            ),
+                                          ),
+                                        ),
+                                      );
+                                    },
                                     errorBuilder: (_, __, ___) =>
                                         _buildPlaceholderAvatar(),
                                   )

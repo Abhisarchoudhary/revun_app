@@ -1,11 +1,7 @@
-import 'dart:io';
 import 'dart:typed_data';
 
-import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:path_provider/path_provider.dart';
 import 'package:revun/api/api_service/my_stays_service.dart';
 import 'package:revun/app_pages/add_property/pages/signature/signature_page.dart';
 import 'package:revun/common_widget/app_common_button.dart';
@@ -15,7 +11,7 @@ import 'package:revun/models/my_stays/document_signatures.dart';
 import 'package:revun/models/my_stays/my_signature_status.dart';
 import 'package:revun/models/my_stays/sign_document_request.dart';
 import 'package:revun/theme/app_colors.dart';
-import 'package:syncfusion_flutter_pdf/pdf.dart';
+import 'package:revun/utils/lease_signature_overlay.dart';
 import 'package:syncfusion_flutter_pdfviewer/pdfviewer.dart';
 
 class OfferSignAgreementPage extends StatefulWidget {
@@ -51,16 +47,7 @@ class _OfferSignAgreementPageState extends State<OfferSignAgreementPage> {
     _loadPdfWithSignatures();
   }
 
-  Future<Uint8List> _loadRawPdf() async {
-    final data = await rootBundle.load(
-      'assets/legal/ontario_agreement_to_lease_res.pdf',
-    );
-    return data.buffer.asUint8List();
-  }
-
   Future<void> _loadPdfWithSignatures() async {
-    final rawBytes = await _loadRawPdf();
-
     final results = await Future.wait([
       MyStaysService.getDocumentSignatures(widget.documentId),
       MyStaysService.getMySignatureStatus(widget.documentId),
@@ -77,67 +64,16 @@ class _OfferSignAgreementPageState extends State<OfferSignAgreementPage> {
             ) ??
             false);
 
-    final signedSigners = signatures?.signatures
-        .where((s) => s.isSigned && s.signatureUrl != null && s.signaturePosition != null)
-        .toList();
+    final bytes = await LeaseSignatureOverlay.loadSignedPdf(
+      signatures?.signatures ?? const [],
+    );
 
-    if (signedSigners == null || signedSigners.isEmpty) {
-      setState(() {
-        _pdfBytes = rawBytes;
-        _hasSigned = hasSigned;
-        _isLoading = false;
-      });
-      return;
-    }
-
-    final overlaid = await _overlaySignatures(rawBytes, signedSigners);
+    if (!mounted) return;
     setState(() {
-      _pdfBytes = overlaid;
+      _pdfBytes = bytes;
       _hasSigned = hasSigned;
       _isLoading = false;
     });
-  }
-
-  Future<Uint8List> _overlaySignatures(
-    Uint8List pdfBytes,
-    List<DocumentSigner> signers,
-  ) async {
-    final document = PdfDocument(inputBytes: pdfBytes);
-    final dio = Dio();
-
-    for (final signer in signers) {
-      final pos = signer.signaturePosition!;
-      // API uses 1-based page index
-      final pageIndex = pos.page - 1;
-      if (pageIndex < 0 || pageIndex >= document.pages.count) continue;
-
-      Uint8List? imageBytes;
-      try {
-        final response = await dio.get<List<int>>(
-          signer.signatureUrl!,
-          options: Options(responseType: ResponseType.bytes),
-        );
-        imageBytes = Uint8List.fromList(response.data!);
-      } catch (_) {
-        continue;
-      }
-
-      final page = document.pages[pageIndex];
-      final pageHeight = page.size.height;
-
-      // PDF origin is bottom-left; Syncfusion graphics uses top-left
-      final topY = pageHeight - pos.y - pos.height;
-
-      final bitmap = PdfBitmap(imageBytes);
-      page.graphics.drawImage(
-        bitmap,
-        Rect.fromLTWH(pos.x, topY, pos.width, pos.height),
-      );
-    }
-
-    final result = Uint8List.fromList(await document.save());
-    document.dispose();
-    return result;
   }
 
   Future<void> _submitSignature(

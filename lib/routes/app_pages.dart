@@ -916,7 +916,7 @@ abstract class AppPages {
                 documentId: args['documentId'] as String?,
                 propertyId: args['propertyId'] as String?,
                 documentType:
-                    args['documentType'] as String? ?? "OFFER_TO_LEASE",
+                    args['documentType'] as String? ?? "LEASE_AGREEMENT",
               ),
           settings: settings,
         );
