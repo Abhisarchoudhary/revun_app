@@ -245,10 +245,10 @@ class _OfferReservationViewState extends State<OfferReservationView> {
     setState(() => _isAgentLoading = true);
     AgentItem? agent;
 
-    final offerAgentId = _reserve?.agentId;
-    debugPrint("Agent fetch ===> reserve.agentId: $offerAgentId");
-    if (offerAgentId != null && offerAgentId.isNotEmpty) {
-      agent = await AgentServices.getAgentByIdDirect(offerAgentId);
+    final agentId = _offer?.agentId ?? '';
+    debugPrint("Agent fetch ===> agentId: $agentId");
+    if (agentId.isNotEmpty) {
+      agent = await AgentServices.getAgentByIdDirect(agentId);
     }
 
     debugPrint("Agent fetch result ===> ${agent?.displayName ?? "not found"}");
@@ -1290,10 +1290,12 @@ class _OfferReservationViewState extends State<OfferReservationView> {
                         ),
                       );
                     } else {
-                      // start reservation flow again
-                      //todo: pass offer id and details here when api is integrated
+                      // Start the reservation flow again, carrying the reserve
+                      // (tenant_stay_id) so the eventual PUT /my-stays/reserve
+                      // updates this stay instead of creating a new one.
                       NavigationService.navigateTo(
                         AppRoutes.reserveRoleSelectionView,
+                        arguments: {'reserveId': _reserve?.id},
                       );
                     }
                   },

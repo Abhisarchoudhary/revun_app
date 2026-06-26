@@ -110,7 +110,7 @@ class AgentItem {
       phoneNumber: (json['phone_number'] ?? '').toString(),
       role: (json['role'] ?? '').toString(),
       isActive: json['is_active'] == true,
-      // `profile_photo` is returned by GET /users/{id}; `profile.avatar` by the list endpoint
+      // `profile_photo` is returned by GET /agents/{propertyId}; `profile.avatar` by the list endpoint
       avatar: profile?['avatar']?.toString() ?? json['profile_photo']?.toString(),
       brokerageName: profile?['brokerage_name']?.toString(),
       rating: _toDouble(profile?['rating']),
