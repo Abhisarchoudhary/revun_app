@@ -113,6 +113,7 @@ class _PetsViewState extends State<PetsView> {
           ),
         ),
       ),
+
       body: BlocBuilder<PetsCubit, PetsState>(
         builder: (context, state) {
           // First page: Show only the question and dropdown
@@ -270,15 +271,16 @@ class _PetsViewState extends State<PetsView> {
                       child: ListView(
                         controller: _scrollController,
                         // resizeToAvoidBottomInset is false so the list isn't
-                        // shrunk by the keyboard. Add the keyboard inset plus
-                        // extra room so the auto-scroll can lift even the lowest
-                        // field clear of the keyboard and the toolbar.
+                        // shrunk by the keyboard. Add just enough of the keyboard
+                        // inset so the auto-scroll can lift the lowest field clear
+                        // of the keyboard without leaving a large empty gap below.
                         padding: EdgeInsets.only(
                           left: 14.w,
                           right: 14.w,
-                          bottom: MediaQuery.of(context).viewInsets.bottom > 0
-                              ? MediaQuery.of(context).viewInsets.bottom + 80.h
-                              : 0.0,
+                          bottom:
+                              (MediaQuery.of(context).viewInsets.bottom - 60.h)
+                                  .clamp(0.0, double.infinity) +
+                              24.h,
                         ),
                         children: [
                           24.verticalSpace,
@@ -444,7 +446,8 @@ class _PetsViewState extends State<PetsView> {
                   left: 0,
                   right: 0,
                   bottom: 0,
-                  child: KeyboardToolbar(inBottomNavigationBar: true, 
+                  child: KeyboardToolbar(
+                    inBottomNavigationBar: true,
                     focusNodes: _havePetFocusNodes,
                     doneLabel: AppLocalizations.of(context).petsNextButton,
                   ),

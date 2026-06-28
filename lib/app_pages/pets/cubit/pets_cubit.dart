@@ -619,6 +619,7 @@ class PetsCubit extends Cubit<PetsState> {
   void checkFormValidation() {
     ErrorMessage? havePetsError;
     ErrorMessage? petTypeError;
+    ErrorMessage? petNameError;
     ErrorMessage? petBreedError;
     ErrorMessage? petWeightError;
     ErrorMessage? petGenderError;
@@ -636,6 +637,18 @@ class PetsCubit extends Cubit<PetsState> {
         petTypeError = ErrorMessage(true, "Pet type is required");
       } else {
         petTypeError = null;
+      }
+
+      // Name is required for every type that shows the name field (all but
+      // hamster).
+      if (state.petType != null && state.petType != PetType.hamster) {
+        if (state.petName == null || state.petName!.isEmpty) {
+          petNameError = ErrorMessage(true, "Pet name is required");
+        } else {
+          petNameError = null;
+        }
+      } else {
+        petNameError = null;
       }
 
       if (state.petType == PetType.hamster) {
@@ -675,6 +688,7 @@ class PetsCubit extends Cubit<PetsState> {
     } else {
       // If no pets, clear all other errors
       petTypeError = null;
+      petNameError = null;
       petBreedError = null;
       petWeightError = null;
       petGenderError = null;
@@ -686,6 +700,7 @@ class PetsCubit extends Cubit<PetsState> {
       state.copyWith(
         havePetsError: havePetsError,
         petTypeError: petTypeError,
+        petNameError: petNameError,
         petBreedError: petBreedError,
         petWeightError: petWeightError,
         petGenderError: petGenderError,
@@ -724,6 +739,8 @@ class PetsCubit extends Cubit<PetsState> {
         case PetType.dog:
         case PetType.cat:
           bool isValid =
+              state.petName != null &&
+              state.petName?.isEmpty == false &&
               state.petBreed != null &&
               state.petBreed?.isEmpty == false &&
               state.petWeight != null &&
@@ -735,6 +752,8 @@ class PetsCubit extends Cubit<PetsState> {
         case PetType.bird:
         case PetType.snake:
           bool isValid =
+              state.petName != null &&
+              state.petName?.isEmpty == false &&
               state.petBreed != null &&
               state.petBreed?.isEmpty == false &&
               state.petWeight != null &&
@@ -746,6 +765,8 @@ class PetsCubit extends Cubit<PetsState> {
           return true;
         case PetType.other:
           bool isValid =
+              state.petName != null &&
+              state.petName?.isEmpty == false &&
               state.petOtherType != null &&
               state.petOtherType?.isEmpty == false &&
               state.petWeight != null &&
@@ -778,20 +799,26 @@ class PetsCubit extends Cubit<PetsState> {
       switch (state.petType) {
         case PetType.dog:
         case PetType.cat:
-          return state.petBreed != null &&
+          return state.petName != null &&
+              state.petName!.isNotEmpty &&
+              state.petBreed != null &&
               state.petBreed!.isNotEmpty &&
               state.petWeight != null &&
               state.petWeight!.isNotEmpty;
         case PetType.bird:
         case PetType.snake:
-          return state.petBreed != null &&
+          return state.petName != null &&
+              state.petName!.isNotEmpty &&
+              state.petBreed != null &&
               state.petBreed!.isNotEmpty &&
               state.petWeight != null &&
               state.petWeight!.isNotEmpty;
         case PetType.hamster:
           return true;
         case PetType.other:
-          return state.petOtherType != null &&
+          return state.petName != null &&
+              state.petName!.isNotEmpty &&
+              state.petOtherType != null &&
               state.petOtherType!.isNotEmpty &&
               state.petWeight != null &&
               state.petWeight!.isNotEmpty;
@@ -896,7 +923,7 @@ class PetsCubit extends Cubit<PetsState> {
       return Pet(
         id: apiData['id']?.toString(),
         petType: petType,
-        petName: apiData['name']?.toString() ?? apiData['pet_name']?.toString(),
+        petName: apiData['pet_name']?.toString() ?? apiData['name']?.toString(),
         petBreed:
             apiData['breed_type']?.toString() ??
             apiData['breedType']?.toString(),
@@ -907,6 +934,7 @@ class PetsCubit extends Cubit<PetsState> {
             apiData['animal_description']?.toString() ??
             apiData['animalDescription']?.toString(),
         petPhotoPath:
+            apiData['pet_image']?.toString() ??
             apiData['photo_url']?.toString() ??
             apiData['photoUrl']?.toString() ??
             apiData['photo']?.toString(),
@@ -975,7 +1003,7 @@ class PetsCubit extends Cubit<PetsState> {
       Map<String, dynamic> dataItem = {
         'has_pet': true,
         'pet_type': state.petType?.name ?? "",
-        'name': state.petName ?? "",
+        'pet_name': state.petName ?? "",
         'breed_type': state.petBreed ?? "",
         'weight': state.petWeight ?? "",
         'gender': state.petGender?.name ?? "",
@@ -1001,16 +1029,31 @@ class PetsCubit extends Cubit<PetsState> {
         data: requestData,
       );
 
-      emit(state.copyWith(isLoading: false));
-
       if (response != null && response['success'] == true) {
         log('Pet data saved successfully');
 
+        // Resolve the saved pet's id: an edit keeps currentEditingId, a newly
+        // created pet gets its id from the API response (data.first.id).
+        String? petId = state.currentEditingId;
+        if (petId == null || petId.isEmpty) {
+          final responseData = response['data'];
+          if (responseData is List && responseData.isNotEmpty) {
+            petId = responseData.first['id']?.toString();
+          }
+        }
+
+        // Upload the freshly-picked pet photo against the saved pet.
+        if (petId != null && petId.isNotEmpty) {
+          await _uploadPetImage(petId);
+        }
+
+        emit(state.copyWith(isLoading: false));
         // Clear the currentEditingId after successful save
         emit(state.copyWith(currentEditingId: null));
 
         return true;
       } else {
+        emit(state.copyWith(isLoading: false));
         log('Failed to save pet data: $response');
         return false;
       }
@@ -1018,6 +1061,23 @@ class PetsCubit extends Cubit<PetsState> {
       log('Error saving pet data: $e');
       emit(state.copyWith(isLoading: false));
       return false;
+    }
+  }
+
+  /// Uploads the currently-selected pet photo for [petId]. No-ops when the path
+  /// is empty or already a remote URL (an unchanged photo from an edited pet).
+  Future<void> _uploadPetImage(String petId) async {
+    final path = state.petPhotoPath;
+    if (path == null || path.isEmpty || path.startsWith('http')) return;
+
+    try {
+      final response = await AccountDetailsService.uploadPetImage(
+        petId: petId,
+        filePath: path,
+      );
+      log('Pet image upload response: $response');
+    } catch (e) {
+      log('Error uploading pet image: $e');
     }
   }
 
@@ -1039,6 +1099,19 @@ class PetsCubit extends Cubit<PetsState> {
 
     // If user has pets, validate pet details
     if (state.havePets == HavePets.yes) {
+      // Pet name is required for every type that shows the name field
+      // (all types except hamster).
+      if (state.petType != null && state.petType != PetType.hamster) {
+        if (state.petName == null || state.petName!.isEmpty) {
+          updates['petNameError'] = ErrorMessage(true, 'Please enter pet name');
+          isValid = false;
+        } else {
+          updates['petNameError'] = null;
+        }
+      } else {
+        updates['petNameError'] = null;
+      }
+
       if (state.petType == null) {
         updates['petTypeError'] = ErrorMessage(true, 'Please select pet type');
         isValid = false;
@@ -1150,6 +1223,7 @@ class PetsCubit extends Cubit<PetsState> {
       state.copyWith(
         havePetsError: updates['havePetsError'],
         petTypeError: updates['petTypeError'],
+        petNameError: updates['petNameError'],
         petBreedError: updates['petBreedError'],
         petWeightError: updates['petWeightError'],
         petGenderError: updates['petGenderError'],

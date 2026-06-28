@@ -3,6 +3,7 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:revun/app_pages/documents/pages/flexible_image_widget.dart';
 import 'package:revun/app_pages/pets/cubit/pets_cubit.dart';
 import 'package:revun/app_pages/pets/cubit/pets_state.dart';
 import 'package:revun/l10n/gen/app_localizations.dart';
@@ -213,7 +214,7 @@ class _PetListViewState extends State<PetListView> {
                       ),
 
                       child: Text(
-                        '${selectedIndices.length}${selectedIndices.length > 1 ? 's' : ''} Selected',
+                        '${selectedIndices.length}${selectedIndices.length > 1 ? '' : ''} Selected',
                         style: AppTextStyleSU.semiBold16(
                           AppColors.primaryColor,
                         ),
@@ -328,6 +329,40 @@ class _PetListViewState extends State<PetListView> {
                                         left: 16.w,
                                         right: 16.h,
                                       ),
+                                      leading: ClipRRect(
+                                        borderRadius: BorderRadius.circular(
+                                          32.r,
+                                        ),
+                                        child: SizedBox(
+                                          height: 48.w,
+                                          width: 48.w,
+                                          child:
+                                              pet.petPhotoPath != null &&
+                                                      pet
+                                                          .petPhotoPath!
+                                                          .isNotEmpty
+                                                  ? FlexibleImageWidget(
+                                                    imagePath: pet.petPhotoPath,
+                                                    fit: BoxFit.cover,
+                                                    width: 48.w,
+                                                    height: 48.w,
+                                                  )
+                                                  : Container(
+                                                    color:
+                                                        AppColors
+                                                            .backButtonBGColor,
+                                                    alignment: Alignment.center,
+                                                    child: SvgIcon(
+                                                      assetPath: ImagePath.pets,
+                                                      height: 24.w,
+                                                      width: 24.w,
+                                                      color:
+                                                          AppColors
+                                                              .primaryColor,
+                                                    ),
+                                                  ),
+                                        ),
+                                      ),
                                       title: Text(
                                         getPetDisplayName(pet),
                                         style: AppTextStyleSU.semiBold16(
@@ -343,8 +378,8 @@ class _PetListViewState extends State<PetListView> {
                                           if (getPetDetails(pet).isNotEmpty)
                                             Text(
                                               getPetDetails(pet),
-                                              style: AppTextStyleSU.regular14(
-                                                AppColors.lightText,
+                                              style: AppTextStyleSU.regular16(
+                                                AppColors.subTextColor,
                                               ),
                                             ),
                                           // if (pet.petOtherType != null && pet.petOtherType!.isNotEmpty)

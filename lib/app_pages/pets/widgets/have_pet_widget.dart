@@ -289,7 +289,8 @@ class _HavePetWidgetState extends State<HavePetWidget> {
                 MyAccountTextField(
                   labelTextSize: 16.sp,
                   hasError: state.petOtherTypeError?.isError == true,
-                  labelText: AppLocalizations.of(context).petsAnimalDescriptionLabel,
+                  labelText:
+                      AppLocalizations.of(context).petsAnimalDescriptionLabel,
                   controller: petOtherTypeController,
                   focusNode: petOtherTypeFocusNode,
                   textInputAction: TextInputAction.next,

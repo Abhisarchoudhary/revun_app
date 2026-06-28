@@ -13719,7 +13719,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get addEventRescheduleEvent => 'Reschedule Event';
 
   @override
-  String get currentResidenceTitle => 'Current Residence';
+  String get currentResidenceTitle => 'Residence';
 
   @override
   String get currentResidenceYourLocation => 'Your location';

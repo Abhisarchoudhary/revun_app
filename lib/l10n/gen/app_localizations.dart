@@ -25924,7 +25924,7 @@ abstract class AppLocalizations {
   /// No description provided for @currentResidenceTitle.
   ///
   /// In en, this message translates to:
-  /// **'Current Residence'**
+  /// **'Residence'**
   String get currentResidenceTitle;
 
   /// No description provided for @currentResidenceYourLocation.

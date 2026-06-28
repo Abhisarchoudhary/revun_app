@@ -258,6 +258,31 @@ class AccountDetailsService {
     );
   }
 
+  /// Uploads a pet's photo to the dedicated pets endpoint. The backend ties the
+  /// image to the pet via the multipart 'pet_id' field (the saved pet's id).
+  static Future<Map<String, dynamic>?> uploadPetImage({
+    required String petId,
+    required String filePath,
+  }) async {
+    try {
+      final Map<String, dynamic> dataMap = {
+        'pet_id': petId,
+        'file': await MultipartFile.fromFile(
+          filePath,
+          filename: filePath.split('/').last,
+        ),
+      };
+
+      return await BaseService().postWithFormData(
+        ApiUrl.uploadPetImage,
+        data: dataMap,
+      );
+    } catch (e) {
+      print('Error uploading pet image: $e');
+      return null;
+    }
+  }
+
   static Future<Map<String, dynamic>?> uploadGovernmentDocuments({
     required String filePath,
     required String type,
