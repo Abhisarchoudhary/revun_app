@@ -36,6 +36,7 @@ import 'package:revun/utils/svg_icon.dart';
 
 import '../../common_widget/app_loader.dart';
 import '../source_of_income/cubit/source_of_icome_cubit.dart';
+import '../source_of_income/cubit/source_of_income_state.dart';
 
 part 'pages/government/canadian_id_info_dialog.dart';
 part 'pages/government/government_ids_dialog.dart';
@@ -165,6 +166,17 @@ class _DocumentsViewState extends State<DocumentsView> {
     });
   }
 
+  /// Returns true when the user has at least one "Self-employed" entry in their
+  /// source of income list. Drives the enabled (primary-colored) state of the
+  /// Corporate section documents.
+  bool _hasSelfEmployedIncome() {
+    final incomeList =
+        context.read<SourceOfIncomeCubit>().state.sourceOfIncomeList ?? [];
+    return incomeList.any(
+      (income) => income.sourceOfIncomeType == SourceOfIncomeType.selfEmployed,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     if (_isLoading) {
@@ -231,7 +243,10 @@ class _DocumentsViewState extends State<DocumentsView> {
                               governmentIdCount == 4
                                   ? DocumentStatus.verified
                                   : DocumentStatus.required,
-                          title: AppLocalizations.of(context).documentsGovernmentId,
+                          title:
+                              AppLocalizations.of(
+                                context,
+                              ).documentsGovernmentId,
                           onTileTap: () {
                             showDownloadOption = true;
                             isGovernmentIdTileTapped = true;
@@ -254,7 +269,8 @@ class _DocumentsViewState extends State<DocumentsView> {
                               governmentIdCount == 4
                                   ? DocumentStatus.verified
                                   : DocumentStatus.required,
-                          title: AppLocalizations.of(context).documentsImmigration,
+                          title:
+                              AppLocalizations.of(context).documentsImmigration,
                           onTileTap: () {
                             NavigationService.navigateTo(
                               AppRoutes.immigrationPage,
@@ -287,7 +303,10 @@ class _DocumentsViewState extends State<DocumentsView> {
                               governmentIdCount == 4
                                   ? DocumentStatus.verified
                                   : DocumentStatus.required,
-                          title: AppLocalizations.of(context).documentsCreditReport,
+                          title:
+                              AppLocalizations.of(
+                                context,
+                              ).documentsCreditReport,
                           onTileTap: () async {
                             // A screening already exists (from the init poll):
                             // COMPLETE → open the report, PENDING → reopen the
@@ -330,9 +349,10 @@ class _DocumentsViewState extends State<DocumentsView> {
                               incomeVerificationCount == 2
                                   ? DocumentStatus.verified
                                   : DocumentStatus.required,
-                          title: AppLocalizations.of(
-                            context,
-                          ).documentsIncomeVerificationLetter,
+                          title:
+                              AppLocalizations.of(
+                                context,
+                              ).documentsIncomeVerificationLetter,
                           onTileTap: () {
                             Navigator.push(
                               context,
@@ -413,9 +433,10 @@ class _DocumentsViewState extends State<DocumentsView> {
                               vehicleCount == 2
                                   ? DocumentStatus.verified
                                   : DocumentStatus.required,
-                          title: AppLocalizations.of(
-                            context,
-                          ).documentsOwnershipOfVehicle,
+                          title:
+                              AppLocalizations.of(
+                                context,
+                              ).documentsOwnershipOfVehicle,
                           onIconTap: () {
                             // Navigator.push(
                             //   context,
@@ -456,9 +477,10 @@ class _DocumentsViewState extends State<DocumentsView> {
                               bankStatementsCount == 3
                                   ? DocumentStatus.verified
                                   : DocumentStatus.required,
-                          title: AppLocalizations.of(
-                            context,
-                          ).documentsBankStatements,
+                          title:
+                              AppLocalizations.of(
+                                context,
+                              ).documentsBankStatements,
                           onTileTap: () {
                             // Navigator.push(
                             //   context,
@@ -498,9 +520,10 @@ class _DocumentsViewState extends State<DocumentsView> {
                               bankStatementsCount == 3
                                   ? DocumentStatus.verified
                                   : DocumentStatus.required,
-                          title: AppLocalizations.of(
-                            context,
-                          ).documentsDirectDepositForm,
+                          title:
+                              AppLocalizations.of(
+                                context,
+                              ).documentsDirectDepositForm,
                           onTileTap: () {
                             Navigator.push(
                               context,
@@ -535,11 +558,15 @@ class _DocumentsViewState extends State<DocumentsView> {
                           children: [
                             RichText(
                               text: TextSpan(
-                                text: AppLocalizations.of(
-                                  context,
-                                ).documentsCorporate,
+                                text:
+                                    AppLocalizations.of(
+                                      context,
+                                    ).documentsCorporate,
                                 style: AppTextStyleSU.semiBold24(
-                                  AppColors.activeBorderColor,
+                                  _hasSelfEmployedIncome()
+                                      ? AppColors.primaryColor
+                                      : AppColors.activeBorderColor,
+                                  // AppColors.activeBorderColor,
                                 ),
                                 children: [],
                               ),
@@ -664,15 +691,15 @@ class _DocumentsViewState extends State<DocumentsView> {
                           currentStep: 0,
                           totalSteps: 1,
                           color:
-                              // _hasSelfEmployedIncome()
-                              //     ? AppColors.primaryColor
-                              //     :
-                              AppColors.activeBorderColor,
+                              _hasSelfEmployedIncome()
+                                  ? AppColors.primaryColor
+                                  : AppColors.activeBorderColor,
                           status: DocumentStatus.required,
                           showEditWhenFilled: false,
-                          title: AppLocalizations.of(
-                            context,
-                          ).documentsArticlesOfIncorporation,
+                          title:
+                              AppLocalizations.of(
+                                context,
+                              ).documentsArticlesOfIncorporation,
                           onIconTap: () {
                             ScaffoldMessenger.of(context).showSnackBar(
                               SnackBar(
@@ -715,10 +742,9 @@ class _DocumentsViewState extends State<DocumentsView> {
                         16.verticalSpace,
                         DocRow(
                           color:
-                              // _hasSelfEmployedIncome()
-                              //     ? AppColors.primaryColor
-                              //     :
-                              AppColors.activeBorderColor,
+                              _hasSelfEmployedIncome()
+                                  ? AppColors.primaryColor
+                                  : AppColors.activeBorderColor,
                           iconHeight: 26.67.h,
                           iconWidth: 24.w,
                           assetPath: ImagePath.hSTTaxNumber,
@@ -726,9 +752,10 @@ class _DocumentsViewState extends State<DocumentsView> {
                           totalSteps: 1,
                           status: DocumentStatus.required,
                           showEditWhenFilled: false,
-                          title: AppLocalizations.of(
-                            context,
-                          ).documentsHstTaxNumber,
+                          title:
+                              AppLocalizations.of(
+                                context,
+                              ).documentsHstTaxNumber,
                           onIconTap: () {
                             ScaffoldMessenger.of(context).showSnackBar(
                               SnackBar(
@@ -771,10 +798,9 @@ class _DocumentsViewState extends State<DocumentsView> {
                         16.verticalSpace,
                         DocRow(
                           color:
-                              // _hasSelfEmployedIncome()
-                              //     ? AppColors.primaryColor
-                              //     :
-                              AppColors.activeBorderColor,
+                              _hasSelfEmployedIncome()
+                                  ? AppColors.primaryColor
+                                  : AppColors.activeBorderColor,
                           iconHeight: 30.h,
                           iconWidth: 30.w,
                           assetPath: ImagePath.financialStatements,
@@ -782,9 +808,10 @@ class _DocumentsViewState extends State<DocumentsView> {
                           totalSteps: 2,
                           status: DocumentStatus.required,
                           showEditWhenFilled: false,
-                          title: AppLocalizations.of(
-                            context,
-                          ).documentsFinancialStatements,
+                          title:
+                              AppLocalizations.of(
+                                context,
+                              ).documentsFinancialStatements,
                           onIconTap: () {
                             ScaffoldMessenger.of(context).showSnackBar(
                               SnackBar(
@@ -827,10 +854,9 @@ class _DocumentsViewState extends State<DocumentsView> {
                         16.verticalSpace,
                         DocRow(
                           color:
-                              // _hasSelfEmployedIncome()
-                              //     ? AppColors.primaryColor
-                              //     :
-                              AppColors.activeBorderColor,
+                              _hasSelfEmployedIncome()
+                                  ? AppColors.primaryColor
+                                  : AppColors.activeBorderColor,
                           iconHeight: 24.h,
                           iconWidth: 24.w,
                           assetPath: ImagePath.bankDetails,
@@ -838,9 +864,10 @@ class _DocumentsViewState extends State<DocumentsView> {
                           totalSteps: 3,
                           status: DocumentStatus.required,
                           showEditWhenFilled: false,
-                          title: AppLocalizations.of(
-                            context,
-                          ).documentsBankStatementsCorporate,
+                          title:
+                              AppLocalizations.of(
+                                context,
+                              ).documentsBankStatementsCorporate,
                           onIconTap: () {},
                           onTileTap: () {
                             ScaffoldMessenger.of(context).showSnackBar(

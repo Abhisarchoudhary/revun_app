@@ -91,6 +91,7 @@ class ApiUrl {
 
   static var introductoryVideo = "/account-information/introductory-video";
   static var uploadDocuments = "/account-information/documents";
+  static var uploadPetImage = "/account-information/pets/upload-image";
   static var taskScheduling = "/task-scheduling";
   static var agentRatingsUrl = "/agent-ratings";
   static String agentRatingsByAgentUrl(String agentId) =>

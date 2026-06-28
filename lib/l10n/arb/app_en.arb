@@ -4304,7 +4304,7 @@
   "addEventChangeOfPlansMessage": "We get it! Would you like to reschedule instead of canceling?",
   "addEventCancelAnyway": "Cancel anyway",
   "addEventRescheduleEvent": "Reschedule Event",
-  "currentResidenceTitle": "Current Residence",
+  "currentResidenceTitle": "Residence",
   "currentResidenceYourLocation": "Your location",
   "currentResidenceStreetAddress": "Street address",
   "currentResidenceAptUnitNumber": "Apt/Unit number",

@@ -967,7 +967,7 @@ class _Step2SourceOfIncomeViewState extends State<Step2SourceOfIncomeView> {
                           vertical: 8,
                         ),
                         hintText: AppLocalizations.of(context).sourceSearchHint,
-                        hintStyle: AppTextStyleSU.regular14(
+                        hintStyle: AppTextStyleSU.regular16(
                           AppColors.lightText,
                         ),
                         border: OutlineInputBorder(
@@ -1049,7 +1049,7 @@ class _Step2SourceOfIncomeViewState extends State<Step2SourceOfIncomeView> {
                           (item) => DropdownMenuItem<String>(
                             value: item,
                             child: SizedBox(
-                              height: 60,
+                              height: 70,
                               child: Align(
                                 alignment: Alignment.centerLeft,
                                 child: Text(
@@ -1096,7 +1096,8 @@ class _Step2SourceOfIncomeViewState extends State<Step2SourceOfIncomeView> {
                   ),
                 ),
                 menuItemStyleData: const MenuItemStyleData(
-                  padding: EdgeInsets.symmetric(horizontal: 16),
+                  height: 70,
+                  padding: EdgeInsets.symmetric(horizontal: 24),
                 ),
               );
             },
@@ -1149,6 +1150,14 @@ class _Step2SourceOfIncomeViewState extends State<Step2SourceOfIncomeView> {
                   errorBorder: border,
                   focusedErrorBorder: border,
                 ),
+                value:
+                    state.governmentProgram != null &&
+                            state.governmentProgramList != null &&
+                            state.governmentProgramList!.contains(
+                              state.governmentProgram,
+                            )
+                        ? state.governmentProgram
+                        : null,
                 hint: Text(
                   AppLocalizations.of(context).sourceSelectHint,
                   style: AppTextStyleSU.regular16(AppColors.lightText),
