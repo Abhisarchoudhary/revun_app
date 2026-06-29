@@ -1017,7 +1017,9 @@ class _OfferInformationViewState extends State<OfferInformationView>
                               context,
                               MaterialPageRoute(
                                 builder: (_) => PetInfoDetailView(
-                                  name: pet.animalDescription ?? '',
+                                  name: pet.petName ??
+                                      pet.animalDescription ??
+                                      '',
                                   type: pet.petType ?? '',
                                   breed: pet.breedType ?? '',
                                   weight: pet.weight ?? '',
