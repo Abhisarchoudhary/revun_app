@@ -43,7 +43,10 @@ class AccountInfoResponse {
 /// Data
 class AccountData {
   final PersonalInformation? personalInformation;
-  final CurrentResidence? currentResidence;
+
+  /// The API now returns `current_residence` as a list of residences.
+  /// Each entry may be flagged with `is_current`.
+  final List<CurrentResidence> currentResidences;
   final List<SourceOfIncomeModel>? sourceOfIncome;
   final List<dynamic>? pets;
   final List<dynamic>? vehicles;
@@ -55,7 +58,7 @@ class AccountData {
 
   AccountData({
     this.personalInformation,
-    this.currentResidence,
+    this.currentResidences = const [],
     this.sourceOfIncome,
     this.pets,
     this.vehicles,
@@ -66,16 +69,36 @@ class AccountData {
     this.introductoryVideo,
   });
 
+  /// Convenience accessor for the single "active" residence used across the
+  /// app. Picks the entry flagged `is_current`, falling back to the first one
+  /// (or null when the list is empty).
+  CurrentResidence? get currentResidence {
+    if (currentResidences.isEmpty) return null;
+    return currentResidences.firstWhere(
+      (r) => r.isCurrent == true,
+      orElse: () => currentResidences.first,
+    );
+  }
+
   factory AccountData.fromJson(Map<String, dynamic> json) {
     return AccountData(
       personalInformation:
           json['personal_information'] != null
               ? PersonalInformation.fromJson(json['personal_information'])
               : null,
-      currentResidence:
-          json['current_residence'] != null
-              ? CurrentResidence.fromJson(json['current_residence'])
-              : null,
+      currentResidences: () {
+        final raw = json['current_residence'];
+        if (raw is List) {
+          return raw
+              .map((e) => CurrentResidence.fromJson(e))
+              .toList();
+        }
+        // Backward-compat: API used to return a single object.
+        if (raw is Map<String, dynamic>) {
+          return [CurrentResidence.fromJson(raw)];
+        }
+        return <CurrentResidence>[];
+      }(),
       sourceOfIncome:
           json['source_of_income'] != null
               ? (json['source_of_income'] as List)
@@ -108,7 +131,7 @@ class AccountData {
 
   Map<String, dynamic> toJson() => {
     'personal_information': personalInformation?.toJson(),
-    'current_residence': currentResidence?.toJson(),
+    'current_residence': currentResidences.map((e) => e.toJson()).toList(),
     'source_of_income': sourceOfIncome?.map((e) => e.toJson()).toList(),
     'pets': pets,
     'vehicles': vehicles,
@@ -207,6 +230,7 @@ class PersonalInformation {
 class CurrentResidence {
   final String? id;
   final String? tenantId;
+  final bool? isCurrent;
   final String? housingStatus;
   final String? livingSince;
   final String? addressLine1;
@@ -225,12 +249,15 @@ class CurrentResidence {
   final bool? paymentObligation;
   final int? bedroom;
   final int? bathroom;
+  final String? propertyType;
+  final String? houseType;
   final String? createdAt;
   final String? updatedAt;
 
   CurrentResidence({
     this.id,
     this.tenantId,
+    this.isCurrent,
     this.housingStatus,
     this.livingSince,
     this.addressLine1,
@@ -249,6 +276,8 @@ class CurrentResidence {
     this.paymentObligation,
     this.bedroom,
     this.bathroom,
+    this.propertyType,
+    this.houseType,
     this.createdAt,
     this.updatedAt,
   });
@@ -257,6 +286,7 @@ class CurrentResidence {
     return CurrentResidence(
       id: json['id'] as String?,
       tenantId: json['tenant_id'] as String?,
+      isCurrent: json['is_current'] as bool?,
       housingStatus: json['housing_status'] as String?,
       livingSince: json['living_since'] as String?,
       addressLine1: json['address_line_1'] as String?,
@@ -275,6 +305,8 @@ class CurrentResidence {
       paymentObligation: json['payment_obligation'] as bool?,
       bedroom: json['bedroom'] as int?,
       bathroom: json['bathroom'] as int?,
+      propertyType: json['property_type'] as String?,
+      houseType: json['house_type'] as String?,
       createdAt: json['created_at'] as String?,
       updatedAt: json['updated_at'] as String?,
     );
@@ -283,6 +315,7 @@ class CurrentResidence {
   Map<String, dynamic> toJson() => {
     'id': id,
     'tenant_id': tenantId,
+    'is_current': isCurrent,
     'housing_status': housingStatus,
     'living_since': livingSince,
     'address_line_1': addressLine1,
@@ -301,6 +334,8 @@ class CurrentResidence {
     'payment_obligation': paymentObligation,
     'bedroom': bedroom,
     'bathroom': bathroom,
+    'property_type': propertyType,
+    'house_type': houseType,
     'created_at': createdAt,
     'updated_at': updatedAt,
   };
