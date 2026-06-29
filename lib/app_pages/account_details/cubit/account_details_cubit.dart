@@ -92,17 +92,18 @@ class AccountDetailsCubit extends Cubit<AccountDetailsState> {
             personalInfoProgress: personalInfoProgress,
             currentResidenceProgress: currentResidenceProgress,
             sourceOfIncomeProgress: sourceOfIncomeProgress,
-            referencesProgress:
-                referenceInfoProgress, // Not available in current model
-            emergencyContactProgress:
-                emergencyContactProgress, // Not available in current model
+            referencesProgress: referenceInfoProgress,
+            // Not available in current model
+            emergencyContactProgress: emergencyContactProgress,
+            // Not available in current model
             vehiclesProgress: vehiclesProgress,
             petsProgress: petsProgress,
             documentsProgress: documentsProgress,
             bankDetailsProgress: bankDetailsProgress,
-            introVideoProgress:
-                introVideoProgress, // Not available in current model
-            isLoading: false, // Set loading to false after success
+            introVideoProgress: introVideoProgress,
+            // Not available in current model
+            isLoading: false,
+            // Set loading to false after success
             // Store API data for auto-fill purposes
             accountData: response.data,
           ),
@@ -155,9 +156,10 @@ class AccountDetailsCubit extends Cubit<AccountDetailsState> {
       // Backend returns the new URL at data.photo_url (and also
       // data.tenant.profile_photo) — fall back across both.
       final data = response?['data'] as Map<String, dynamic>?;
-      final String? url = (data?['photo_url'] ??
-              (data?['tenant'] as Map<String, dynamic>?)?['profile_photo'])
-          as String?;
+      final String? url =
+          (data?['photo_url'] ??
+                  (data?['tenant'] as Map<String, dynamic>?)?['profile_photo'])
+              as String?;
 
       emit(
         state.copyWith(
@@ -213,22 +215,31 @@ class AccountDetailsCubit extends Cubit<AccountDetailsState> {
     return state.accountData?.currentResidence;
   }
 
-  void onCurrentResidenceTap() {
-    // Always open the property-type step (start of the residence flow).
-    NavigationService.navigateTo(AppRoutes.propertyStepOne);
+  /// All saved residences (the API returns `current_residence` as a list). The
+  /// summary screen renders one card per entry.
+  List<CurrentResidence> getCurrentResidences() {
+    return state.accountData?.currentResidences ?? const [];
+  }
 
-    // Previous behaviour: show the summary if an address was already saved.
-    // final residence = getCurrentResidence();
-    // final hasAddress = residence?.addressLine1?.isNotEmpty == true;
-    // if (hasAddress) {
-    //   NavigationService.navigateTo(AppRoutes.currentResidenceSummary);
-    // } else {
-    //   NavigationService.navigateTo(AppRoutes.propertyStepOne);
-    // }
+  void onCurrentResidenceTap() {
+    // // Always open the property-type step (start of the residence flow).
+    // NavigationService.navigateTo(AppRoutes.propertyStepOne);
+
+    //Previous behaviour: show the summary if an address was already saved.
+    final residence = getCurrentResidence();
+    final hasAddress = residence?.addressLine1?.isNotEmpty == true;
+    if (hasAddress) {
+      NavigationService.navigateTo(AppRoutes.currentResidenceSummary);
+    } else {
+      NavigationService.navigateTo(AppRoutes.propertyStepOne);
+    }
   }
 
   void onSourceOfIncomeTap() {
-    NavigationService.navigateTo(AppRoutes.sourceOfIncomeView, arguments: {'hideContinueButton': true});
+    NavigationService.navigateTo(
+      AppRoutes.sourceOfIncomeView,
+      arguments: {'hideContinueButton': true},
+    );
   }
 
   void onReferencesTap() {

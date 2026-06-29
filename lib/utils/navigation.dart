@@ -52,6 +52,20 @@ class NavigationService {
     arguments: argument,
   );
 
+  /// Push [routeName] then remove every route above the first one whose name is
+  /// NOT in [flowRoutes] — i.e. unwind an entire multi-screen sub-flow back onto
+  /// the screen that launched it, then land [routeName] on top. Used to return
+  /// to the residence summary after a save, dropping the whole create/edit flow.
+  static Future<dynamic> navigateToReplacingFlow(
+    String routeName, {
+    required Set<String> flowRoutes,
+    Object? arguments,
+  }) => navigatorKey.currentState!.pushNamedAndRemoveUntil(
+    routeName,
+    (route) => route.isFirst || !flowRoutes.contains(route.settings.name),
+    arguments: arguments,
+  );
+
   static navigatePopUntil(String routeName) => navigatorKey.currentState!
       .popUntil((route) => route.settings.name == routeName);
 

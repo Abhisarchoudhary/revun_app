@@ -17322,6 +17322,18 @@ class AppLocalizationsAr extends AppLocalizations {
   String get currentResidenceUpdateAddress => 'تحديث العنوان';
 
   @override
+  String get currentResidenceStatusLabel => 'Residence Status';
+
+  @override
+  String get currentResidenceAddResidence => 'Add Residence';
+
+  @override
+  String get currentResidenceCurrentBadge => 'Current';
+
+  @override
+  String get currentResidenceSetAsCurrent => 'Set as Current';
+
+  @override
   String get safetyReportSafetyTitleSuffix => 'مشكلة';
 
   @override

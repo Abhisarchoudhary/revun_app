@@ -45,7 +45,8 @@ class _PropertyStepOneState extends State<PropertyStepOne> {
       // When opened directly (e.g. Account Details → Current Residence) the
       // residence cubit hasn't been auto-filled yet, so seed it from the saved
       // account information. This also populates house_type for page 2.
-      if (residenceCubit.state.selectedPropertyType == null) {
+      if (!residenceCubit.startFreshAdd &&
+          residenceCubit.state.selectedPropertyType == null) {
         final saved = context.read<AccountDetailsCubit>().getCurrentResidence();
         if (saved != null) {
           residenceCubit.autoFillCurrentResidence(saved);

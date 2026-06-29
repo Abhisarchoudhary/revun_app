@@ -26,6 +26,10 @@ class ReelItem extends StatefulWidget {
   /// so an Undo can restore it.
   final bool isSaved;
 
+  /// Whether the current user has already reserved this reel's property. When
+  /// true the Reserve CTA is hidden (mirrors the Property Details bottom bar).
+  final bool isReserved;
+
   final ValueChanged<bool>? onLike;
   final VoidCallback? onShare;
   final VoidCallback? onReserve;
@@ -41,6 +45,7 @@ class ReelItem extends StatefulWidget {
     required this.isActive,
     this.bottomInset = 0,
     this.isSaved = false,
+    this.isReserved = false,
     this.onLike,
     this.onShare,
     this.onReserve,
@@ -401,9 +406,12 @@ class _ReelItemState extends State<ReelItem> {
   }
 
   Widget _buildCtaButtons() {
-    // Active tour (property already has a scheduled tour) → Reserve only, same
-    // as the Property Details bottom bar.
-    final bool showReserveOnly = widget.reel.property?.tourScheduled != null;
+    // Mirror the Property Details bottom bar: a scheduled tour hides Schedule,
+    // an existing reservation hides Reserve, and both → no CTA row at all.
+    final bool showSchedule = widget.reel.property?.tourScheduled == null;
+    final bool showReserve = !widget.isReserved;
+
+    if (!showSchedule && !showReserve) return const SizedBox.shrink();
 
     final reserveButton = AppCommonButton(
       text: AppLocalizations.of(context).tourReserve,
@@ -416,26 +424,29 @@ class _ReelItemState extends State<ReelItem> {
       height: 36.h,
     );
 
-    if (showReserveOnly) {
+    final scheduleButton = AppCommonButton(
+      text: AppLocalizations.of(context).propertyDetailsScheduleTour,
+      onPressed: widget.onScheduleTour ?? () {},
+      backgroundColor: AppColors.textWhiteColor,
+      borderColor: AppColors.textWhiteColor,
+      borderRadius: BorderRadius.circular(8.r),
+      fontStyle: AppTextStyleSU.semiBold16(AppColors.primaryColor),
+      padding: EdgeInsets.zero,
+      height: 36.h,
+    );
+
+    if (!showSchedule) {
       return SizedBox(width: double.infinity, child: reserveButton);
+    }
+    if (!showReserve) {
+      return SizedBox(width: double.infinity, child: scheduleButton);
     }
 
     return Row(
       children: [
         Expanded(child: reserveButton),
         12.horizontalSpace,
-        Expanded(
-          child: AppCommonButton(
-            text: AppLocalizations.of(context).propertyDetailsScheduleTour,
-            onPressed: widget.onScheduleTour ?? () {},
-            backgroundColor: AppColors.textWhiteColor,
-            borderColor: AppColors.textWhiteColor,
-            borderRadius: BorderRadius.circular(8.r),
-            fontStyle: AppTextStyleSU.semiBold16(AppColors.primaryColor),
-            padding: EdgeInsets.zero,
-            height: 36.h,
-          ),
-        ),
+        Expanded(child: scheduleButton),
       ],
     );
   }

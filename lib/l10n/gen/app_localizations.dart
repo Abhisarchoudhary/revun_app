@@ -32827,6 +32827,30 @@ abstract class AppLocalizations {
   /// **'Update address'**
   String get currentResidenceUpdateAddress;
 
+  /// No description provided for @currentResidenceStatusLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Residence Status'**
+  String get currentResidenceStatusLabel;
+
+  /// No description provided for @currentResidenceAddResidence.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Residence'**
+  String get currentResidenceAddResidence;
+
+  /// No description provided for @currentResidenceCurrentBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Current'**
+  String get currentResidenceCurrentBadge;
+
+  /// No description provided for @currentResidenceSetAsCurrent.
+  ///
+  /// In en, this message translates to:
+  /// **'Set as Current'**
+  String get currentResidenceSetAsCurrent;
+
   /// No description provided for @safetyReportSafetyTitleSuffix.
   ///
   /// In en, this message translates to:

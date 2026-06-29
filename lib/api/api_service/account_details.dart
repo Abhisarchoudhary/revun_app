@@ -91,6 +91,29 @@ class AccountDetailsService {
     }
   }
 
+  /// Update an existing current residence — same `/account-information` endpoint
+  /// as create, but PUT. The model's `data[].id` tells the backend which record
+  /// to edit instead of inserting a new one.
+  static Future<Map<String, dynamic>?> updateCurrentResidence(
+    CurrentResidenceModel model,
+  ) async {
+    try {
+      var data = await BaseService().put(
+        ApiUrl.getAccountDetails,
+        data: model.toJson(),
+        isShowMessage: true,
+      );
+
+      if (data != null) {
+        return data;
+      }
+      return null;
+    } catch (e) {
+      print('Error updating current residence: $e');
+      return null;
+    }
+  }
+
   /// Load dropdown options for credit score
   static Future<List<String>?> getCreditScoreOptions() async {
     try {

@@ -63,7 +63,12 @@ class Reel {
     'property': property?.toJson(),
   };
 
-  Reel copyWith({int? likeCount, bool? isLiked, bool? isBookmarked}) {
+  Reel copyWith({
+    int? likeCount,
+    bool? isLiked,
+    bool? isBookmarked,
+    ReelProperty? property,
+  }) {
     return Reel(
       id: id,
       type: type,
@@ -74,7 +79,7 @@ class Reel {
       likeCount: likeCount ?? this.likeCount,
       isLiked: isLiked ?? this.isLiked,
       isBookmarked: isBookmarked ?? this.isBookmarked,
-      property: property,
+      property: property ?? this.property,
     );
   }
 }

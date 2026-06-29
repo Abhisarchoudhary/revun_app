@@ -114,6 +114,8 @@ class _AddLocationViewState extends State<AddLocationView> {
   void _prefillFromSavedResidence() {
     if (!mounted) return;
     final cubit = context.read<CurrentResidenceCubit>();
+    // Blank "Add Residence" flow → keep the field empty, don't pull the saved one.
+    if (cubit.startFreshAdd) return;
     // Populate the cubit from the saved API residence first (same pattern the
     // later detail pages use), then read it back to fill the fields.
     final saved = context.read<AccountDetailsCubit>().getCurrentResidence();

@@ -3,6 +3,7 @@ import 'package:revun/api/api_service/reels_service.dart';
 import 'package:revun/app_pages/reels/cubit/reels_state.dart';
 import 'package:revun/app_pages/reels/reels_preload_service.dart';
 import 'package:revun/models/reels/reel.dart';
+import 'package:revun/utils/constants.dart';
 
 class ReelsCubit extends Cubit<ReelsState> {
   ReelsCubit() : super(ReelsState.initial());
@@ -97,5 +98,74 @@ class ReelsCubit extends Cubit<ReelsState> {
     final list = List<Reel>.from(state.reels);
     list[index] = reel;
     emit(state.copyWith(reels: list));
+  }
+
+  /// Seed the reserved-property set instantly from the launch cache so the
+  /// Reserve CTA hides on already-reserved reels without a round-trip.
+  void seedReserved() {
+    emit(
+      state.copyWith(
+        reservedPropertyIds: {
+          ...ReelsPreloadService.instance.reservedPropertyIds,
+        },
+      ),
+    );
+  }
+
+  /// Refresh the authoritative reserved-property ids (My Stays) on a Reels-tab
+  /// open so a reservation made elsewhere this session hides the Reserve CTA
+  /// without an app restart. Also re-syncs the launch cache.
+  Future<void> refreshReserved() async {
+    if (token == null) return;
+    await ReelsPreloadService.instance.refreshReserved();
+    emit(
+      state.copyWith(
+        reservedPropertyIds: {
+          ...ReelsPreloadService.instance.reservedPropertyIds,
+        },
+      ),
+    );
+  }
+
+  /// Optimistically hide the Reserve CTA right after a reel Reserve tap (the
+  /// reserve POST fires immediately in PropertyActionHelper), syncing the live
+  /// feed + launch cache so it stays hidden across a tab rebuild. A later
+  /// [refreshReserved] reconciles the edge cases (guest / incomplete profile).
+  void markReserved(String? propertyId) {
+    if (propertyId == null || propertyId.isEmpty) return;
+    ReelsPreloadService.instance.markReserved(propertyId);
+    emit(
+      state.copyWith(
+        reservedPropertyIds: {...state.reservedPropertyIds, propertyId},
+      ),
+    );
+  }
+
+  /// Pull fresh first-page reels and fold their latest property state (e.g. a
+  /// tour scheduled since launch) into the live feed + launch cache by id —
+  /// without touching reel order, ids, or video controllers — so the Schedule
+  /// CTA updates without an app restart.
+  Future<void> refreshScheduledState() async {
+    List<Reel> fresh;
+    try {
+      fresh = await ReelsService.getReels(page: 1, limit: _pageSize);
+    } catch (_) {
+      return;
+    }
+    if (fresh.isEmpty) return;
+    final byId = <String, ReelProperty?>{
+      for (final r in fresh)
+        if (r.id != null) r.id!: r.property,
+    };
+    if (byId.isEmpty) return;
+
+    final updated = [
+      for (final r in state.reels)
+        (r.id != null && byId.containsKey(r.id))
+            ? r.copyWith(property: byId[r.id])
+            : r,
+    ];
+    emit(state.copyWith(reels: updated));
+    ReelsPreloadService.instance.mergeProperties(byId);
   }
 }

@@ -1,5 +1,7 @@
+import 'package:revun/api/api_service/my_stays_service.dart';
 import 'package:revun/api/api_service/reels_service.dart';
 import 'package:revun/models/reels/reel.dart';
+import 'package:revun/utils/constants.dart';
 import 'package:video_player/video_player.dart';
 
 /// Warms the reels feed at app launch so the Reels tab plays in a split second
@@ -19,6 +21,12 @@ class ReelsPreloadService {
   static const int warmCount = 1;
 
   List<Reel> reels = [];
+
+  /// Property ids the current user has already reserved. Hides the reel Reserve
+  /// CTA (mirrors the Property Details bottom bar). Cached here so a Reels-tab
+  /// rebuild re-seeds it without an app restart.
+  Set<String> reservedPropertyIds = {};
+
   final Map<int, VideoPlayerController> _warm = {};
   bool _warming = false;
 
@@ -46,6 +54,10 @@ class ReelsPreloadService {
           _warm.remove(i)?.dispose();
         }
       }
+
+      // Know which properties are already reserved so the feed can hide the
+      // Reserve CTA on the very first open (mirrors Property Details).
+      await refreshReserved();
     } catch (_) {
       // Leave unwarmed; the feed falls back to a normal cold load.
     } finally {
@@ -70,6 +82,36 @@ class ReelsPreloadService {
     final index = reels.indexWhere((r) => r.id == reelId);
     if (index == -1) return;
     reels[index] = reels[index].copyWith(isLiked: liked, likeCount: likeCount);
+  }
+
+  /// Re-fetch the reserved property ids from My Stays. Best-effort: leaves the
+  /// existing set untouched on failure, and no-ops for guests (no token).
+  Future<void> refreshReserved() async {
+    if (token == null) return;
+    try {
+      reservedPropertyIds = await MyStaysService.getReservedPropertyIds();
+    } catch (_) {
+      // Keep whatever we had; the feed just shows Reserve until it resolves.
+    }
+  }
+
+  /// Optimistically record a reservation made from the feed (the reserve POST
+  /// fires on tap) so the Reserve CTA hides at once and survives a tab rebuild.
+  void markReserved(String propertyId) {
+    if (propertyId.isEmpty) return;
+    reservedPropertyIds = {...reservedPropertyIds, propertyId};
+  }
+
+  /// Fold fresh property state (e.g. a tour scheduled since launch) into the
+  /// cached reels by id — preserving reel order/ids/urls so warmed video
+  /// controllers stay valid — so the next tab open seeds the updated CTA state.
+  void mergeProperties(Map<String, ReelProperty?> propertiesById) {
+    for (var i = 0; i < reels.length; i++) {
+      final id = reels[i].id;
+      if (id != null && propertiesById.containsKey(id)) {
+        reels[i] = reels[i].copyWith(property: propertiesById[id]);
+      }
+    }
   }
 
   /// Borrow a warmed controller for [index] (service retains ownership).

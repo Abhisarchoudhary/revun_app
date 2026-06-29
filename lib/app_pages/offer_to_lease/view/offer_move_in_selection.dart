@@ -30,6 +30,18 @@ class _OfferMoveInSelectionState extends State<OfferMoveInSelection> {
   DateTime? preferredMoveInDate;
 
   @override
+  void initState() {
+    super.initState();
+    // Auto-fill: reuse a previously chosen move-in date if the user is
+    // returning, otherwise default to the 1st of next month (same default the
+    // date picker opens on). User can still tap to change it.
+    final existing = context.read<ReserveCubit>().state.moveInDate;
+    preferredMoveInDate =
+        existing ??
+        DateTime(DateTime.now().year, DateTime.now().month + 1, 1);
+  }
+
+  @override
   Widget build(BuildContext context) {
     return FeatureOnboardingOverlay(
       preferencesKey: PreferencesKeys.reserveOnboardingSeen,

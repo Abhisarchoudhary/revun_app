@@ -16776,6 +16776,18 @@ class AppLocalizationsJa extends AppLocalizations {
   String get currentResidenceUpdateAddress => '住所を更新';
 
   @override
+  String get currentResidenceStatusLabel => 'Residence Status';
+
+  @override
+  String get currentResidenceAddResidence => 'Add Residence';
+
+  @override
+  String get currentResidenceCurrentBadge => 'Current';
+
+  @override
+  String get currentResidenceSetAsCurrent => 'Set as Current';
+
+  @override
   String get safetyReportSafetyTitleSuffix => '問題';
 
   @override

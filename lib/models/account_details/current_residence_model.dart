@@ -1,21 +1,20 @@
 class CurrentResidenceModel {
   final String type;
-  final CurrentResidenceData data;
+  final List<CurrentResidenceData> data;
 
-  CurrentResidenceModel({
-    required this.type,
-    required this.data,
-  });
+  CurrentResidenceModel({required this.type, required this.data});
 
   factory CurrentResidenceModel.fromJson(Map<String, dynamic> json) {
     return CurrentResidenceModel(
       type: json['type'],
-      data: CurrentResidenceData.fromJson(json['data']),
+      data: (json['data'] as List<dynamic>? ?? [])
+          .map((e) => CurrentResidenceData.fromJson(e as Map<String, dynamic>))
+          .toList(),
     );
   }
 
   Map<String, dynamic> toJson() {
-    return {'type': type, 'data': data.toJson()};
+    return {'type': type, 'data': data.map((e) => e.toJson()).toList()};
   }
 
   @override
@@ -25,7 +24,7 @@ class CurrentResidenceModel {
 
   CurrentResidenceModel copyWith({
     String? type,
-    CurrentResidenceData? data,
+    List<CurrentResidenceData>? data,
   }) {
     return CurrentResidenceModel(
       type: type ?? this.type,
@@ -35,6 +34,9 @@ class CurrentResidenceModel {
 }
 
 class CurrentResidenceData {
+  /// Server id of an existing residence. Sent only when UPDATING (PUT) so the
+  /// backend edits that record instead of creating a new one; null on create.
+  final String? id;
   final String? addressLine1;
   final String? addressLine2;
   final String? city;
@@ -56,6 +58,7 @@ class CurrentResidenceData {
   final String? houseType;
 
   CurrentResidenceData({
+    this.id,
     this.addressLine1,
     this.addressLine2,
     this.city,
@@ -79,6 +82,7 @@ class CurrentResidenceData {
 
   factory CurrentResidenceData.fromJson(Map<String, dynamic> json) {
     return CurrentResidenceData(
+      id: json['id'],
       addressLine1: json['address_line_1'],
       addressLine2: json['address_line_2'],
       city: json['city'],
@@ -93,7 +97,7 @@ class CurrentResidenceData {
       landlordEmail: json['landlord_email'],
       rentAmount: json['rent_amount']?.toDouble(),
       mortgageAmount: json['mortgage_amount']?.toDouble(),
-      paymentObligation: json['payment_obligation']?.toDouble(),
+      paymentObligation: json['payment_obligation'] as bool?,
       bedroom: json['bedroom'],
       bathroom: json['bathroom'],
       propertyType: json['property_type'],
@@ -103,6 +107,7 @@ class CurrentResidenceData {
 
   Map<String, dynamic> toJson() {
     return {
+      if (id != null) 'id': id,
       'address_line_1': addressLine1,
       'address_line_2': addressLine2,
       'city': city,
@@ -131,6 +136,7 @@ class CurrentResidenceData {
   }
 
   CurrentResidenceData copyWith({
+    String? id,
     String? addressLine1,
     String? addressLine2,
     String? city,
@@ -152,10 +158,11 @@ class CurrentResidenceData {
     String? houseType,
   }) {
     return CurrentResidenceData(
+      id: id ?? this.id,
       addressLine1: addressLine1 ?? this.addressLine1,
       addressLine2: addressLine2 ?? this.addressLine2,
       city: city ?? this.city,
-      province: this.province,
+      province: province ?? this.province,
       postalCode: postalCode ?? this.postalCode,
       country: country ?? this.country,
       housingStatus: housingStatus ?? this.housingStatus,

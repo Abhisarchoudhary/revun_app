@@ -4,12 +4,14 @@ import 'dart:io';
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:revun/api/api_service/account_details.dart';
 import 'package:revun/api/api_service/auth_services.dart';
 import 'package:revun/app_pages/auth/model/request_models/email_password_model.dart';
 import 'package:revun/app_pages/auth/model/request_models/magic_link_request_model.dart';
 import 'package:revun/app_pages/auth/model/request_models/magic_link_verify_model.dart';
 import 'package:revun/app_pages/auth/model/request_models/signup_model.dart';
 import 'package:revun/config/preferences_manager.dart';
+import 'package:revun/models/account_details/personal_information_step1_model.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/constants.dart' show token;
 
@@ -115,6 +117,16 @@ class AuthCubit extends Cubit<AuthState> {
       debugPrint("Response----- ${response?.message}");
 
       if (response?.status == true) {
+        // Persist the issued token so the authenticated account-information
+        // POST below carries the Bearer header.
+        final localToken = response?.data?.accessToken;
+        if (localToken != null && localToken.isNotEmpty) {
+          token = localToken;
+          PreferencesManager.saveAccessToken(localToken);
+        }
+        // Mirror PersonalInformationView: store the data filled during signup
+        // (name/email/phone) on the user account via the same endpoint.
+        await _savePersonalInformationFromSignup();
         return ApiResult(success: true, message: response!.message!);
       } else {
         emit(
@@ -136,6 +148,29 @@ class AuthCubit extends Cubit<AuthState> {
       );
     } finally {
       emit(state.copyWith(isLoading: false));
+    }
+  }
+
+  /// Save the data filled during signup (name/email/phone) onto the user
+  /// account using the SAME endpoint PersonalInformationView uses
+  /// (`POST /account-information`, type `PERSONAL_INFORMATION`). Best-effort:
+  /// a failure here must not block signup, so errors are only logged.
+  Future<void> _savePersonalInformationFromSignup() async {
+    try {
+      final model = PersonalInformationStep1Model(
+        type: "PERSONAL_INFORMATION",
+        data: PersonalInformationData(
+          firstName: state.firstName,
+          surName: state.lastName,
+          email: state.email,
+          mobileNumber: formatPhoneNumber(state.phoneNumber),
+          countryCode: state.countryCode,
+        ),
+      );
+      debugPrint("Saving personal info after signup: ${model.toJson()}");
+      await AccountDetailsService.getAccountDetails(model);
+    } catch (e) {
+      debugPrint("Personal info save after signup failed: $e");
     }
   }
 

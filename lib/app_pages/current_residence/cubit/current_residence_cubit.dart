@@ -5,17 +5,39 @@ import 'package:revun/api/api_service/account_details.dart';
 import 'package:revun/app_pages/current_residence/cubit/current_residence_state.dart';
 import 'package:revun/app_pages/documents/cubit/documents_state.dart';
 import 'package:revun/app_pages/personal_information/cubit/personal_information_state.dart';
-import 'package:revun/models/account_details/current_residence_model.dart';
 import 'package:revun/models/account_details/account_information_model.dart';
+import 'package:revun/models/account_details/current_residence_model.dart';
 import 'package:revun/routes/app_pages.dart';
-import 'package:revun/theme/app_colors.dart';
-import 'package:revun/utils/navigation.dart';
 import 'package:revun/utils/constants.dart' as constants;
+import 'package:revun/utils/navigation.dart';
 
 import '../../account_details/cubit/account_details_cubit.dart';
 
+/// Every route that belongs to the current-residence create/edit flow. After a
+/// save, the flow is unwound back to its launcher (Account Details) and the
+/// summary is shown on top — so back from the summary returns to My Details.
+const Set<String> kResidenceFlowRoutes = {
+  AppRoutes.propertyStepOne,
+  AppRoutes.propertyStepTwo,
+  AppRoutes.addLocationView,
+  AppRoutes.currentResidenceView1,
+  AppRoutes.currentResidenceView2,
+  AppRoutes.currentResidenceView3,
+  AppRoutes.currentResidenceSummary,
+};
+
 class CurrentResidenceCubit extends Cubit<CurrentResidenceState> {
   CurrentResidenceCubit() : super(CurrentResidenceState());
+
+  /// True while a blank "Add Residence" flow is in progress. The flow screens
+  /// read this to SKIP their defensive prefill-from-saved-residence, so adding
+  /// a new residence starts genuinely empty even when one is already saved.
+  /// Any real data load (autoFillCurrentResidence) clears it.
+  bool startFreshAdd = false;
+
+  /// Id of the residence being edited. Non-null → the save goes out as a PUT
+  /// (update that record); null → POST (create a new residence).
+  String? editingResidenceId;
 
   void onSelectGooglePlace(Prediction prediction) {
     // Parse the description to extract address components
@@ -126,7 +148,26 @@ class CurrentResidenceCubit extends Cubit<CurrentResidenceState> {
   }
 
   void init() {
+    editingResidenceId = null;
     emit(CurrentResidenceState());
+  }
+
+  /// Start a blank "Add Residence" flow: wipe any leftover state and flag the
+  /// flow so its screens don't re-prefill from the existing saved residence.
+  void startNewResidence() {
+    startFreshAdd = true;
+    editingResidenceId = null;
+    emit(CurrentResidenceState());
+  }
+
+  /// Start editing [residence]: wipe any stale state first, then load only this
+  /// residence's data so the flow opens clean (no leftovers from a prior edit).
+  /// Records the id so the final save is a PUT (update) on that record.
+  void startEditResidence(CurrentResidence residence) {
+    startFreshAdd = false;
+    emit(CurrentResidenceState());
+    autoFillCurrentResidence(residence);
+    editingResidenceId = residence.id;
   }
 
   void init3() {
@@ -214,6 +255,8 @@ class CurrentResidenceCubit extends Cubit<CurrentResidenceState> {
   /// Only fills fields when current state values are null or empty
   void autoFillCurrentResidence(CurrentResidence? currentResidence) {
     if (currentResidence == null) return;
+    // Loading real data → no longer a blank "add" flow.
+    startFreshAdd = false;
 
     print('=== Auto-fill Current Residence Debug ===');
     print('API rentAmount: ${currentResidence.rentAmount}');
@@ -558,18 +601,12 @@ class CurrentResidenceCubit extends Cubit<CurrentResidenceState> {
     ).then((_) {
       // Set loading state to false
       emit(state.copyWith(isLoading: false));
-      Navigator.of(context).pop();
-      Navigator.of(context).pop();
-      Navigator.of(context).pop();
-
-      if (state.selectedPropertyType == "Condominium" ||
-          state.selectedPropertyType == "Apartment") {
-      } else {
-        Navigator.of(context).pop();
-        // Navigator.of(context).pop();
-      }
-      // Navigator.of(context).pop();
-      // NavigationService.navigateTo(AppRoutes.sourceOfIncomeView);
+      // Unwind the whole flow back to My Details and show the summary on top,
+      // regardless of how many steps were pushed (create vs edit).
+      NavigationService.navigateToReplacingFlow(
+        AppRoutes.currentResidenceSummary,
+        flowRoutes: kResidenceFlowRoutes,
+      );
     });
   }
 
@@ -585,18 +622,12 @@ class CurrentResidenceCubit extends Cubit<CurrentResidenceState> {
     ).then((_) {
       // Set loading state to false
       emit(state.copyWith(isLoading: false));
-      Navigator.of(context).pop();
-      Navigator.of(context).pop();
-      Navigator.of(context).pop();
-      Navigator.of(context).pop();
-
-      if (state.selectedPropertyType == "Condominium" ||
-          state.selectedPropertyType == "Apartment") {
-      } else {
-        Navigator.of(context).pop();
-        // Navigator.of(context).pop();
-      }
-      // NavigationService.navigateTo(AppRoutes.sourceOfIncomeView);
+      // Unwind the whole flow back to My Details and show the summary on top,
+      // regardless of how many steps were pushed (create vs edit).
+      NavigationService.navigateToReplacingFlow(
+        AppRoutes.currentResidenceSummary,
+        flowRoutes: kResidenceFlowRoutes,
+      );
     });
   }
 
@@ -857,8 +888,10 @@ class CurrentResidenceCubit extends Cubit<CurrentResidenceState> {
     String? housingStatus,
   }) async {
     try {
-      // Create the data object with all current residence values
+      // Create the data object with all current residence values. When editing,
+      // include the id so the save goes out as a PUT (update) on that record.
       final data = CurrentResidenceData(
+        id: editingResidenceId,
         addressLine1: state.streetAddress,
         addressLine2: state.aptOrUnit,
         city: state.city,
@@ -927,13 +960,16 @@ class CurrentResidenceCubit extends Cubit<CurrentResidenceState> {
       // Create the main model with type and data
       final model = CurrentResidenceModel(
         type: "CURRENT_RESIDENCE",
-        data: data,
+        data: [data],
       );
 
       print('Saving current residence: ${model.toJson()}');
 
-      // Call the API service
-      final response = await AccountDetailsService.saveCurrentResidence(model);
+      // Call the API service: PUT to update the edited record, POST to create.
+      final response =
+          editingResidenceId != null
+              ? await AccountDetailsService.updateCurrentResidence(model)
+              : await AccountDetailsService.saveCurrentResidence(model);
 
       if (response != null) {
         // Refresh the account data and wait for it to complete

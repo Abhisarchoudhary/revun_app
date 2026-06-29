@@ -52,7 +52,16 @@ class ReelsView extends StatelessWidget {
           } else {
             cubit.loadReels();
           }
+          // Fold any tour scheduled since launch into the cached first page so
+          // the Schedule CTA reflects it without an app restart.
+          cubit.refreshScheduledState();
         }
+        // Hide the Reserve CTA on already-reserved properties: seed instantly
+        // from the launch cache, then refresh the authoritative ids on this
+        // tab open (reels remounts each open) so a reservation made elsewhere
+        // this session is reflected without an app restart.
+        cubit.seedReserved();
+        cubit.refreshReserved();
         return cubit;
       },
       child: _ReelsBody(enablePagination: !single, onBack: onBack),
@@ -404,17 +413,24 @@ class _ReelsBodyState extends State<_ReelsBody> {
                 // bottom UI to the screen edge.
                 bottomInset: widget.enablePagination ? _navBarClearance.h : 0,
                 isSaved: _savedReelIds.contains(reel.id),
+                isReserved: state.reservedPropertyIds.contains(
+                  reel.property?.id,
+                ),
                 onLike: (liked) => cubit.toggleLike(index, liked),
                 onShare: () => _openShareContacts(reel),
                 onSave: () => _onSaveTap(reel),
                 onPropertyTap: () => _openProperty(reel.property?.id),
                 onAgentTap: () => _openAgent(reel),
-                onReserve:
-                    () => PropertyActionHelper.reserve(
-                      context,
-                      propertyId: reel.property?.id ?? '',
-                      openingPage: AppRoutes.bottomNavigationBarView,
-                    ),
+                onReserve: () {
+                  PropertyActionHelper.reserve(
+                    context,
+                    propertyId: reel.property?.id ?? '',
+                    openingPage: AppRoutes.bottomNavigationBarView,
+                  );
+                  // Reserve POST fires on tap → optimistically hide Reserve and
+                  // sync the cache so it stays hidden on a tab rebuild.
+                  cubit.markReserved(reel.property?.id);
+                },
                 onScheduleTour:
                     () => PropertyActionHelper.scheduleTour(
                       context,
