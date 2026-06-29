@@ -601,7 +601,9 @@ class _ProfileViewState extends State<ProfileView> {
           title: AppLocalizations.of(context).profileGetPreApproved,
           onTap: () {
             isGetPreApprovedTileTapped = true;
-            NavigationService.navigateTo(AppRoutes.idSelectionView);
+            // Get Pre Approved runs the Persona identity-verification flow.
+            // youAreVerifiedView reads isGetPreApprovedTileTapped to return here.
+            NavigationService.navigateTo(AppRoutes.verificationOnboardView);
             // Handle Get Pre Approved
           },
         ),

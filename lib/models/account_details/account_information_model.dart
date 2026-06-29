@@ -225,6 +225,8 @@ class CurrentResidence {
   final bool? paymentObligation;
   final int? bedroom;
   final int? bathroom;
+  final String? propertyType;
+  final String? houseType;
   final String? createdAt;
   final String? updatedAt;
 
@@ -249,6 +251,8 @@ class CurrentResidence {
     this.paymentObligation,
     this.bedroom,
     this.bathroom,
+    this.propertyType,
+    this.houseType,
     this.createdAt,
     this.updatedAt,
   });
@@ -275,6 +279,8 @@ class CurrentResidence {
       paymentObligation: json['payment_obligation'] as bool?,
       bedroom: json['bedroom'] as int?,
       bathroom: json['bathroom'] as int?,
+      propertyType: json['property_type'] as String?,
+      houseType: json['house_type'] as String?,
       createdAt: json['created_at'] as String?,
       updatedAt: json['updated_at'] as String?,
     );
@@ -301,6 +307,8 @@ class CurrentResidence {
     'payment_obligation': paymentObligation,
     'bedroom': bedroom,
     'bathroom': bathroom,
+    'property_type': propertyType,
+    'house_type': houseType,
     'created_at': createdAt,
     'updated_at': updatedAt,
   };

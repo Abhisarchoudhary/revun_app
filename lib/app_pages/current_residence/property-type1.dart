@@ -2,6 +2,7 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:revun/app_pages/account_details/cubit/account_details_cubit.dart';
 import 'package:revun/app_pages/current_residence/cubit/current_residence_cubit.dart';
 import 'package:revun/common_widget/app_common_button_container.dart';
 import 'package:revun/common_widget/common_appbar.dart';
@@ -32,6 +33,36 @@ class _PropertyStepOneState extends State<PropertyStepOne> {
     {"title": "Triplex / Fourplex", "image": ImagePath.propertytype7Image},
     {"title": "Laneway / Coach", "image": ImagePath.propertytype8Image},
   ];
+
+  @override
+  void initState() {
+    super.initState();
+    // Pre-select the saved property_type (from the API/state) on load.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      final residenceCubit = context.read<CurrentResidenceCubit>();
+
+      // When opened directly (e.g. Account Details → Current Residence) the
+      // residence cubit hasn't been auto-filled yet, so seed it from the saved
+      // account information. This also populates house_type for page 2.
+      if (residenceCubit.state.selectedPropertyType == null) {
+        final saved = context.read<AccountDetailsCubit>().getCurrentResidence();
+        if (saved != null) {
+          residenceCubit.autoFillCurrentResidence(saved);
+        }
+      }
+
+      final selected = residenceCubit.state.selectedPropertyType;
+      if (selected != null && selected.isNotEmpty) {
+        final idx = propertyTypes.indexWhere(
+          (e) => e["title"]?.trim() == selected.trim(),
+        );
+        if (idx != -1) {
+          setState(() => selectedIndex = idx);
+        }
+      }
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
