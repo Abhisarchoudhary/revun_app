@@ -102,95 +102,90 @@ class _AddNewUserViewState extends State<AddNewUserView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      resizeToAvoidBottomInset: false,
+      resizeToAvoidBottomInset: true,
       backgroundColor: Colors.white,
       appBar: CommonAppbar(title: AppLocalizations.of(context).inviteToTourAddNewUser),
-      body: Stack(
-        children: [
-          SafeArea(
-            top: false,
-            child: Column(
-              children: [
-                Expanded(
-                  child: SingleChildScrollView(
-                    child: Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 16.w),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          24.verticalSpace,
-                          _buildLabeledField(
-                            label: AppLocalizations.of(context).inviteToTourFirstName,
-                            child: AppTextField(
-                              controller: _firstNameController,
-                              focusNode: _firstNameFocusNode,
-                              textInputAction: TextInputAction.next,
-                              onSubmitted: (_) => FocusScope.of(
-                                context,
-                              ).requestFocus(_lastNameFocusNode),
-                              textCapitalization: TextCapitalization.words,
-                              borderColor: AppColors.fieldBorderColor,
-                              focusedColor: AppColors.fieldBorderColor,
-                            ),
-                          ),
-                          16.verticalSpace,
-                          _buildLabeledField(
-                            label: AppLocalizations.of(context).inviteToTourLastName,
-                            child: AppTextField(
-                              controller: _lastNameController,
-                              focusNode: _lastNameFocusNode,
-                              textInputAction: TextInputAction.next,
-                              onSubmitted: (_) => FocusScope.of(
-                                context,
-                              ).requestFocus(_phoneFocusNode),
-                              textCapitalization: TextCapitalization.words,
-                              borderColor: AppColors.fieldBorderColor,
-                              focusedColor: AppColors.fieldBorderColor,
-                            ),
-                          ),
-                          40.verticalSpace,
-                          _buildLabeledField(
-                            label: AppLocalizations.of(context).inviteToTourPhoneNumber,
-                            child: _buildPhoneField(),
-                          ),
-                          16.verticalSpace,
-                          _buildLabeledField(
-                            label: AppLocalizations.of(context).inviteToTourEmailAddress,
-                            child: AppTextField(
-                              controller: _emailController,
-                              focusNode: _emailFocusNode,
-                              textInputAction: TextInputAction.done,
-                              onSubmitted: (_) =>
-                                  FocusScope.of(context).unfocus(),
-                              keyboardType: TextInputType.emailAddress,
-                              borderColor: AppColors.fieldBorderColor,
-                              focusedColor: AppColors.fieldBorderColor,
-                            ),
-                          ),
-                        ],
+      body: SafeArea(
+        top: false,
+        child: Column(
+          children: [
+            Expanded(
+              child: SingleChildScrollView(
+                child: Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 16.w),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      24.verticalSpace,
+                      _buildLabeledField(
+                        label: AppLocalizations.of(context).inviteToTourFirstName,
+                        child: AppTextField(
+                          controller: _firstNameController,
+                          focusNode: _firstNameFocusNode,
+                          textInputAction: TextInputAction.next,
+                          onSubmitted: (_) => FocusScope.of(
+                            context,
+                          ).requestFocus(_lastNameFocusNode),
+                          textCapitalization: TextCapitalization.words,
+                          borderColor: AppColors.fieldBorderColor,
+                          focusedColor: AppColors.fieldBorderColor,
+                        ),
                       ),
-                    ),
+                      16.verticalSpace,
+                      _buildLabeledField(
+                        label: AppLocalizations.of(context).inviteToTourLastName,
+                        child: AppTextField(
+                          controller: _lastNameController,
+                          focusNode: _lastNameFocusNode,
+                          textInputAction: TextInputAction.next,
+                          onSubmitted: (_) => FocusScope.of(
+                            context,
+                          ).requestFocus(_phoneFocusNode),
+                          textCapitalization: TextCapitalization.words,
+                          borderColor: AppColors.fieldBorderColor,
+                          focusedColor: AppColors.fieldBorderColor,
+                        ),
+                      ),
+                      40.verticalSpace,
+                      _buildLabeledField(
+                        label: AppLocalizations.of(context).inviteToTourPhoneNumber,
+                        child: _buildPhoneField(),
+                      ),
+                      16.verticalSpace,
+                      _buildLabeledField(
+                        label: AppLocalizations.of(context).inviteToTourEmailAddress,
+                        child: AppTextField(
+                          controller: _emailController,
+                          focusNode: _emailFocusNode,
+                          textInputAction: TextInputAction.done,
+                          onSubmitted: (_) =>
+                              FocusScope.of(context).unfocus(),
+                          keyboardType: TextInputType.emailAddress,
+                          borderColor: AppColors.fieldBorderColor,
+                          focusedColor: AppColors.fieldBorderColor,
+                        ),
+                      ),
+                    ],
                   ),
                 ),
-                _buildSubmitButton(),
-              ],
+              ),
             ),
-          ),
-          if (_isKeyboardVisible)
-            Positioned(
-              left: 0,
-              right: 0,
-              bottom: 0,
-              child: KeyboardToolbar(inBottomNavigationBar: true, 
+            if (_isKeyboardVisible)
+              KeyboardToolbar(
                 focusNodes: [
                   _firstNameFocusNode,
                   _lastNameFocusNode,
                   _phoneFocusNode,
                   _emailFocusNode,
                 ],
-              ),
-            ),
-        ],
+                onDone: _onSubmit,
+                doneLabel: AppLocalizations.of(context).inviteToTourAddAndInvite,
+                doneEnabled: _isFormValid && !_isSubmitting,
+              )
+            else
+              _buildSubmitButton(),
+          ],
+        ),
       ),
     );
   }

@@ -3176,7 +3176,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get insuranceInfoPersonalBelongingsTitle => 'Personal Belongings';
 
   @override
-  String get insuranceInfoPersonalBelongingsCoverage => 'Up to \\\$15,000';
+  String get insuranceInfoPersonalBelongingsCoverage => 'Up to \$15,000';
 
   @override
   String get insuranceInfoPersonalBelongingsWhat =>
@@ -3190,7 +3190,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get insuranceInfoBodilyInjuryTitle => 'Bodily Injury Liability';
 
   @override
-  String get insuranceInfoBodilyInjuryCoverage => 'Up to \\\$1,000,000';
+  String get insuranceInfoBodilyInjuryCoverage => 'Up to \$1,000,000';
 
   @override
   String get insuranceInfoBodilyInjuryWhat =>
@@ -3204,7 +3204,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get insuranceInfoPropertyDamageTitle => 'Property Damage';
 
   @override
-  String get insuranceInfoPropertyDamageCoverage => 'Up to \\\$100,000';
+  String get insuranceInfoPropertyDamageCoverage => 'Up to \$100,000';
 
   @override
   String get insuranceInfoPropertyDamageWhat =>
@@ -3214,7 +3214,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get insuranceInfoMedicalPaymentsTitle => 'Medical Payments';
 
   @override
-  String get insuranceInfoMedicalPaymentsCoverage => 'Up to \\\$10,000';
+  String get insuranceInfoMedicalPaymentsCoverage => 'Up to \$10,000';
 
   @override
   String get insuranceInfoMedicalPaymentsWhat =>
@@ -3224,7 +3224,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get insuranceInfoAnimalLiabilityTitle => 'Animal Liability';
 
   @override
-  String get insuranceInfoAnimalLiabilityCoverage => 'Up to \\\$100,000';
+  String get insuranceInfoAnimalLiabilityCoverage => 'Up to \$100,000';
 
   @override
   String get insuranceInfoAnimalLiabilityWhat =>
@@ -3234,7 +3234,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get insuranceInfoLivingExpensesTitle => 'Additional Living Expenses';
 
   @override
-  String get insuranceInfoLivingExpensesCoverage => 'Up to \\\$4,000';
+  String get insuranceInfoLivingExpensesCoverage => 'Up to \$4,000';
 
   @override
   String get insuranceInfoLivingExpensesWhat =>
@@ -3250,7 +3250,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get insuranceInfoFaqPropertyCoverageDesc =>
-      'In case of a fire, water damage, or theft, you\'ll be covered for the cost of repairing or replacing your personal belongings (like furniture, electronics, and clothing) up to your selected tier limit (\\\$0 to \\\$15,000).';
+      'In case of a fire, water damage, or theft, you\'ll be covered for the cost of repairing or replacing your personal belongings (like furniture, electronics, and clothing) up to your selected tier limit (\$0 to \$15,000).';
 
   @override
   String get insuranceInfoFaqPersonalLiabilityTitle =>
@@ -3258,14 +3258,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get insuranceInfoFaqPersonalLiabilityDesc =>
-      'SingleKey policies include up to \\\$1,000,000 in Bodily Injury Liability and \\\$100,000 in Property Damage. If a guest is injured in your home, or if you accidentally cause damage to your landlord\'s or neighbour\'s belongings (like accidentally flooding your apartment), this covers the medical bills, repair costs, and legal fees.';
+      'SingleKey policies include up to \$1,000,000 in Bodily Injury Liability and \$100,000 in Property Damage. If a guest is injured in your home, or if you accidentally cause damage to your landlord\'s or neighbour\'s belongings (like accidentally flooding your apartment), this covers the medical bills, repair costs, and legal fees.';
 
   @override
   String get insuranceInfoFaqDeductibleTitle => 'How does the Deductible work?';
 
   @override
   String get insuranceInfoFaqDeductibleDesc =>
-      'SingleKey applies a flat \\\$500 deductible for all Personal Property coverage tiers. This is the out-of-pocket amount you pay before insurance covers the rest. There is no deductible for Bodily Injury, Property Damage, or Medical Payment claims.';
+      'SingleKey applies a flat \$500 deductible for all Personal Property coverage tiers. This is the out-of-pocket amount you pay before insurance covers the rest. There is no deductible for Bodily Injury, Property Damage, or Medical Payment claims.';
 
   @override
   String get insurancePaymentTitle => 'Payment';
@@ -6928,7 +6928,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tenantStopsPayingRentBody =>
-      'Our Rent Guarantee Program ensures owners receive rent payments even if the tenant defaults, covering up to \\\$50,000 in lost rent and legal fees.';
+      'Our Rent Guarantee Program ensures owners receive rent payments even if the tenant defaults, covering up to \$50,000 in lost rent and legal fees.';
 
   @override
   String get tenantStopsPayingRentQuestion =>
@@ -12429,7 +12429,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get offerInfoDecline => 'Decline';
 
   @override
-  String get offerInfoDepositsPrePaymentsTitle => 'CA \\\$6,000.00';
+  String get offerInfoDepositsPrePaymentsTitle => 'CA \$6,000.00';
 
   @override
   String get offerInfoDepositsPrepayments => 'Deposits & Pre-payments';
@@ -12657,21 +12657,21 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get offerTermsSection2Title =>
-      'By proceeding with this rental, you agree to a monthly rent of CA \\\$3,000, payable on the 1st day of each month, with CA \\\$6,000 of prepaid rent required at the start of the lease. The lease term begins on May 15, 2024, and will end on April 30, 2025. This rental includes two parking spaces and one storage/locker unit. The following utilities are included and covered as part of the tenancy: electricity (85%), water (50%), gas (60%), hot water tank (80%), internet (100%), and cable TV (0%). By accepting these terms, you acknowledge responsibility for timely rent payments and agree to the coverage limits specified for included utilities.';
+      'By proceeding with this rental, you agree to a monthly rent of CA \$3,000, payable on the 1st day of each month, with CA \$6,000 of prepaid rent required at the start of the lease. The lease term begins on May 15, 2024, and will end on April 30, 2025. This rental includes two parking spaces and one storage/locker unit. The following utilities are included and covered as part of the tenancy: electricity (85%), water (50%), gas (60%), hot water tank (80%), internet (100%), and cable TV (0%). By accepting these terms, you acknowledge responsibility for timely rent payments and agree to the coverage limits specified for included utilities.';
 
   @override
   String get offerTermsSection3Content => 'Terms Section3 Content';
 
   @override
   String get offerTermsSection3Title =>
-      ') within twenty-four (24) hours of the agreement being accepted by the owner. The tenant further agrees to pay CA \\\$3,000.00 as the first month\'s rent no later than three (3) calendar days after the agreement is accepted by the owner. If the commencement date of the tenancy is before the 20th calendar day of the month, no additional prorated rent is required. However, if the commencement date falls on or after the 20th calendar day of the month, the tenant agrees to pay an additional prorated rent of CA \\\$1479.45 for the remaining days of that month. The tenant voluntarily offers to make a prepayment of CA \\\$6,000.00 to be applied toward the last months of rent, in addition to the first month\'s rent and last month\'s rent, and acknowledges that this prepayment was not requested, demanded, or recommended by the owner or their agents. Finally, the tenant agrees to pay a refundable key deposit of CA \\\$250.00 to cover the cost of replacing any keys, remote entry devices, or access cards if they are not returned to the owner at the end of the tenancy.';
+      ') within twenty-four (24) hours of the agreement being accepted by the owner. The tenant further agrees to pay CA \$3,000.00 as the first month\'s rent no later than three (3) calendar days after the agreement is accepted by the owner. If the commencement date of the tenancy is before the 20th calendar day of the month, no additional prorated rent is required. However, if the commencement date falls on or after the 20th calendar day of the month, the tenant agrees to pay an additional prorated rent of CA \$1479.45 for the remaining days of that month. The tenant voluntarily offers to make a prepayment of CA \$6,000.00 to be applied toward the last months of rent, in addition to the first month\'s rent and last month\'s rent, and acknowledges that this prepayment was not requested, demanded, or recommended by the owner or their agents. Finally, the tenant agrees to pay a refundable key deposit of CA \$250.00 to cover the cost of replacing any keys, remote entry devices, or access cards if they are not returned to the owner at the end of the tenancy.';
 
   @override
   String get offerTermsSection4Content => 'Terms Section4 Content';
 
   @override
   String get offerTermsSection4Title =>
-      'Once executed by the tenant, this agreement is irrevocable by the tenant for a period of three (3) calendar days. By executing this agreement, the tenant makes a binding offer to enter into a formal lease agreement with the owner for the leased premises, using the standard form of lease approved by the Province of Ontario, along with the additional terms and conditions of Revun. The standard form of lease and Revun\'s terms and conditions are available to the tenant upon request. By signing this agreement, the tenant warrants that all information provided is accurate and reflects their financial condition as of the date of execution. The tenant further warrants that no bankruptcy proceedings are in progress or anticipated. The tenant is only obligated to pay the last month\'s rent deposit and sign the lease agreement if the offer is accepted by the owner. Obligations of the tenant: The tenant acknowledges the following obligations and timelines for compliance, provided the offer is accepted by the owner: Obligations due within 1 calendar days of acceptance: 1. Payment of the last month\'s rent. 2. Execution of the standard form of lease, including Revun\'s terms and conditions. Obligations due within 3 calendar days of acceptance: 1. Payment of the first month\'s rent and any additional months rent voluntarily offered in section-2 of this agreement. 2. Payment of a refundable \\\$250.00 key deposit. 3. Submission of all supporting documents, including verifiable income documentation, as outlined on our “My details”. 4. Proof of tenant insurance on the leased Premises. 5. Proof of all applicable utility transfers. Failure to fulfill any of these obligations shall constitute a material breach of this agreement. Material breach and consequences: A material breach occurs if the tenant: 1. Fails to provide required supporting documents within the specified timeframes or if the provided documents do not match the stated income or credit score. 2. Fails to meet the obligations outlined in this agreement within the stipulated timelines. 3. Provides inaccurate or incomplete information regarding their financial condition or eligibility. Consequences of a material breach: 1. The tenant forfeits their right to possession of the leased premises. 2. The tenant is liable for damages, which include a penalty fee equal to one (1) month\'s rent, as outlined in Section 2, and a \\\$195 setup fee. All fees are subject to HST. 3. Any amounts already paid by the tenant, including deposits, may be retained by Revun to cover administrative costs and damages incurred by the owner and/or Revun. Additionally, if the leased premises cannot be re-leased by the proposed lease commencement date or at the original rental amount, the tenant shall be responsible for compensating the owner for any resulting loss of income. Right to substitute a tenant in the event of a material breach, the tenant has the right to propose a replacement tenant, provided the replacement tenant meets or exceeds the original tenant\'s qualifications in terms of monthly income and credit score, as set forth in this agreement. The acceptance of the replacement tenant is subject to the owner\'s sole discretion and written approval. By signing this agreement, the tenant agrees to the terms outlined above and acknowledges their obligations and liabilities in the event of non-compliance or breach.';
+      'Once executed by the tenant, this agreement is irrevocable by the tenant for a period of three (3) calendar days. By executing this agreement, the tenant makes a binding offer to enter into a formal lease agreement with the owner for the leased premises, using the standard form of lease approved by the Province of Ontario, along with the additional terms and conditions of Revun. The standard form of lease and Revun\'s terms and conditions are available to the tenant upon request. By signing this agreement, the tenant warrants that all information provided is accurate and reflects their financial condition as of the date of execution. The tenant further warrants that no bankruptcy proceedings are in progress or anticipated. The tenant is only obligated to pay the last month\'s rent deposit and sign the lease agreement if the offer is accepted by the owner. Obligations of the tenant: The tenant acknowledges the following obligations and timelines for compliance, provided the offer is accepted by the owner: Obligations due within 1 calendar days of acceptance: 1. Payment of the last month\'s rent. 2. Execution of the standard form of lease, including Revun\'s terms and conditions. Obligations due within 3 calendar days of acceptance: 1. Payment of the first month\'s rent and any additional months rent voluntarily offered in section-2 of this agreement. 2. Payment of a refundable \$250.00 key deposit. 3. Submission of all supporting documents, including verifiable income documentation, as outlined on our “My details”. 4. Proof of tenant insurance on the leased Premises. 5. Proof of all applicable utility transfers. Failure to fulfill any of these obligations shall constitute a material breach of this agreement. Material breach and consequences: A material breach occurs if the tenant: 1. Fails to provide required supporting documents within the specified timeframes or if the provided documents do not match the stated income or credit score. 2. Fails to meet the obligations outlined in this agreement within the stipulated timelines. 3. Provides inaccurate or incomplete information regarding their financial condition or eligibility. Consequences of a material breach: 1. The tenant forfeits their right to possession of the leased premises. 2. The tenant is liable for damages, which include a penalty fee equal to one (1) month\'s rent, as outlined in Section 2, and a \$195 setup fee. All fees are subject to HST. 3. Any amounts already paid by the tenant, including deposits, may be retained by Revun to cover administrative costs and damages incurred by the owner and/or Revun. Additionally, if the leased premises cannot be re-leased by the proposed lease commencement date or at the original rental amount, the tenant shall be responsible for compensating the owner for any resulting loss of income. Right to substitute a tenant in the event of a material breach, the tenant has the right to propose a replacement tenant, provided the replacement tenant meets or exceeds the original tenant\'s qualifications in terms of monthly income and credit score, as set forth in this agreement. The acceptance of the replacement tenant is subject to the owner\'s sole discretion and written approval. By signing this agreement, the tenant agrees to the terms outlined above and acknowledges their obligations and liabilities in the event of non-compliance or breach.';
 
   @override
   String get offerTermsSection5Content => 'Terms Section5 Content';
@@ -13307,7 +13307,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get inviteTenantTermsObligation3DaysItem2 =>
-      'Payment of a refundable \\\$250.00 key deposit. \\n';
+      'Payment of a refundable \$250.00 key deposit. \\n';
 
   @override
   String get inviteTenantTermsObligation3DaysItem3 =>
@@ -13353,18 +13353,18 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get inviteTenantTermsSection2BodyFull =>
-      'By proceeding with this rental, you agree to a monthly rent of CA \\\$3,000, payable on the 1st day of each month, with CA \\\$6,000 of prepaid rent required at the start of the lease. The lease term begins on May 15, 2024, and will end on April 30, 2025. This rental includes two parking spaces and one storage/locker unit.\\n\\n\\nThe following utilities are included and covered as part of the tenancy: electricity (85%), water (50%), gas (60%), hot water tank (80%), internet (100%), and cable TV (0%). By accepting these terms, you acknowledge responsibility for timely rent payments and agree to the coverage limits specified for included utilities.';
+      'By proceeding with this rental, you agree to a monthly rent of CA \$3,000, payable on the 1st day of each month, with CA \$6,000 of prepaid rent required at the start of the lease. The lease term begins on May 15, 2024, and will end on April 30, 2025. This rental includes two parking spaces and one storage/locker unit.\\n\\n\\nThe following utilities are included and covered as part of the tenancy: electricity (85%), water (50%), gas (60%), hot water tank (80%), internet (100%), and cable TV (0%). By accepting these terms, you acknowledge responsibility for timely rent payments and agree to the coverage limits specified for included utilities.';
 
   @override
   String get inviteTenantTermsSection2BodyShort =>
-      'By proceeding with this rental, you agree to a monthly rent of CA \\\$3,000, payable on the 1st day of each month, with CA \\\$6,000 of prepaid rent required at the start of the lease. The lease term begins on May 15, 2024, and will end on April 30, 2025. This rental includes two parking spaces and one storage/locker unit.\\nThe following utilities are included and \\n\\n\\n';
+      'By proceeding with this rental, you agree to a monthly rent of CA \$3,000, payable on the 1st day of each month, with CA \$6,000 of prepaid rent required at the start of the lease. The lease term begins on May 15, 2024, and will end on April 30, 2025. This rental includes two parking spaces and one storage/locker unit.\\nThe following utilities are included and \\n\\n\\n';
 
   @override
   String get inviteTenantTermsSection2Title => 'Section 2 - Lease terms';
 
   @override
   String get inviteTenantTermsSection3Body =>
-      'The tenant agrees to pay CA \\\$3,000.00 as the last month\'s rent (the \'deposit\') within twenty-four (24) hours of the agreement being accepted by the owner. The tenant further agrees to pay CA \\\$3,000.00 as the first month\'s rent no later than three (3) calendar days after the agreement is accepted by the owner. If the commencement date of the tenancy is before the 20th calendar day of the month, no additional prorated rent is required. However, if the commencement date falls on or after the 20th calendar day of the month, the tenant agrees to pay an additional prorated rent of CA \\\$1479.45 for the remaining days of that month. The tenant voluntarily offers to make a prepayment of CA \\\$6,000.00 to be applied toward the last months of rent, in addition to the first month\'s rent and last month\'s rent, and acknowledges that this prepayment was not requested, demanded, or recommended by the owner or their agents. Finally, the tenant agrees to pay a refundable key deposit of CA \\\$250.00 to cover the cost of replacing any keys, remote entry devices, or access cards if they are not returned to the owner at the end of the tenancy.';
+      'The tenant agrees to pay CA \$3,000.00 as the last month\'s rent (the \'deposit\') within twenty-four (24) hours of the agreement being accepted by the owner. The tenant further agrees to pay CA \$3,000.00 as the first month\'s rent no later than three (3) calendar days after the agreement is accepted by the owner. If the commencement date of the tenancy is before the 20th calendar day of the month, no additional prorated rent is required. However, if the commencement date falls on or after the 20th calendar day of the month, the tenant agrees to pay an additional prorated rent of CA \$1479.45 for the remaining days of that month. The tenant voluntarily offers to make a prepayment of CA \$6,000.00 to be applied toward the last months of rent, in addition to the first month\'s rent and last month\'s rent, and acknowledges that this prepayment was not requested, demanded, or recommended by the owner or their agents. Finally, the tenant agrees to pay a refundable key deposit of CA \$250.00 to cover the cost of replacing any keys, remote entry devices, or access cards if they are not returned to the owner at the end of the tenancy.';
 
   @override
   String get inviteTenantTermsSection3Title =>
@@ -14543,7 +14543,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get loanInstantOneXRentDescription =>
-      'You can get a loan of up to \\\$2000, which is 1x your rent amount';
+      'You can get a loan of up to \$2000, which is 1x your rent amount';
 
   @override
   String get loanInstantNoBackgroundCheckTitle => 'No background check';
@@ -14574,7 +14574,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get loanFlexTwoPointFiveXRentDescription =>
-      'You can get a loan of up to \\\$5000, which is 2.5x your rent amount';
+      'You can get a loan of up to \$5000, which is 2.5x your rent amount';
 
   @override
   String get loanFlexQuickApprovalTitle => 'Quick loan approval';
@@ -14684,11 +14684,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get loanLearnMoreRowMinPaymentLabel => 'Min payment';
 
   @override
-  String get loanLearnMoreInstantRentAmountValue => '\\\$2,000';
+  String get loanLearnMoreInstantRentAmountValue => '\$2,000';
 
   @override
-  String get loanLearnMoreInstantLoanAmountValue =>
-      '\\\$1,500 (up to \\\$2,000)';
+  String get loanLearnMoreInstantLoanAmountValue => '\$1,500 (up to \$2,000)';
 
   @override
   String get loanLearnMoreInstantInterestRateValue => '19%';
@@ -14697,28 +14696,28 @@ class AppLocalizationsEn extends AppLocalizations {
   String get loanLearnMoreInstantLeaseEndsInValue => '12 weeks';
 
   @override
-  String get loanLearnMoreInstantWeeklyPaymentValue => '\\\$148.75';
+  String get loanLearnMoreInstantWeeklyPaymentValue => '\$148.75';
 
   @override
-  String get loanLearnMoreInstantBiWeeklyPaymentValue => '\\\$297.50';
+  String get loanLearnMoreInstantBiWeeklyPaymentValue => '\$297.50';
 
   @override
   String get loanLearnMoreInstantRepayByValue => 'Lease end date';
 
   @override
-  String get loanLearnMoreFlexRentAmountValue => '\\\$2,000';
+  String get loanLearnMoreFlexRentAmountValue => '\$2,000';
 
   @override
-  String get loanLearnMoreFlexLoanAmountValue => '\\\$3,500 (up to \\\$5,000)';
+  String get loanLearnMoreFlexLoanAmountValue => '\$3,500 (up to \$5,000)';
 
   @override
   String get loanLearnMoreFlexInterestRateValue => '14%';
 
   @override
-  String get loanLearnMoreFlexMinPaymentValue => '\\\$50/week';
+  String get loanLearnMoreFlexMinPaymentValue => '\$50/week';
 
   @override
-  String get loanLearnMoreFlexBiWeeklyPaymentValue => '\\\$100';
+  String get loanLearnMoreFlexBiWeeklyPaymentValue => '\$100';
 
   @override
   String get loanLearnMoreFlexRepayByValue => 'Any time';
@@ -16094,7 +16093,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get scheduleTourMonthlyIncome => 'Monthly income';
 
   @override
-  String get scheduleTourMonthlyIncomeHint => '\\\$0';
+  String get scheduleTourMonthlyIncomeHint => '\$0';
 
   @override
   String get scheduleTourGrossIncomeBeforeTaxCad =>

@@ -334,8 +334,21 @@ class _SignUpViewState extends State<SignUpView> {
               Navigator.pop(context, false);
             },
           ),
-          resizeToAvoidBottomInset: false,
-          bottomNavigationBar: Column(
+          resizeToAvoidBottomInset: true,
+          bottomNavigationBar: _isKeyboardVisible
+              ? KeyboardToolbar(
+                focusNodes: [
+                  _firstNameFocusNode,
+                  _lastNameFocusNode,
+                  if (phoneController.text.isEmpty) ...[
+                    _phoneFocusNode,
+                    _otpPhoneFocusNode,
+                  ],
+                ],
+                doneLabel: AppLocalizations.of(context).signUpAgreeAndContinue,
+                onDone: () => _onAgreeAndContinue(context, state, isVerified),
+              )
+              : Column(
             mainAxisSize: MainAxisSize.min,
             children: [
               Padding(
@@ -1031,24 +1044,6 @@ class _SignUpViewState extends State<SignUpView> {
                   ],
                 ),
               ),
-              if (_isKeyboardVisible)
-                Positioned(
-                  left: 0,
-                  right: 0,
-                  bottom: 0,
-                  child: KeyboardToolbar(
-                    focusNodes: [
-                      _firstNameFocusNode,
-                      _lastNameFocusNode,
-                      if (phoneController.text.isEmpty) ...[
-                        _phoneFocusNode,
-                        _otpPhoneFocusNode,
-                      ],
-                    ],
-                    doneLabel: AppLocalizations.of(context).signUpAgreeAndContinue,
-                    onDone: () => _onAgreeAndContinue(context, state, isVerified),
-                  ),
-                ),
             ],
           ),
         );

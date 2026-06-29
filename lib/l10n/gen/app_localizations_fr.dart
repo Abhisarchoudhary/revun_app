@@ -3224,7 +3224,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get insuranceInfoPersonalBelongingsTitle => 'Effets personnels';
 
   @override
-  String get insuranceInfoPersonalBelongingsCoverage => 'Jusqu\'à \\\$15,000';
+  String get insuranceInfoPersonalBelongingsCoverage => 'Jusqu\'à \$15,000';
 
   @override
   String get insuranceInfoPersonalBelongingsWhat =>
@@ -3239,7 +3239,7 @@ class AppLocalizationsFr extends AppLocalizations {
       'Responsabilité pour dommages corporels';
 
   @override
-  String get insuranceInfoBodilyInjuryCoverage => 'Jusqu\'à \\\$1,000,000';
+  String get insuranceInfoBodilyInjuryCoverage => 'Jusqu\'à \$1,000,000';
 
   @override
   String get insuranceInfoBodilyInjuryWhat =>
@@ -3253,7 +3253,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get insuranceInfoPropertyDamageTitle => 'Dommages matériels';
 
   @override
-  String get insuranceInfoPropertyDamageCoverage => 'Jusqu\'à \\\$100,000';
+  String get insuranceInfoPropertyDamageCoverage => 'Jusqu\'à \$100,000';
 
   @override
   String get insuranceInfoPropertyDamageWhat =>
@@ -3263,7 +3263,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get insuranceInfoMedicalPaymentsTitle => 'Paiements médicaux';
 
   @override
-  String get insuranceInfoMedicalPaymentsCoverage => 'Jusqu\'à \\\$10,000';
+  String get insuranceInfoMedicalPaymentsCoverage => 'Jusqu\'à \$10,000';
 
   @override
   String get insuranceInfoMedicalPaymentsWhat =>
@@ -3273,7 +3273,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get insuranceInfoAnimalLiabilityTitle => 'Responsabilité animale';
 
   @override
-  String get insuranceInfoAnimalLiabilityCoverage => 'Jusqu\'à \\\$100,000';
+  String get insuranceInfoAnimalLiabilityCoverage => 'Jusqu\'à \$100,000';
 
   @override
   String get insuranceInfoAnimalLiabilityWhat =>
@@ -3284,7 +3284,7 @@ class AppLocalizationsFr extends AppLocalizations {
       'Frais de subsistance supplémentaires';
 
   @override
-  String get insuranceInfoLivingExpensesCoverage => 'Jusqu\'à \\\$4,000';
+  String get insuranceInfoLivingExpensesCoverage => 'Jusqu\'à \$4,000';
 
   @override
   String get insuranceInfoLivingExpensesWhat =>
@@ -3300,7 +3300,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get insuranceInfoFaqPropertyCoverageDesc =>
-      'En cas d\'incendie, de dégâts des eaux ou de vol, vous serez couvert pour le coût de la réparation ou du remplacement de vos effets personnels (comme les meubles, l\'électronique et les vêtements) jusqu\'à la limite du niveau sélectionné (\\\$0 à \\\$15,000).';
+      'En cas d\'incendie, de dégâts des eaux ou de vol, vous serez couvert pour le coût de la réparation ou du remplacement de vos effets personnels (comme les meubles, l\'électronique et les vêtements) jusqu\'à la limite du niveau sélectionné (\$0 à \$15,000).';
 
   @override
   String get insuranceInfoFaqPersonalLiabilityTitle =>
@@ -3308,7 +3308,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get insuranceInfoFaqPersonalLiabilityDesc =>
-      'Les polices SingleKey incluent jusqu\'à \\\$1,000,000 en responsabilité pour dommages corporels et \\\$100,000 en dommages matériels. Si un invité est blessé chez vous, ou si vous causez accidentellement des dommages aux biens de votre propriétaire ou voisin (comme inonder accidentellement votre appartement), cela couvre les frais médicaux, les coûts de réparation et les frais juridiques.';
+      'Les polices SingleKey incluent jusqu\'à \$1,000,000 en responsabilité pour dommages corporels et \$100,000 en dommages matériels. Si un invité est blessé chez vous, ou si vous causez accidentellement des dommages aux biens de votre propriétaire ou voisin (comme inonder accidentellement votre appartement), cela couvre les frais médicaux, les coûts de réparation et les frais juridiques.';
 
   @override
   String get insuranceInfoFaqDeductibleTitle =>
@@ -3316,7 +3316,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get insuranceInfoFaqDeductibleDesc =>
-      'SingleKey applique une franchise fixe de \\\$500 pour tous les niveaux de couverture des biens personnels. Il s\'agit du montant que vous payez de votre poche avant que l\'assurance ne couvre le reste. Il n\'y a pas de franchise pour les réclamations de dommages corporels, de dommages matériels ou de paiements médicaux.';
+      'SingleKey applique une franchise fixe de \$500 pour tous les niveaux de couverture des biens personnels. Il s\'agit du montant que vous payez de votre poche avant que l\'assurance ne couvre le reste. Il n\'y a pas de franchise pour les réclamations de dommages corporels, de dommages matériels ou de paiements médicaux.';
 
   @override
   String get insurancePaymentTitle => 'Paiement';
@@ -7086,7 +7086,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get tenantStopsPayingRentBody =>
-      'Notre programme de garantie de loyer garantit que les propriétaires reçoivent les paiements de loyer même en cas de défaut du locataire, couvrant jusqu\'à 50 000 \\\$ de loyers impayés et de frais juridiques.';
+      'Notre programme de garantie de loyer garantit que les propriétaires reçoivent les paiements de loyer même en cas de défaut du locataire, couvrant jusqu\'à 50 000 \$ de loyers impayés et de frais juridiques.';
 
   @override
   String get tenantStopsPayingRentQuestion =>
@@ -12761,7 +12761,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get offerInfoDecline => 'Refuser';
 
   @override
-  String get offerInfoDepositsPrePaymentsTitle => '6 000,00 CA \\\$';
+  String get offerInfoDepositsPrePaymentsTitle => '6 000,00 CA \$';
 
   @override
   String get offerInfoDepositsPrepayments => 'Dépôts et paiements anticipés';
@@ -12992,7 +12992,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get offerTermsSection2Title =>
-      'En poursuivant cette location, vous acceptez un loyer mensuel de 3 000 CA \\\$, payable le 1er jour de chaque mois, avec 6 000 CA \\\$ de loyer prépayé requis au début du bail. La durée du bail commence le 15 mai 2024 et se terminera le 30 avril 2025. Cette location comprend deux places de stationnement et une unité de rangement/casier. Les charges suivantes sont incluses et couvertes dans le cadre de la location : électricité (85 %), eau (50 %), gaz (60 %), chauffe-eau (80 %), internet (100 %) et télévision par câble (0 %). En acceptant ces conditions, vous reconnaissez la responsabilité du paiement ponctuel du loyer et acceptez les limites de couverture spécifiées pour les charges incluses.';
+      'En poursuivant cette location, vous acceptez un loyer mensuel de 3 000 CA \$, payable le 1er jour de chaque mois, avec 6 000 CA \$ de loyer prépayé requis au début du bail. La durée du bail commence le 15 mai 2024 et se terminera le 30 avril 2025. Cette location comprend deux places de stationnement et une unité de rangement/casier. Les charges suivantes sont incluses et couvertes dans le cadre de la location : électricité (85 %), eau (50 %), gaz (60 %), chauffe-eau (80 %), internet (100 %) et télévision par câble (0 %). En acceptant ces conditions, vous reconnaissez la responsabilité du paiement ponctuel du loyer et acceptez les limites de couverture spécifiées pour les charges incluses.';
 
   @override
   String get offerTermsSection3Content =>
@@ -13000,7 +13000,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get offerTermsSection3Title =>
-      ') dans les vingt-quatre (24) heures suivant l\'acceptation de l\'accord par le propriétaire. Le locataire accepte en outre de payer 3 000,00 CA \\\$ à titre de loyer du premier mois au plus tard trois (3) jours calendaires après l\'acceptation de l\'accord par le propriétaire. Si la date de début de la location est antérieure au 20e jour calendaire du mois, aucun loyer au prorata supplémentaire n\'est requis. Toutefois, si la date de début tombe le ou après le 20e jour calendaire du mois, le locataire accepte de payer un loyer au prorata supplémentaire de 1 479,45 CA \\\$ pour les jours restants de ce mois. Le locataire propose volontairement de verser un acompte de 6 000,00 CA \\\$ à appliquer aux derniers mois de loyer, en plus du loyer du premier mois et du dernier mois, et reconnaît que cet acompte n\'a pas été demandé, exigé ni recommandé par le propriétaire ou ses agents. Enfin, le locataire accepte de verser une caution pour les clés remboursable de 250,00 CA \\\$ pour couvrir le coût de remplacement des clés, dispositifs d\'entrée à distance ou cartes d\'accès s\'ils ne sont pas restitués au propriétaire à la fin de la location.';
+      ') dans les vingt-quatre (24) heures suivant l\'acceptation de l\'accord par le propriétaire. Le locataire accepte en outre de payer 3 000,00 CA \$ à titre de loyer du premier mois au plus tard trois (3) jours calendaires après l\'acceptation de l\'accord par le propriétaire. Si la date de début de la location est antérieure au 20e jour calendaire du mois, aucun loyer au prorata supplémentaire n\'est requis. Toutefois, si la date de début tombe le ou après le 20e jour calendaire du mois, le locataire accepte de payer un loyer au prorata supplémentaire de 1 479,45 CA \$ pour les jours restants de ce mois. Le locataire propose volontairement de verser un acompte de 6 000,00 CA \$ à appliquer aux derniers mois de loyer, en plus du loyer du premier mois et du dernier mois, et reconnaît que cet acompte n\'a pas été demandé, exigé ni recommandé par le propriétaire ou ses agents. Enfin, le locataire accepte de verser une caution pour les clés remboursable de 250,00 CA \$ pour couvrir le coût de remplacement des clés, dispositifs d\'entrée à distance ou cartes d\'accès s\'ils ne sont pas restitués au propriétaire à la fin de la location.';
 
   @override
   String get offerTermsSection4Content =>
@@ -13008,7 +13008,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get offerTermsSection4Title =>
-      'Une fois signé par le locataire, cet accord est irrévocable par le locataire pendant une période de trois (3) jours calendaires. En signant cet accord, le locataire fait une offre ferme de conclure un contrat de bail formel avec le propriétaire pour les locaux loués, en utilisant le formulaire standard de bail approuvé par la Province de l\'Ontario, ainsi que les conditions générales supplémentaires de Revun. Le formulaire standard de bail et les conditions générales de Revun sont disponibles pour le locataire sur demande. En signant cet accord, le locataire garantit que toutes les informations fournies sont exactes et reflètent sa situation financière à la date de signature. Le locataire garantit en outre qu\'aucune procédure de faillite n\'est en cours ou anticipée. Le locataire n\'est tenu de payer le dépôt du dernier mois de loyer et de signer le bail que si l\'offre est acceptée par le propriétaire. Obligations du locataire : Le locataire reconnaît les obligations et délais de conformité suivants, sous réserve de l\'acceptation de l\'offre par le propriétaire : Obligations à remplir dans un délai de 1 jour calendaire après l\'acceptation : 1. Paiement du dernier mois de loyer. 2. Signature du formulaire standard de bail, y compris les conditions générales de Revun. Obligations à remplir dans un délai de 3 jours calendaires après l\'acceptation : 1. Paiement du premier mois de loyer et de tout mois de loyer supplémentaire offert volontairement à la section 2 du présent accord. 2. Paiement d\'une caution pour les clés remboursable de 250,00 \\\$. 3. Soumission de tous les documents justificatifs, y compris une documentation vérifiable des revenus, comme indiqué dans notre rubrique « Mes détails ». 4. Preuve d\'assurance locataire sur les locaux loués. 5. Preuve de tous les transferts de services applicables. Le non-respect de l\'une de ces obligations constituera une violation substantielle du présent accord. Violation substantielle et conséquences : Une violation substantielle survient si le locataire : 1. Ne fournit pas les documents justificatifs requis dans les délais spécifiés ou si les documents fournis ne correspondent pas aux revenus ou à la cote de crédit déclarés. 2. Ne respecte pas les obligations énoncées dans le présent accord dans les délais stipulés. 3. Fournit des informations inexactes ou incomplètes concernant sa situation financière ou son admissibilité. Conséquences d\'une violation substantielle : 1. Le locataire perd son droit de possession des locaux loués. 2. Le locataire est responsable des dommages, qui comprennent des frais de pénalité équivalents à un (1) mois de loyer, comme indiqué à la Section 2, et des frais d\'installation de 195 \\\$. Tous les frais sont assujettis à la TVH. 3. Tout montant déjà payé par le locataire, y compris les dépôts, peut être retenu par Revun pour couvrir les frais administratifs et les dommages subis par le propriétaire et/ou Revun. De plus, si les locaux loués ne peuvent être reloués à la date de début de bail proposée ou au montant de loyer initial, le locataire sera responsable d\'indemniser le propriétaire pour toute perte de revenus en résultant. Droit de substituer un locataire : en cas de violation substantielle, le locataire a le droit de proposer un locataire de remplacement, à condition que celui-ci réponde ou dépasse les qualifications du locataire initial en termes de revenu mensuel et de cote de crédit, comme énoncé dans le présent accord. L\'acceptation du locataire de remplacement est laissée à la seule discrétion et à l\'approbation écrite du propriétaire. En signant cet accord, le locataire accepte les conditions énoncées ci-dessus et reconnaît ses obligations et responsabilités en cas de non-conformité ou de violation.';
+      'Une fois signé par le locataire, cet accord est irrévocable par le locataire pendant une période de trois (3) jours calendaires. En signant cet accord, le locataire fait une offre ferme de conclure un contrat de bail formel avec le propriétaire pour les locaux loués, en utilisant le formulaire standard de bail approuvé par la Province de l\'Ontario, ainsi que les conditions générales supplémentaires de Revun. Le formulaire standard de bail et les conditions générales de Revun sont disponibles pour le locataire sur demande. En signant cet accord, le locataire garantit que toutes les informations fournies sont exactes et reflètent sa situation financière à la date de signature. Le locataire garantit en outre qu\'aucune procédure de faillite n\'est en cours ou anticipée. Le locataire n\'est tenu de payer le dépôt du dernier mois de loyer et de signer le bail que si l\'offre est acceptée par le propriétaire. Obligations du locataire : Le locataire reconnaît les obligations et délais de conformité suivants, sous réserve de l\'acceptation de l\'offre par le propriétaire : Obligations à remplir dans un délai de 1 jour calendaire après l\'acceptation : 1. Paiement du dernier mois de loyer. 2. Signature du formulaire standard de bail, y compris les conditions générales de Revun. Obligations à remplir dans un délai de 3 jours calendaires après l\'acceptation : 1. Paiement du premier mois de loyer et de tout mois de loyer supplémentaire offert volontairement à la section 2 du présent accord. 2. Paiement d\'une caution pour les clés remboursable de 250,00 \$. 3. Soumission de tous les documents justificatifs, y compris une documentation vérifiable des revenus, comme indiqué dans notre rubrique « Mes détails ». 4. Preuve d\'assurance locataire sur les locaux loués. 5. Preuve de tous les transferts de services applicables. Le non-respect de l\'une de ces obligations constituera une violation substantielle du présent accord. Violation substantielle et conséquences : Une violation substantielle survient si le locataire : 1. Ne fournit pas les documents justificatifs requis dans les délais spécifiés ou si les documents fournis ne correspondent pas aux revenus ou à la cote de crédit déclarés. 2. Ne respecte pas les obligations énoncées dans le présent accord dans les délais stipulés. 3. Fournit des informations inexactes ou incomplètes concernant sa situation financière ou son admissibilité. Conséquences d\'une violation substantielle : 1. Le locataire perd son droit de possession des locaux loués. 2. Le locataire est responsable des dommages, qui comprennent des frais de pénalité équivalents à un (1) mois de loyer, comme indiqué à la Section 2, et des frais d\'installation de 195 \$. Tous les frais sont assujettis à la TVH. 3. Tout montant déjà payé par le locataire, y compris les dépôts, peut être retenu par Revun pour couvrir les frais administratifs et les dommages subis par le propriétaire et/ou Revun. De plus, si les locaux loués ne peuvent être reloués à la date de début de bail proposée ou au montant de loyer initial, le locataire sera responsable d\'indemniser le propriétaire pour toute perte de revenus en résultant. Droit de substituer un locataire : en cas de violation substantielle, le locataire a le droit de proposer un locataire de remplacement, à condition que celui-ci réponde ou dépasse les qualifications du locataire initial en termes de revenu mensuel et de cote de crédit, comme énoncé dans le présent accord. L\'acceptation du locataire de remplacement est laissée à la seule discrétion et à l\'approbation écrite du propriétaire. En signant cet accord, le locataire accepte les conditions énoncées ci-dessus et reconnaît ses obligations et responsabilités en cas de non-conformité ou de violation.';
 
   @override
   String get offerTermsSection5Content =>
@@ -13671,7 +13671,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get inviteTenantTermsObligation3DaysItem2 =>
-      'Paiement d\'un dépôt de clés remboursable de \\\$250.00. \\n';
+      'Paiement d\'un dépôt de clés remboursable de \$250.00. \\n';
 
   @override
   String get inviteTenantTermsObligation3DaysItem3 =>
@@ -13718,18 +13718,18 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get inviteTenantTermsSection2BodyFull =>
-      'En procédant à cette location, vous acceptez un loyer mensuel de CA \\\$3,000, payable le 1er jour de chaque mois, avec CA \\\$6,000 de loyer prépayé requis au début du bail. La durée du bail commence le May 15, 2024, et se terminera le April 30, 2025. Cette location comprend deux places de stationnement et une unité de rangement/casier.\\n\\n\\nLes services publics suivants sont inclus et couverts dans le cadre de la location : électricité (85%), eau (50%), gaz (60%), réservoir d\'eau chaude (80%), internet (100%) et télévision par câble (0%). En acceptant ces conditions, vous reconnaissez la responsabilité des paiements de loyer en temps voulu et acceptez les limites de couverture spécifiées pour les services publics inclus.';
+      'En procédant à cette location, vous acceptez un loyer mensuel de CA \$3,000, payable le 1er jour de chaque mois, avec CA \$6,000 de loyer prépayé requis au début du bail. La durée du bail commence le May 15, 2024, et se terminera le April 30, 2025. Cette location comprend deux places de stationnement et une unité de rangement/casier.\\n\\n\\nLes services publics suivants sont inclus et couverts dans le cadre de la location : électricité (85%), eau (50%), gaz (60%), réservoir d\'eau chaude (80%), internet (100%) et télévision par câble (0%). En acceptant ces conditions, vous reconnaissez la responsabilité des paiements de loyer en temps voulu et acceptez les limites de couverture spécifiées pour les services publics inclus.';
 
   @override
   String get inviteTenantTermsSection2BodyShort =>
-      'En procédant à cette location, vous acceptez un loyer mensuel de CA \\\$3,000, payable le 1er jour de chaque mois, avec CA \\\$6,000 de loyer prépayé requis au début du bail. La durée du bail commence le May 15, 2024, et se terminera le April 30, 2025. Cette location comprend deux places de stationnement et une unité de rangement/casier.\\nLes services publics suivants sont inclus et \\n\\n\\n';
+      'En procédant à cette location, vous acceptez un loyer mensuel de CA \$3,000, payable le 1er jour de chaque mois, avec CA \$6,000 de loyer prépayé requis au début du bail. La durée du bail commence le May 15, 2024, et se terminera le April 30, 2025. Cette location comprend deux places de stationnement et une unité de rangement/casier.\\nLes services publics suivants sont inclus et \\n\\n\\n';
 
   @override
   String get inviteTenantTermsSection2Title => 'Section 2 - Conditions du bail';
 
   @override
   String get inviteTenantTermsSection3Body =>
-      'Le locataire accepte de payer CA \\\$3,000.00 comme loyer du dernier mois (le « dépôt ») dans les vingt-quatre (24) heures suivant l\'acceptation de l\'accord par le propriétaire. Le locataire accepte en outre de payer CA \\\$3,000.00 comme loyer du premier mois au plus tard trois (3) jours calendaires après que l\'accord a été accepté par le propriétaire. Si la date de début de la location est antérieure au 20e jour calendaire du mois, aucun loyer au prorata supplémentaire n\'est requis. Cependant, si la date de début tombe le 20e jour calendaire du mois ou après, le locataire accepte de payer un loyer au prorata supplémentaire de CA \\\$1479.45 pour les jours restants de ce mois. Le locataire propose volontairement d\'effectuer un prépaiement de CA \\\$6,000.00 à appliquer aux derniers mois de loyer, en plus du loyer du premier mois et du loyer du dernier mois, et reconnaît que ce prépaiement n\'a pas été demandé, exigé ou recommandé par le propriétaire ou ses agents. Enfin, le locataire accepte de payer un dépôt de clés remboursable de CA \\\$250.00 pour couvrir le coût du remplacement de toute clé, dispositif d\'entrée à distance ou carte d\'accès s\'ils ne sont pas retournés au propriétaire à la fin de la location.';
+      'Le locataire accepte de payer CA \$3,000.00 comme loyer du dernier mois (le « dépôt ») dans les vingt-quatre (24) heures suivant l\'acceptation de l\'accord par le propriétaire. Le locataire accepte en outre de payer CA \$3,000.00 comme loyer du premier mois au plus tard trois (3) jours calendaires après que l\'accord a été accepté par le propriétaire. Si la date de début de la location est antérieure au 20e jour calendaire du mois, aucun loyer au prorata supplémentaire n\'est requis. Cependant, si la date de début tombe le 20e jour calendaire du mois ou après, le locataire accepte de payer un loyer au prorata supplémentaire de CA \$1479.45 pour les jours restants de ce mois. Le locataire propose volontairement d\'effectuer un prépaiement de CA \$6,000.00 à appliquer aux derniers mois de loyer, en plus du loyer du premier mois et du loyer du dernier mois, et reconnaît que ce prépaiement n\'a pas été demandé, exigé ou recommandé par le propriétaire ou ses agents. Enfin, le locataire accepte de payer un dépôt de clés remboursable de CA \$250.00 pour couvrir le coût du remplacement de toute clé, dispositif d\'entrée à distance ou carte d\'accès s\'ils ne sont pas retournés au propriétaire à la fin de la location.';
 
   @override
   String get inviteTenantTermsSection3Title =>
@@ -14936,7 +14936,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get loanInstantOneXRentDescription =>
-      'Vous pouvez obtenir un prêt allant jusqu\'à \\\$2000, soit 1x le montant de votre loyer';
+      'Vous pouvez obtenir un prêt allant jusqu\'à \$2000, soit 1x le montant de votre loyer';
 
   @override
   String get loanInstantNoBackgroundCheckTitle =>
@@ -14971,7 +14971,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get loanFlexTwoPointFiveXRentDescription =>
-      'Vous pouvez obtenir un prêt allant jusqu\'à \\\$5000, soit 2,5x le montant de votre loyer';
+      'Vous pouvez obtenir un prêt allant jusqu\'à \$5000, soit 2,5x le montant de votre loyer';
 
   @override
   String get loanFlexQuickApprovalTitle => 'Approbation rapide du prêt';
@@ -15087,11 +15087,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get loanLearnMoreRowMinPaymentLabel => 'Paiement minimum';
 
   @override
-  String get loanLearnMoreInstantRentAmountValue => '\\\$2,000';
+  String get loanLearnMoreInstantRentAmountValue => '\$2,000';
 
   @override
   String get loanLearnMoreInstantLoanAmountValue =>
-      '\\\$1,500 (jusqu\'à \\\$2,000)';
+      '\$1,500 (jusqu\'à \$2,000)';
 
   @override
   String get loanLearnMoreInstantInterestRateValue => '19%';
@@ -15100,29 +15100,28 @@ class AppLocalizationsFr extends AppLocalizations {
   String get loanLearnMoreInstantLeaseEndsInValue => '12 semaines';
 
   @override
-  String get loanLearnMoreInstantWeeklyPaymentValue => '\\\$148.75';
+  String get loanLearnMoreInstantWeeklyPaymentValue => '\$148.75';
 
   @override
-  String get loanLearnMoreInstantBiWeeklyPaymentValue => '\\\$297.50';
+  String get loanLearnMoreInstantBiWeeklyPaymentValue => '\$297.50';
 
   @override
   String get loanLearnMoreInstantRepayByValue => 'Date de fin du bail';
 
   @override
-  String get loanLearnMoreFlexRentAmountValue => '\\\$2,000';
+  String get loanLearnMoreFlexRentAmountValue => '\$2,000';
 
   @override
-  String get loanLearnMoreFlexLoanAmountValue =>
-      '\\\$3,500 (jusqu\'à \\\$5,000)';
+  String get loanLearnMoreFlexLoanAmountValue => '\$3,500 (jusqu\'à \$5,000)';
 
   @override
   String get loanLearnMoreFlexInterestRateValue => '14%';
 
   @override
-  String get loanLearnMoreFlexMinPaymentValue => '\\\$50/semaine';
+  String get loanLearnMoreFlexMinPaymentValue => '\$50/semaine';
 
   @override
-  String get loanLearnMoreFlexBiWeeklyPaymentValue => '\\\$100';
+  String get loanLearnMoreFlexBiWeeklyPaymentValue => '\$100';
 
   @override
   String get loanLearnMoreFlexRepayByValue => 'À tout moment';
@@ -16533,7 +16532,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get scheduleTourMonthlyIncome => 'Revenu mensuel';
 
   @override
-  String get scheduleTourMonthlyIncomeHint => '\\\$0';
+  String get scheduleTourMonthlyIncomeHint => '\$0';
 
   @override
   String get scheduleTourGrossIncomeBeforeTaxCad =>

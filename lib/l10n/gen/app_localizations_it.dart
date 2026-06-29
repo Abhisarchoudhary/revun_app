@@ -3210,7 +3210,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get insuranceInfoPersonalBelongingsTitle => 'Effetti personali';
 
   @override
-  String get insuranceInfoPersonalBelongingsCoverage => 'Fino a \\\$15,000';
+  String get insuranceInfoPersonalBelongingsCoverage => 'Fino a \$15,000';
 
   @override
   String get insuranceInfoPersonalBelongingsWhat =>
@@ -3225,7 +3225,7 @@ class AppLocalizationsIt extends AppLocalizations {
       'Responsabilità per lesioni personali';
 
   @override
-  String get insuranceInfoBodilyInjuryCoverage => 'Fino a \\\$1,000,000';
+  String get insuranceInfoBodilyInjuryCoverage => 'Fino a \$1,000,000';
 
   @override
   String get insuranceInfoBodilyInjuryWhat =>
@@ -3239,7 +3239,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get insuranceInfoPropertyDamageTitle => 'Danni materiali';
 
   @override
-  String get insuranceInfoPropertyDamageCoverage => 'Fino a \\\$100,000';
+  String get insuranceInfoPropertyDamageCoverage => 'Fino a \$100,000';
 
   @override
   String get insuranceInfoPropertyDamageWhat =>
@@ -3249,7 +3249,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get insuranceInfoMedicalPaymentsTitle => 'Pagamenti medici';
 
   @override
-  String get insuranceInfoMedicalPaymentsCoverage => 'Fino a \\\$10,000';
+  String get insuranceInfoMedicalPaymentsCoverage => 'Fino a \$10,000';
 
   @override
   String get insuranceInfoMedicalPaymentsWhat =>
@@ -3259,7 +3259,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get insuranceInfoAnimalLiabilityTitle => 'Responsabilità per animali';
 
   @override
-  String get insuranceInfoAnimalLiabilityCoverage => 'Fino a \\\$100,000';
+  String get insuranceInfoAnimalLiabilityCoverage => 'Fino a \$100,000';
 
   @override
   String get insuranceInfoAnimalLiabilityWhat =>
@@ -3270,7 +3270,7 @@ class AppLocalizationsIt extends AppLocalizations {
       'Spese di soggiorno aggiuntive';
 
   @override
-  String get insuranceInfoLivingExpensesCoverage => 'Fino a \\\$4,000';
+  String get insuranceInfoLivingExpensesCoverage => 'Fino a \$4,000';
 
   @override
   String get insuranceInfoLivingExpensesWhat =>
@@ -3286,7 +3286,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get insuranceInfoFaqPropertyCoverageDesc =>
-      'In caso di incendio, danni causati dall\'acqua o furto, sarai coperto per il costo di riparazione o sostituzione dei tuoi effetti personali (come mobili, elettronica e abbigliamento) fino al limite del livello selezionato (\\\$0 a \\\$15,000).';
+      'In caso di incendio, danni causati dall\'acqua o furto, sarai coperto per il costo di riparazione o sostituzione dei tuoi effetti personali (come mobili, elettronica e abbigliamento) fino al limite del livello selezionato (\$0 a \$15,000).';
 
   @override
   String get insuranceInfoFaqPersonalLiabilityTitle =>
@@ -3294,14 +3294,14 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get insuranceInfoFaqPersonalLiabilityDesc =>
-      'Le polizze SingleKey includono fino a \\\$1,000,000 di responsabilità per lesioni personali e \\\$100,000 di danni materiali. Se un ospite si ferisce a casa tua, o se causi accidentalmente danni ai beni del tuo padrone di casa o del tuo vicino (come allagare accidentalmente il tuo appartamento), questo copre le spese mediche, i costi di riparazione e le spese legali.';
+      'Le polizze SingleKey includono fino a \$1,000,000 di responsabilità per lesioni personali e \$100,000 di danni materiali. Se un ospite si ferisce a casa tua, o se causi accidentalmente danni ai beni del tuo padrone di casa o del tuo vicino (come allagare accidentalmente il tuo appartamento), questo copre le spese mediche, i costi di riparazione e le spese legali.';
 
   @override
   String get insuranceInfoFaqDeductibleTitle => 'Come funziona la franchigia?';
 
   @override
   String get insuranceInfoFaqDeductibleDesc =>
-      'SingleKey applica una franchigia fissa di \\\$500 per tutti i livelli di copertura dei beni personali. Questo è l\'importo che paghi di tasca tua prima che l\'assicurazione copra il resto. Non c\'è franchigia per i sinistri di lesioni personali, danni materiali o pagamenti medici.';
+      'SingleKey applica una franchigia fissa di \$500 per tutti i livelli di copertura dei beni personali. Questo è l\'importo che paghi di tasca tua prima che l\'assicurazione copra il resto. Non c\'è franchigia per i sinistri di lesioni personali, danni materiali o pagamenti medici.';
 
   @override
   String get insurancePaymentTitle => 'Pagamento';
@@ -7036,7 +7036,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get tenantStopsPayingRentBody =>
-      'Il nostro Programma di Garanzia dell\'Affitto assicura che i proprietari ricevano i pagamenti dell\'affitto anche se l\'inquilino è inadempiente, coprendo fino a \\\$50.000 di affitti persi e spese legali.';
+      'Il nostro Programma di Garanzia dell\'Affitto assicura che i proprietari ricevano i pagamenti dell\'affitto anche se l\'inquilino è inadempiente, coprendo fino a \$50.000 di affitti persi e spese legali.';
 
   @override
   String get tenantStopsPayingRentQuestion =>
@@ -12666,7 +12666,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get offerInfoDecline => 'Rifiuta';
 
   @override
-  String get offerInfoDepositsPrePaymentsTitle => '6.000,00 CA \\\$';
+  String get offerInfoDepositsPrePaymentsTitle => '6.000,00 CA \$';
 
   @override
   String get offerInfoDepositsPrepayments => 'Depositi e pagamenti anticipati';
@@ -12894,21 +12894,21 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get offerTermsSection2Title =>
-      'Procedendo con questa locazione, accetti un canone mensile di 3.000 CA \\\$, pagabile il 1° giorno di ogni mese, con 6.000 CA \\\$ di affitto prepagato richiesti all\'inizio del contratto. La durata della locazione inizia il 15 maggio 2024 e terminerà il 30 aprile 2025. Questa locazione include due posti auto e un\'unità deposito/armadietto. Le seguenti utenze sono incluse e coperte come parte della locazione: elettricità (85%), acqua (50%), gas (60%), serbatoio dell\'acqua calda (80%), internet (100%) e TV via cavo (0%). Accettando questi termini, riconosci la responsabilità per il pagamento puntuale dell\'affitto e accetti i limiti di copertura specificati per le utenze incluse.';
+      'Procedendo con questa locazione, accetti un canone mensile di 3.000 CA \$, pagabile il 1° giorno di ogni mese, con 6.000 CA \$ di affitto prepagato richiesti all\'inizio del contratto. La durata della locazione inizia il 15 maggio 2024 e terminerà il 30 aprile 2025. Questa locazione include due posti auto e un\'unità deposito/armadietto. Le seguenti utenze sono incluse e coperte come parte della locazione: elettricità (85%), acqua (50%), gas (60%), serbatoio dell\'acqua calda (80%), internet (100%) e TV via cavo (0%). Accettando questi termini, riconosci la responsabilità per il pagamento puntuale dell\'affitto e accetti i limiti di copertura specificati per le utenze incluse.';
 
   @override
   String get offerTermsSection3Content => 'Contenuto sezione 3 dei termini';
 
   @override
   String get offerTermsSection3Title =>
-      ') entro ventiquattro (24) ore dall\'accettazione dell\'accordo da parte del proprietario. L\'inquilino accetta inoltre di pagare 3.000,00 CA \\\$ come affitto del primo mese non oltre tre (3) giorni di calendario dopo l\'accettazione dell\'accordo da parte del proprietario. Se la data di inizio della locazione è anteriore al 20° giorno di calendario del mese, non è richiesto alcun affitto proporzionale aggiuntivo. Tuttavia, se la data di inizio cade il o dopo il 20° giorno di calendario del mese, l\'inquilino accetta di pagare un affitto proporzionale aggiuntivo di 1479,45 CA \\\$ per i giorni rimanenti di quel mese. L\'inquilino offre volontariamente di effettuare un pagamento anticipato di 6.000,00 CA \\\$ da applicare agli ultimi mesi di affitto, oltre all\'affitto del primo mese e dell\'ultimo mese, e riconosce che questo pagamento anticipato non è stato richiesto, preteso o raccomandato dal proprietario o dai suoi agenti. Infine, l\'inquilino accetta di pagare un deposito chiavi rimborsabile di 250,00 CA \\\$ per coprire il costo di sostituzione di eventuali chiavi, dispositivi di accesso remoto o tessere di accesso qualora non vengano restituiti al proprietario al termine della locazione.';
+      ') entro ventiquattro (24) ore dall\'accettazione dell\'accordo da parte del proprietario. L\'inquilino accetta inoltre di pagare 3.000,00 CA \$ come affitto del primo mese non oltre tre (3) giorni di calendario dopo l\'accettazione dell\'accordo da parte del proprietario. Se la data di inizio della locazione è anteriore al 20° giorno di calendario del mese, non è richiesto alcun affitto proporzionale aggiuntivo. Tuttavia, se la data di inizio cade il o dopo il 20° giorno di calendario del mese, l\'inquilino accetta di pagare un affitto proporzionale aggiuntivo di 1479,45 CA \$ per i giorni rimanenti di quel mese. L\'inquilino offre volontariamente di effettuare un pagamento anticipato di 6.000,00 CA \$ da applicare agli ultimi mesi di affitto, oltre all\'affitto del primo mese e dell\'ultimo mese, e riconosce che questo pagamento anticipato non è stato richiesto, preteso o raccomandato dal proprietario o dai suoi agenti. Infine, l\'inquilino accetta di pagare un deposito chiavi rimborsabile di 250,00 CA \$ per coprire il costo di sostituzione di eventuali chiavi, dispositivi di accesso remoto o tessere di accesso qualora non vengano restituiti al proprietario al termine della locazione.';
 
   @override
   String get offerTermsSection4Content => 'Contenuto sezione 4 dei termini';
 
   @override
   String get offerTermsSection4Title =>
-      'Una volta firmato dall\'inquilino, il presente accordo è irrevocabile da parte dell\'inquilino per un periodo di tre (3) giorni di calendario. Firmando il presente accordo, l\'inquilino formula un\'offerta vincolante per stipulare un contratto di locazione formale con il proprietario per i locali in locazione, utilizzando il modulo standard di locazione approvato dalla Provincia dell\'Ontario, insieme ai termini e alle condizioni aggiuntivi di Revun. Il modulo standard di locazione e i termini e condizioni di Revun sono a disposizione dell\'inquilino su richiesta. Firmando il presente accordo, l\'inquilino garantisce che tutte le informazioni fornite sono accurate e riflettono la sua situazione finanziaria alla data della firma. L\'inquilino garantisce inoltre che non vi sono procedure fallimentari in corso o previste. L\'inquilino è tenuto a pagare il deposito dell\'affitto dell\'ultimo mese e a firmare il contratto di locazione solo se l\'offerta viene accettata dal proprietario. Obblighi dell\'inquilino: L\'inquilino riconosce i seguenti obblighi e tempistiche per la conformità, a condizione che l\'offerta sia accettata dal proprietario: Obblighi da adempiere entro 1 giorno di calendario dall\'accettazione: 1. Pagamento dell\'affitto dell\'ultimo mese. 2. Firma del modulo standard di locazione, inclusi i termini e le condizioni di Revun. Obblighi da adempiere entro 3 giorni di calendario dall\'accettazione: 1. Pagamento dell\'affitto del primo mese e di eventuali mesi aggiuntivi di affitto offerti volontariamente nella sezione 2 del presente accordo. 2. Pagamento di un deposito chiavi rimborsabile di \\\$250,00. 3. Presentazione di tutti i documenti giustificativi, inclusa la documentazione verificabile del reddito, come indicato nella nostra sezione \"I miei dettagli\". 4. Prova dell\'assicurazione dell\'inquilino sui locali in locazione. 5. Prova di tutti i trasferimenti di utenze applicabili. Il mancato adempimento di uno qualsiasi di questi obblighi costituirà una violazione sostanziale del presente accordo. Violazione sostanziale e conseguenze: Una violazione sostanziale si verifica se l\'inquilino: 1. Non fornisce i documenti giustificativi richiesti entro i tempi specificati o se i documenti forniti non corrispondono al reddito o al punteggio di credito dichiarato. 2. Non adempie agli obblighi indicati nel presente accordo entro i tempi stabiliti. 3. Fornisce informazioni inesatte o incomplete sulla propria situazione finanziaria o idoneità. Conseguenze di una violazione sostanziale: 1. L\'inquilino perde il diritto al possesso dei locali in locazione. 2. L\'inquilino è responsabile dei danni, che includono una penale pari a una (1) mensilità di affitto, come indicato nella Sezione 2, e una commissione di attivazione di \\\$195. Tutte le commissioni sono soggette a HST. 3. Eventuali importi già pagati dall\'inquilino, inclusi i depositi, possono essere trattenuti da Revun per coprire i costi amministrativi e i danni sostenuti dal proprietario e/o da Revun. Inoltre, se i locali in locazione non possono essere riaffittati entro la data di inizio della locazione proposta o all\'importo di affitto originale, l\'inquilino sarà responsabile di risarcire il proprietario per qualsiasi perdita di reddito risultante. Diritto di sostituire un inquilino: in caso di violazione sostanziale, l\'inquilino ha il diritto di proporre un inquilino sostitutivo, a condizione che l\'inquilino sostitutivo soddisfi o superi le qualifiche dell\'inquilino originale in termini di reddito mensile e punteggio di credito, come stabilito nel presente accordo. L\'accettazione dell\'inquilino sostitutivo è soggetta alla sola discrezione e all\'approvazione scritta del proprietario. Firmando il presente accordo, l\'inquilino accetta i termini sopra indicati e riconosce i propri obblighi e responsabilità in caso di non conformità o violazione.';
+      'Una volta firmato dall\'inquilino, il presente accordo è irrevocabile da parte dell\'inquilino per un periodo di tre (3) giorni di calendario. Firmando il presente accordo, l\'inquilino formula un\'offerta vincolante per stipulare un contratto di locazione formale con il proprietario per i locali in locazione, utilizzando il modulo standard di locazione approvato dalla Provincia dell\'Ontario, insieme ai termini e alle condizioni aggiuntivi di Revun. Il modulo standard di locazione e i termini e condizioni di Revun sono a disposizione dell\'inquilino su richiesta. Firmando il presente accordo, l\'inquilino garantisce che tutte le informazioni fornite sono accurate e riflettono la sua situazione finanziaria alla data della firma. L\'inquilino garantisce inoltre che non vi sono procedure fallimentari in corso o previste. L\'inquilino è tenuto a pagare il deposito dell\'affitto dell\'ultimo mese e a firmare il contratto di locazione solo se l\'offerta viene accettata dal proprietario. Obblighi dell\'inquilino: L\'inquilino riconosce i seguenti obblighi e tempistiche per la conformità, a condizione che l\'offerta sia accettata dal proprietario: Obblighi da adempiere entro 1 giorno di calendario dall\'accettazione: 1. Pagamento dell\'affitto dell\'ultimo mese. 2. Firma del modulo standard di locazione, inclusi i termini e le condizioni di Revun. Obblighi da adempiere entro 3 giorni di calendario dall\'accettazione: 1. Pagamento dell\'affitto del primo mese e di eventuali mesi aggiuntivi di affitto offerti volontariamente nella sezione 2 del presente accordo. 2. Pagamento di un deposito chiavi rimborsabile di \$250,00. 3. Presentazione di tutti i documenti giustificativi, inclusa la documentazione verificabile del reddito, come indicato nella nostra sezione \"I miei dettagli\". 4. Prova dell\'assicurazione dell\'inquilino sui locali in locazione. 5. Prova di tutti i trasferimenti di utenze applicabili. Il mancato adempimento di uno qualsiasi di questi obblighi costituirà una violazione sostanziale del presente accordo. Violazione sostanziale e conseguenze: Una violazione sostanziale si verifica se l\'inquilino: 1. Non fornisce i documenti giustificativi richiesti entro i tempi specificati o se i documenti forniti non corrispondono al reddito o al punteggio di credito dichiarato. 2. Non adempie agli obblighi indicati nel presente accordo entro i tempi stabiliti. 3. Fornisce informazioni inesatte o incomplete sulla propria situazione finanziaria o idoneità. Conseguenze di una violazione sostanziale: 1. L\'inquilino perde il diritto al possesso dei locali in locazione. 2. L\'inquilino è responsabile dei danni, che includono una penale pari a una (1) mensilità di affitto, come indicato nella Sezione 2, e una commissione di attivazione di \$195. Tutte le commissioni sono soggette a HST. 3. Eventuali importi già pagati dall\'inquilino, inclusi i depositi, possono essere trattenuti da Revun per coprire i costi amministrativi e i danni sostenuti dal proprietario e/o da Revun. Inoltre, se i locali in locazione non possono essere riaffittati entro la data di inizio della locazione proposta o all\'importo di affitto originale, l\'inquilino sarà responsabile di risarcire il proprietario per qualsiasi perdita di reddito risultante. Diritto di sostituire un inquilino: in caso di violazione sostanziale, l\'inquilino ha il diritto di proporre un inquilino sostitutivo, a condizione che l\'inquilino sostitutivo soddisfi o superi le qualifiche dell\'inquilino originale in termini di reddito mensile e punteggio di credito, come stabilito nel presente accordo. L\'accettazione dell\'inquilino sostitutivo è soggetta alla sola discrezione e all\'approvazione scritta del proprietario. Firmando il presente accordo, l\'inquilino accetta i termini sopra indicati e riconosce i propri obblighi e responsabilità in caso di non conformità o violazione.';
 
   @override
   String get offerTermsSection5Content => 'Contenuto sezione 5 dei termini';
@@ -13562,7 +13562,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get inviteTenantTermsObligation3DaysItem2 =>
-      'Pagamento di un deposito cauzionale per le chiavi rimborsabile di \\\$250.00. \\n';
+      'Pagamento di un deposito cauzionale per le chiavi rimborsabile di \$250.00. \\n';
 
   @override
   String get inviteTenantTermsObligation3DaysItem3 =>
@@ -13609,11 +13609,11 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get inviteTenantTermsSection2BodyFull =>
-      'Procedendo con questo affitto, accetti un canone mensile di CA \\\$3,000, pagabile il 1° giorno di ogni mese, con CA \\\$6,000 di affitto prepagato richiesto all\'inizio del contratto di locazione. La durata della locazione inizia il May 15, 2024 e terminerà il April 30, 2025. Questo affitto include due posti auto e un\'unità di deposito/armadietto.\\n\\n\\nLe seguenti utenze sono incluse e coperte come parte della locazione: elettricità (85%), acqua (50%), gas (60%), serbatoio dell\'acqua calda (80%), internet (100%) e TV via cavo (0%). Accettando questi termini, riconosci la responsabilità dei pagamenti puntuali dell\'affitto e accetti i limiti di copertura specificati per le utenze incluse.';
+      'Procedendo con questo affitto, accetti un canone mensile di CA \$3,000, pagabile il 1° giorno di ogni mese, con CA \$6,000 di affitto prepagato richiesto all\'inizio del contratto di locazione. La durata della locazione inizia il May 15, 2024 e terminerà il April 30, 2025. Questo affitto include due posti auto e un\'unità di deposito/armadietto.\\n\\n\\nLe seguenti utenze sono incluse e coperte come parte della locazione: elettricità (85%), acqua (50%), gas (60%), serbatoio dell\'acqua calda (80%), internet (100%) e TV via cavo (0%). Accettando questi termini, riconosci la responsabilità dei pagamenti puntuali dell\'affitto e accetti i limiti di copertura specificati per le utenze incluse.';
 
   @override
   String get inviteTenantTermsSection2BodyShort =>
-      'Procedendo con questo affitto, accetti un canone mensile di CA \\\$3,000, pagabile il 1° giorno di ogni mese, con CA \\\$6,000 di canone prepagato richiesto all\'inizio del contratto di locazione. La durata della locazione inizia il May 15, 2024 e terminerà il April 30, 2025. Questo affitto include due posti auto e un\'unità di deposito/armadietto.\\nLe seguenti utenze sono incluse e \\n\\n\\n';
+      'Procedendo con questo affitto, accetti un canone mensile di CA \$3,000, pagabile il 1° giorno di ogni mese, con CA \$6,000 di canone prepagato richiesto all\'inizio del contratto di locazione. La durata della locazione inizia il May 15, 2024 e terminerà il April 30, 2025. Questo affitto include due posti auto e un\'unità di deposito/armadietto.\\nLe seguenti utenze sono incluse e \\n\\n\\n';
 
   @override
   String get inviteTenantTermsSection2Title =>
@@ -13621,7 +13621,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get inviteTenantTermsSection3Body =>
-      'L\'inquilino accetta di pagare CA \\\$3,000.00 come affitto dell\'ultimo mese (la \'cauzione\') entro ventiquattro (24) ore dall\'accettazione dell\'accordo da parte del proprietario. L\'inquilino accetta inoltre di pagare CA \\\$3,000.00 come affitto del primo mese non oltre tre (3) giorni di calendario dopo che l\'accordo è stato accettato dal proprietario. Se la data di inizio della locazione è precedente al 20° giorno di calendario del mese, non è richiesto alcun affitto proporzionale aggiuntivo. Tuttavia, se la data di inizio cade il 20° giorno di calendario del mese o successivamente, l\'inquilino accetta di pagare un affitto proporzionale aggiuntivo di CA \\\$1479.45 per i giorni rimanenti di quel mese. L\'inquilino offre volontariamente di effettuare un pagamento anticipato di CA \\\$6,000.00 da applicare agli ultimi mesi di affitto, oltre all\'affitto del primo mese e all\'affitto dell\'ultimo mese, e riconosce che questo pagamento anticipato non è stato richiesto, preteso o raccomandato dal proprietario o dai suoi agenti. Infine, l\'inquilino accetta di pagare una cauzione rimborsabile per le chiavi di CA \\\$250.00 per coprire il costo di sostituzione di eventuali chiavi, dispositivi di accesso remoto o tessere di accesso se non vengono restituiti al proprietario al termine della locazione.';
+      'L\'inquilino accetta di pagare CA \$3,000.00 come affitto dell\'ultimo mese (la \'cauzione\') entro ventiquattro (24) ore dall\'accettazione dell\'accordo da parte del proprietario. L\'inquilino accetta inoltre di pagare CA \$3,000.00 come affitto del primo mese non oltre tre (3) giorni di calendario dopo che l\'accordo è stato accettato dal proprietario. Se la data di inizio della locazione è precedente al 20° giorno di calendario del mese, non è richiesto alcun affitto proporzionale aggiuntivo. Tuttavia, se la data di inizio cade il 20° giorno di calendario del mese o successivamente, l\'inquilino accetta di pagare un affitto proporzionale aggiuntivo di CA \$1479.45 per i giorni rimanenti di quel mese. L\'inquilino offre volontariamente di effettuare un pagamento anticipato di CA \$6,000.00 da applicare agli ultimi mesi di affitto, oltre all\'affitto del primo mese e all\'affitto dell\'ultimo mese, e riconosce che questo pagamento anticipato non è stato richiesto, preteso o raccomandato dal proprietario o dai suoi agenti. Infine, l\'inquilino accetta di pagare una cauzione rimborsabile per le chiavi di CA \$250.00 per coprire il costo di sostituzione di eventuali chiavi, dispositivi di accesso remoto o tessere di accesso se non vengono restituiti al proprietario al termine della locazione.';
 
   @override
   String get inviteTenantTermsSection3Title =>
@@ -14821,7 +14821,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get loanInstantOneXRentDescription =>
-      'Puoi ottenere un prestito fino a \\\$2000, ovvero 1x l\'importo del tuo affitto';
+      'Puoi ottenere un prestito fino a \$2000, ovvero 1x l\'importo del tuo affitto';
 
   @override
   String get loanInstantNoBackgroundCheckTitle =>
@@ -14856,7 +14856,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get loanFlexTwoPointFiveXRentDescription =>
-      'Puoi ottenere un prestito fino a \\\$5000, pari a 2,5x l\'importo del tuo affitto';
+      'Puoi ottenere un prestito fino a \$5000, pari a 2,5x l\'importo del tuo affitto';
 
   @override
   String get loanFlexQuickApprovalTitle => 'Approvazione rapida del prestito';
@@ -14971,11 +14971,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get loanLearnMoreRowMinPaymentLabel => 'Pagamento minimo';
 
   @override
-  String get loanLearnMoreInstantRentAmountValue => '\\\$2,000';
+  String get loanLearnMoreInstantRentAmountValue => '\$2,000';
 
   @override
-  String get loanLearnMoreInstantLoanAmountValue =>
-      '\\\$1,500 (fino a \\\$2,000)';
+  String get loanLearnMoreInstantLoanAmountValue => '\$1,500 (fino a \$2,000)';
 
   @override
   String get loanLearnMoreInstantInterestRateValue => '19%';
@@ -14984,28 +14983,28 @@ class AppLocalizationsIt extends AppLocalizations {
   String get loanLearnMoreInstantLeaseEndsInValue => '12 settimane';
 
   @override
-  String get loanLearnMoreInstantWeeklyPaymentValue => '\\\$148.75';
+  String get loanLearnMoreInstantWeeklyPaymentValue => '\$148.75';
 
   @override
-  String get loanLearnMoreInstantBiWeeklyPaymentValue => '\\\$297.50';
+  String get loanLearnMoreInstantBiWeeklyPaymentValue => '\$297.50';
 
   @override
   String get loanLearnMoreInstantRepayByValue => 'Data di fine locazione';
 
   @override
-  String get loanLearnMoreFlexRentAmountValue => '\\\$2,000';
+  String get loanLearnMoreFlexRentAmountValue => '\$2,000';
 
   @override
-  String get loanLearnMoreFlexLoanAmountValue => '\\\$3,500 (fino a \\\$5,000)';
+  String get loanLearnMoreFlexLoanAmountValue => '\$3,500 (fino a \$5,000)';
 
   @override
   String get loanLearnMoreFlexInterestRateValue => '14%';
 
   @override
-  String get loanLearnMoreFlexMinPaymentValue => '\\\$50/settimana';
+  String get loanLearnMoreFlexMinPaymentValue => '\$50/settimana';
 
   @override
-  String get loanLearnMoreFlexBiWeeklyPaymentValue => '\\\$100';
+  String get loanLearnMoreFlexBiWeeklyPaymentValue => '\$100';
 
   @override
   String get loanLearnMoreFlexRepayByValue => 'In qualsiasi momento';
@@ -16402,7 +16401,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get scheduleTourMonthlyIncome => 'Reddito mensile';
 
   @override
-  String get scheduleTourMonthlyIncomeHint => '\\\$0';
+  String get scheduleTourMonthlyIncomeHint => '\$0';
 
   @override
   String get scheduleTourGrossIncomeBeforeTaxCad =>

@@ -3074,7 +3074,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get insuranceInfoPersonalBelongingsTitle => '个人物品';
 
   @override
-  String get insuranceInfoPersonalBelongingsCoverage => '最高 \\\$15,000';
+  String get insuranceInfoPersonalBelongingsCoverage => '最高 \$15,000';
 
   @override
   String get insuranceInfoPersonalBelongingsWhat =>
@@ -3088,7 +3088,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get insuranceInfoBodilyInjuryTitle => '人身伤害责任';
 
   @override
-  String get insuranceInfoBodilyInjuryCoverage => '最高 \\\$1,000,000';
+  String get insuranceInfoBodilyInjuryCoverage => '最高 \$1,000,000';
 
   @override
   String get insuranceInfoBodilyInjuryWhat =>
@@ -3101,7 +3101,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get insuranceInfoPropertyDamageTitle => '财产损坏';
 
   @override
-  String get insuranceInfoPropertyDamageCoverage => '最高 \\\$100,000';
+  String get insuranceInfoPropertyDamageCoverage => '最高 \$100,000';
 
   @override
   String get insuranceInfoPropertyDamageWhat => '如果您意外损坏房东或邻居的物品，维修和更换费用将获得保障。';
@@ -3110,7 +3110,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get insuranceInfoMedicalPaymentsTitle => '医疗付款';
 
   @override
-  String get insuranceInfoMedicalPaymentsCoverage => '最高 \\\$10,000';
+  String get insuranceInfoMedicalPaymentsCoverage => '最高 \$10,000';
 
   @override
   String get insuranceInfoMedicalPaymentsWhat => '如果访客在您家中意外受伤，医疗费用将由您的租客保险支付。';
@@ -3119,7 +3119,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get insuranceInfoAnimalLiabilityTitle => '动物责任';
 
   @override
-  String get insuranceInfoAnimalLiabilityCoverage => '最高 \\\$100,000';
+  String get insuranceInfoAnimalLiabilityCoverage => '最高 \$100,000';
 
   @override
   String get insuranceInfoAnimalLiabilityWhat =>
@@ -3129,7 +3129,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get insuranceInfoLivingExpensesTitle => '额外生活费用';
 
   @override
-  String get insuranceInfoLivingExpensesCoverage => '最高 \\\$4,000';
+  String get insuranceInfoLivingExpensesCoverage => '最高 \$4,000';
 
   @override
   String get insuranceInfoLivingExpensesWhat =>
@@ -3144,21 +3144,21 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get insuranceInfoFaqPropertyCoverageDesc =>
-      '如果发生火灾、水损或盗窃，您将获得修理或更换个人物品（如家具、电子产品和衣物）费用的保障，最高可达您所选层级限额（\\\$0 至 \\\$15,000）。';
+      '如果发生火灾、水损或盗窃，您将获得修理或更换个人物品（如家具、电子产品和衣物）费用的保障，最高可达您所选层级限额（\$0 至 \$15,000）。';
 
   @override
   String get insuranceInfoFaqPersonalLiabilityTitle => '什么是个人责任？';
 
   @override
   String get insuranceInfoFaqPersonalLiabilityDesc =>
-      'SingleKey 保单包括最高 \\\$1,000,000 的人身伤害责任和 \\\$100,000 的财产损坏。如果客人在您家中受伤，或者您意外损坏房东或邻居的物品（例如意外淹没您的公寓），这将涵盖医疗费用、维修费用和法律费用。';
+      'SingleKey 保单包括最高 \$1,000,000 的人身伤害责任和 \$100,000 的财产损坏。如果客人在您家中受伤，或者您意外损坏房东或邻居的物品（例如意外淹没您的公寓），这将涵盖医疗费用、维修费用和法律费用。';
 
   @override
   String get insuranceInfoFaqDeductibleTitle => '免赔额如何运作？';
 
   @override
   String get insuranceInfoFaqDeductibleDesc =>
-      'SingleKey 对所有个人财产保险层级适用统一的 \\\$500 免赔额。这是保险承担其余部分之前您自付的金额。人身伤害、财产损坏或医疗付款索赔没有免赔额。';
+      'SingleKey 对所有个人财产保险层级适用统一的 \$500 免赔额。这是保险承担其余部分之前您自付的金额。人身伤害、财产损坏或医疗付款索赔没有免赔额。';
 
   @override
   String get insurancePaymentTitle => '付款';
@@ -6610,7 +6610,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get tenantStopsPayingRentBody =>
-      '我们的租金保障计划确保业主即使在租客违约时也能收到租金，最高可承担 \\\$50,000 的损失租金和法律费用。';
+      '我们的租金保障计划确保业主即使在租客违约时也能收到租金，最高可承担 \$50,000 的损失租金和法律费用。';
 
   @override
   String get tenantStopsPayingRentQuestion => '如果我的租客停止支付租金会怎样？';
@@ -11829,7 +11829,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get offerInfoDecline => '拒绝';
 
   @override
-  String get offerInfoDepositsPrePaymentsTitle => '加元 \\\$6,000.00';
+  String get offerInfoDepositsPrePaymentsTitle => '加元 \$6,000.00';
 
   @override
   String get offerInfoDepositsPrepayments => '押金与预付款';
@@ -12069,7 +12069,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get offerTermsSection4Title =>
-      '租户一经签署，本协议在三（3）个日历日内对租户不可撤销。签署本协议即表示租户向业主作出具有约束力的要约，使用安大略省批准的标准租约表格以及Revun的附加条款和条件，就所租房屋签订正式租约。标准租约表格和Revun的条款和条件可应租户要求提供。签署本协议即表示租户保证所提供的所有信息均准确无误，并反映其签署之日的财务状况。租户进一步保证没有正在进行或预期的破产程序。仅当业主接受要约时，租户才有义务支付最后一个月的租金押金并签署租约。租户的义务：在业主接受要约的前提下，租户确认以下义务和合规时限：接受后1个日历日内应履行的义务：1.支付最后一个月的租金。2.签署标准租约表格，包括Revun的条款和条件。接受后3个日历日内应履行的义务：1.支付首月租金及本协议第2节中自愿提出的任何额外月份租金。2.支付250.00\\\$的可退还钥匙押金。3.提交所有证明文件，包括我们\"我的详情\"中所述的可核实的收入证明。4.所租房屋的租户保险证明。5.所有适用的公用事业过户证明。未能履行上述任何义务即构成对本协议的重大违约。重大违约及后果：若租户出现以下情形即发生重大违约：1.未在规定时间内提供所需证明文件，或所提供的文件与所述收入或信用评分不符。2.未在规定时限内履行本协议所述义务。3.提供有关其财务状况或资格的不准确或不完整信息。重大违约的后果：1.租户丧失对所租房屋的占有权。2.租户应对损害负责，包括相当于一（1）个月租金的违约金（如第2节所述）以及195\\\$的设置费。所有费用均需缴纳HST。3.租户已支付的任何款项，包括押金，Revun可予以保留，以支付业主和/或Revun产生的管理费用和损害。此外，若所租房屋无法在拟定的租约开始日期前或按原租金额重新出租，租户应负责赔偿业主因此造成的任何收入损失。替换租户的权利：发生重大违约时，租户有权提议替换租户，前提是替换租户在月收入和信用评分方面达到或超过本协议规定的原租户资格。替换租户的接受由业主全权决定并需书面批准。签署本协议即表示租户同意上述条款，并承认其在不合规或违约情况下的义务和责任。';
+      '租户一经签署，本协议在三（3）个日历日内对租户不可撤销。签署本协议即表示租户向业主作出具有约束力的要约，使用安大略省批准的标准租约表格以及Revun的附加条款和条件，就所租房屋签订正式租约。标准租约表格和Revun的条款和条件可应租户要求提供。签署本协议即表示租户保证所提供的所有信息均准确无误，并反映其签署之日的财务状况。租户进一步保证没有正在进行或预期的破产程序。仅当业主接受要约时，租户才有义务支付最后一个月的租金押金并签署租约。租户的义务：在业主接受要约的前提下，租户确认以下义务和合规时限：接受后1个日历日内应履行的义务：1.支付最后一个月的租金。2.签署标准租约表格，包括Revun的条款和条件。接受后3个日历日内应履行的义务：1.支付首月租金及本协议第2节中自愿提出的任何额外月份租金。2.支付250.00\$的可退还钥匙押金。3.提交所有证明文件，包括我们\"我的详情\"中所述的可核实的收入证明。4.所租房屋的租户保险证明。5.所有适用的公用事业过户证明。未能履行上述任何义务即构成对本协议的重大违约。重大违约及后果：若租户出现以下情形即发生重大违约：1.未在规定时间内提供所需证明文件，或所提供的文件与所述收入或信用评分不符。2.未在规定时限内履行本协议所述义务。3.提供有关其财务状况或资格的不准确或不完整信息。重大违约的后果：1.租户丧失对所租房屋的占有权。2.租户应对损害负责，包括相当于一（1）个月租金的违约金（如第2节所述）以及195\$的设置费。所有费用均需缴纳HST。3.租户已支付的任何款项，包括押金，Revun可予以保留，以支付业主和/或Revun产生的管理费用和损害。此外，若所租房屋无法在拟定的租约开始日期前或按原租金额重新出租，租户应负责赔偿业主因此造成的任何收入损失。替换租户的权利：发生重大违约时，租户有权提议替换租户，前提是替换租户在月收入和信用评分方面达到或超过本协议规定的原租户资格。替换租户的接受由业主全权决定并需书面批准。签署本协议即表示租户同意上述条款，并承认其在不合规或违约情况下的义务和责任。';
 
   @override
   String get offerTermsSection5Content => '条款第5节内容';
@@ -12676,7 +12676,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get inviteTenantTermsObligation3DaysItem2 =>
-      '支付可退还的 \\\$250.00 钥匙押金。 \\n';
+      '支付可退还的 \$250.00 钥匙押金。 \\n';
 
   @override
   String get inviteTenantTermsObligation3DaysItem3 =>
@@ -12719,18 +12719,18 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get inviteTenantTermsSection2BodyFull =>
-      '继续此租赁即表示您同意每月租金为 CA \\\$3,000，于每月 1st 日支付，并需在租赁开始时支付 CA \\\$6,000 的预付租金。租赁期限始于 May 15, 2024，结束于 April 30, 2025。此租赁包括两个停车位和一个储物/储物柜单元。\\n\\n\\n以下公用事业作为租赁的一部分包含并涵盖在内：电力 (85%)、水 (50%)、燃气 (60%)、热水箱 (80%)、互联网 (100%) 和有线电视 (0%)。接受这些条款即表示您承认有责任按时支付租金，并同意所含公用事业指定的涵盖限额。';
+      '继续此租赁即表示您同意每月租金为 CA \$3,000，于每月 1st 日支付，并需在租赁开始时支付 CA \$6,000 的预付租金。租赁期限始于 May 15, 2024，结束于 April 30, 2025。此租赁包括两个停车位和一个储物/储物柜单元。\\n\\n\\n以下公用事业作为租赁的一部分包含并涵盖在内：电力 (85%)、水 (50%)、燃气 (60%)、热水箱 (80%)、互联网 (100%) 和有线电视 (0%)。接受这些条款即表示您承认有责任按时支付租金，并同意所含公用事业指定的涵盖限额。';
 
   @override
   String get inviteTenantTermsSection2BodyShort =>
-      '继续进行此租赁即表示您同意每月租金 CA \\\$3,000，于每月 1 日支付，并需在租赁开始时支付 CA \\\$6,000 的预付租金。租期始于 May 15, 2024，并将于 April 30, 2025 结束。此租赁包括两个停车位和一个储物/储藏柜单元。\\n以下公用事业已包含并 \\n\\n\\n';
+      '继续进行此租赁即表示您同意每月租金 CA \$3,000，于每月 1 日支付，并需在租赁开始时支付 CA \$6,000 的预付租金。租期始于 May 15, 2024，并将于 April 30, 2025 结束。此租赁包括两个停车位和一个储物/储藏柜单元。\\n以下公用事业已包含并 \\n\\n\\n';
 
   @override
   String get inviteTenantTermsSection2Title => '第 2 节 - 租赁条款';
 
   @override
   String get inviteTenantTermsSection3Body =>
-      '租户同意在业主接受协议后的二十四 (24) 小时内支付 CA \\\$3,000.00 作为最后一个月的租金（即\"押金\"）。租户进一步同意在业主接受协议后不迟于三 (3) 个日历日支付 CA \\\$3,000.00 作为第一个月的租金。如果租赁的起始日期在该月第 20 个日历日之前，则无需额外按比例计算的租金。但是，如果起始日期为该月第 20 个日历日或之后，租户同意为该月剩余天数支付额外按比例计算的租金 CA \\\$1479.45。租户自愿提出预付 CA \\\$6,000.00，用于抵扣最后几个月的租金，此外还需支付第一个月的租金和最后一个月的租金，并承认此预付款并非业主或其代理人所要求、索取或建议的。最后，租户同意支付可退还的钥匙押金 CA \\\$250.00，以支付在租赁期满时未归还给业主的任何钥匙、远程进入设备或门禁卡的更换费用。';
+      '租户同意在业主接受协议后的二十四 (24) 小时内支付 CA \$3,000.00 作为最后一个月的租金（即\"押金\"）。租户进一步同意在业主接受协议后不迟于三 (3) 个日历日支付 CA \$3,000.00 作为第一个月的租金。如果租赁的起始日期在该月第 20 个日历日之前，则无需额外按比例计算的租金。但是，如果起始日期为该月第 20 个日历日或之后，租户同意为该月剩余天数支付额外按比例计算的租金 CA \$1479.45。租户自愿提出预付 CA \$6,000.00，用于抵扣最后几个月的租金，此外还需支付第一个月的租金和最后一个月的租金，并承认此预付款并非业主或其代理人所要求、索取或建议的。最后，租户同意支付可退还的钥匙押金 CA \$250.00，以支付在租赁期满时未归还给业主的任何钥匙、远程进入设备或门禁卡的更换费用。';
 
   @override
   String get inviteTenantTermsSection3Title => '第 3 条 - 押金及预付租金';
@@ -13864,8 +13864,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get loanInstantOneXRentTitle => '您租金的 1 倍';
 
   @override
-  String get loanInstantOneXRentDescription =>
-      '您可以获得最高 \\\$2000 的贷款，即您租金金额的 1 倍';
+  String get loanInstantOneXRentDescription => '您可以获得最高 \$2000 的贷款，即您租金金额的 1 倍';
 
   @override
   String get loanInstantNoBackgroundCheckTitle => '无需背景调查';
@@ -13893,7 +13892,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get loanFlexTwoPointFiveXRentDescription =>
-      '您最多可获得 \\\$5000 的贷款，相当于您租金金额的2.5倍';
+      '您最多可获得 \$5000 的贷款，相当于您租金金额的2.5倍';
 
   @override
   String get loanFlexQuickApprovalTitle => '快速贷款审批';
@@ -13997,10 +13996,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get loanLearnMoreRowMinPaymentLabel => '最低还款';
 
   @override
-  String get loanLearnMoreInstantRentAmountValue => '\\\$2,000';
+  String get loanLearnMoreInstantRentAmountValue => '\$2,000';
 
   @override
-  String get loanLearnMoreInstantLoanAmountValue => '\\\$1,500（最高 \\\$2,000）';
+  String get loanLearnMoreInstantLoanAmountValue => '\$1,500（最高 \$2,000）';
 
   @override
   String get loanLearnMoreInstantInterestRateValue => '19%';
@@ -14009,28 +14008,28 @@ class AppLocalizationsZh extends AppLocalizations {
   String get loanLearnMoreInstantLeaseEndsInValue => '12 周';
 
   @override
-  String get loanLearnMoreInstantWeeklyPaymentValue => '\\\$148.75';
+  String get loanLearnMoreInstantWeeklyPaymentValue => '\$148.75';
 
   @override
-  String get loanLearnMoreInstantBiWeeklyPaymentValue => '\\\$297.50';
+  String get loanLearnMoreInstantBiWeeklyPaymentValue => '\$297.50';
 
   @override
   String get loanLearnMoreInstantRepayByValue => '租约结束日期';
 
   @override
-  String get loanLearnMoreFlexRentAmountValue => '\\\$2,000';
+  String get loanLearnMoreFlexRentAmountValue => '\$2,000';
 
   @override
-  String get loanLearnMoreFlexLoanAmountValue => '\\\$3,500（最高 \\\$5,000）';
+  String get loanLearnMoreFlexLoanAmountValue => '\$3,500（最高 \$5,000）';
 
   @override
   String get loanLearnMoreFlexInterestRateValue => '14%';
 
   @override
-  String get loanLearnMoreFlexMinPaymentValue => '\\\$50/周';
+  String get loanLearnMoreFlexMinPaymentValue => '\$50/周';
 
   @override
-  String get loanLearnMoreFlexBiWeeklyPaymentValue => '\\\$100';
+  String get loanLearnMoreFlexBiWeeklyPaymentValue => '\$100';
 
   @override
   String get loanLearnMoreFlexRepayByValue => '随时';
@@ -15321,7 +15320,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get scheduleTourMonthlyIncome => '月收入';
 
   @override
-  String get scheduleTourMonthlyIncomeHint => '\\\$0';
+  String get scheduleTourMonthlyIncomeHint => '\$0';
 
   @override
   String get scheduleTourGrossIncomeBeforeTaxCad => '总收入（税前）CAD';
@@ -20017,7 +20016,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get insuranceInfoPersonalBelongingsTitle => '個人物品';
 
   @override
-  String get insuranceInfoPersonalBelongingsCoverage => '最高 \\\$15,000';
+  String get insuranceInfoPersonalBelongingsCoverage => '最高 \$15,000';
 
   @override
   String get insuranceInfoPersonalBelongingsWhat =>
@@ -20031,7 +20030,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get insuranceInfoBodilyInjuryTitle => '人身傷害責任';
 
   @override
-  String get insuranceInfoBodilyInjuryCoverage => '最高 \\\$1,000,000';
+  String get insuranceInfoBodilyInjuryCoverage => '最高 \$1,000,000';
 
   @override
   String get insuranceInfoBodilyInjuryWhat =>
@@ -20044,7 +20043,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get insuranceInfoPropertyDamageTitle => '財產損壞';
 
   @override
-  String get insuranceInfoPropertyDamageCoverage => '最高 \\\$100,000';
+  String get insuranceInfoPropertyDamageCoverage => '最高 \$100,000';
 
   @override
   String get insuranceInfoPropertyDamageWhat => '如果您意外損壞房東或鄰居的物品，維修和更換費用將獲得保障。';
@@ -20053,7 +20052,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get insuranceInfoMedicalPaymentsTitle => '醫療付款';
 
   @override
-  String get insuranceInfoMedicalPaymentsCoverage => '最高 \\\$10,000';
+  String get insuranceInfoMedicalPaymentsCoverage => '最高 \$10,000';
 
   @override
   String get insuranceInfoMedicalPaymentsWhat => '如果訪客在您家中意外受傷，醫療費用將由您的租客保險支付。';
@@ -20062,7 +20061,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get insuranceInfoAnimalLiabilityTitle => '動物責任';
 
   @override
-  String get insuranceInfoAnimalLiabilityCoverage => '最高 \\\$100,000';
+  String get insuranceInfoAnimalLiabilityCoverage => '最高 \$100,000';
 
   @override
   String get insuranceInfoAnimalLiabilityWhat =>
@@ -20072,7 +20071,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get insuranceInfoLivingExpensesTitle => '額外生活費用';
 
   @override
-  String get insuranceInfoLivingExpensesCoverage => '最高 \\\$4,000';
+  String get insuranceInfoLivingExpensesCoverage => '最高 \$4,000';
 
   @override
   String get insuranceInfoLivingExpensesWhat =>
@@ -20087,21 +20086,21 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get insuranceInfoFaqPropertyCoverageDesc =>
-      '如果發生火災、水損或盜竊，您將獲得修理或更換個人物品（如家具、電子產品和衣物）費用的保障，最高可達您所選層級限額（\\\$0 至 \\\$15,000）。';
+      '如果發生火災、水損或盜竊，您將獲得修理或更換個人物品（如家具、電子產品和衣物）費用的保障，最高可達您所選層級限額（\$0 至 \$15,000）。';
 
   @override
   String get insuranceInfoFaqPersonalLiabilityTitle => '什麼是個人責任？';
 
   @override
   String get insuranceInfoFaqPersonalLiabilityDesc =>
-      'SingleKey 保單包括最高 \\\$1,000,000 的人身傷害責任和 \\\$100,000 的財產損壞。如果客人在您家中受傷，或者您意外損壞房東或鄰居的物品（例如意外淹沒您的公寓），這將涵蓋醫療費用、維修費用和法律費用。';
+      'SingleKey 保單包括最高 \$1,000,000 的人身傷害責任和 \$100,000 的財產損壞。如果客人在您家中受傷，或者您意外損壞房東或鄰居的物品（例如意外淹沒您的公寓），這將涵蓋醫療費用、維修費用和法律費用。';
 
   @override
   String get insuranceInfoFaqDeductibleTitle => '自負額如何運作？';
 
   @override
   String get insuranceInfoFaqDeductibleDesc =>
-      'SingleKey 對所有個人財產保險層級適用統一的 \\\$500 自負額。這是保險承擔其餘部分之前您自付的金額。人身傷害、財產損壞或醫療付款索賠沒有自負額。';
+      'SingleKey 對所有個人財產保險層級適用統一的 \$500 自負額。這是保險承擔其餘部分之前您自付的金額。人身傷害、財產損壞或醫療付款索賠沒有自負額。';
 
   @override
   String get insurancePaymentTitle => '付款';
@@ -23553,7 +23552,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get tenantStopsPayingRentBody =>
-      '我們的租金保障計畫確保業主即使在租客違約時也能收到租金，最高可承擔 \\\$50,000 的損失租金和法律費用。';
+      '我們的租金保障計畫確保業主即使在租客違約時也能收到租金，最高可承擔 \$50,000 的損失租金和法律費用。';
 
   @override
   String get tenantStopsPayingRentQuestion => '如果我的租客停止支付租金會怎樣？';
@@ -28772,7 +28771,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get offerInfoDecline => '拒絕';
 
   @override
-  String get offerInfoDepositsPrePaymentsTitle => '加元 \\\$6,000.00';
+  String get offerInfoDepositsPrePaymentsTitle => '加元 \$6,000.00';
 
   @override
   String get offerInfoDepositsPrepayments => '押金與預付款';
@@ -28993,7 +28992,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get offerTermsSection4Title =>
-      '租客一經簽署，本協議在三（3）個日曆日內對租客不可撤銷。簽署本協議即表示租客向業主作出具有約束力的要約，使用安大略省批准的標準租約表格以及Revun的附加條款和條件，就所租房屋簽訂正式租約。標準租約表格和Revun的條款和條件可應租客要求提供。簽署本協議即表示租客保證所提供的所有資訊均準確無誤，並反映其簽署之日的財務狀況。租客進一步保證沒有正在進行或預期的破產程序。僅當業主接受要約時，租客才有義務支付最後一個月的租金押金並簽署租約。租客的義務：在業主接受要約的前提下，租客確認以下義務和合規時限：接受後1個日曆日內應履行的義務：1.支付最後一個月的租金。2.簽署標準租約表格，包括Revun的條款和條件。接受後3個日曆日內應履行的義務：1.支付首月租金及本協議第2節中自願提出的任何額外月份租金。2.支付250.00\\\$的可退還鑰匙押金。3.提交所有證明文件，包括我們「我的詳情」中所述的可核實的收入證明。4.所租房屋的租客保險證明。5.所有適用的公用事業過戶證明。未能履行上述任何義務即構成對本協議的重大違約。重大違約及後果：若租客出現以下情形即發生重大違約：1.未在規定時間內提供所需證明文件，或所提供的文件與所述收入或信用評分不符。2.未在規定時限內履行本協議所述義務。3.提供有關其財務狀況或資格的不準確或不完整資訊。重大違約的後果：1.租客喪失對所租房屋的佔有權。2.租客應對損害負責，包括相當於一（1）個月租金的違約金（如第2節所述）以及195\\\$的設置費。所有費用均需繳納HST。3.租客已支付的任何款項，包括押金，Revun可予以保留，以支付業主和/或Revun產生的管理費用和損害。此外，若所租房屋無法在擬定的租約開始日期前或按原租金額重新出租，租客應負責賠償業主因此造成的任何收入損失。替換租客的權利：發生重大違約時，租客有權提議替換租客，前提是替換租客在月收入和信用評分方面達到或超過本協議規定的原租客資格。替換租客的接受由業主全權決定並需書面批准。簽署本協議即表示租客同意上述條款，並承認其在不合規或違約情況下的義務和責任。';
+      '租客一經簽署，本協議在三（3）個日曆日內對租客不可撤銷。簽署本協議即表示租客向業主作出具有約束力的要約，使用安大略省批准的標準租約表格以及Revun的附加條款和條件，就所租房屋簽訂正式租約。標準租約表格和Revun的條款和條件可應租客要求提供。簽署本協議即表示租客保證所提供的所有資訊均準確無誤，並反映其簽署之日的財務狀況。租客進一步保證沒有正在進行或預期的破產程序。僅當業主接受要約時，租客才有義務支付最後一個月的租金押金並簽署租約。租客的義務：在業主接受要約的前提下，租客確認以下義務和合規時限：接受後1個日曆日內應履行的義務：1.支付最後一個月的租金。2.簽署標準租約表格，包括Revun的條款和條件。接受後3個日曆日內應履行的義務：1.支付首月租金及本協議第2節中自願提出的任何額外月份租金。2.支付250.00\$的可退還鑰匙押金。3.提交所有證明文件，包括我們「我的詳情」中所述的可核實的收入證明。4.所租房屋的租客保險證明。5.所有適用的公用事業過戶證明。未能履行上述任何義務即構成對本協議的重大違約。重大違約及後果：若租客出現以下情形即發生重大違約：1.未在規定時間內提供所需證明文件，或所提供的文件與所述收入或信用評分不符。2.未在規定時限內履行本協議所述義務。3.提供有關其財務狀況或資格的不準確或不完整資訊。重大違約的後果：1.租客喪失對所租房屋的佔有權。2.租客應對損害負責，包括相當於一（1）個月租金的違約金（如第2節所述）以及195\$的設置費。所有費用均需繳納HST。3.租客已支付的任何款項，包括押金，Revun可予以保留，以支付業主和/或Revun產生的管理費用和損害。此外，若所租房屋無法在擬定的租約開始日期前或按原租金額重新出租，租客應負責賠償業主因此造成的任何收入損失。替換租客的權利：發生重大違約時，租客有權提議替換租客，前提是替換租客在月收入和信用評分方面達到或超過本協議規定的原租客資格。替換租客的接受由業主全權決定並需書面批准。簽署本協議即表示租客同意上述條款，並承認其在不合規或違約情況下的義務和責任。';
 
   @override
   String get offerTermsSection5Content => '條款第5節內容';
@@ -29600,7 +29599,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get inviteTenantTermsObligation3DaysItem2 =>
-      '支付可退還的 \\\$250.00 鑰匙押金。 \\n';
+      '支付可退還的 \$250.00 鑰匙押金。 \\n';
 
   @override
   String get inviteTenantTermsObligation3DaysItem3 =>
@@ -29643,18 +29642,18 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get inviteTenantTermsSection2BodyFull =>
-      '繼續此租賃即表示您同意每月租金為 CA \\\$3,000，於每月 1st 日支付，並需在租賃開始時支付 CA \\\$6,000 的預付租金。租賃期限始於 May 15, 2024，結束於 April 30, 2025。此租賃包括兩個停車位和一個儲物/儲物櫃單元。\\n\\n\\n以下公用事業作為租賃的一部分包含並涵蓋在內：電力 (85%)、水 (50%)、燃氣 (60%)、熱水箱 (80%)、互聯網 (100%) 及有線電視 (0%)。接受這些條款即表示您承認有責任按時支付租金，並同意所含公用事業指定的涵蓋限額。';
+      '繼續此租賃即表示您同意每月租金為 CA \$3,000，於每月 1st 日支付，並需在租賃開始時支付 CA \$6,000 的預付租金。租賃期限始於 May 15, 2024，結束於 April 30, 2025。此租賃包括兩個停車位和一個儲物/儲物櫃單元。\\n\\n\\n以下公用事業作為租賃的一部分包含並涵蓋在內：電力 (85%)、水 (50%)、燃氣 (60%)、熱水箱 (80%)、互聯網 (100%) 及有線電視 (0%)。接受這些條款即表示您承認有責任按時支付租金，並同意所含公用事業指定的涵蓋限額。';
 
   @override
   String get inviteTenantTermsSection2BodyShort =>
-      '繼續進行此租賃即表示您同意每月租金 CA \\\$3,000，於每月 1 日支付，並須在租賃開始時支付 CA \\\$6,000 的預付租金。租期始於 May 15, 2024，並將於 April 30, 2025 結束。此租賃包括兩個停車位和一個儲物/儲物櫃單元。\\n以下公用事業已包含並 \\n\\n\\n';
+      '繼續進行此租賃即表示您同意每月租金 CA \$3,000，於每月 1 日支付，並須在租賃開始時支付 CA \$6,000 的預付租金。租期始於 May 15, 2024，並將於 April 30, 2025 結束。此租賃包括兩個停車位和一個儲物/儲物櫃單元。\\n以下公用事業已包含並 \\n\\n\\n';
 
   @override
   String get inviteTenantTermsSection2Title => '第 2 節 - 租賃條款';
 
   @override
   String get inviteTenantTermsSection3Body =>
-      '租戶同意喺業主接受協議後嘅二十四 (24) 小時內支付 CA \\\$3,000.00 作為最後一個月嘅租金（即「按金」）。租戶進一步同意喺業主接受協議後唔遲過三 (3) 個日曆日支付 CA \\\$3,000.00 作為第一個月嘅租金。如果租賃嘅開始日期喺該月第 20 個日曆日之前，則無需額外按比例計算嘅租金。但係，如果開始日期喺該月第 20 個日曆日或之後，租戶同意為該月剩餘日子支付額外按比例計算嘅租金 CA \\\$1479.45。租戶自願提出預付 CA \\\$6,000.00，用嚟抵扣最後幾個月嘅租金，此外仲要支付第一個月嘅租金同最後一個月嘅租金，並承認呢筆預付款並非業主或其代理人所要求、索取或建議嘅。最後，租戶同意支付可退還嘅鎖匙按金 CA \\\$250.00，以支付喺租賃期滿時未歸還畀業主嘅任何鎖匙、遙距進入裝置或門禁卡嘅更換費用。';
+      '租戶同意喺業主接受協議後嘅二十四 (24) 小時內支付 CA \$3,000.00 作為最後一個月嘅租金（即「按金」）。租戶進一步同意喺業主接受協議後唔遲過三 (3) 個日曆日支付 CA \$3,000.00 作為第一個月嘅租金。如果租賃嘅開始日期喺該月第 20 個日曆日之前，則無需額外按比例計算嘅租金。但係，如果開始日期喺該月第 20 個日曆日或之後，租戶同意為該月剩餘日子支付額外按比例計算嘅租金 CA \$1479.45。租戶自願提出預付 CA \$6,000.00，用嚟抵扣最後幾個月嘅租金，此外仲要支付第一個月嘅租金同最後一個月嘅租金，並承認呢筆預付款並非業主或其代理人所要求、索取或建議嘅。最後，租戶同意支付可退還嘅鎖匙按金 CA \$250.00，以支付喺租賃期滿時未歸還畀業主嘅任何鎖匙、遙距進入裝置或門禁卡嘅更換費用。';
 
   @override
   String get inviteTenantTermsSection3Title => '第 3 條 - 押金及預付租金';
@@ -30779,8 +30778,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get loanInstantOneXRentTitle => '您租金的 1 倍';
 
   @override
-  String get loanInstantOneXRentDescription =>
-      '您可以獲得最高 \\\$2000 的貸款，即您租金金額的 1 倍';
+  String get loanInstantOneXRentDescription => '您可以獲得最高 \$2000 的貸款，即您租金金額的 1 倍';
 
   @override
   String get loanInstantNoBackgroundCheckTitle => '無需背景調查';
@@ -30808,7 +30806,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get loanFlexTwoPointFiveXRentDescription =>
-      '您最多可以攞到 \\\$5000 嘅貸款，相當於您租金金額嘅2.5倍';
+      '您最多可以攞到 \$5000 嘅貸款，相當於您租金金額嘅2.5倍';
 
   @override
   String get loanFlexQuickApprovalTitle => '快速貸款審批';
@@ -30912,10 +30910,10 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get loanLearnMoreRowMinPaymentLabel => '最低還款';
 
   @override
-  String get loanLearnMoreInstantRentAmountValue => '\\\$2,000';
+  String get loanLearnMoreInstantRentAmountValue => '\$2,000';
 
   @override
-  String get loanLearnMoreInstantLoanAmountValue => '\\\$1,500（最高 \\\$2,000）';
+  String get loanLearnMoreInstantLoanAmountValue => '\$1,500（最高 \$2,000）';
 
   @override
   String get loanLearnMoreInstantInterestRateValue => '19%';
@@ -30924,28 +30922,28 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get loanLearnMoreInstantLeaseEndsInValue => '12 週';
 
   @override
-  String get loanLearnMoreInstantWeeklyPaymentValue => '\\\$148.75';
+  String get loanLearnMoreInstantWeeklyPaymentValue => '\$148.75';
 
   @override
-  String get loanLearnMoreInstantBiWeeklyPaymentValue => '\\\$297.50';
+  String get loanLearnMoreInstantBiWeeklyPaymentValue => '\$297.50';
 
   @override
   String get loanLearnMoreInstantRepayByValue => '租約結束日期';
 
   @override
-  String get loanLearnMoreFlexRentAmountValue => '\\\$2,000';
+  String get loanLearnMoreFlexRentAmountValue => '\$2,000';
 
   @override
-  String get loanLearnMoreFlexLoanAmountValue => '\\\$3,500（最高 \\\$5,000）';
+  String get loanLearnMoreFlexLoanAmountValue => '\$3,500（最高 \$5,000）';
 
   @override
   String get loanLearnMoreFlexInterestRateValue => '14%';
 
   @override
-  String get loanLearnMoreFlexMinPaymentValue => '\\\$50/週';
+  String get loanLearnMoreFlexMinPaymentValue => '\$50/週';
 
   @override
-  String get loanLearnMoreFlexBiWeeklyPaymentValue => '\\\$100';
+  String get loanLearnMoreFlexBiWeeklyPaymentValue => '\$100';
 
   @override
   String get loanLearnMoreFlexRepayByValue => '隨時';
@@ -32239,7 +32237,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get scheduleTourMonthlyIncome => '月收入';
 
   @override
-  String get scheduleTourMonthlyIncomeHint => '\\\$0';
+  String get scheduleTourMonthlyIncomeHint => '\$0';
 
   @override
   String get scheduleTourGrossIncomeBeforeTaxCad => '總收入（稅前）CAD';

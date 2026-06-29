@@ -3097,7 +3097,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get insuranceInfoPersonalBelongingsTitle => '個人の所有物';
 
   @override
-  String get insuranceInfoPersonalBelongingsCoverage => '最大 \\\$15,000';
+  String get insuranceInfoPersonalBelongingsCoverage => '最大 \$15,000';
 
   @override
   String get insuranceInfoPersonalBelongingsWhat =>
@@ -3111,7 +3111,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get insuranceInfoBodilyInjuryTitle => '身体傷害賠償責任';
 
   @override
-  String get insuranceInfoBodilyInjuryCoverage => '最大 \\\$1,000,000';
+  String get insuranceInfoBodilyInjuryCoverage => '最大 \$1,000,000';
 
   @override
   String get insuranceInfoBodilyInjuryWhat =>
@@ -3125,7 +3125,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get insuranceInfoPropertyDamageTitle => '物的損害';
 
   @override
-  String get insuranceInfoPropertyDamageCoverage => '最大 \\\$100,000';
+  String get insuranceInfoPropertyDamageCoverage => '最大 \$100,000';
 
   @override
   String get insuranceInfoPropertyDamageWhat =>
@@ -3135,7 +3135,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get insuranceInfoMedicalPaymentsTitle => '医療費支払い';
 
   @override
-  String get insuranceInfoMedicalPaymentsCoverage => '最大 \\\$10,000';
+  String get insuranceInfoMedicalPaymentsCoverage => '最大 \$10,000';
 
   @override
   String get insuranceInfoMedicalPaymentsWhat =>
@@ -3145,7 +3145,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get insuranceInfoAnimalLiabilityTitle => '動物賠償責任';
 
   @override
-  String get insuranceInfoAnimalLiabilityCoverage => '最大 \\\$100,000';
+  String get insuranceInfoAnimalLiabilityCoverage => '最大 \$100,000';
 
   @override
   String get insuranceInfoAnimalLiabilityWhat =>
@@ -3155,7 +3155,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get insuranceInfoLivingExpensesTitle => '追加生活費';
 
   @override
-  String get insuranceInfoLivingExpensesCoverage => '最大 \\\$4,000';
+  String get insuranceInfoLivingExpensesCoverage => '最大 \$4,000';
 
   @override
   String get insuranceInfoLivingExpensesWhat =>
@@ -3170,21 +3170,21 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get insuranceInfoFaqPropertyCoverageDesc =>
-      '火災、水害、盗難の場合、選択したティア限度額（\\\$0～\\\$15,000）まで、個人の所有物（家具、電子機器、衣類など）の修理または交換費用が補償されます。';
+      '火災、水害、盗難の場合、選択したティア限度額（\$0～\$15,000）まで、個人の所有物（家具、電子機器、衣類など）の修理または交換費用が補償されます。';
 
   @override
   String get insuranceInfoFaqPersonalLiabilityTitle => '個人賠償責任とは？';
 
   @override
   String get insuranceInfoFaqPersonalLiabilityDesc =>
-      'SingleKeyのポリシーには、最大\\\$1,000,000の身体傷害賠償責任と\\\$100,000の物的損害が含まれます。ゲストが自宅で負傷した場合、または大家や隣人の所有物に誤って損害を与えた場合（誤ってアパートを浸水させるなど）、医療費、修理費、弁護士費用が補償されます。';
+      'SingleKeyのポリシーには、最大\$1,000,000の身体傷害賠償責任と\$100,000の物的損害が含まれます。ゲストが自宅で負傷した場合、または大家や隣人の所有物に誤って損害を与えた場合（誤ってアパートを浸水させるなど）、医療費、修理費、弁護士費用が補償されます。';
 
   @override
   String get insuranceInfoFaqDeductibleTitle => '控除額はどのように機能しますか？';
 
   @override
   String get insuranceInfoFaqDeductibleDesc =>
-      'SingleKeyは、すべての個人財産補償ティアに一律\\\$500の控除額を適用します。これは、保険が残りを補償する前にあなたが自己負担する金額です。身体傷害、物的損害、または医療費の請求には控除額はありません。';
+      'SingleKeyは、すべての個人財産補償ティアに一律\$500の控除額を適用します。これは、保険が残りを補償する前にあなたが自己負担する金額です。身体傷害、物的損害、または医療費の請求には控除額はありません。';
 
   @override
   String get insurancePaymentTitle => '支払い';
@@ -6682,7 +6682,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get tenantStopsPayingRentBody =>
-      '当社の家賃保証プログラムは、テナントが滞納した場合でもオーナーが家賃の支払いを受け取れるようにし、最大 \\\$50,000 の未払い家賃および法的費用をカバーします。';
+      '当社の家賃保証プログラムは、テナントが滞納した場合でもオーナーが家賃の支払いを受け取れるようにし、最大 \$50,000 の未払い家賃および法的費用をカバーします。';
 
   @override
   String get tenantStopsPayingRentQuestion => 'テナントが家賃を支払わなくなった場合はどうなりますか？';
@@ -11959,7 +11959,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get offerInfoDecline => '辞退';
 
   @override
-  String get offerInfoDepositsPrePaymentsTitle => 'CA \\\$6,000.00';
+  String get offerInfoDepositsPrePaymentsTitle => 'CA \$6,000.00';
 
   @override
   String get offerInfoDepositsPrepayments => '敷金と前払金';
@@ -12185,21 +12185,21 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get offerTermsSection2Title =>
-      'この賃貸を続行することにより、毎月1日に支払うCA \\\$3,000の月額家賃に同意し、賃貸開始時にCA \\\$6,000の前払い家賃が必要となります。賃貸期間は2024年5月15日に始まり、2025年4月30日に終了します。この賃貸には駐車スペース2台分と収納/ロッカー1台が含まれます。以下の光熱費が賃貸の一部として含まれ、負担されます：電気（85%）、水道（50%）、ガス（60%）、給湯タンク（80%）、インターネット（100%）、ケーブルテレビ（0%）。これらの条件に同意することにより、期日通りの家賃支払いの責任を認め、含まれる光熱費に指定された負担上限に同意します。';
+      'この賃貸を続行することにより、毎月1日に支払うCA \$3,000の月額家賃に同意し、賃貸開始時にCA \$6,000の前払い家賃が必要となります。賃貸期間は2024年5月15日に始まり、2025年4月30日に終了します。この賃貸には駐車スペース2台分と収納/ロッカー1台が含まれます。以下の光熱費が賃貸の一部として含まれ、負担されます：電気（85%）、水道（50%）、ガス（60%）、給湯タンク（80%）、インターネット（100%）、ケーブルテレビ（0%）。これらの条件に同意することにより、期日通りの家賃支払いの責任を認め、含まれる光熱費に指定された負担上限に同意します。';
 
   @override
   String get offerTermsSection3Content => '規約セクション3の内容';
 
   @override
   String get offerTermsSection3Title =>
-      '）所有者が契約を承諾してから24時間以内に。入居者はさらに、所有者が契約を承諾してから3暦日以内に、初月家賃としてCA \\\$3,000.00を支払うことに同意します。賃貸開始日がその月の20日より前の場合、追加の日割り家賃は不要です。ただし、開始日がその月の20日以降の場合、入居者はその月の残り日数分として追加の日割り家賃CA \\\$1479.45を支払うことに同意します。入居者は、初月家賃および最終月家賃に加えて、最終月の家賃に充当するためのCA \\\$6,000.00の前払いを自発的に申し出るものとし、この前払いが所有者またはその代理人によって要求、要請、または推奨されたものではないことを認めます。最後に、入居者は、賃貸終了時に鍵、リモート入室装置、またはアクセスカードが所有者に返却されない場合の交換費用を賄うため、返金可能な鍵のデポジットCA \\\$250.00を支払うことに同意します。';
+      '）所有者が契約を承諾してから24時間以内に。入居者はさらに、所有者が契約を承諾してから3暦日以内に、初月家賃としてCA \$3,000.00を支払うことに同意します。賃貸開始日がその月の20日より前の場合、追加の日割り家賃は不要です。ただし、開始日がその月の20日以降の場合、入居者はその月の残り日数分として追加の日割り家賃CA \$1479.45を支払うことに同意します。入居者は、初月家賃および最終月家賃に加えて、最終月の家賃に充当するためのCA \$6,000.00の前払いを自発的に申し出るものとし、この前払いが所有者またはその代理人によって要求、要請、または推奨されたものではないことを認めます。最後に、入居者は、賃貸終了時に鍵、リモート入室装置、またはアクセスカードが所有者に返却されない場合の交換費用を賄うため、返金可能な鍵のデポジットCA \$250.00を支払うことに同意します。';
 
   @override
   String get offerTermsSection4Content => '規約セクション4の内容';
 
   @override
   String get offerTermsSection4Title =>
-      '入居者が署名すると、本契約は3暦日間、入居者にとって撤回不能となります。本契約に署名することにより、入居者は、オンタリオ州が承認した標準賃貸借契約書式およびRevunの追加利用規約を用いて、賃貸物件について所有者と正式な賃貸借契約を締結する拘束力のあるオファーを行います。標準賃貸借契約書式およびRevunの利用規約は、要求に応じて入居者に提供されます。本契約に署名することにより、入居者は、提供されたすべての情報が正確であり、署名日時点での財務状況を反映していることを保証します。入居者はさらに、破産手続きが進行中または予定されていないことを保証します。入居者は、オファーが所有者に承諾された場合にのみ、最終月の家賃デポジットを支払い、賃貸借契約に署名する義務を負います。入居者の義務：入居者は、オファーが所有者に承諾されることを条件として、以下の義務および履行期限を承認します。承諾後1暦日以内に履行すべき義務：1.最終月家賃の支払い。2.Revunの利用規約を含む標準賃貸借契約書式への署名。承諾後3暦日以内に履行すべき義務：1.初月家賃および本契約第2条で自発的に提供された追加月家賃の支払い。2.返金可能な\\\$250.00の鍵デポジットの支払い。3.「マイ詳細」に記載されているとおり、検証可能な収入証明を含むすべての裏付け書類の提出。4.賃貸物件に関する入居者保険の証明。5.該当するすべての公共料金の名義変更の証明。これらの義務のいずれかを履行しない場合、本契約の重大な違反を構成します。重大な違反とその結果：以下の場合に重大な違反が発生します。入居者が：1.指定された期限内に必要な裏付け書類を提出しない、または提出された書類が申告された収入もしくは信用スコアと一致しない。2.規定された期限内に本契約に記載された義務を履行しない。3.財務状況または資格に関して不正確または不完全な情報を提供する。重大な違反の結果：1.入居者は賃貸物件の占有権を喪失します。2.入居者は、第2条に記載された1か月分の家賃に相当する違約金および\\\$195の設定料を含む損害について責任を負います。すべての料金にはHSTが課されます。3.入居者がすでに支払った金額（デポジットを含む）は、所有者および/またはRevunに生じた管理費用および損害を補填するため、Revunが保持する場合があります。さらに、賃貸物件が提案された賃貸開始日までに、または当初の賃料で再賃貸できない場合、入居者はその結果生じる収入損失について所有者に補償する責任を負います。入居者を交代させる権利：重大な違反が発生した場合、入居者は、交代入居者が本契約に定める月収および信用スコアの点で当初の入居者の資格を満たすか上回ることを条件として、交代入居者を提案する権利を有します。交代入居者の承諾は、所有者の単独の裁量および書面による承認に従います。本契約に署名することにより、入居者は上記の条件に同意し、不履行または違反の場合の義務および責任を承認します。';
+      '入居者が署名すると、本契約は3暦日間、入居者にとって撤回不能となります。本契約に署名することにより、入居者は、オンタリオ州が承認した標準賃貸借契約書式およびRevunの追加利用規約を用いて、賃貸物件について所有者と正式な賃貸借契約を締結する拘束力のあるオファーを行います。標準賃貸借契約書式およびRevunの利用規約は、要求に応じて入居者に提供されます。本契約に署名することにより、入居者は、提供されたすべての情報が正確であり、署名日時点での財務状況を反映していることを保証します。入居者はさらに、破産手続きが進行中または予定されていないことを保証します。入居者は、オファーが所有者に承諾された場合にのみ、最終月の家賃デポジットを支払い、賃貸借契約に署名する義務を負います。入居者の義務：入居者は、オファーが所有者に承諾されることを条件として、以下の義務および履行期限を承認します。承諾後1暦日以内に履行すべき義務：1.最終月家賃の支払い。2.Revunの利用規約を含む標準賃貸借契約書式への署名。承諾後3暦日以内に履行すべき義務：1.初月家賃および本契約第2条で自発的に提供された追加月家賃の支払い。2.返金可能な\$250.00の鍵デポジットの支払い。3.「マイ詳細」に記載されているとおり、検証可能な収入証明を含むすべての裏付け書類の提出。4.賃貸物件に関する入居者保険の証明。5.該当するすべての公共料金の名義変更の証明。これらの義務のいずれかを履行しない場合、本契約の重大な違反を構成します。重大な違反とその結果：以下の場合に重大な違反が発生します。入居者が：1.指定された期限内に必要な裏付け書類を提出しない、または提出された書類が申告された収入もしくは信用スコアと一致しない。2.規定された期限内に本契約に記載された義務を履行しない。3.財務状況または資格に関して不正確または不完全な情報を提供する。重大な違反の結果：1.入居者は賃貸物件の占有権を喪失します。2.入居者は、第2条に記載された1か月分の家賃に相当する違約金および\$195の設定料を含む損害について責任を負います。すべての料金にはHSTが課されます。3.入居者がすでに支払った金額（デポジットを含む）は、所有者および/またはRevunに生じた管理費用および損害を補填するため、Revunが保持する場合があります。さらに、賃貸物件が提案された賃貸開始日までに、または当初の賃料で再賃貸できない場合、入居者はその結果生じる収入損失について所有者に補償する責任を負います。入居者を交代させる権利：重大な違反が発生した場合、入居者は、交代入居者が本契約に定める月収および信用スコアの点で当初の入居者の資格を満たすか上回ることを条件として、交代入居者を提案する権利を有します。交代入居者の承諾は、所有者の単独の裁量および書面による承認に従います。本契約に署名することにより、入居者は上記の条件に同意し、不履行または違反の場合の義務および責任を承認します。';
 
   @override
   String get offerTermsSection5Content => '規約セクション5の内容';
@@ -12809,7 +12809,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get inviteTenantTermsObligation3DaysItem2 =>
-      '返金可能な \\\$250.00 の鍵デポジットの支払い。 \\n';
+      '返金可能な \$250.00 の鍵デポジットの支払い。 \\n';
 
   @override
   String get inviteTenantTermsObligation3DaysItem3 =>
@@ -12853,18 +12853,18 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get inviteTenantTermsSection2BodyFull =>
-      'この賃貸を続行することにより、毎月の賃料 CA \\\$3,000 に同意するものとし、毎月 1st 日に支払うものとし、賃貸借開始時に CA \\\$6,000 の前払い賃料が必要となります。賃貸借期間は May 15, 2024 に始まり、April 30, 2025 に終了します。この賃貸には駐車スペース2台分と収納/ロッカーユニット1台が含まれます。\\n\\n\\n以下の公共料金は賃貸借の一部として含まれ、カバーされます：電気 (85%)、水道 (50%)、ガス (60%)、給湯タンク (80%)、インターネット (100%)、ケーブルテレビ (0%)。これらの条件に同意することにより、あなたは賃料の期日通りの支払いの責任を認め、含まれる公共料金について指定されたカバー限度に同意するものとします。';
+      'この賃貸を続行することにより、毎月の賃料 CA \$3,000 に同意するものとし、毎月 1st 日に支払うものとし、賃貸借開始時に CA \$6,000 の前払い賃料が必要となります。賃貸借期間は May 15, 2024 に始まり、April 30, 2025 に終了します。この賃貸には駐車スペース2台分と収納/ロッカーユニット1台が含まれます。\\n\\n\\n以下の公共料金は賃貸借の一部として含まれ、カバーされます：電気 (85%)、水道 (50%)、ガス (60%)、給湯タンク (80%)、インターネット (100%)、ケーブルテレビ (0%)。これらの条件に同意することにより、あなたは賃料の期日通りの支払いの責任を認め、含まれる公共料金について指定されたカバー限度に同意するものとします。';
 
   @override
   String get inviteTenantTermsSection2BodyShort =>
-      'この賃貸を進めることにより、毎月 1 日に支払われる月額家賃 CA \\\$3,000 に同意し、賃貸開始時に CA \\\$6,000 の前払い家賃が必要となります。賃貸期間は May 15, 2024 に始まり、April 30, 2025 に終了します。この賃貸には 2 つの駐車スペースと 1 つの収納/ロッカーユニットが含まれます。\\n以下の公共料金が含まれており \\n\\n\\n';
+      'この賃貸を進めることにより、毎月 1 日に支払われる月額家賃 CA \$3,000 に同意し、賃貸開始時に CA \$6,000 の前払い家賃が必要となります。賃貸期間は May 15, 2024 に始まり、April 30, 2025 に終了します。この賃貸には 2 つの駐車スペースと 1 つの収納/ロッカーユニットが含まれます。\\n以下の公共料金が含まれており \\n\\n\\n';
 
   @override
   String get inviteTenantTermsSection2Title => 'セクション 2 - 賃貸条件';
 
   @override
   String get inviteTenantTermsSection3Body =>
-      'テナントは、所有者が契約を承諾してから二十四 (24) 時間以内に、最後の月の家賃（「敷金」）として CA \\\$3,000.00 を支払うことに同意します。テナントはさらに、所有者が契約を承諾してから三 (3) 暦日以内に、最初の月の家賃として CA \\\$3,000.00 を支払うことに同意します。賃貸の開始日がその月の第20暦日より前である場合、追加の日割り家賃は不要です。ただし、開始日がその月の第20暦日以降に当たる場合、テナントはその月の残りの日数について追加の日割り家賃 CA \\\$1479.45 を支払うことに同意します。テナントは、最初の月の家賃および最後の月の家賃に加えて、最後の数か月の家賃に充当される CA \\\$6,000.00 の前払いを自発的に申し出るものとし、この前払いが所有者またはその代理人によって要求、請求、または推奨されたものではないことを認めます。最後に、テナントは、賃貸終了時に所有者に返却されなかった鍵、リモート入室装置、またはアクセスカードの交換費用を補填するため、返金可能な鍵の敷金 CA \\\$250.00 を支払うことに同意します。';
+      'テナントは、所有者が契約を承諾してから二十四 (24) 時間以内に、最後の月の家賃（「敷金」）として CA \$3,000.00 を支払うことに同意します。テナントはさらに、所有者が契約を承諾してから三 (3) 暦日以内に、最初の月の家賃として CA \$3,000.00 を支払うことに同意します。賃貸の開始日がその月の第20暦日より前である場合、追加の日割り家賃は不要です。ただし、開始日がその月の第20暦日以降に当たる場合、テナントはその月の残りの日数について追加の日割り家賃 CA \$1479.45 を支払うことに同意します。テナントは、最初の月の家賃および最後の月の家賃に加えて、最後の数か月の家賃に充当される CA \$6,000.00 の前払いを自発的に申し出るものとし、この前払いが所有者またはその代理人によって要求、請求、または推奨されたものではないことを認めます。最後に、テナントは、賃貸終了時に所有者に返却されなかった鍵、リモート入室装置、またはアクセスカードの交換費用を補填するため、返金可能な鍵の敷金 CA \$250.00 を支払うことに同意します。';
 
   @override
   String get inviteTenantTermsSection3Title => '第 3 条 - 敷金および前払い家賃';
@@ -14012,7 +14012,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get loanInstantOneXRentDescription =>
-      '家賃額の1倍にあたる最大 \\\$2000 のローンを受けられます';
+      '家賃額の1倍にあたる最大 \$2000 のローンを受けられます';
 
   @override
   String get loanInstantNoBackgroundCheckTitle => 'バックグラウンドチェックなし';
@@ -14041,7 +14041,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get loanFlexTwoPointFiveXRentDescription =>
-      '家賃額の2.5倍にあたる最大 \\\$5000 のローンを利用できます';
+      '家賃額の2.5倍にあたる最大 \$5000 のローンを利用できます';
 
   @override
   String get loanFlexQuickApprovalTitle => '迅速なローン審査';
@@ -14147,10 +14147,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get loanLearnMoreRowMinPaymentLabel => '最低支払額';
 
   @override
-  String get loanLearnMoreInstantRentAmountValue => '\\\$2,000';
+  String get loanLearnMoreInstantRentAmountValue => '\$2,000';
 
   @override
-  String get loanLearnMoreInstantLoanAmountValue => '\\\$1,500（最大 \\\$2,000）';
+  String get loanLearnMoreInstantLoanAmountValue => '\$1,500（最大 \$2,000）';
 
   @override
   String get loanLearnMoreInstantInterestRateValue => '19%';
@@ -14159,28 +14159,28 @@ class AppLocalizationsJa extends AppLocalizations {
   String get loanLearnMoreInstantLeaseEndsInValue => '12 週間';
 
   @override
-  String get loanLearnMoreInstantWeeklyPaymentValue => '\\\$148.75';
+  String get loanLearnMoreInstantWeeklyPaymentValue => '\$148.75';
 
   @override
-  String get loanLearnMoreInstantBiWeeklyPaymentValue => '\\\$297.50';
+  String get loanLearnMoreInstantBiWeeklyPaymentValue => '\$297.50';
 
   @override
   String get loanLearnMoreInstantRepayByValue => 'リース終了日';
 
   @override
-  String get loanLearnMoreFlexRentAmountValue => '\\\$2,000';
+  String get loanLearnMoreFlexRentAmountValue => '\$2,000';
 
   @override
-  String get loanLearnMoreFlexLoanAmountValue => '\\\$3,500（最大 \\\$5,000）';
+  String get loanLearnMoreFlexLoanAmountValue => '\$3,500（最大 \$5,000）';
 
   @override
   String get loanLearnMoreFlexInterestRateValue => '14%';
 
   @override
-  String get loanLearnMoreFlexMinPaymentValue => '\\\$50/週';
+  String get loanLearnMoreFlexMinPaymentValue => '\$50/週';
 
   @override
-  String get loanLearnMoreFlexBiWeeklyPaymentValue => '\\\$100';
+  String get loanLearnMoreFlexBiWeeklyPaymentValue => '\$100';
 
   @override
   String get loanLearnMoreFlexRepayByValue => 'いつでも';
@@ -15501,7 +15501,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get scheduleTourMonthlyIncome => '月収';
 
   @override
-  String get scheduleTourMonthlyIncomeHint => '\\\$0';
+  String get scheduleTourMonthlyIncomeHint => '\$0';
 
   @override
   String get scheduleTourGrossIncomeBeforeTaxCad => '総収入（税引前）CAD';

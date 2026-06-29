@@ -1,14 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/app_pages/invite_to_tour/add_new_user_view.dart';
 import 'package:revun/app_pages/invite_to_tour/choose_from_contacts_view.dart';
 import 'package:revun/app_pages/invite_to_tour/find_existing_user_view.dart';
 import 'package:revun/app_pages/invite_to_tour/widgets/invite_option_tile.dart';
-import 'package:revun/app_pages/invite_to_tour/widgets/share_invite_sheet.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
+import 'package:revun/services/chottu_link_service.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
+import 'package:share_plus/share_plus.dart';
 
 class InviteGuestView extends StatefulWidget {
   final String? tourId;
@@ -26,7 +27,9 @@ class _InviteGuestViewState extends State<InviteGuestView> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      appBar: CommonAppbar(title: AppLocalizations.of(context).inviteToTourInviteGuest),
+      appBar: CommonAppbar(
+        title: AppLocalizations.of(context).inviteToTourInviteGuest,
+      ),
       body: SingleChildScrollView(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -48,12 +51,16 @@ class _InviteGuestViewState extends State<InviteGuestView> {
         text: TextSpan(
           style: AppTextStyleSU.bold24(AppColors.primaryColor),
           children: [
-            TextSpan(text: AppLocalizations.of(context).inviteToTourInviteAPrefix),
+            TextSpan(
+              text: AppLocalizations.of(context).inviteToTourInviteAPrefix,
+            ),
             TextSpan(
               text: AppLocalizations.of(context).inviteToTourGuestHighlight,
               style: AppTextStyleSU.bold24(AppColors.newPrimaryColor),
             ),
-            TextSpan(text: AppLocalizations.of(context).inviteToTourToTheEventSuffix),
+            TextSpan(
+              text: AppLocalizations.of(context).inviteToTourToTheEventSuffix,
+            ),
           ],
         ),
       ),
@@ -84,6 +91,27 @@ class _InviteGuestViewState extends State<InviteGuestView> {
           24.verticalSpace,
           _buildOptions(),
         ],
+      ),
+    );
+  }
+
+  /// Generates a Chottu deep link for this tour and opens the native share
+  /// sheet (share_plus). When no [tourId] is available, the service falls back
+  /// to the generic app link so the share never fails.
+  Future<void> _shareInviteLink() async {
+    final tourId = widget.tourId;
+    final link = await ChottuLinkService.generateLink(
+      path: (tourId != null && tourId.isNotEmpty) ? 'tour/$tourId' : '',
+      socialTitle: AppLocalizations.of(context).inviteToTourInviteGuest,
+    );
+    if (!mounted) return;
+    // RenderBox anchors the iOS/iPad share popover (required by share_plus).
+    final box = context.findRenderObject() as RenderBox?;
+    await SharePlus.instance.share(
+      ShareParams(
+        text: link,
+        sharePositionOrigin:
+            box != null ? box.localToGlobal(Offset.zero) & box.size : null,
       ),
     );
   }
@@ -140,9 +168,9 @@ class _InviteGuestViewState extends State<InviteGuestView> {
           svgIcon: _shareLinkSvg,
           label: AppLocalizations.of(context).inviteToTourShareInviteLink,
           isSelected: _selectedIndex == 3,
-          onTap: () {
+          onTap: () async {
             setState(() => _selectedIndex = 3);
-            ShareInviteSheet.show(context);
+            await _shareInviteLink();
           },
         ),
       ],

@@ -3219,7 +3219,7 @@ class AppLocalizationsFil extends AppLocalizations {
   String get insuranceInfoPersonalBelongingsTitle => 'Mga Personal na Gamit';
 
   @override
-  String get insuranceInfoPersonalBelongingsCoverage => 'Hanggang \\\$15,000';
+  String get insuranceInfoPersonalBelongingsCoverage => 'Hanggang \$15,000';
 
   @override
   String get insuranceInfoPersonalBelongingsWhat =>
@@ -3234,7 +3234,7 @@ class AppLocalizationsFil extends AppLocalizations {
       'Pananagutan sa Pinsala sa Katawan';
 
   @override
-  String get insuranceInfoBodilyInjuryCoverage => 'Hanggang \\\$1,000,000';
+  String get insuranceInfoBodilyInjuryCoverage => 'Hanggang \$1,000,000';
 
   @override
   String get insuranceInfoBodilyInjuryWhat =>
@@ -3248,7 +3248,7 @@ class AppLocalizationsFil extends AppLocalizations {
   String get insuranceInfoPropertyDamageTitle => 'Pinsala sa Ari-arian';
 
   @override
-  String get insuranceInfoPropertyDamageCoverage => 'Hanggang \\\$100,000';
+  String get insuranceInfoPropertyDamageCoverage => 'Hanggang \$100,000';
 
   @override
   String get insuranceInfoPropertyDamageWhat =>
@@ -3258,7 +3258,7 @@ class AppLocalizationsFil extends AppLocalizations {
   String get insuranceInfoMedicalPaymentsTitle => 'Mga Medikal na Pagbabayad';
 
   @override
-  String get insuranceInfoMedicalPaymentsCoverage => 'Hanggang \\\$10,000';
+  String get insuranceInfoMedicalPaymentsCoverage => 'Hanggang \$10,000';
 
   @override
   String get insuranceInfoMedicalPaymentsWhat =>
@@ -3268,7 +3268,7 @@ class AppLocalizationsFil extends AppLocalizations {
   String get insuranceInfoAnimalLiabilityTitle => 'Pananagutan sa Hayop';
 
   @override
-  String get insuranceInfoAnimalLiabilityCoverage => 'Hanggang \\\$100,000';
+  String get insuranceInfoAnimalLiabilityCoverage => 'Hanggang \$100,000';
 
   @override
   String get insuranceInfoAnimalLiabilityWhat =>
@@ -3279,7 +3279,7 @@ class AppLocalizationsFil extends AppLocalizations {
       'Karagdagang Gastusin sa Pamumuhay';
 
   @override
-  String get insuranceInfoLivingExpensesCoverage => 'Hanggang \\\$4,000';
+  String get insuranceInfoLivingExpensesCoverage => 'Hanggang \$4,000';
 
   @override
   String get insuranceInfoLivingExpensesWhat =>
@@ -3295,7 +3295,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get insuranceInfoFaqPropertyCoverageDesc =>
-      'Sa kaso ng sunog, pinsala ng tubig, o pagnanakaw, masasaklaw ka para sa gastos ng pag-aayos o pagpapalit ng iyong mga personal na gamit (tulad ng muwebles, electronics, at damit) hanggang sa napili mong limitasyon ng tier (\\\$0 hanggang \\\$15,000).';
+      'Sa kaso ng sunog, pinsala ng tubig, o pagnanakaw, masasaklaw ka para sa gastos ng pag-aayos o pagpapalit ng iyong mga personal na gamit (tulad ng muwebles, electronics, at damit) hanggang sa napili mong limitasyon ng tier (\$0 hanggang \$15,000).';
 
   @override
   String get insuranceInfoFaqPersonalLiabilityTitle =>
@@ -3303,7 +3303,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get insuranceInfoFaqPersonalLiabilityDesc =>
-      'Kasama sa mga patakaran ng SingleKey ang hanggang \\\$1,000,000 sa Bodily Injury Liability at \\\$100,000 sa Property Damage. Kung masaktan ang isang bisita sa iyong tahanan, o kung hindi mo sinasadyang masira ang mga gamit ng iyong kasera o kapitbahay (tulad ng hindi sinasadyang pagbaha sa iyong apartment), sasaklawin nito ang mga medikal na bayarin, gastos sa pag-aayos, at legal na bayad.';
+      'Kasama sa mga patakaran ng SingleKey ang hanggang \$1,000,000 sa Bodily Injury Liability at \$100,000 sa Property Damage. Kung masaktan ang isang bisita sa iyong tahanan, o kung hindi mo sinasadyang masira ang mga gamit ng iyong kasera o kapitbahay (tulad ng hindi sinasadyang pagbaha sa iyong apartment), sasaklawin nito ang mga medikal na bayarin, gastos sa pag-aayos, at legal na bayad.';
 
   @override
   String get insuranceInfoFaqDeductibleTitle =>
@@ -3311,7 +3311,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get insuranceInfoFaqDeductibleDesc =>
-      'Naglalapat ang SingleKey ng pantay na \\\$500 deductible para sa lahat ng tier ng Personal Property coverage. Ito ang halagang babayaran mo mula sa sarili mong bulsa bago saklawin ng insurance ang natitira. Walang deductible para sa mga claim sa Bodily Injury, Property Damage, o Medical Payment.';
+      'Naglalapat ang SingleKey ng pantay na \$500 deductible para sa lahat ng tier ng Personal Property coverage. Ito ang halagang babayaran mo mula sa sarili mong bulsa bago saklawin ng insurance ang natitira. Walang deductible para sa mga claim sa Bodily Injury, Property Damage, o Medical Payment.';
 
   @override
   String get insurancePaymentTitle => 'Bayad';
@@ -7042,7 +7042,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get tenantStopsPayingRentBody =>
-      'Tinitiyak ng aming Rent Guarantee Program na matatanggap ng mga may-ari ang mga bayad sa upa kahit na mag-default ang tenant, na sumasaklaw hanggang \\\$50,000 sa nawalang upa at legal fees.';
+      'Tinitiyak ng aming Rent Guarantee Program na matatanggap ng mga may-ari ang mga bayad sa upa kahit na mag-default ang tenant, na sumasaklaw hanggang \$50,000 sa nawalang upa at legal fees.';
 
   @override
   String get tenantStopsPayingRentQuestion =>
@@ -12671,7 +12671,7 @@ class AppLocalizationsFil extends AppLocalizations {
   String get offerInfoDecline => 'Tanggihan';
 
   @override
-  String get offerInfoDepositsPrePaymentsTitle => 'CA \\\$6,000.00';
+  String get offerInfoDepositsPrePaymentsTitle => 'CA \$6,000.00';
 
   @override
   String get offerInfoDepositsPrepayments => 'Mga Deposito at Pre-payment';
@@ -12902,7 +12902,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get offerTermsSection2Title =>
-      'Sa pagpapatuloy sa pag-upang ito, sumasang-ayon ka sa buwanang renta na CA \\\$3,000, babayaran sa ika-1 araw ng bawat buwan, na may CA \\\$6,000 na prepaid na renta na kinakailangan sa simula ng pag-upa. Magsisimula ang termino ng pag-upa sa Mayo 15, 2024, at magtatapos sa Abril 30, 2025. Kasama sa pag-upang ito ang dalawang paradahan at isang storage/locker unit. Ang sumusunod na mga utility ay kasama at saklaw bilang bahagi ng pananahanan: kuryente (85%), tubig (50%), gas (60%), hot water tank (80%), internet (100%), at cable TV (0%). Sa pagtanggap sa mga tuntuning ito, kinikilala mo ang responsibilidad para sa napapanahong pagbabayad ng renta at sumasang-ayon sa mga limitasyon ng saklaw na tinukoy para sa mga kasamang utility.';
+      'Sa pagpapatuloy sa pag-upang ito, sumasang-ayon ka sa buwanang renta na CA \$3,000, babayaran sa ika-1 araw ng bawat buwan, na may CA \$6,000 na prepaid na renta na kinakailangan sa simula ng pag-upa. Magsisimula ang termino ng pag-upa sa Mayo 15, 2024, at magtatapos sa Abril 30, 2025. Kasama sa pag-upang ito ang dalawang paradahan at isang storage/locker unit. Ang sumusunod na mga utility ay kasama at saklaw bilang bahagi ng pananahanan: kuryente (85%), tubig (50%), gas (60%), hot water tank (80%), internet (100%), at cable TV (0%). Sa pagtanggap sa mga tuntuning ito, kinikilala mo ang responsibilidad para sa napapanahong pagbabayad ng renta at sumasang-ayon sa mga limitasyon ng saklaw na tinukoy para sa mga kasamang utility.';
 
   @override
   String get offerTermsSection3Content =>
@@ -12910,7 +12910,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get offerTermsSection3Title =>
-      ') sa loob ng dalawampu\'t apat (24) na oras mula nang tanggapin ng may-ari ang kasunduan. Sumasang-ayon pa ang nangungupahan na magbayad ng CA \\\$3,000.00 bilang renta sa unang buwan nang hindi lalampas sa tatlong (3) araw ng kalendaryo pagkatapos tanggapin ng may-ari ang kasunduan. Kung ang petsa ng pagsisimula ng pananahanan ay bago ang ika-20 araw ng kalendaryo ng buwan, walang karagdagang prorated na renta na kinakailangan. Gayunpaman, kung ang petsa ng pagsisimula ay sa o pagkatapos ng ika-20 araw ng kalendaryo ng buwan, sumasang-ayon ang nangungupahan na magbayad ng karagdagang prorated na renta na CA \\\$1479.45 para sa natitirang araw ng buwang iyon. Kusang-loob na inaalok ng nangungupahan na magbayad nang maaga ng CA \\\$6,000.00 na ilalapat sa mga huling buwan ng renta, bukod sa renta sa unang buwan at huling buwan, at kinikilala na ang prepayment na ito ay hindi hiniling, ininsisti, o inirekomenda ng may-ari o kanilang mga ahente. Sa wakas, sumasang-ayon ang nangungupahan na magbayad ng refundable na key deposit na CA \\\$250.00 upang masaklaw ang gastos sa pagpapalit ng anumang susi, remote entry device, o access card kung hindi ito ibabalik sa may-ari sa pagtatapos ng pananahanan.';
+      ') sa loob ng dalawampu\'t apat (24) na oras mula nang tanggapin ng may-ari ang kasunduan. Sumasang-ayon pa ang nangungupahan na magbayad ng CA \$3,000.00 bilang renta sa unang buwan nang hindi lalampas sa tatlong (3) araw ng kalendaryo pagkatapos tanggapin ng may-ari ang kasunduan. Kung ang petsa ng pagsisimula ng pananahanan ay bago ang ika-20 araw ng kalendaryo ng buwan, walang karagdagang prorated na renta na kinakailangan. Gayunpaman, kung ang petsa ng pagsisimula ay sa o pagkatapos ng ika-20 araw ng kalendaryo ng buwan, sumasang-ayon ang nangungupahan na magbayad ng karagdagang prorated na renta na CA \$1479.45 para sa natitirang araw ng buwang iyon. Kusang-loob na inaalok ng nangungupahan na magbayad nang maaga ng CA \$6,000.00 na ilalapat sa mga huling buwan ng renta, bukod sa renta sa unang buwan at huling buwan, at kinikilala na ang prepayment na ito ay hindi hiniling, ininsisti, o inirekomenda ng may-ari o kanilang mga ahente. Sa wakas, sumasang-ayon ang nangungupahan na magbayad ng refundable na key deposit na CA \$250.00 upang masaklaw ang gastos sa pagpapalit ng anumang susi, remote entry device, o access card kung hindi ito ibabalik sa may-ari sa pagtatapos ng pananahanan.';
 
   @override
   String get offerTermsSection4Content =>
@@ -12918,7 +12918,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get offerTermsSection4Title =>
-      'Sa sandaling lagdaan ng nangungupahan, ang kasunduang ito ay hindi mababawi ng nangungupahan sa loob ng tatlong (3) araw ng kalendaryo. Sa paglagda sa kasunduang ito, gumagawa ang nangungupahan ng nagbubuklod na alok na pumasok sa pormal na kasunduan sa pag-upa sa may-ari para sa inuupahang lugar, gamit ang standard na form ng lease na inaprubahan ng Lalawigan ng Ontario, kasama ang karagdagang mga tuntunin at kundisyon ng Revun. Ang standard na form ng lease at mga tuntunin at kundisyon ng Revun ay makukuha ng nangungupahan kapag hiniling. Sa paglagda sa kasunduang ito, ginagarantiya ng nangungupahan na lahat ng impormasyong ibinigay ay tumpak at sumasalamin sa kanilang kalagayang pinansyal sa petsa ng paglagda. Ginagarantiya pa ng nangungupahan na walang nagaganap o inaasahang paglilitis sa pagkabangkarote. Obligado lamang ang nangungupahan na bayaran ang deposito sa renta ng huling buwan at lagdaan ang kasunduan sa pag-upa kung tatanggapin ng may-ari ang alok. Mga obligasyon ng nangungupahan: Kinikilala ng nangungupahan ang sumusunod na mga obligasyon at takdang panahon para sa pagsunod, basta\'t tatanggapin ng may-ari ang alok: Mga obligasyong dapat tuparin sa loob ng 1 araw ng kalendaryo mula sa pagtanggap: 1. Pagbabayad ng renta sa huling buwan. 2. Paglagda sa standard na form ng lease, kasama ang mga tuntunin at kundisyon ng Revun. Mga obligasyong dapat tuparin sa loob ng 3 araw ng kalendaryo mula sa pagtanggap: 1. Pagbabayad ng renta sa unang buwan at anumang karagdagang buwan ng renta na kusang-loob na inaalok sa seksyon-2 ng kasunduang ito. 2. Pagbabayad ng refundable na \\\$250.00 na key deposit. 3. Pagsumite ng lahat ng sumusuportang dokumento, kasama ang nabe-verify na dokumentasyon ng kita, gaya ng nakasaad sa aming \"Mga detalye ko\". 4. Patunay ng insurance ng nangungupahan sa inuupahang lugar. 5. Patunay ng lahat ng naaangkop na paglilipat ng utility. Ang pagkabigong tuparin ang alinman sa mga obligasyong ito ay bubuo ng materyal na paglabag sa kasunduang ito. Materyal na paglabag at mga kahihinatnan: Nagaganap ang materyal na paglabag kung ang nangungupahan ay: 1. Nabigong magbigay ng kinakailangang sumusuportang dokumento sa loob ng tinukoy na takdang panahon o kung ang ibinigay na dokumento ay hindi tumutugma sa nakasaad na kita o credit score. 2. Nabigong tuparin ang mga obligasyong nakasaad sa kasunduang ito sa loob ng itinakdang panahon. 3. Nagbigay ng hindi tumpak o hindi kumpletong impormasyon tungkol sa kanilang kalagayang pinansyal o pagiging karapat-dapat. Mga kahihinatnan ng materyal na paglabag: 1. Mawawala sa nangungupahan ang kanilang karapatan sa pag-aari ng inuupahang lugar. 2. Mananagot ang nangungupahan para sa mga pinsala, na kinabibilangan ng penalty fee na katumbas ng isang (1) buwang renta, gaya ng nakasaad sa Seksyon 2, at \\\$195 na setup fee. Lahat ng bayarin ay sasailalim sa HST. 3. Anumang halagang nabayaran na ng nangungupahan, kasama ang mga deposito, ay maaaring panatilihin ng Revun upang masaklaw ang mga gastos sa administrasyon at pinsalang natamo ng may-ari at/o Revun. Bukod pa rito, kung hindi maaaring muling paupahan ang inuupahang lugar sa iminungkahing petsa ng pagsisimula ng lease o sa orihinal na halaga ng renta, mananagot ang nangungupahan na bayaran ang may-ari para sa anumang nagresultang pagkawala ng kita. Karapatang palitan ang isang nangungupahan: kung sakaling magkaroon ng materyal na paglabag, may karapatan ang nangungupahan na magmungkahi ng kapalit na nangungupahan, basta\'t ang kapalit na nangungupahan ay nakakatugon o lumalampas sa mga kwalipikasyon ng orihinal na nangungupahan sa mga tuntunin ng buwanang kita at credit score, gaya ng nakasaad sa kasunduang ito. Ang pagtanggap sa kapalit na nangungupahan ay nakasalalay sa nag-iisang pagpapasya at nakasulat na pag-apruba ng may-ari. Sa paglagda sa kasunduang ito, sumasang-ayon ang nangungupahan sa mga tuntuning nakasaad sa itaas at kinikilala ang kanilang mga obligasyon at pananagutan kung sakaling hindi sumunod o lumabag.';
+      'Sa sandaling lagdaan ng nangungupahan, ang kasunduang ito ay hindi mababawi ng nangungupahan sa loob ng tatlong (3) araw ng kalendaryo. Sa paglagda sa kasunduang ito, gumagawa ang nangungupahan ng nagbubuklod na alok na pumasok sa pormal na kasunduan sa pag-upa sa may-ari para sa inuupahang lugar, gamit ang standard na form ng lease na inaprubahan ng Lalawigan ng Ontario, kasama ang karagdagang mga tuntunin at kundisyon ng Revun. Ang standard na form ng lease at mga tuntunin at kundisyon ng Revun ay makukuha ng nangungupahan kapag hiniling. Sa paglagda sa kasunduang ito, ginagarantiya ng nangungupahan na lahat ng impormasyong ibinigay ay tumpak at sumasalamin sa kanilang kalagayang pinansyal sa petsa ng paglagda. Ginagarantiya pa ng nangungupahan na walang nagaganap o inaasahang paglilitis sa pagkabangkarote. Obligado lamang ang nangungupahan na bayaran ang deposito sa renta ng huling buwan at lagdaan ang kasunduan sa pag-upa kung tatanggapin ng may-ari ang alok. Mga obligasyon ng nangungupahan: Kinikilala ng nangungupahan ang sumusunod na mga obligasyon at takdang panahon para sa pagsunod, basta\'t tatanggapin ng may-ari ang alok: Mga obligasyong dapat tuparin sa loob ng 1 araw ng kalendaryo mula sa pagtanggap: 1. Pagbabayad ng renta sa huling buwan. 2. Paglagda sa standard na form ng lease, kasama ang mga tuntunin at kundisyon ng Revun. Mga obligasyong dapat tuparin sa loob ng 3 araw ng kalendaryo mula sa pagtanggap: 1. Pagbabayad ng renta sa unang buwan at anumang karagdagang buwan ng renta na kusang-loob na inaalok sa seksyon-2 ng kasunduang ito. 2. Pagbabayad ng refundable na \$250.00 na key deposit. 3. Pagsumite ng lahat ng sumusuportang dokumento, kasama ang nabe-verify na dokumentasyon ng kita, gaya ng nakasaad sa aming \"Mga detalye ko\". 4. Patunay ng insurance ng nangungupahan sa inuupahang lugar. 5. Patunay ng lahat ng naaangkop na paglilipat ng utility. Ang pagkabigong tuparin ang alinman sa mga obligasyong ito ay bubuo ng materyal na paglabag sa kasunduang ito. Materyal na paglabag at mga kahihinatnan: Nagaganap ang materyal na paglabag kung ang nangungupahan ay: 1. Nabigong magbigay ng kinakailangang sumusuportang dokumento sa loob ng tinukoy na takdang panahon o kung ang ibinigay na dokumento ay hindi tumutugma sa nakasaad na kita o credit score. 2. Nabigong tuparin ang mga obligasyong nakasaad sa kasunduang ito sa loob ng itinakdang panahon. 3. Nagbigay ng hindi tumpak o hindi kumpletong impormasyon tungkol sa kanilang kalagayang pinansyal o pagiging karapat-dapat. Mga kahihinatnan ng materyal na paglabag: 1. Mawawala sa nangungupahan ang kanilang karapatan sa pag-aari ng inuupahang lugar. 2. Mananagot ang nangungupahan para sa mga pinsala, na kinabibilangan ng penalty fee na katumbas ng isang (1) buwang renta, gaya ng nakasaad sa Seksyon 2, at \$195 na setup fee. Lahat ng bayarin ay sasailalim sa HST. 3. Anumang halagang nabayaran na ng nangungupahan, kasama ang mga deposito, ay maaaring panatilihin ng Revun upang masaklaw ang mga gastos sa administrasyon at pinsalang natamo ng may-ari at/o Revun. Bukod pa rito, kung hindi maaaring muling paupahan ang inuupahang lugar sa iminungkahing petsa ng pagsisimula ng lease o sa orihinal na halaga ng renta, mananagot ang nangungupahan na bayaran ang may-ari para sa anumang nagresultang pagkawala ng kita. Karapatang palitan ang isang nangungupahan: kung sakaling magkaroon ng materyal na paglabag, may karapatan ang nangungupahan na magmungkahi ng kapalit na nangungupahan, basta\'t ang kapalit na nangungupahan ay nakakatugon o lumalampas sa mga kwalipikasyon ng orihinal na nangungupahan sa mga tuntunin ng buwanang kita at credit score, gaya ng nakasaad sa kasunduang ito. Ang pagtanggap sa kapalit na nangungupahan ay nakasalalay sa nag-iisang pagpapasya at nakasulat na pag-apruba ng may-ari. Sa paglagda sa kasunduang ito, sumasang-ayon ang nangungupahan sa mga tuntuning nakasaad sa itaas at kinikilala ang kanilang mga obligasyon at pananagutan kung sakaling hindi sumunod o lumabag.';
 
   @override
   String get offerTermsSection5Content =>
@@ -13582,7 +13582,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get inviteTenantTermsObligation3DaysItem2 =>
-      'Pagbabayad ng refundable na \\\$250.00 na deposito para sa susi. \\n';
+      'Pagbabayad ng refundable na \$250.00 na deposito para sa susi. \\n';
 
   @override
   String get inviteTenantTermsObligation3DaysItem3 =>
@@ -13630,11 +13630,11 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get inviteTenantTermsSection2BodyFull =>
-      'Sa pagpapatuloy sa pag-upang ito, sumasang-ayon ka sa buwanang upa na CA \\\$3,000, babayaran sa 1st araw ng bawat buwan, na may CA \\\$6,000 na prepaid na upa na kinakailangan sa simula ng lease. Magsisimula ang termino ng lease sa May 15, 2024, at magtatapos sa April 30, 2025. Kasama sa pag-upang ito ang dalawang parking space at isang storage/locker unit.\\n\\n\\nAng mga sumusunod na utility ay kasama at saklaw bilang bahagi ng pananahanan: kuryente (85%), tubig (50%), gas (60%), hot water tank (80%), internet (100%), at cable TV (0%). Sa pagtanggap sa mga tuntuning ito, kinikilala mo ang responsibilidad para sa napapanahong pagbabayad ng upa at sumasang-ayon ka sa mga limitasyon ng saklaw na tinukoy para sa mga kasamang utility.';
+      'Sa pagpapatuloy sa pag-upang ito, sumasang-ayon ka sa buwanang upa na CA \$3,000, babayaran sa 1st araw ng bawat buwan, na may CA \$6,000 na prepaid na upa na kinakailangan sa simula ng lease. Magsisimula ang termino ng lease sa May 15, 2024, at magtatapos sa April 30, 2025. Kasama sa pag-upang ito ang dalawang parking space at isang storage/locker unit.\\n\\n\\nAng mga sumusunod na utility ay kasama at saklaw bilang bahagi ng pananahanan: kuryente (85%), tubig (50%), gas (60%), hot water tank (80%), internet (100%), at cable TV (0%). Sa pagtanggap sa mga tuntuning ito, kinikilala mo ang responsibilidad para sa napapanahong pagbabayad ng upa at sumasang-ayon ka sa mga limitasyon ng saklaw na tinukoy para sa mga kasamang utility.';
 
   @override
   String get inviteTenantTermsSection2BodyShort =>
-      'Sa pagpapatuloy sa pag-upa na ito, sumasang-ayon ka sa buwanang upa na CA \\\$3,000, babayaran sa ika-1 araw ng bawat buwan, na may CA \\\$6,000 na prepaid na upa na kinakailangan sa simula ng pag-upa. Ang termino ng pag-upa ay magsisimula sa May 15, 2024, at magtatapos sa April 30, 2025. Kasama sa pag-upa na ito ang dalawang parking space at isang storage/locker unit.\\nKasama ang mga sumusunod na utility at \\n\\n\\n';
+      'Sa pagpapatuloy sa pag-upa na ito, sumasang-ayon ka sa buwanang upa na CA \$3,000, babayaran sa ika-1 araw ng bawat buwan, na may CA \$6,000 na prepaid na upa na kinakailangan sa simula ng pag-upa. Ang termino ng pag-upa ay magsisimula sa May 15, 2024, at magtatapos sa April 30, 2025. Kasama sa pag-upa na ito ang dalawang parking space at isang storage/locker unit.\\nKasama ang mga sumusunod na utility at \\n\\n\\n';
 
   @override
   String get inviteTenantTermsSection2Title =>
@@ -13642,7 +13642,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get inviteTenantTermsSection3Body =>
-      'Sumasang-ayon ang nangungupahan na magbayad ng CA \\\$3,000.00 bilang upa ng huling buwan (ang \'deposito\') sa loob ng dalawampu\'t apat (24) na oras mula nang tanggapin ng may-ari ang kasunduan. Sumasang-ayon pa ang nangungupahan na magbayad ng CA \\\$3,000.00 bilang upa ng unang buwan nang hindi lalampas sa tatlong (3) araw ng kalendaryo pagkatapos tanggapin ng may-ari ang kasunduan. Kung ang petsa ng pagsisimula ng pangungupahan ay bago ang ika-20 araw ng kalendaryo ng buwan, walang kinakailangang karagdagang prorated na upa. Gayunpaman, kung ang petsa ng pagsisimula ay sa o pagkatapos ng ika-20 araw ng kalendaryo ng buwan, sumasang-ayon ang nangungupahan na magbayad ng karagdagang prorated na upa na CA \\\$1479.45 para sa natitirang mga araw ng buwang iyon. Kusang-loob na nag-aalok ang nangungupahan na magbayad nang paunang CA \\\$6,000.00 na ilalapat sa mga huling buwan ng upa, bilang karagdagan sa upa ng unang buwan at upa ng huling buwan, at kinikilala na ang paunang bayad na ito ay hindi hiniling, ipinag-utos, o inirekomenda ng may-ari o ng kanilang mga ahente. Sa wakas, sumasang-ayon ang nangungupahan na magbayad ng refundable na deposito ng susi na CA \\\$250.00 upang masaklaw ang gastos sa pagpapalit ng anumang mga susi, remote entry device, o access card kung hindi ibinalik sa may-ari sa pagtatapos ng pangungupahan.';
+      'Sumasang-ayon ang nangungupahan na magbayad ng CA \$3,000.00 bilang upa ng huling buwan (ang \'deposito\') sa loob ng dalawampu\'t apat (24) na oras mula nang tanggapin ng may-ari ang kasunduan. Sumasang-ayon pa ang nangungupahan na magbayad ng CA \$3,000.00 bilang upa ng unang buwan nang hindi lalampas sa tatlong (3) araw ng kalendaryo pagkatapos tanggapin ng may-ari ang kasunduan. Kung ang petsa ng pagsisimula ng pangungupahan ay bago ang ika-20 araw ng kalendaryo ng buwan, walang kinakailangang karagdagang prorated na upa. Gayunpaman, kung ang petsa ng pagsisimula ay sa o pagkatapos ng ika-20 araw ng kalendaryo ng buwan, sumasang-ayon ang nangungupahan na magbayad ng karagdagang prorated na upa na CA \$1479.45 para sa natitirang mga araw ng buwang iyon. Kusang-loob na nag-aalok ang nangungupahan na magbayad nang paunang CA \$6,000.00 na ilalapat sa mga huling buwan ng upa, bilang karagdagan sa upa ng unang buwan at upa ng huling buwan, at kinikilala na ang paunang bayad na ito ay hindi hiniling, ipinag-utos, o inirekomenda ng may-ari o ng kanilang mga ahente. Sa wakas, sumasang-ayon ang nangungupahan na magbayad ng refundable na deposito ng susi na CA \$250.00 upang masaklaw ang gastos sa pagpapalit ng anumang mga susi, remote entry device, o access card kung hindi ibinalik sa may-ari sa pagtatapos ng pangungupahan.';
 
   @override
   String get inviteTenantTermsSection3Title =>
@@ -14841,7 +14841,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get loanInstantOneXRentDescription =>
-      'Maaari kang kumuha ng loan na hanggang \\\$2000, na 1x ng halaga ng iyong upa';
+      'Maaari kang kumuha ng loan na hanggang \$2000, na 1x ng halaga ng iyong upa';
 
   @override
   String get loanInstantNoBackgroundCheckTitle => 'Walang background check';
@@ -14875,7 +14875,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get loanFlexTwoPointFiveXRentDescription =>
-      'Maaari kang makakuha ng pautang na hanggang \\\$5000, na 2.5x ng halaga ng iyong upa';
+      'Maaari kang makakuha ng pautang na hanggang \$5000, na 2.5x ng halaga ng iyong upa';
 
   @override
   String get loanFlexQuickApprovalTitle => 'Mabilis na pag-apruba ng pautang';
@@ -14993,11 +14993,11 @@ class AppLocalizationsFil extends AppLocalizations {
   String get loanLearnMoreRowMinPaymentLabel => 'Minimong bayad';
 
   @override
-  String get loanLearnMoreInstantRentAmountValue => '\\\$2,000';
+  String get loanLearnMoreInstantRentAmountValue => '\$2,000';
 
   @override
   String get loanLearnMoreInstantLoanAmountValue =>
-      '\\\$1,500 (hanggang \\\$2,000)';
+      '\$1,500 (hanggang \$2,000)';
 
   @override
   String get loanLearnMoreInstantInterestRateValue => '19%';
@@ -15006,29 +15006,28 @@ class AppLocalizationsFil extends AppLocalizations {
   String get loanLearnMoreInstantLeaseEndsInValue => '12 linggo';
 
   @override
-  String get loanLearnMoreInstantWeeklyPaymentValue => '\\\$148.75';
+  String get loanLearnMoreInstantWeeklyPaymentValue => '\$148.75';
 
   @override
-  String get loanLearnMoreInstantBiWeeklyPaymentValue => '\\\$297.50';
+  String get loanLearnMoreInstantBiWeeklyPaymentValue => '\$297.50';
 
   @override
   String get loanLearnMoreInstantRepayByValue => 'Petsa ng pagtatapos ng lease';
 
   @override
-  String get loanLearnMoreFlexRentAmountValue => '\\\$2,000';
+  String get loanLearnMoreFlexRentAmountValue => '\$2,000';
 
   @override
-  String get loanLearnMoreFlexLoanAmountValue =>
-      '\\\$3,500 (hanggang \\\$5,000)';
+  String get loanLearnMoreFlexLoanAmountValue => '\$3,500 (hanggang \$5,000)';
 
   @override
   String get loanLearnMoreFlexInterestRateValue => '14%';
 
   @override
-  String get loanLearnMoreFlexMinPaymentValue => '\\\$50/linggo';
+  String get loanLearnMoreFlexMinPaymentValue => '\$50/linggo';
 
   @override
-  String get loanLearnMoreFlexBiWeeklyPaymentValue => '\\\$100';
+  String get loanLearnMoreFlexBiWeeklyPaymentValue => '\$100';
 
   @override
   String get loanLearnMoreFlexRepayByValue => 'Anumang oras';
@@ -16428,7 +16427,7 @@ class AppLocalizationsFil extends AppLocalizations {
   String get scheduleTourMonthlyIncome => 'Buwanang kita';
 
   @override
-  String get scheduleTourMonthlyIncomeHint => '\\\$0';
+  String get scheduleTourMonthlyIncomeHint => '\$0';
 
   @override
   String get scheduleTourGrossIncomeBeforeTaxCad =>

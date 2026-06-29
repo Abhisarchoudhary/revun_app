@@ -3214,7 +3214,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get insuranceInfoPersonalBelongingsTitle => 'Pertenencias personales';
 
   @override
-  String get insuranceInfoPersonalBelongingsCoverage => 'Hasta \\\$15,000';
+  String get insuranceInfoPersonalBelongingsCoverage => 'Hasta \$15,000';
 
   @override
   String get insuranceInfoPersonalBelongingsWhat =>
@@ -3229,7 +3229,7 @@ class AppLocalizationsEs extends AppLocalizations {
       'Responsabilidad por lesiones corporales';
 
   @override
-  String get insuranceInfoBodilyInjuryCoverage => 'Hasta \\\$1,000,000';
+  String get insuranceInfoBodilyInjuryCoverage => 'Hasta \$1,000,000';
 
   @override
   String get insuranceInfoBodilyInjuryWhat =>
@@ -3243,7 +3243,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get insuranceInfoPropertyDamageTitle => 'Daños a la propiedad';
 
   @override
-  String get insuranceInfoPropertyDamageCoverage => 'Hasta \\\$100,000';
+  String get insuranceInfoPropertyDamageCoverage => 'Hasta \$100,000';
 
   @override
   String get insuranceInfoPropertyDamageWhat =>
@@ -3253,7 +3253,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get insuranceInfoMedicalPaymentsTitle => 'Pagos médicos';
 
   @override
-  String get insuranceInfoMedicalPaymentsCoverage => 'Hasta \\\$10,000';
+  String get insuranceInfoMedicalPaymentsCoverage => 'Hasta \$10,000';
 
   @override
   String get insuranceInfoMedicalPaymentsWhat =>
@@ -3264,7 +3264,7 @@ class AppLocalizationsEs extends AppLocalizations {
       'Responsabilidad por animales';
 
   @override
-  String get insuranceInfoAnimalLiabilityCoverage => 'Hasta \\\$100,000';
+  String get insuranceInfoAnimalLiabilityCoverage => 'Hasta \$100,000';
 
   @override
   String get insuranceInfoAnimalLiabilityWhat =>
@@ -3274,7 +3274,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get insuranceInfoLivingExpensesTitle => 'Gastos de vida adicionales';
 
   @override
-  String get insuranceInfoLivingExpensesCoverage => 'Hasta \\\$4,000';
+  String get insuranceInfoLivingExpensesCoverage => 'Hasta \$4,000';
 
   @override
   String get insuranceInfoLivingExpensesWhat =>
@@ -3290,7 +3290,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get insuranceInfoFaqPropertyCoverageDesc =>
-      'En caso de incendio, daños por agua o robo, estará cubierto por el costo de reparar o reemplazar sus pertenencias personales (como muebles, electrónica y ropa) hasta el límite del nivel seleccionado (\\\$0 a \\\$15,000).';
+      'En caso de incendio, daños por agua o robo, estará cubierto por el costo de reparar o reemplazar sus pertenencias personales (como muebles, electrónica y ropa) hasta el límite del nivel seleccionado (\$0 a \$15,000).';
 
   @override
   String get insuranceInfoFaqPersonalLiabilityTitle =>
@@ -3298,14 +3298,14 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get insuranceInfoFaqPersonalLiabilityDesc =>
-      'Las pólizas de SingleKey incluyen hasta \\\$1,000,000 en responsabilidad por lesiones corporales y \\\$100,000 en daños a la propiedad. Si un invitado se lesiona en su hogar, o si causa accidentalmente daños a las pertenencias de su arrendador o vecino (como inundar accidentalmente su apartamento), esto cubre las facturas médicas, los costos de reparación y los honorarios legales.';
+      'Las pólizas de SingleKey incluyen hasta \$1,000,000 en responsabilidad por lesiones corporales y \$100,000 en daños a la propiedad. Si un invitado se lesiona en su hogar, o si causa accidentalmente daños a las pertenencias de su arrendador o vecino (como inundar accidentalmente su apartamento), esto cubre las facturas médicas, los costos de reparación y los honorarios legales.';
 
   @override
   String get insuranceInfoFaqDeductibleTitle => '¿Cómo funciona el deducible?';
 
   @override
   String get insuranceInfoFaqDeductibleDesc =>
-      'SingleKey aplica un deducible fijo de \\\$500 para todos los niveles de cobertura de propiedad personal. Esta es la cantidad que paga de su bolsillo antes de que el seguro cubra el resto. No hay deducible para reclamaciones de lesiones corporales, daños a la propiedad o pagos médicos.';
+      'SingleKey aplica un deducible fijo de \$500 para todos los niveles de cobertura de propiedad personal. Esta es la cantidad que paga de su bolsillo antes de que el seguro cubra el resto. No hay deducible para reclamaciones de lesiones corporales, daños a la propiedad o pagos médicos.';
 
   @override
   String get insurancePaymentTitle => 'Pago';
@@ -7052,7 +7052,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get tenantStopsPayingRentBody =>
-      'Nuestro Programa de Garantía de Renta asegura que los propietarios reciban los pagos del alquiler incluso si el inquilino incumple, cubriendo hasta \\\$50,000 en alquiler perdido y honorarios legales.';
+      'Nuestro Programa de Garantía de Renta asegura que los propietarios reciban los pagos del alquiler incluso si el inquilino incumple, cubriendo hasta \$50,000 en alquiler perdido y honorarios legales.';
 
   @override
   String get tenantStopsPayingRentQuestion =>
@@ -12682,7 +12682,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get offerInfoDecline => 'Rechazar';
 
   @override
-  String get offerInfoDepositsPrePaymentsTitle => 'CA \\\$6,000.00';
+  String get offerInfoDepositsPrePaymentsTitle => 'CA \$6,000.00';
 
   @override
   String get offerInfoDepositsPrepayments => 'Depósitos y pagos anticipados';
@@ -12914,7 +12914,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get offerTermsSection2Title =>
-      'Al continuar con este alquiler, aceptas una renta mensual de CA \\\$3,000, pagadera el día 1 de cada mes, con CA \\\$6,000 de renta prepagada requerida al inicio del arrendamiento. El plazo del arrendamiento comienza el 15 de mayo de 2024 y finalizará el 30 de abril de 2025. Este alquiler incluye dos plazas de estacionamiento y una unidad de almacenamiento/casillero. Los siguientes servicios están incluidos y cubiertos como parte del arrendamiento: electricidad (85%), agua (50%), gas (60%), tanque de agua caliente (80%), internet (100%) y TV por cable (0%). Al aceptar estos términos, reconoces la responsabilidad de pagar la renta puntualmente y aceptas los límites de cobertura especificados para los servicios incluidos.';
+      'Al continuar con este alquiler, aceptas una renta mensual de CA \$3,000, pagadera el día 1 de cada mes, con CA \$6,000 de renta prepagada requerida al inicio del arrendamiento. El plazo del arrendamiento comienza el 15 de mayo de 2024 y finalizará el 30 de abril de 2025. Este alquiler incluye dos plazas de estacionamiento y una unidad de almacenamiento/casillero. Los siguientes servicios están incluidos y cubiertos como parte del arrendamiento: electricidad (85%), agua (50%), gas (60%), tanque de agua caliente (80%), internet (100%) y TV por cable (0%). Al aceptar estos términos, reconoces la responsabilidad de pagar la renta puntualmente y aceptas los límites de cobertura especificados para los servicios incluidos.';
 
   @override
   String get offerTermsSection3Content =>
@@ -12922,7 +12922,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get offerTermsSection3Title =>
-      ') dentro de las veinticuatro (24) horas posteriores a la aceptación del acuerdo por parte del propietario. El inquilino además acepta pagar CA \\\$3,000.00 como renta del primer mes a más tardar tres (3) días calendario después de que el propietario acepte el acuerdo. Si la fecha de inicio del arrendamiento es anterior al día 20 del mes, no se requiere renta prorrateada adicional. Sin embargo, si la fecha de inicio cae en o después del día 20 del mes, el inquilino acepta pagar una renta prorrateada adicional de CA \\\$1479.45 por los días restantes de ese mes. El inquilino ofrece voluntariamente realizar un pago anticipado de CA \\\$6,000.00 que se aplicará a los últimos meses de renta, además de la renta del primer mes y del último mes, y reconoce que este pago anticipado no fue solicitado, exigido ni recomendado por el propietario o sus agentes. Por último, el inquilino acepta pagar un depósito de llaves reembolsable de CA \\\$250.00 para cubrir el costo de reemplazar cualquier llave, dispositivo de entrada remota o tarjeta de acceso si no se devuelven al propietario al final del arrendamiento.';
+      ') dentro de las veinticuatro (24) horas posteriores a la aceptación del acuerdo por parte del propietario. El inquilino además acepta pagar CA \$3,000.00 como renta del primer mes a más tardar tres (3) días calendario después de que el propietario acepte el acuerdo. Si la fecha de inicio del arrendamiento es anterior al día 20 del mes, no se requiere renta prorrateada adicional. Sin embargo, si la fecha de inicio cae en o después del día 20 del mes, el inquilino acepta pagar una renta prorrateada adicional de CA \$1479.45 por los días restantes de ese mes. El inquilino ofrece voluntariamente realizar un pago anticipado de CA \$6,000.00 que se aplicará a los últimos meses de renta, además de la renta del primer mes y del último mes, y reconoce que este pago anticipado no fue solicitado, exigido ni recomendado por el propietario o sus agentes. Por último, el inquilino acepta pagar un depósito de llaves reembolsable de CA \$250.00 para cubrir el costo de reemplazar cualquier llave, dispositivo de entrada remota o tarjeta de acceso si no se devuelven al propietario al final del arrendamiento.';
 
   @override
   String get offerTermsSection4Content =>
@@ -12930,7 +12930,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get offerTermsSection4Title =>
-      'Una vez firmado por el inquilino, este acuerdo es irrevocable por parte del inquilino durante un período de tres (3) días calendario. Al firmar este acuerdo, el inquilino hace una oferta vinculante para celebrar un contrato formal de arrendamiento con el propietario del inmueble arrendado, utilizando el formulario estándar de arrendamiento aprobado por la Provincia de Ontario, junto con los términos y condiciones adicionales de Revun. El formulario estándar de arrendamiento y los términos y condiciones de Revun están disponibles para el inquilino que lo solicite. Al firmar este acuerdo, el inquilino garantiza que toda la información proporcionada es precisa y refleja su situación financiera a la fecha de la firma. El inquilino además garantiza que no hay procedimientos de quiebra en curso ni previstos. El inquilino solo está obligado a pagar el depósito de la renta del último mes y firmar el contrato de arrendamiento si el propietario acepta la oferta. Obligaciones del inquilino: El inquilino reconoce las siguientes obligaciones y plazos de cumplimiento, siempre que el propietario acepte la oferta: Obligaciones a cumplir dentro de 1 día calendario tras la aceptación: 1. Pago de la renta del último mes. 2. Firma del formulario estándar de arrendamiento, incluidos los términos y condiciones de Revun. Obligaciones a cumplir dentro de 3 días calendario tras la aceptación: 1. Pago de la renta del primer mes y cualquier mes adicional de renta ofrecido voluntariamente en la sección 2 de este acuerdo. 2. Pago de un depósito de llaves reembolsable de \\\$250.00. 3. Entrega de todos los documentos justificativos, incluida la documentación verificable de ingresos, según se indica en nuestra sección \"Mis datos\". 4. Comprobante de seguro del inquilino sobre el inmueble arrendado. 5. Comprobante de todas las transferencias de servicios aplicables. El incumplimiento de cualquiera de estas obligaciones constituirá un incumplimiento sustancial de este acuerdo. Incumplimiento sustancial y consecuencias: Se produce un incumplimiento sustancial si el inquilino: 1. No proporciona los documentos justificativos requeridos dentro de los plazos especificados o si los documentos proporcionados no coinciden con los ingresos o el puntaje de crédito declarados. 2. No cumple con las obligaciones descritas en este acuerdo dentro de los plazos estipulados. 3. Proporciona información inexacta o incompleta sobre su situación financiera o elegibilidad. Consecuencias de un incumplimiento sustancial: 1. El inquilino pierde su derecho a la posesión del inmueble arrendado. 2. El inquilino es responsable de los daños, que incluyen una tarifa de penalización equivalente a un (1) mes de renta, según se indica en la Sección 2, y una tarifa de configuración de \\\$195. Todas las tarifas están sujetas al HST. 3. Cualquier cantidad ya pagada por el inquilino, incluidos los depósitos, podrá ser retenida por Revun para cubrir los costos administrativos y los daños incurridos por el propietario y/o Revun. Además, si el inmueble arrendado no puede volver a arrendarse antes de la fecha de inicio del arrendamiento propuesta o por el monto de renta original, el inquilino será responsable de compensar al propietario por cualquier pérdida de ingresos resultante. Derecho a sustituir a un inquilino: en caso de incumplimiento sustancial, el inquilino tiene derecho a proponer un inquilino de reemplazo, siempre que dicho inquilino cumpla o supere las cualificaciones del inquilino original en cuanto a ingresos mensuales y puntaje de crédito, según se establece en este acuerdo. La aceptación del inquilino de reemplazo queda a la entera discreción y aprobación por escrito del propietario. Al firmar este acuerdo, el inquilino acepta los términos descritos anteriormente y reconoce sus obligaciones y responsabilidades en caso de incumplimiento.';
+      'Una vez firmado por el inquilino, este acuerdo es irrevocable por parte del inquilino durante un período de tres (3) días calendario. Al firmar este acuerdo, el inquilino hace una oferta vinculante para celebrar un contrato formal de arrendamiento con el propietario del inmueble arrendado, utilizando el formulario estándar de arrendamiento aprobado por la Provincia de Ontario, junto con los términos y condiciones adicionales de Revun. El formulario estándar de arrendamiento y los términos y condiciones de Revun están disponibles para el inquilino que lo solicite. Al firmar este acuerdo, el inquilino garantiza que toda la información proporcionada es precisa y refleja su situación financiera a la fecha de la firma. El inquilino además garantiza que no hay procedimientos de quiebra en curso ni previstos. El inquilino solo está obligado a pagar el depósito de la renta del último mes y firmar el contrato de arrendamiento si el propietario acepta la oferta. Obligaciones del inquilino: El inquilino reconoce las siguientes obligaciones y plazos de cumplimiento, siempre que el propietario acepte la oferta: Obligaciones a cumplir dentro de 1 día calendario tras la aceptación: 1. Pago de la renta del último mes. 2. Firma del formulario estándar de arrendamiento, incluidos los términos y condiciones de Revun. Obligaciones a cumplir dentro de 3 días calendario tras la aceptación: 1. Pago de la renta del primer mes y cualquier mes adicional de renta ofrecido voluntariamente en la sección 2 de este acuerdo. 2. Pago de un depósito de llaves reembolsable de \$250.00. 3. Entrega de todos los documentos justificativos, incluida la documentación verificable de ingresos, según se indica en nuestra sección \"Mis datos\". 4. Comprobante de seguro del inquilino sobre el inmueble arrendado. 5. Comprobante de todas las transferencias de servicios aplicables. El incumplimiento de cualquiera de estas obligaciones constituirá un incumplimiento sustancial de este acuerdo. Incumplimiento sustancial y consecuencias: Se produce un incumplimiento sustancial si el inquilino: 1. No proporciona los documentos justificativos requeridos dentro de los plazos especificados o si los documentos proporcionados no coinciden con los ingresos o el puntaje de crédito declarados. 2. No cumple con las obligaciones descritas en este acuerdo dentro de los plazos estipulados. 3. Proporciona información inexacta o incompleta sobre su situación financiera o elegibilidad. Consecuencias de un incumplimiento sustancial: 1. El inquilino pierde su derecho a la posesión del inmueble arrendado. 2. El inquilino es responsable de los daños, que incluyen una tarifa de penalización equivalente a un (1) mes de renta, según se indica en la Sección 2, y una tarifa de configuración de \$195. Todas las tarifas están sujetas al HST. 3. Cualquier cantidad ya pagada por el inquilino, incluidos los depósitos, podrá ser retenida por Revun para cubrir los costos administrativos y los daños incurridos por el propietario y/o Revun. Además, si el inmueble arrendado no puede volver a arrendarse antes de la fecha de inicio del arrendamiento propuesta o por el monto de renta original, el inquilino será responsable de compensar al propietario por cualquier pérdida de ingresos resultante. Derecho a sustituir a un inquilino: en caso de incumplimiento sustancial, el inquilino tiene derecho a proponer un inquilino de reemplazo, siempre que dicho inquilino cumpla o supere las cualificaciones del inquilino original en cuanto a ingresos mensuales y puntaje de crédito, según se establece en este acuerdo. La aceptación del inquilino de reemplazo queda a la entera discreción y aprobación por escrito del propietario. Al firmar este acuerdo, el inquilino acepta los términos descritos anteriormente y reconoce sus obligaciones y responsabilidades en caso de incumplimiento.';
 
   @override
   String get offerTermsSection5Content =>
@@ -13590,7 +13590,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get inviteTenantTermsObligation3DaysItem2 =>
-      'Pago de un depósito de llaves reembolsable de \\\$250.00. \\n';
+      'Pago de un depósito de llaves reembolsable de \$250.00. \\n';
 
   @override
   String get inviteTenantTermsObligation3DaysItem3 =>
@@ -13638,11 +13638,11 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get inviteTenantTermsSection2BodyFull =>
-      'Al continuar con este alquiler, usted acepta un alquiler mensual de CA \\\$3,000, pagadero el 1er día de cada mes, con CA \\\$6,000 de alquiler prepagado requerido al inicio del arrendamiento. El plazo del arrendamiento comienza el May 15, 2024, y finalizará el April 30, 2025. Este alquiler incluye dos plazas de estacionamiento y una unidad de almacenamiento/casillero.\\n\\n\\nLos siguientes servicios públicos están incluidos y cubiertos como parte del arrendamiento: electricidad (85%), agua (50%), gas (60%), tanque de agua caliente (80%), internet (100%) y televisión por cable (0%). Al aceptar estos términos, usted reconoce la responsabilidad de los pagos puntuales del alquiler y acepta los límites de cobertura especificados para los servicios públicos incluidos.';
+      'Al continuar con este alquiler, usted acepta un alquiler mensual de CA \$3,000, pagadero el 1er día de cada mes, con CA \$6,000 de alquiler prepagado requerido al inicio del arrendamiento. El plazo del arrendamiento comienza el May 15, 2024, y finalizará el April 30, 2025. Este alquiler incluye dos plazas de estacionamiento y una unidad de almacenamiento/casillero.\\n\\n\\nLos siguientes servicios públicos están incluidos y cubiertos como parte del arrendamiento: electricidad (85%), agua (50%), gas (60%), tanque de agua caliente (80%), internet (100%) y televisión por cable (0%). Al aceptar estos términos, usted reconoce la responsabilidad de los pagos puntuales del alquiler y acepta los límites de cobertura especificados para los servicios públicos incluidos.';
 
   @override
   String get inviteTenantTermsSection2BodyShort =>
-      'Al proceder con este alquiler, usted acepta una renta mensual de CA \\\$3,000, pagadera el 1er día de cada mes, con CA \\\$6,000 de renta prepagada requerida al inicio del contrato de arrendamiento. El plazo del arrendamiento comienza el May 15, 2024, y finalizará el April 30, 2025. Este alquiler incluye dos plazas de estacionamiento y una unidad de almacenamiento/casillero.\\nLos siguientes servicios públicos están incluidos y \\n\\n\\n';
+      'Al proceder con este alquiler, usted acepta una renta mensual de CA \$3,000, pagadera el 1er día de cada mes, con CA \$6,000 de renta prepagada requerida al inicio del contrato de arrendamiento. El plazo del arrendamiento comienza el May 15, 2024, y finalizará el April 30, 2025. Este alquiler incluye dos plazas de estacionamiento y una unidad de almacenamiento/casillero.\\nLos siguientes servicios públicos están incluidos y \\n\\n\\n';
 
   @override
   String get inviteTenantTermsSection2Title =>
@@ -13650,7 +13650,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get inviteTenantTermsSection3Body =>
-      'El inquilino se compromete a pagar CA \\\$3,000.00 como el alquiler del último mes (el \'depósito\') dentro de las veinticuatro (24) horas posteriores a la aceptación del acuerdo por parte del propietario. El inquilino además se compromete a pagar CA \\\$3,000.00 como el alquiler del primer mes a más tardar tres (3) días calendario después de que el acuerdo sea aceptado por el propietario. Si la fecha de inicio del arrendamiento es anterior al día calendario 20 del mes, no se requiere alquiler prorrateado adicional. Sin embargo, si la fecha de inicio cae en o después del día calendario 20 del mes, el inquilino se compromete a pagar un alquiler prorrateado adicional de CA \\\$1479.45 por los días restantes de ese mes. El inquilino ofrece voluntariamente realizar un pago anticipado de CA \\\$6,000.00 que se aplicará a los últimos meses de alquiler, además del alquiler del primer mes y del último mes, y reconoce que este pago anticipado no fue solicitado, exigido ni recomendado por el propietario o sus agentes. Finalmente, el inquilino se compromete a pagar un depósito reembolsable de llaves de CA \\\$250.00 para cubrir el costo de reemplazar cualquier llave, dispositivo de entrada remota o tarjeta de acceso si no se devuelven al propietario al final del arrendamiento.';
+      'El inquilino se compromete a pagar CA \$3,000.00 como el alquiler del último mes (el \'depósito\') dentro de las veinticuatro (24) horas posteriores a la aceptación del acuerdo por parte del propietario. El inquilino además se compromete a pagar CA \$3,000.00 como el alquiler del primer mes a más tardar tres (3) días calendario después de que el acuerdo sea aceptado por el propietario. Si la fecha de inicio del arrendamiento es anterior al día calendario 20 del mes, no se requiere alquiler prorrateado adicional. Sin embargo, si la fecha de inicio cae en o después del día calendario 20 del mes, el inquilino se compromete a pagar un alquiler prorrateado adicional de CA \$1479.45 por los días restantes de ese mes. El inquilino ofrece voluntariamente realizar un pago anticipado de CA \$6,000.00 que se aplicará a los últimos meses de alquiler, además del alquiler del primer mes y del último mes, y reconoce que este pago anticipado no fue solicitado, exigido ni recomendado por el propietario o sus agentes. Finalmente, el inquilino se compromete a pagar un depósito reembolsable de llaves de CA \$250.00 para cubrir el costo de reemplazar cualquier llave, dispositivo de entrada remota o tarjeta de acceso si no se devuelven al propietario al final del arrendamiento.';
 
   @override
   String get inviteTenantTermsSection3Title =>
@@ -14850,7 +14850,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get loanInstantOneXRentDescription =>
-      'Puedes obtener un préstamo de hasta \\\$2000, que es 1x el monto de tu alquiler';
+      'Puedes obtener un préstamo de hasta \$2000, que es 1x el monto de tu alquiler';
 
   @override
   String get loanInstantNoBackgroundCheckTitle =>
@@ -14884,7 +14884,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get loanFlexTwoPointFiveXRentDescription =>
-      'Puedes obtener un préstamo de hasta \\\$5000, que es 2.5x el monto de tu alquiler';
+      'Puedes obtener un préstamo de hasta \$5000, que es 2.5x el monto de tu alquiler';
 
   @override
   String get loanFlexQuickApprovalTitle => 'Aprobación rápida del préstamo';
@@ -14998,11 +14998,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get loanLearnMoreRowMinPaymentLabel => 'Pago mínimo';
 
   @override
-  String get loanLearnMoreInstantRentAmountValue => '\\\$2,000';
+  String get loanLearnMoreInstantRentAmountValue => '\$2,000';
 
   @override
-  String get loanLearnMoreInstantLoanAmountValue =>
-      '\\\$1,500 (hasta \\\$2,000)';
+  String get loanLearnMoreInstantLoanAmountValue => '\$1,500 (hasta \$2,000)';
 
   @override
   String get loanLearnMoreInstantInterestRateValue => '19%';
@@ -15011,29 +15010,29 @@ class AppLocalizationsEs extends AppLocalizations {
   String get loanLearnMoreInstantLeaseEndsInValue => '12 semanas';
 
   @override
-  String get loanLearnMoreInstantWeeklyPaymentValue => '\\\$148.75';
+  String get loanLearnMoreInstantWeeklyPaymentValue => '\$148.75';
 
   @override
-  String get loanLearnMoreInstantBiWeeklyPaymentValue => '\\\$297.50';
+  String get loanLearnMoreInstantBiWeeklyPaymentValue => '\$297.50';
 
   @override
   String get loanLearnMoreInstantRepayByValue =>
       'Fecha de finalización del contrato';
 
   @override
-  String get loanLearnMoreFlexRentAmountValue => '\\\$2,000';
+  String get loanLearnMoreFlexRentAmountValue => '\$2,000';
 
   @override
-  String get loanLearnMoreFlexLoanAmountValue => '\\\$3,500 (hasta \\\$5,000)';
+  String get loanLearnMoreFlexLoanAmountValue => '\$3,500 (hasta \$5,000)';
 
   @override
   String get loanLearnMoreFlexInterestRateValue => '14%';
 
   @override
-  String get loanLearnMoreFlexMinPaymentValue => '\\\$50/semana';
+  String get loanLearnMoreFlexMinPaymentValue => '\$50/semana';
 
   @override
-  String get loanLearnMoreFlexBiWeeklyPaymentValue => '\\\$100';
+  String get loanLearnMoreFlexBiWeeklyPaymentValue => '\$100';
 
   @override
   String get loanLearnMoreFlexRepayByValue => 'En cualquier momento';
@@ -16432,7 +16431,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get scheduleTourMonthlyIncome => 'Ingresos mensuales';
 
   @override
-  String get scheduleTourMonthlyIncomeHint => '\\\$0';
+  String get scheduleTourMonthlyIncomeHint => '\$0';
 
   @override
   String get scheduleTourGrossIncomeBeforeTaxCad =>

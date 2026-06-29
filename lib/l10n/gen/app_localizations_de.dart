@@ -3204,7 +3204,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get insuranceInfoPersonalBelongingsTitle => 'Persönliche Gegenstände';
 
   @override
-  String get insuranceInfoPersonalBelongingsCoverage => 'Bis zu \\\$15,000';
+  String get insuranceInfoPersonalBelongingsCoverage => 'Bis zu \$15,000';
 
   @override
   String get insuranceInfoPersonalBelongingsWhat =>
@@ -3218,7 +3218,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get insuranceInfoBodilyInjuryTitle => 'Haftung für Personenschäden';
 
   @override
-  String get insuranceInfoBodilyInjuryCoverage => 'Bis zu \\\$1,000,000';
+  String get insuranceInfoBodilyInjuryCoverage => 'Bis zu \$1,000,000';
 
   @override
   String get insuranceInfoBodilyInjuryWhat =>
@@ -3232,7 +3232,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get insuranceInfoPropertyDamageTitle => 'Sachschaden';
 
   @override
-  String get insuranceInfoPropertyDamageCoverage => 'Bis zu \\\$100,000';
+  String get insuranceInfoPropertyDamageCoverage => 'Bis zu \$100,000';
 
   @override
   String get insuranceInfoPropertyDamageWhat =>
@@ -3242,7 +3242,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get insuranceInfoMedicalPaymentsTitle => 'Medizinische Zahlungen';
 
   @override
-  String get insuranceInfoMedicalPaymentsCoverage => 'Bis zu \\\$10,000';
+  String get insuranceInfoMedicalPaymentsCoverage => 'Bis zu \$10,000';
 
   @override
   String get insuranceInfoMedicalPaymentsWhat =>
@@ -3252,7 +3252,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get insuranceInfoAnimalLiabilityTitle => 'Tierhalterhaftung';
 
   @override
-  String get insuranceInfoAnimalLiabilityCoverage => 'Bis zu \\\$100,000';
+  String get insuranceInfoAnimalLiabilityCoverage => 'Bis zu \$100,000';
 
   @override
   String get insuranceInfoAnimalLiabilityWhat =>
@@ -3263,7 +3263,7 @@ class AppLocalizationsDe extends AppLocalizations {
       'Zusätzliche Lebenshaltungskosten';
 
   @override
-  String get insuranceInfoLivingExpensesCoverage => 'Bis zu \\\$4,000';
+  String get insuranceInfoLivingExpensesCoverage => 'Bis zu \$4,000';
 
   @override
   String get insuranceInfoLivingExpensesWhat =>
@@ -3279,7 +3279,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get insuranceInfoFaqPropertyCoverageDesc =>
-      'Im Falle eines Brandes, Wasserschadens oder Diebstahls sind Sie für die Kosten der Reparatur oder des Ersatzes Ihrer persönlichen Gegenstände (wie Möbel, Elektronik und Kleidung) bis zu Ihrem gewählten Stufenlimit (\\\$0 bis \\\$15,000) versichert.';
+      'Im Falle eines Brandes, Wasserschadens oder Diebstahls sind Sie für die Kosten der Reparatur oder des Ersatzes Ihrer persönlichen Gegenstände (wie Möbel, Elektronik und Kleidung) bis zu Ihrem gewählten Stufenlimit (\$0 bis \$15,000) versichert.';
 
   @override
   String get insuranceInfoFaqPersonalLiabilityTitle =>
@@ -3287,7 +3287,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get insuranceInfoFaqPersonalLiabilityDesc =>
-      'SingleKey-Policen umfassen bis zu \\\$1,000,000 für Personenschäden und \\\$100,000 für Sachschäden. Wenn ein Gast in Ihrem Zuhause verletzt wird oder Sie versehentlich die Gegenstände Ihres Vermieters oder Nachbarn beschädigen (z. B. Ihre Wohnung versehentlich überfluten), deckt dies die Arztrechnungen, Reparaturkosten und Anwaltskosten.';
+      'SingleKey-Policen umfassen bis zu \$1,000,000 für Personenschäden und \$100,000 für Sachschäden. Wenn ein Gast in Ihrem Zuhause verletzt wird oder Sie versehentlich die Gegenstände Ihres Vermieters oder Nachbarn beschädigen (z. B. Ihre Wohnung versehentlich überfluten), deckt dies die Arztrechnungen, Reparaturkosten und Anwaltskosten.';
 
   @override
   String get insuranceInfoFaqDeductibleTitle =>
@@ -3295,7 +3295,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get insuranceInfoFaqDeductibleDesc =>
-      'SingleKey wendet einen pauschalen Selbstbehalt von \\\$500 für alle Deckungsstufen für persönliches Eigentum an. Dies ist der Betrag, den Sie aus eigener Tasche zahlen, bevor die Versicherung den Rest übernimmt. Für Personenschäden, Sachschäden oder medizinische Zahlungsansprüche gibt es keinen Selbstbehalt.';
+      'SingleKey wendet einen pauschalen Selbstbehalt von \$500 für alle Deckungsstufen für persönliches Eigentum an. Dies ist der Betrag, den Sie aus eigener Tasche zahlen, bevor die Versicherung den Rest übernimmt. Für Personenschäden, Sachschäden oder medizinische Zahlungsansprüche gibt es keinen Selbstbehalt.';
 
   @override
   String get insurancePaymentTitle => 'Zahlung';
@@ -7035,7 +7035,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get tenantStopsPayingRentBody =>
-      'Unser Mietgarantie-Programm stellt sicher, dass Eigentümer Mietzahlungen erhalten, selbst wenn der Mieter ausfällt, und deckt bis zu 50.000 \\\$ an Mietausfällen und Anwaltskosten ab.';
+      'Unser Mietgarantie-Programm stellt sicher, dass Eigentümer Mietzahlungen erhalten, selbst wenn der Mieter ausfällt, und deckt bis zu 50.000 \$ an Mietausfällen und Anwaltskosten ab.';
 
   @override
   String get tenantStopsPayingRentQuestion =>
@@ -12657,7 +12657,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get offerInfoDecline => 'Ablehnen';
 
   @override
-  String get offerInfoDepositsPrePaymentsTitle => '6.000,00 CA \\\$';
+  String get offerInfoDepositsPrePaymentsTitle => '6.000,00 CA \$';
 
   @override
   String get offerInfoDepositsPrepayments => 'Kautionen & Vorauszahlungen';
@@ -12888,7 +12888,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get offerTermsSection2Title =>
-      'Mit der Fortsetzung dieser Anmietung erklären Sie sich mit einer Monatsmiete von 3.000 CA \\\$ einverstanden, zahlbar am 1. Tag jedes Monats, wobei zu Mietbeginn 6.000 CA \\\$ Mietvorauszahlung erforderlich sind. Die Mietzeit beginnt am 15. Mai 2024 und endet am 30. April 2025. Diese Anmietung umfasst zwei Parkplätze und eine Lager-/Schließfacheinheit. Die folgenden Nebenkosten sind im Rahmen des Mietverhältnisses enthalten und abgedeckt: Strom (85 %), Wasser (50 %), Gas (60 %), Warmwasserspeicher (80 %), Internet (100 %) und Kabelfernsehen (0 %). Mit der Annahme dieser Bedingungen erkennen Sie die Verantwortung für pünktliche Mietzahlungen an und stimmen den angegebenen Deckungsgrenzen für die enthaltenen Nebenkosten zu.';
+      'Mit der Fortsetzung dieser Anmietung erklären Sie sich mit einer Monatsmiete von 3.000 CA \$ einverstanden, zahlbar am 1. Tag jedes Monats, wobei zu Mietbeginn 6.000 CA \$ Mietvorauszahlung erforderlich sind. Die Mietzeit beginnt am 15. Mai 2024 und endet am 30. April 2025. Diese Anmietung umfasst zwei Parkplätze und eine Lager-/Schließfacheinheit. Die folgenden Nebenkosten sind im Rahmen des Mietverhältnisses enthalten und abgedeckt: Strom (85 %), Wasser (50 %), Gas (60 %), Warmwasserspeicher (80 %), Internet (100 %) und Kabelfernsehen (0 %). Mit der Annahme dieser Bedingungen erkennen Sie die Verantwortung für pünktliche Mietzahlungen an und stimmen den angegebenen Deckungsgrenzen für die enthaltenen Nebenkosten zu.';
 
   @override
   String get offerTermsSection3Content =>
@@ -12896,7 +12896,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get offerTermsSection3Title =>
-      ') innerhalb von vierundzwanzig (24) Stunden nach Annahme der Vereinbarung durch den Eigentümer. Der Mieter erklärt sich ferner bereit, spätestens drei (3) Kalendertage nach Annahme der Vereinbarung durch den Eigentümer 3.000,00 CA \\\$ als Miete für den ersten Monat zu zahlen. Liegt der Mietbeginn vor dem 20. Kalendertag des Monats, ist keine zusätzliche anteilige Miete erforderlich. Fällt der Mietbeginn jedoch auf oder nach den 20. Kalendertag des Monats, erklärt sich der Mieter bereit, eine zusätzliche anteilige Miete von 1.479,45 CA \\\$ für die verbleibenden Tage dieses Monats zu zahlen. Der Mieter bietet freiwillig an, eine Vorauszahlung von 6.000,00 CA \\\$ zu leisten, die zusätzlich zur Miete des ersten und letzten Monats auf die letzten Mietmonate angerechnet wird, und erkennt an, dass diese Vorauszahlung weder vom Eigentümer noch von dessen Vertretern verlangt, gefordert oder empfohlen wurde. Schließlich erklärt sich der Mieter bereit, eine erstattungsfähige Schlüsselkaution von 250,00 CA \\\$ zu zahlen, um die Kosten für den Ersatz von Schlüsseln, Fernzugangsgeräten oder Zugangskarten zu decken, falls diese am Ende des Mietverhältnisses nicht an den Eigentümer zurückgegeben werden.';
+      ') innerhalb von vierundzwanzig (24) Stunden nach Annahme der Vereinbarung durch den Eigentümer. Der Mieter erklärt sich ferner bereit, spätestens drei (3) Kalendertage nach Annahme der Vereinbarung durch den Eigentümer 3.000,00 CA \$ als Miete für den ersten Monat zu zahlen. Liegt der Mietbeginn vor dem 20. Kalendertag des Monats, ist keine zusätzliche anteilige Miete erforderlich. Fällt der Mietbeginn jedoch auf oder nach den 20. Kalendertag des Monats, erklärt sich der Mieter bereit, eine zusätzliche anteilige Miete von 1.479,45 CA \$ für die verbleibenden Tage dieses Monats zu zahlen. Der Mieter bietet freiwillig an, eine Vorauszahlung von 6.000,00 CA \$ zu leisten, die zusätzlich zur Miete des ersten und letzten Monats auf die letzten Mietmonate angerechnet wird, und erkennt an, dass diese Vorauszahlung weder vom Eigentümer noch von dessen Vertretern verlangt, gefordert oder empfohlen wurde. Schließlich erklärt sich der Mieter bereit, eine erstattungsfähige Schlüsselkaution von 250,00 CA \$ zu zahlen, um die Kosten für den Ersatz von Schlüsseln, Fernzugangsgeräten oder Zugangskarten zu decken, falls diese am Ende des Mietverhältnisses nicht an den Eigentümer zurückgegeben werden.';
 
   @override
   String get offerTermsSection4Content =>
@@ -12904,7 +12904,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get offerTermsSection4Title =>
-      'Nach der Unterzeichnung durch den Mieter ist diese Vereinbarung für den Mieter für einen Zeitraum von drei (3) Kalendertagen unwiderruflich. Durch die Unterzeichnung dieser Vereinbarung unterbreitet der Mieter ein verbindliches Angebot, mit dem Eigentümer einen formellen Mietvertrag für die gemieteten Räumlichkeiten abzuschließen, unter Verwendung des von der Provinz Ontario genehmigten Standardmietvertrags zusammen mit den zusätzlichen Geschäftsbedingungen von Revun. Der Standardmietvertrag und die Geschäftsbedingungen von Revun stehen dem Mieter auf Anfrage zur Verfügung. Mit der Unterzeichnung dieser Vereinbarung sichert der Mieter zu, dass alle bereitgestellten Informationen korrekt sind und seine finanzielle Situation zum Zeitpunkt der Unterzeichnung widerspiegeln. Der Mieter sichert ferner zu, dass keine Insolvenzverfahren anhängig oder zu erwarten sind. Der Mieter ist nur verpflichtet, die Kaution für die Miete des letzten Monats zu zahlen und den Mietvertrag zu unterzeichnen, wenn das Angebot vom Eigentümer angenommen wird. Pflichten des Mieters: Der Mieter erkennt die folgenden Pflichten und Fristen zur Einhaltung an, sofern das Angebot vom Eigentümer angenommen wird: Innerhalb von 1 Kalendertag nach Annahme fällige Pflichten: 1. Zahlung der Miete des letzten Monats. 2. Unterzeichnung des Standardmietvertrags einschließlich der Geschäftsbedingungen von Revun. Innerhalb von 3 Kalendertagen nach Annahme fällige Pflichten: 1. Zahlung der Miete des ersten Monats und etwaiger zusätzlicher Monatsmieten, die in Abschnitt 2 dieser Vereinbarung freiwillig angeboten wurden. 2. Zahlung einer erstattungsfähigen Schlüsselkaution von 250,00 \\\$. 3. Einreichung aller Belege, einschließlich überprüfbarer Einkommensnachweise, wie in unserem Bereich „Meine Angaben“ dargelegt. 4. Nachweis einer Mieterversicherung für die gemieteten Räumlichkeiten. 5. Nachweis aller anwendbaren Versorgungsübertragungen. Die Nichterfüllung einer dieser Pflichten stellt eine wesentliche Verletzung dieser Vereinbarung dar. Wesentliche Verletzung und Folgen: Eine wesentliche Verletzung liegt vor, wenn der Mieter: 1. Die erforderlichen Belege nicht innerhalb der angegebenen Fristen vorlegt oder die vorgelegten Unterlagen nicht mit dem angegebenen Einkommen oder der Kreditwürdigkeit übereinstimmen. 2. Die in dieser Vereinbarung dargelegten Pflichten nicht innerhalb der festgelegten Fristen erfüllt. 3. Ungenaue oder unvollständige Informationen über seine finanzielle Situation oder Berechtigung bereitstellt. Folgen einer wesentlichen Verletzung: 1. Der Mieter verwirkt sein Recht auf Besitz der gemieteten Räumlichkeiten. 2. Der Mieter haftet für Schäden, einschließlich einer Vertragsstrafe in Höhe einer (1) Monatsmiete gemäß Abschnitt 2 und einer Einrichtungsgebühr von 195 \\\$. Alle Gebühren unterliegen der HST. 3. Alle vom Mieter bereits gezahlten Beträge, einschließlich Kautionen, können von Revun einbehalten werden, um Verwaltungskosten und Schäden zu decken, die dem Eigentümer und/oder Revun entstanden sind. Wenn die gemieteten Räumlichkeiten zudem nicht bis zum vorgeschlagenen Mietbeginn oder zum ursprünglichen Mietbetrag neu vermietet werden können, haftet der Mieter für die Entschädigung des Eigentümers für jeden daraus resultierenden Einkommensverlust. Recht auf Ersatz eines Mieters: Im Falle einer wesentlichen Verletzung hat der Mieter das Recht, einen Ersatzmieter vorzuschlagen, sofern der Ersatzmieter die Qualifikationen des ursprünglichen Mieters in Bezug auf Monatseinkommen und Kreditwürdigkeit gemäß dieser Vereinbarung erfüllt oder übertrifft. Die Annahme des Ersatzmieters liegt im alleinigen Ermessen des Eigentümers und bedarf dessen schriftlicher Genehmigung. Mit der Unterzeichnung dieser Vereinbarung stimmt der Mieter den oben dargelegten Bedingungen zu und erkennt seine Pflichten und Haftungen im Falle der Nichteinhaltung oder Verletzung an.';
+      'Nach der Unterzeichnung durch den Mieter ist diese Vereinbarung für den Mieter für einen Zeitraum von drei (3) Kalendertagen unwiderruflich. Durch die Unterzeichnung dieser Vereinbarung unterbreitet der Mieter ein verbindliches Angebot, mit dem Eigentümer einen formellen Mietvertrag für die gemieteten Räumlichkeiten abzuschließen, unter Verwendung des von der Provinz Ontario genehmigten Standardmietvertrags zusammen mit den zusätzlichen Geschäftsbedingungen von Revun. Der Standardmietvertrag und die Geschäftsbedingungen von Revun stehen dem Mieter auf Anfrage zur Verfügung. Mit der Unterzeichnung dieser Vereinbarung sichert der Mieter zu, dass alle bereitgestellten Informationen korrekt sind und seine finanzielle Situation zum Zeitpunkt der Unterzeichnung widerspiegeln. Der Mieter sichert ferner zu, dass keine Insolvenzverfahren anhängig oder zu erwarten sind. Der Mieter ist nur verpflichtet, die Kaution für die Miete des letzten Monats zu zahlen und den Mietvertrag zu unterzeichnen, wenn das Angebot vom Eigentümer angenommen wird. Pflichten des Mieters: Der Mieter erkennt die folgenden Pflichten und Fristen zur Einhaltung an, sofern das Angebot vom Eigentümer angenommen wird: Innerhalb von 1 Kalendertag nach Annahme fällige Pflichten: 1. Zahlung der Miete des letzten Monats. 2. Unterzeichnung des Standardmietvertrags einschließlich der Geschäftsbedingungen von Revun. Innerhalb von 3 Kalendertagen nach Annahme fällige Pflichten: 1. Zahlung der Miete des ersten Monats und etwaiger zusätzlicher Monatsmieten, die in Abschnitt 2 dieser Vereinbarung freiwillig angeboten wurden. 2. Zahlung einer erstattungsfähigen Schlüsselkaution von 250,00 \$. 3. Einreichung aller Belege, einschließlich überprüfbarer Einkommensnachweise, wie in unserem Bereich „Meine Angaben“ dargelegt. 4. Nachweis einer Mieterversicherung für die gemieteten Räumlichkeiten. 5. Nachweis aller anwendbaren Versorgungsübertragungen. Die Nichterfüllung einer dieser Pflichten stellt eine wesentliche Verletzung dieser Vereinbarung dar. Wesentliche Verletzung und Folgen: Eine wesentliche Verletzung liegt vor, wenn der Mieter: 1. Die erforderlichen Belege nicht innerhalb der angegebenen Fristen vorlegt oder die vorgelegten Unterlagen nicht mit dem angegebenen Einkommen oder der Kreditwürdigkeit übereinstimmen. 2. Die in dieser Vereinbarung dargelegten Pflichten nicht innerhalb der festgelegten Fristen erfüllt. 3. Ungenaue oder unvollständige Informationen über seine finanzielle Situation oder Berechtigung bereitstellt. Folgen einer wesentlichen Verletzung: 1. Der Mieter verwirkt sein Recht auf Besitz der gemieteten Räumlichkeiten. 2. Der Mieter haftet für Schäden, einschließlich einer Vertragsstrafe in Höhe einer (1) Monatsmiete gemäß Abschnitt 2 und einer Einrichtungsgebühr von 195 \$. Alle Gebühren unterliegen der HST. 3. Alle vom Mieter bereits gezahlten Beträge, einschließlich Kautionen, können von Revun einbehalten werden, um Verwaltungskosten und Schäden zu decken, die dem Eigentümer und/oder Revun entstanden sind. Wenn die gemieteten Räumlichkeiten zudem nicht bis zum vorgeschlagenen Mietbeginn oder zum ursprünglichen Mietbetrag neu vermietet werden können, haftet der Mieter für die Entschädigung des Eigentümers für jeden daraus resultierenden Einkommensverlust. Recht auf Ersatz eines Mieters: Im Falle einer wesentlichen Verletzung hat der Mieter das Recht, einen Ersatzmieter vorzuschlagen, sofern der Ersatzmieter die Qualifikationen des ursprünglichen Mieters in Bezug auf Monatseinkommen und Kreditwürdigkeit gemäß dieser Vereinbarung erfüllt oder übertrifft. Die Annahme des Ersatzmieters liegt im alleinigen Ermessen des Eigentümers und bedarf dessen schriftlicher Genehmigung. Mit der Unterzeichnung dieser Vereinbarung stimmt der Mieter den oben dargelegten Bedingungen zu und erkennt seine Pflichten und Haftungen im Falle der Nichteinhaltung oder Verletzung an.';
 
   @override
   String get offerTermsSection5Content =>
@@ -13558,7 +13558,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get inviteTenantTermsObligation3DaysItem2 =>
-      'Zahlung einer erstattbaren Schlüsselkaution von \\\$250.00. \\n';
+      'Zahlung einer erstattbaren Schlüsselkaution von \$250.00. \\n';
 
   @override
   String get inviteTenantTermsObligation3DaysItem3 =>
@@ -13605,18 +13605,18 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get inviteTenantTermsSection2BodyFull =>
-      'Indem Sie mit dieser Vermietung fortfahren, stimmen Sie einer monatlichen Miete von CA \\\$3,000 zu, zahlbar am 1. Tag jedes Monats, wobei CA \\\$6,000 vorausbezahlte Miete zu Beginn des Mietverhältnisses erforderlich sind. Die Mietdauer beginnt am May 15, 2024 und endet am April 30, 2025. Diese Vermietung umfasst zwei Parkplätze und eine Lager-/Schließfacheinheit.\\n\\n\\nDie folgenden Versorgungsleistungen sind im Rahmen des Mietverhältnisses inbegriffen und abgedeckt: Strom (85%), Wasser (50%), Gas (60%), Warmwasserspeicher (80%), Internet (100%) und Kabelfernsehen (0%). Mit der Annahme dieser Bedingungen erkennen Sie die Verantwortung für pünktliche Mietzahlungen an und stimmen den angegebenen Deckungsgrenzen für die enthaltenen Versorgungsleistungen zu.';
+      'Indem Sie mit dieser Vermietung fortfahren, stimmen Sie einer monatlichen Miete von CA \$3,000 zu, zahlbar am 1. Tag jedes Monats, wobei CA \$6,000 vorausbezahlte Miete zu Beginn des Mietverhältnisses erforderlich sind. Die Mietdauer beginnt am May 15, 2024 und endet am April 30, 2025. Diese Vermietung umfasst zwei Parkplätze und eine Lager-/Schließfacheinheit.\\n\\n\\nDie folgenden Versorgungsleistungen sind im Rahmen des Mietverhältnisses inbegriffen und abgedeckt: Strom (85%), Wasser (50%), Gas (60%), Warmwasserspeicher (80%), Internet (100%) und Kabelfernsehen (0%). Mit der Annahme dieser Bedingungen erkennen Sie die Verantwortung für pünktliche Mietzahlungen an und stimmen den angegebenen Deckungsgrenzen für die enthaltenen Versorgungsleistungen zu.';
 
   @override
   String get inviteTenantTermsSection2BodyShort =>
-      'Mit der Fortsetzung dieser Anmietung stimmen Sie einer monatlichen Miete von CA \\\$3,000 zu, zahlbar am 1. Tag jedes Monats, wobei CA \\\$6,000 vorausbezahlte Miete zu Beginn des Mietvertrags erforderlich sind. Die Mietdauer beginnt am May 15, 2024 und endet am April 30, 2025. Diese Anmietung umfasst zwei Parkplätze und eine Lager-/Schließfacheinheit.\\nDie folgenden Versorgungsleistungen sind enthalten und \\n\\n\\n';
+      'Mit der Fortsetzung dieser Anmietung stimmen Sie einer monatlichen Miete von CA \$3,000 zu, zahlbar am 1. Tag jedes Monats, wobei CA \$6,000 vorausbezahlte Miete zu Beginn des Mietvertrags erforderlich sind. Die Mietdauer beginnt am May 15, 2024 und endet am April 30, 2025. Diese Anmietung umfasst zwei Parkplätze und eine Lager-/Schließfacheinheit.\\nDie folgenden Versorgungsleistungen sind enthalten und \\n\\n\\n';
 
   @override
   String get inviteTenantTermsSection2Title => 'Abschnitt 2 - Mietbedingungen';
 
   @override
   String get inviteTenantTermsSection3Body =>
-      'Der Mieter erklärt sich bereit, CA \\\$3,000.00 als Miete für den letzten Monat (die „Kaution\") innerhalb von vierundzwanzig (24) Stunden nach Annahme der Vereinbarung durch den Eigentümer zu zahlen. Der Mieter erklärt sich ferner bereit, CA \\\$3,000.00 als Miete für den ersten Monat spätestens drei (3) Kalendertage nach Annahme der Vereinbarung durch den Eigentümer zu zahlen. Wenn das Mietbeginndatum vor dem 20. Kalendertag des Monats liegt, ist keine zusätzliche anteilige Miete erforderlich. Liegt das Beginndatum jedoch am oder nach dem 20. Kalendertag des Monats, erklärt sich der Mieter bereit, eine zusätzliche anteilige Miete von CA \\\$1479.45 für die verbleibenden Tage dieses Monats zu zahlen. Der Mieter bietet freiwillig an, eine Vorauszahlung von CA \\\$6,000.00 zu leisten, die auf die letzten Mietmonate angerechnet wird, zusätzlich zur Miete für den ersten Monat und der Miete für den letzten Monat, und erkennt an, dass diese Vorauszahlung nicht vom Eigentümer oder seinen Vertretern angefordert, verlangt oder empfohlen wurde. Schließlich erklärt sich der Mieter bereit, eine erstattungsfähige Schlüsselkaution von CA \\\$250.00 zu zahlen, um die Kosten für den Ersatz von Schlüsseln, Fernzugangsgeräten oder Zugangskarten zu decken, falls diese am Ende des Mietverhältnisses nicht an den Eigentümer zurückgegeben werden.';
+      'Der Mieter erklärt sich bereit, CA \$3,000.00 als Miete für den letzten Monat (die „Kaution\") innerhalb von vierundzwanzig (24) Stunden nach Annahme der Vereinbarung durch den Eigentümer zu zahlen. Der Mieter erklärt sich ferner bereit, CA \$3,000.00 als Miete für den ersten Monat spätestens drei (3) Kalendertage nach Annahme der Vereinbarung durch den Eigentümer zu zahlen. Wenn das Mietbeginndatum vor dem 20. Kalendertag des Monats liegt, ist keine zusätzliche anteilige Miete erforderlich. Liegt das Beginndatum jedoch am oder nach dem 20. Kalendertag des Monats, erklärt sich der Mieter bereit, eine zusätzliche anteilige Miete von CA \$1479.45 für die verbleibenden Tage dieses Monats zu zahlen. Der Mieter bietet freiwillig an, eine Vorauszahlung von CA \$6,000.00 zu leisten, die auf die letzten Mietmonate angerechnet wird, zusätzlich zur Miete für den ersten Monat und der Miete für den letzten Monat, und erkennt an, dass diese Vorauszahlung nicht vom Eigentümer oder seinen Vertretern angefordert, verlangt oder empfohlen wurde. Schließlich erklärt sich der Mieter bereit, eine erstattungsfähige Schlüsselkaution von CA \$250.00 zu zahlen, um die Kosten für den Ersatz von Schlüsseln, Fernzugangsgeräten oder Zugangskarten zu decken, falls diese am Ende des Mietverhältnisses nicht an den Eigentümer zurückgegeben werden.';
 
   @override
   String get inviteTenantTermsSection3Title =>
@@ -14811,7 +14811,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get loanInstantOneXRentDescription =>
-      'Sie können einen Kredit von bis zu \\\$2000 erhalten, das entspricht dem 1-fachen Ihrer Miete';
+      'Sie können einen Kredit von bis zu \$2000 erhalten, das entspricht dem 1-fachen Ihrer Miete';
 
   @override
   String get loanInstantNoBackgroundCheckTitle => 'Keine Hintergrundprüfung';
@@ -14843,7 +14843,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get loanFlexTwoPointFiveXRentDescription =>
-      'Du kannst einen Kredit von bis zu \\\$5000 erhalten, was dem 2,5-fachen deiner Miete entspricht';
+      'Du kannst einen Kredit von bis zu \$5000 erhalten, was dem 2,5-fachen deiner Miete entspricht';
 
   @override
   String get loanFlexQuickApprovalTitle => 'Schnelle Kreditgenehmigung';
@@ -14956,11 +14956,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get loanLearnMoreRowMinPaymentLabel => 'Mindestzahlung';
 
   @override
-  String get loanLearnMoreInstantRentAmountValue => '\\\$2,000';
+  String get loanLearnMoreInstantRentAmountValue => '\$2,000';
 
   @override
-  String get loanLearnMoreInstantLoanAmountValue =>
-      '\\\$1,500 (bis zu \\\$2,000)';
+  String get loanLearnMoreInstantLoanAmountValue => '\$1,500 (bis zu \$2,000)';
 
   @override
   String get loanLearnMoreInstantInterestRateValue => '19%';
@@ -14969,28 +14968,28 @@ class AppLocalizationsDe extends AppLocalizations {
   String get loanLearnMoreInstantLeaseEndsInValue => '12 Wochen';
 
   @override
-  String get loanLearnMoreInstantWeeklyPaymentValue => '\\\$148.75';
+  String get loanLearnMoreInstantWeeklyPaymentValue => '\$148.75';
 
   @override
-  String get loanLearnMoreInstantBiWeeklyPaymentValue => '\\\$297.50';
+  String get loanLearnMoreInstantBiWeeklyPaymentValue => '\$297.50';
 
   @override
   String get loanLearnMoreInstantRepayByValue => 'Mietvertragsende';
 
   @override
-  String get loanLearnMoreFlexRentAmountValue => '\\\$2,000';
+  String get loanLearnMoreFlexRentAmountValue => '\$2,000';
 
   @override
-  String get loanLearnMoreFlexLoanAmountValue => '\\\$3,500 (bis zu \\\$5,000)';
+  String get loanLearnMoreFlexLoanAmountValue => '\$3,500 (bis zu \$5,000)';
 
   @override
   String get loanLearnMoreFlexInterestRateValue => '14%';
 
   @override
-  String get loanLearnMoreFlexMinPaymentValue => '\\\$50/Woche';
+  String get loanLearnMoreFlexMinPaymentValue => '\$50/Woche';
 
   @override
-  String get loanLearnMoreFlexBiWeeklyPaymentValue => '\\\$100';
+  String get loanLearnMoreFlexBiWeeklyPaymentValue => '\$100';
 
   @override
   String get loanLearnMoreFlexRepayByValue => 'Jederzeit';
@@ -16385,7 +16384,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get scheduleTourMonthlyIncome => 'Monatliches Einkommen';
 
   @override
-  String get scheduleTourMonthlyIncomeHint => '\\\$0';
+  String get scheduleTourMonthlyIncomeHint => '\$0';
 
   @override
   String get scheduleTourGrossIncomeBeforeTaxCad =>
