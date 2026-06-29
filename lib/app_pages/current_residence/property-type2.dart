@@ -42,22 +42,25 @@ class _PropertyStepTwoState extends State<PropertyStepTwo> {
   void initState() {
     super.initState();
     print("widget.arguments ==> ${widget.arguments}");
-    // Restore selected property type from state if available
+    // Restore the saved house_type (page-2 selection) from state if available.
+    // Match against whichever list is actually shown for this property type.
     WidgetsBinding.instance.addPostFrameCallback((_) {
       final cubit = context.read<CurrentResidenceCubit>();
-      final selectedPropertyType = cubit.state.selectedPropertyType;
+      final houseType = cubit.state.selectedPropertyType2;
 
-      if (selectedPropertyType != null) {
-        // Find the index of the selected property type
-        for (int i = 0; i < propertyTypes.length; i++) {
-          // Trim whitespace for comparison (Basement has trailing space)
-          if (propertyTypes[i]["title"]?.trim() ==
-              selectedPropertyType.trim()) {
-            setState(() {
-              selectedIndex = i;
-            });
-            break;
-          }
+      if (houseType != null && houseType.isNotEmpty) {
+        final list =
+            widget.arguments?["propertyType"] == "Room"
+                ? propertyTypes2
+                : propertyTypes;
+        // Trim whitespace for comparison (Basement has a trailing space).
+        final idx = list.indexWhere(
+          (e) => e["title"]?.trim() == houseType.trim(),
+        );
+        if (idx != -1 && mounted) {
+          setState(() {
+            selectedIndex = idx;
+          });
         }
       }
     });
@@ -335,8 +338,12 @@ class _PropertyStepTwoState extends State<PropertyStepTwo> {
               borderRadius: BorderRadius.circular(16.r),
               onPressed: () {
                 if (selectedIndex != -1) {
-                  // Save selected property type to state
-                  String selectedTitle = propertyTypes[selectedIndex]["title"]!;
+                  // Save selected house_type — read from whichever list is shown.
+                  final list =
+                      widget.arguments?["propertyType"] == "Room"
+                          ? propertyTypes2
+                          : propertyTypes;
+                  String selectedTitle = list[selectedIndex]["title"]!;
                   context
                       .read<CurrentResidenceCubit>()
                       .updateSelectedPropertyType2(selectedTitle);

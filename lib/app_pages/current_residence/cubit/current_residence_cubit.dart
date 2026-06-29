@@ -349,6 +349,18 @@ class CurrentResidenceCubit extends Cubit<CurrentResidenceState> {
         selectedPaymentObligation: paymentObligation,
         selectedBedroomNumber: selectedBedroomNumber,
         selectedBathroomNumber: selectedBathroomNumber,
+        // Restore the two property-type selections (page 1 & page 2). These are
+        // chosen on earlier pages, so an in-flight user selection must win over
+        // the saved API value — otherwise this autofill (which also runs on the
+        // address/detail pages) would revert the user's change before it saves.
+        selectedPropertyType:
+            state.selectedPropertyType?.isNotEmpty == true
+                ? state.selectedPropertyType
+                : currentResidence.propertyType,
+        selectedPropertyType2:
+            state.selectedPropertyType2?.isNotEmpty == true
+                ? state.selectedPropertyType2
+                : currentResidence.houseType,
       ),
     );
   }
@@ -906,6 +918,10 @@ class CurrentResidenceCubit extends Cubit<CurrentResidenceState> {
             state.selectedBathroomNumber != null
                 ? int.tryParse(state.selectedBathroomNumber!)
                 : null,
+        // Page 1 selection (Room/Condominium/Apartment/Detached…) and the
+        // page 2 selection (Full House/Above Ground/Basement…).
+        propertyType: state.selectedPropertyType,
+        houseType: state.selectedPropertyType2,
       );
 
       // Create the main model with type and data

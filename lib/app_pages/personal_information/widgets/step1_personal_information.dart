@@ -168,63 +168,38 @@ class _Step1PersonalInformationState extends State<Step1PersonalInformation> {
     }
   }
 
-  bool _isFormValid(PersonalInformationState state) {
-    // If loading, form is not valid (button should be disabled)
-    if (state.isLoading) {
-      return false;
-    }
-
-    // Check if all required fields are filled and valid
-    bool firstNameValid = firstNameController.text.trim().isNotEmpty;
-    bool surnameValid = surnameController.text.trim().isNotEmpty;
-    bool emailValid =
-        emailController.text.trim().isNotEmpty && !state.showEmailError;
-    bool phoneValid =
-        phoneController.text.trim().isNotEmpty && !state.showPhoneError;
-
-    final isValid = firstNameValid && surnameValid && emailValid && phoneValid;
-
-    return isValid;
-  }
-
   // Helper method to handle form submission.
   //
   // [runNameVerification] controls whether changing the name kicks off the
   // SingleKey identity-verification flow. Submitting from this page only saves
   // and advances to step 2, so the SingleKey flow is never triggered here.
   void _handleFormSubmit({bool runNameVerification = false}) {
-    // Sync all form data with cubit state first
-    _syncFormDataWithCubit(context);
-
-    final state = context.read<PersonalInformationCubit>().state;
     final cubit = context.read<PersonalInformationCubit>();
 
-    // Check and show errors for invalid fields
-    if (state.firstName == null || state.firstName!.isEmpty) {
-      // Show first name error
-    }
-    if (state.surname == null || state.surname!.isEmpty) {
-      // Show surname error
-    }
-    if (state.email != null &&
-        state.email!.isNotEmpty &&
-        state.showEmailError) {
-      cubit.showEmailError();
-    }
-    if (state.phone != null &&
-        state.phone!.isNotEmpty &&
-        state.showPhoneError) {
-      cubit.showPhoneError();
-    }
+    // Push the latest text-field values into the cubit before validating, so
+    // the validation below sees exactly what is on screen.
+    _syncFormDataWithCubit(context);
 
-    if (_isFormValid(state) && !state.isLoading) {
-      // Call the cubit method which will handle API call and navigation
+    final state = cubit.state;
+    if (state.isLoading) return;
+
+    // Use the cubit's canonical validation (same source that enables the
+    // bottom button) so the keyboard "Next" behaves identically to it.
+    if (cubit.isFirstFormValid) {
+      // Valid → save via API and advance to step 2.
       cubit.onNextButton1Pressed(
         context,
         widget.showStepIndicator,
         runNameVerification: runNameVerification,
       );
-    } else if (!state.isLoading) {
+    } else {
+      // Invalid → surface the field-level errors so the user sees what to fix.
+      if (state.email != null && state.email!.isNotEmpty && state.showEmailError) {
+        cubit.showEmailError();
+      }
+      if (state.phone != null && state.phone!.isNotEmpty && state.showPhoneError) {
+        cubit.showPhoneError();
+      }
       cubit.checkFirstFormValidation();
     }
   }
@@ -275,6 +250,31 @@ class _Step1PersonalInformationState extends State<Step1PersonalInformation> {
         // final surnameHasApi = _hasApiValue(apiPersonalInfo?.surName);
         final emailHasApi = _hasApiValue(apiPersonalInfo?.email);
         final phoneHasApi = _hasApiValue(apiPersonalInfo?.mobileNumber);
+
+        // Only fields the user can actually focus participate in the
+        // keyboard "Next" chain. Email/phone get disabled when prefilled from
+        // the API, so they must be excluded — otherwise the chain dead-ends on a
+        // disabled field and never reaches the submit step.
+        final enabledFocusNodes = <FocusNode>[
+          firstNameFocusNode,
+          middleNameFocusNode,
+          surnameFocusNode,
+          if (!emailHasApi) emailFocusNode,
+          if (!phoneHasApi) phoneFocusNode,
+        ];
+
+        bool isLastEnabled(FocusNode node) =>
+            enabledFocusNodes.isNotEmpty && enabledFocusNodes.last == node;
+
+        // Advance to the next enabled field, or submit if [node] is the last one.
+        void advanceOrSubmit(FocusNode node) {
+          final i = enabledFocusNodes.indexOf(node);
+          if (i != -1 && i + 1 < enabledFocusNodes.length) {
+            FocusScope.of(context).requestFocus(enabledFocusNodes[i + 1]);
+          } else {
+            _handleFormSubmit(runNameVerification: false);
+          }
+        }
 
         return Column(
           children: [
@@ -344,11 +344,15 @@ class _Step1PersonalInformationState extends State<Step1PersonalInformation> {
                     ).personalInformationLastNameLabel,
                     textCapitalization: TextCapitalization.words,
                     labelTextSize: 16.sp,
-                    textInputAction: TextInputAction.next,
+                    textInputAction:
+                        isLastEnabled(surnameFocusNode)
+                            ? TextInputAction.done
+                            : TextInputAction.next,
                     // isEnabled: !surnameHasApi,
                     onSubmitted: (_) {
-                      // Move focus to email field
-                      FocusScope.of(context).requestFocus(emailFocusNode);
+                      // Move to the next enabled field, or submit if surname is
+                      // the last reachable field (email & phone prefilled).
+                      advanceOrSubmit(surnameFocusNode);
                     },
                     onChanged: (value) {
                       context.read<PersonalInformationCubit>().onSurnameChanged(
@@ -372,11 +376,15 @@ class _Step1PersonalInformationState extends State<Step1PersonalInformation> {
                     keyboardType: TextInputType.emailAddress,
                     controller: emailController,
                     focusNode: emailFocusNode,
-                    textInputAction: TextInputAction.next,
+                    textInputAction:
+                        isLastEnabled(emailFocusNode)
+                            ? TextInputAction.done
+                            : TextInputAction.next,
                     isEnabled: !emailHasApi,
                     onSubmitted: (_) {
-                      // Move focus to phone field
-                      FocusScope.of(context).requestFocus(phoneFocusNode);
+                      // Move to phone, or submit if phone is prefilled and email
+                      // is the last reachable field.
+                      advanceOrSubmit(emailFocusNode);
                     },
                     labelWidget: RichText(
                       text: TextSpan(
@@ -521,13 +529,12 @@ class _Step1PersonalInformationState extends State<Step1PersonalInformation> {
             ),
             if (_isKeyboardVisible)
               KeyboardToolbar(
-                focusNodes: [
-                  firstNameFocusNode,
-                  middleNameFocusNode,
-                  surnameFocusNode,
-                  emailFocusNode,
-                  phoneFocusNode,
-                ],
+                // Only the enabled (focusable) fields — so the last reachable
+                // field is treated as the final step and triggers submit.
+                focusNodes: enabledFocusNodes,
+                // Keep the final "Next" always tappable. On tap the toolbar
+                // dismisses the keyboard and calls [onDone], which runs the same
+                // validation as the bottom button and calls the API when valid.
                 onDone: () => _handleFormSubmit(runNameVerification: false),
                 doneLabel:
                     AppLocalizations.of(context).personalInformationNextButton,
