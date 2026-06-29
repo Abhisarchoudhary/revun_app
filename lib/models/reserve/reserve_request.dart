@@ -39,7 +39,6 @@ class ReserveRequest {
   Map<String, dynamic> toJson() => {
     "tenant_id": tenantId,
     "property_id": propertyId,
-    "owner_id": ownerId,
     "monthly_rent": monthlyRent,
     "move_in_date": moveInDate?.toUtc().toIso8601String(),
     "additional_monthly_rent": additionalMonthlyRent,
