@@ -8,6 +8,8 @@ import 'package:flutter_svg/svg.dart';
 import 'package:revun/app_pages/add_property/pages/list_property/list_property_page.dart';
 import 'package:revun/app_pages/auth/cubit/auth_cubit.dart';
 import 'package:revun/app_pages/auth/cubit/auth_state.dart';
+import 'package:revun/app_pages/account_details/cubit/account_details_cubit.dart';
+import 'package:revun/app_pages/account_details/cubit/account_details_state.dart';
 import 'package:revun/common_widget/profile_photo_shimmer.dart';
 import 'package:revun/app_pages/profile/cubit/profile_cubit.dart';
 import 'package:revun/app_pages/profile/login_first.dart';
@@ -35,6 +37,19 @@ class ProfileView extends StatefulWidget {
 
 class _ProfileViewState extends State<ProfileView> {
   String? _selectedCard;
+
+  @override
+  void initState() {
+    super.initState();
+    // Load the latest account info so the verification tick (is_verified)
+    // and other API-backed data are available when the profile opens.
+    if (token != null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        context.read<AccountDetailsCubit>().fetchAccountInformation();
+      });
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -172,13 +187,28 @@ class _ProfileViewState extends State<ProfileView> {
                       },
                     ),
                   ),
+                  // Show the verification tick only when the account is
+                  // verified (API `data.is_verified == true`). Positioned must
+                  // stay a direct child of the Stack, so the condition lives
+                  // inside it.
                   Positioned(
                     bottom: 10,
                     right: 5,
-                    child: SvgIcon(
-                      assetPath: ImagePath.blueVerifyTickIcon,
-                      height: 24.h,
-                      width: 24.w,
+                    child: BlocBuilder<AccountDetailsCubit, AccountDetailsState>(
+                      buildWhen:
+                          (a, b) =>
+                              a.accountData?.isVerified !=
+                              b.accountData?.isVerified,
+                      builder: (context, state) {
+                        if (state.accountData?.isVerified != true) {
+                          return const SizedBox.shrink();
+                        }
+                        return SvgIcon(
+                          assetPath: ImagePath.blueVerifyTickIcon,
+                          height: 24.h,
+                          width: 24.w,
+                        );
+                      },
                     ),
                   ),
                 ],
@@ -601,7 +631,9 @@ class _ProfileViewState extends State<ProfileView> {
           title: AppLocalizations.of(context).profileGetPreApproved,
           onTap: () {
             isGetPreApprovedTileTapped = true;
-            NavigationService.navigateTo(AppRoutes.idSelectionView);
+            // Get Pre Approved runs the Persona identity-verification flow.
+            // youAreVerifiedView reads isGetPreApprovedTileTapped to return here.
+            NavigationService.navigateTo(AppRoutes.verificationOnboardView);
             // Handle Get Pre Approved
           },
         ),

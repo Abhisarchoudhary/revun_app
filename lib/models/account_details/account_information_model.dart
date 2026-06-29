@@ -56,6 +56,10 @@ class AccountData {
   final EmergencyContact? emergencyContact;
   final List<IntroductoryVideo>? introductoryVideo; // <-- new
 
+  /// User-level identity verified flag (API `data.is_verified`). Drives the
+  /// blue verification tick on the profile screen.
+  final bool? isVerified;
+
   AccountData({
     this.personalInformation,
     this.currentResidences = const [],
@@ -67,6 +71,7 @@ class AccountData {
     this.references,
     this.emergencyContact,
     this.introductoryVideo,
+    this.isVerified,
   });
 
   /// Convenience accessor for the single "active" residence used across the
@@ -126,6 +131,7 @@ class AccountData {
                   .map((e) => IntroductoryVideo.fromJson(e))
                   .toList()
               : [],
+      isVerified: json['is_verified'] as bool?,
     );
   }
 
@@ -140,6 +146,7 @@ class AccountData {
     'references': references?.toJson(),
     'emergency_contact': emergencyContact?.toJson(),
     'introductory_video': introductoryVideo?.map((e) => e.toJson()).toList(),
+    'is_verified': isVerified,
   };
 }
 

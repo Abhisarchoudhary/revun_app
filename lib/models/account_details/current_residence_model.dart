@@ -52,6 +52,8 @@ class CurrentResidenceData {
   final bool? paymentObligation;
   final int? bedroom;
   final int? bathroom;
+  final String? propertyType;
+  final String? houseType;
 
   CurrentResidenceData({
     this.addressLine1,
@@ -71,6 +73,8 @@ class CurrentResidenceData {
     this.paymentObligation,
     this.bedroom,
     this.bathroom,
+    this.propertyType,
+    this.houseType,
   });
 
   factory CurrentResidenceData.fromJson(Map<String, dynamic> json) {
@@ -92,6 +96,8 @@ class CurrentResidenceData {
       paymentObligation: json['payment_obligation']?.toDouble(),
       bedroom: json['bedroom'],
       bathroom: json['bathroom'],
+      propertyType: json['property_type'],
+      houseType: json['house_type'],
     );
   }
 
@@ -114,6 +120,8 @@ class CurrentResidenceData {
       'payment_obligation': paymentObligation,
       'bedroom': bedroom,
       'bathroom': bathroom,
+      'property_type': propertyType,
+      'house_type': houseType,
     };
   }
 
@@ -140,6 +148,8 @@ class CurrentResidenceData {
     bool? paymentObligation,
     int? bedroom,
     int? bathroom,
+    String? propertyType,
+    String? houseType,
   }) {
     return CurrentResidenceData(
       addressLine1: addressLine1 ?? this.addressLine1,
@@ -159,6 +169,8 @@ class CurrentResidenceData {
       paymentObligation: paymentObligation ?? this.paymentObligation,
       bedroom: bedroom ?? this.bedroom,
       bathroom: bathroom ?? this.bathroom,
+      propertyType: propertyType ?? this.propertyType,
+      houseType: houseType ?? this.houseType,
     );
   }
 }
