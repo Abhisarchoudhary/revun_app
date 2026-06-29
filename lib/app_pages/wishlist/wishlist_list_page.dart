@@ -555,7 +555,7 @@ class _WishlistListPageState extends State<WishlistListPage> {
                           Text(
                             state.currentMenuOption == "delete liked"
                                 ? AppLocalizations.of(context).wishlistDelete
-                                : (state.currentMenuOption ?? '').capitalize(),
+                                : _menuOptionLabel(state.currentMenuOption),
                             style: AppTextStyleSU.semiBold16(
                               AppColors.textWhiteColor,
                               textHeight: 1.3,
@@ -571,6 +571,17 @@ class _WishlistListPageState extends State<WishlistListPage> {
           ),
       ],
     );
+  }
+
+  // Reels use "library" wording instead of "wishlist".
+  String _menuOptionLabel(String? option) {
+    final raw = option ?? '';
+    if (_isReel) {
+      return raw
+          .replaceAll(RegExp('wishlist', caseSensitive: false), 'library')
+          .capitalize();
+    }
+    return raw.capitalize();
   }
 
   Widget _reelCard(WishListState state, Reel reel) {
