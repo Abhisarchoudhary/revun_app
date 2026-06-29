@@ -371,27 +371,9 @@ class _InviteTenantViewState extends State<InviteTenantView> {
   }
 
   Widget _buildOccupantCard(Map<String, dynamic> occupant, int index) {
-    return GestureDetector(
-      onTap: () {
-        if (occupant["is_verified"] == true) {
-          // Already verified — no action for now
-          return;
-        }
-        // Incomplete occupant — go to invite option
-        NavigationService.navigateTo(
-          AppRoutes.inviteOptionPage,
-          arguments: {'tenantStayId': _tenantStayId},
-        ).then((
-          value,
-        ) async {
-          final prefs = await SharedPreferences.getInstance();
-          await prefs.setBool("isAddedDetails", true);
-          setState(() {
-            isAddedDetails = true;
-          });
-        });
-      },
-      child: Column(
+    // Added occupant cards are display-only — tapping the profile does nothing.
+    // Only the delete button (its own GestureDetector below) remains tappable.
+    return Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           // Profile image
@@ -528,7 +510,6 @@ class _InviteTenantViewState extends State<InviteTenantView> {
             overflow: TextOverflow.ellipsis,
           ),
         ],
-      ),
     );
   }
 
