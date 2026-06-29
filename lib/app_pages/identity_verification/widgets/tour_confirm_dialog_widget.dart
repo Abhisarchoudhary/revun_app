@@ -42,13 +42,19 @@ class TourConfirmDialogWidget extends StatelessWidget {
                     24.horizontalSpace,
                     RichText(
                       text: TextSpan(
-                        text: AppLocalizations.of(context).identityVerificationTourPrefix,
+                        text:
+                            AppLocalizations.of(
+                              context,
+                            ).identityVerificationTourPrefix,
                         style: AppTextStyleSU.semiBold24(
                           AppColors.primaryColor,
                         ),
                         children: [
                           TextSpan(
-                            text: AppLocalizations.of(context).identityVerificationTourConfirmed,
+                            text:
+                                AppLocalizations.of(
+                                  context,
+                                ).identityVerificationTourConfirmed,
                             style: AppTextStyleSU.semiBold24(
                               AppColors.newPrimaryColor,
                             ),
@@ -76,7 +82,9 @@ class TourConfirmDialogWidget extends StatelessWidget {
                 Padding(
                   padding: EdgeInsets.symmetric(horizontal: 24.0),
                   child: Text(
-                    AppLocalizations.of(context).identityVerificationTourConfirmedMessage,
+                    AppLocalizations.of(
+                      context,
+                    ).identityVerificationTourConfirmedMessage,
                     style: AppTextStyleSU.regular16(
                       AppColors.textBlackColor,
                       textHeight: 20 / 16,
@@ -224,7 +232,10 @@ class TourConfirmDialogWidget extends StatelessWidget {
                               imagePath: tour?.property?.thumbnailImage,
                             ),
                       ),
-                      (route) => route.settings.name == AppRoutes.yourTourView,
+                      (route) =>
+                          route.settings.name == AppRoutes.yourTourView ||
+                          route.settings.name ==
+                              AppRoutes.bottomNavigationBarView,
                     );
                   },
                   width: double.infinity,
