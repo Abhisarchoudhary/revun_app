@@ -409,6 +409,8 @@ class _WishlistBottomSheetState extends State<WishlistBottomSheet> {
                                             (
                                               context,
                                             ) => CreateWishlistPopWidget(
+                                              isReel:
+                                                  _type == WishlistType.REEL,
                                               onCreatePressed: (value) {
                                                 if (value != null ||
                                                     value!.isNotEmpty) {
@@ -472,9 +474,11 @@ class _WishlistBottomSheetState extends State<WishlistBottomSheet> {
                                                       .withValues(alpha: 0.3),
                                                 ),
                                                 child: Text(
-                                                  AppLocalizations.of(
-                                                    context,
-                                                  ).wishlistCreateWishlist,
+                                                  _type == WishlistType.REEL
+                                                      ? "Create library"
+                                                      : AppLocalizations.of(
+                                                        context,
+                                                      ).wishlistCreateWishlist,
                                                   style:
                                                       AppTextStyleSU.semiBold18(
                                                         AppColors
