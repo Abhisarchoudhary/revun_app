@@ -15356,7 +15356,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get petsNextButton => 'Next';
 
   @override
-  String get petsPetTypeLabel => ' Pet Type';
+  String get petsPetTypeLabel => 'Pet type';
 
   @override
   String get petsSelectGender => 'Please select gender.';

@@ -4807,7 +4807,7 @@
   "petsDoYouHaveAPetQuestion": "Do you have a pet ?",
   "petsSelectWhetherYouHavePets": "Please select whether you have pets.",
   "petsNextButton": "Next",
-  "petsPetTypeLabel": " Pet Type",
+  "petsPetTypeLabel": "Pet type",
   "petsSelectGender": "Please select gender.",
   "petsNameLabel": "Name",
   "petsBreedTypeLabel": "Breed / Type",

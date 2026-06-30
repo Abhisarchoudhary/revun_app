@@ -165,6 +165,7 @@ class PersonalInformation {
   final String? governmentIdName;
   final String? governmentIdNumber;
   final String? socialInsuranceNumber;
+  final String? dateOfBirth;
   final String? createdAt;
   final String? updatedAt;
 
@@ -184,6 +185,7 @@ class PersonalInformation {
     this.governmentIdName,
     this.governmentIdNumber,
     this.socialInsuranceNumber,
+    this.dateOfBirth,
     this.createdAt,
     this.updatedAt,
   });
@@ -204,6 +206,7 @@ class PersonalInformation {
       governmentIdName: json['government_id_name'] as String?,
       governmentIdNumber: json['government_id_number'] as String?,
       socialInsuranceNumber: json['social_insurance_number'] as String?,
+      dateOfBirth: json['date_of_birth'] as String?,
       createdAt: json['created_at'] as String?,
       updatedAt: json['updated_at'] as String?,
       uniqueId: json['unique_id'] as String?,
@@ -225,6 +228,7 @@ class PersonalInformation {
     'government_id_name': governmentIdName,
     'government_id_number': governmentIdNumber,
     'social_insurance_number': socialInsuranceNumber,
+    'date_of_birth': dateOfBirth,
     'created_at': createdAt,
     'updated_at': updatedAt,
     'unique_id': uniqueId,

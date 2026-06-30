@@ -41,6 +41,7 @@ class PersonalInformationStep2Data {
   final String? governmentIdName;
   final String? governmentIdNumber;
   final String? socialInsuranceNumber;
+  final String? dateOfBirth;
 
   PersonalInformationStep2Data({
     this.gender,
@@ -49,6 +50,7 @@ class PersonalInformationStep2Data {
     this.governmentIdName,
     this.governmentIdNumber,
     this.socialInsuranceNumber,
+    this.dateOfBirth,
   });
 
   factory PersonalInformationStep2Data.fromJson(Map<String, dynamic> json) {
@@ -59,6 +61,7 @@ class PersonalInformationStep2Data {
       governmentIdName: json['government_id_name'],
       governmentIdNumber: json['government_id_number'],
       socialInsuranceNumber: json['social_insurance_number'],
+      dateOfBirth: json['date_of_birth'],
     );
   }
 
@@ -70,12 +73,13 @@ class PersonalInformationStep2Data {
       'government_id_name': governmentIdName,
       'government_id_number': governmentIdNumber,
       'social_insurance_number': socialInsuranceNumber,
+      'date_of_birth': dateOfBirth,
     };
   }
 
   @override
   String toString() {
-    return 'PersonalInformationStep2Data(gender: $gender, maritalStatus: $maritalStatus, creditScore: $creditScore, governmentIdName: $governmentIdName, governmentIdNumber: $governmentIdNumber, socialInsuranceNumber: $socialInsuranceNumber)';
+    return 'PersonalInformationStep2Data(gender: $gender, maritalStatus: $maritalStatus, creditScore: $creditScore, governmentIdName: $governmentIdName, governmentIdNumber: $governmentIdNumber, socialInsuranceNumber: $socialInsuranceNumber, dateOfBirth: $dateOfBirth)';
   }
 
   PersonalInformationStep2Data copyWith({
@@ -85,6 +89,7 @@ class PersonalInformationStep2Data {
     String? governmentIdName,
     String? governmentIdNumber,
     String? socialInsuranceNumber,
+    String? dateOfBirth,
   }) {
     return PersonalInformationStep2Data(
       gender: gender ?? this.gender,
@@ -93,6 +98,7 @@ class PersonalInformationStep2Data {
       governmentIdName: governmentIdName ?? this.governmentIdName,
       governmentIdNumber: governmentIdNumber ?? this.governmentIdNumber,
       socialInsuranceNumber: socialInsuranceNumber ?? this.socialInsuranceNumber,
+      dateOfBirth: dateOfBirth ?? this.dateOfBirth,
     );
   }
 }

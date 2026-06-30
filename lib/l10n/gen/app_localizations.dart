@@ -28942,7 +28942,7 @@ abstract class AppLocalizations {
   /// No description provided for @petsPetTypeLabel.
   ///
   /// In en, this message translates to:
-  /// **' Pet Type'**
+  /// **'Pet type'**
   String get petsPetTypeLabel;
 
   /// No description provided for @petsSelectGender.
