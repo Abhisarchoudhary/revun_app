@@ -352,6 +352,13 @@ class PersonalInformationCubit extends Cubit<PersonalInformationState> {
             personalInfo.socialInsuranceNumber?.isNotEmpty == true
                 ? personalInfo.socialInsuranceNumber
                 : state.socialInsuranceNumber,
+        dateOfBirth: () {
+          final dobStr = personalInfo.dateOfBirth;
+          if (dobStr != null && dobStr.isNotEmpty) {
+            return DateTime.tryParse(dobStr) ?? state.dateOfBirth;
+          }
+          return state.dateOfBirth;
+        }(),
       ),
     );
   }
@@ -551,6 +558,7 @@ class PersonalInformationCubit extends Cubit<PersonalInformationState> {
         governmentIdName: state.governmentIdName,
         governmentIdNumber: state.governmentId,
         socialInsuranceNumber: state.socialInsuranceNumber,
+        dateOfBirth: state.dateOfBirth?.toIso8601String().split('T').first,
       );
 
       // Create the main model with type and data

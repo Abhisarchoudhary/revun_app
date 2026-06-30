@@ -252,6 +252,7 @@ class _HavePetWidgetState extends State<HavePetWidget> {
                 hasError: state.petNameError?.isError == true,
                 labelText: AppLocalizations.of(context).petsNameLabel,
                 labelTextSize: 16.sp,
+                textCapitalization: TextCapitalization.characters,
                 controller: petNameController,
                 focusNode: petNameFocusNode,
                 textInputAction: TextInputAction.next,
@@ -272,6 +273,7 @@ class _HavePetWidgetState extends State<HavePetWidget> {
                   hasError: state.petBreedError?.isError == true,
                   labelText: AppLocalizations.of(context).petsBreedTypeLabel,
                   labelTextSize: 16.sp,
+                  textCapitalization: TextCapitalization.words,
                   controller: petBreedController,
                   focusNode: petBreedFocusNode,
                   textInputAction: TextInputAction.next,
@@ -291,6 +293,7 @@ class _HavePetWidgetState extends State<HavePetWidget> {
                   hasError: state.petOtherTypeError?.isError == true,
                   labelText:
                       AppLocalizations.of(context).petsAnimalDescriptionLabel,
+                  textCapitalization: TextCapitalization.words,
                   controller: petOtherTypeController,
                   focusNode: petOtherTypeFocusNode,
                   textInputAction: TextInputAction.next,

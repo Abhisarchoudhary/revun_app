@@ -490,13 +490,18 @@ class _PetListViewState extends State<PetListView> {
                     child: AppCommonButtonContainer(
                       height: 40.h,
                       width: 160.w,
-                      onPressed: () {
-                        context.read<PetsCubit>().clearPetFormForNewEntry();
-                        context.read<PetsCubit>().selectHavePets(HavePets.yes);
+                      onPressed: () async {
+                        final cubit = context.read<PetsCubit>();
+                        cubit.clearPetFormForNewEntry();
+                        cubit.selectHavePets(HavePets.yes);
                         // Push (not replace) so that after saving the new pet
                         // (onNextStep pops twice) the user lands back on this
                         // list instead of overshooting to Account Details.
-                        NavigationService.navigateTo(AppRoutes.petsView);
+                        await NavigationService.navigateTo(AppRoutes.petsView);
+                        // clearPetFormForNewEntry() wiped state.pets, and this
+                        // list's initState only loads once. If the user backs
+                        // out without saving, reload so the list reappears.
+                        cubit.loadAllPetData();
                       },
                       borderRadius: BorderRadius.circular(16.r),
                       text: AppLocalizations.of(context).petsAdditionalPet,
