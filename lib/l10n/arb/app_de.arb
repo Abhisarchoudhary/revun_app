@@ -4311,6 +4311,7 @@
   "currentResidenceChooseDate": "Datum auswählen",
   "currentResidenceLivingHereSince": "Wohnhaft hier seit",
   "currentResidenceCurrentRent": "Aktuelle Miete",
+  "currentResidenceCurrentMortgagePayment": "Aktuelle Hypothekenzahlung",
   "currentResidencePaymentObligation": "Zahlungsverpflichtung",
   "currentResidencePleaseSelectOption": "Bitte wählen Sie eine Option aus.",
   "currentResidenceMortgageAfterTenancyQuestion": "Müssen Sie nach Beginn des neuen\nMietverhältnisses weiterhin eine Hypothek zahlen?",

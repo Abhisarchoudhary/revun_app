@@ -13700,6 +13700,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get currentResidenceCurrentRent => 'الإيجار الحالي';
 
   @override
+  String get currentResidenceCurrentMortgagePayment =>
+      'دفعة الرهن العقاري الحالية';
+
+  @override
   String get currentResidencePaymentObligation => 'التزام الدفع';
 
   @override

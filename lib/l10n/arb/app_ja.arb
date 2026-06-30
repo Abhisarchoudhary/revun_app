@@ -4311,6 +4311,7 @@
   "currentResidenceChooseDate": "日付を選択",
   "currentResidenceLivingHereSince": "ここに住み始めた時期",
   "currentResidenceCurrentRent": "現在の家賃",
+  "currentResidenceCurrentMortgagePayment": "現在の住宅ローン返済額",
   "currentResidencePaymentObligation": "支払い義務",
   "currentResidencePleaseSelectOption": "オプションを選択してください。",
   "currentResidenceMortgageAfterTenancyQuestion": "新しい\n賃貸借が始まった後も、住宅ローンの支払いは続きますか？",

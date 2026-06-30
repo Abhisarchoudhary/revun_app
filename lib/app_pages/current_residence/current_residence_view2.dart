@@ -89,6 +89,10 @@ class _CurrentResidenceView2State extends State<CurrentResidenceView2> {
     Future.delayed(Duration(milliseconds: 500), () {
       if (!mounted) return;
 
+      // Blank "Add Residence" flow → don't pull the existing saved residence,
+      // otherwise the new entry pre-fills with the previous one's details.
+      if (context.read<CurrentResidenceCubit>().startFreshAdd) return;
+
       final accountDetailsCubit = context.read<AccountDetailsCubit>();
       final currentResidence = accountDetailsCubit.getCurrentResidence();
       if (currentResidence != null) {

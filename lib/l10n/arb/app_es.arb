@@ -4311,6 +4311,7 @@
   "currentResidenceChooseDate": "Elegir fecha",
   "currentResidenceLivingHereSince": "Viviendo aquí desde",
   "currentResidenceCurrentRent": "Alquiler actual",
+  "currentResidenceCurrentMortgagePayment": "Pago hipotecario actual",
   "currentResidencePaymentObligation": "Obligación de pago",
   "currentResidencePleaseSelectOption": "Por favor, seleccione una opción.",
   "currentResidenceMortgageAfterTenancyQuestion": "¿Seguirá teniendo que pagar la hipoteca después de que comience el nuevo\narrendamiento?",

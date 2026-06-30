@@ -14166,6 +14166,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get currentResidenceCurrentRent => 'Loyer actuel';
 
   @override
+  String get currentResidenceCurrentMortgagePayment =>
+      'Paiement hypothécaire actuel';
+
+  @override
   String get currentResidencePaymentObligation => 'Obligation de paiement';
 
   @override

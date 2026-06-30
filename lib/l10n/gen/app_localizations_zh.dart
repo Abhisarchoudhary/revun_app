@@ -13144,6 +13144,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get currentResidenceCurrentRent => '当前租金';
 
   @override
+  String get currentResidenceCurrentMortgagePayment => '当前按揭还款';
+
+  @override
   String get currentResidencePaymentObligation => '付款义务';
 
   @override
@@ -30068,6 +30071,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get currentResidenceCurrentRent => '目前嘅租金';
+
+  @override
+  String get currentResidenceCurrentMortgagePayment => '目前按揭還款';
 
   @override
   String get currentResidencePaymentObligation => '付款義務';

@@ -14046,6 +14046,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get currentResidenceCurrentRent => 'Aktuelle Miete';
 
   @override
+  String get currentResidenceCurrentMortgagePayment =>
+      'Aktuelle Hypothekenzahlung';
+
+  @override
   String get currentResidencePaymentObligation => 'Zahlungsverpflichtung';
 
   @override

@@ -13836,6 +13836,9 @@ class AppLocalizationsPa extends AppLocalizations {
   String get currentResidenceCurrentRent => 'ਮੌਜੂਦਾ ਕਿਰਾਇਆ';
 
   @override
+  String get currentResidenceCurrentMortgagePayment => 'ਮੌਜੂਦਾ ਮੌਰਗੇਜ ਭੁਗਤਾਨ';
+
+  @override
   String get currentResidencePaymentObligation => 'ਭੁਗਤਾਨ ਦੀ ਜ਼ਿੰਮੇਵਾਰੀ';
 
   @override

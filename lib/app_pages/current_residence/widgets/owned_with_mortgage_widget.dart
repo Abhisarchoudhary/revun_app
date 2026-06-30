@@ -170,7 +170,9 @@ class _OwnedWithMortgageWidgetState extends State<OwnedWithMortgageWidget> {
               controller: rentAmountController,
               focusNode: rentAmountFocusNode,
               labelText:
-                  AppLocalizations.of(context).currentResidenceCurrentRent,
+                  AppLocalizations.of(
+                    context,
+                  ).currentResidenceCurrentMortgagePayment,
               hintText: '\$0',
               labelTextSize: 16.sp,
               keyboardType: TextInputType.number,

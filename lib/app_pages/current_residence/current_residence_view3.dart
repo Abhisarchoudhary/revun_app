@@ -5,6 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:intl/intl.dart';
+import 'package:revun/app_pages/account_details/cubit/account_details_cubit.dart';
 import 'package:revun/app_pages/current_residence/cubit/current_residence_cubit.dart';
 import 'package:revun/app_pages/current_residence/cubit/current_residence_state.dart';
 import 'package:revun/app_pages/personal_information/personal_information_view.dart';
@@ -15,7 +16,6 @@ import 'package:revun/common_widget/loading_indicator.dart';
 import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
-import 'package:revun/app_pages/account_details/cubit/account_details_cubit.dart';
 
 part 'widgets/living_with_family_friends_widget.dart';
 part 'widgets/owned_mortgage_free_widget.dart';
@@ -80,6 +80,9 @@ class _CurrentResidenceView3State extends State<CurrentResidenceView3> {
   }
 
   void _attemptAutoFill() {
+    // Blank "Add Residence" flow → don't pull the existing saved residence,
+    // otherwise the new entry pre-fills with the previous one's details.
+    if (context.read<CurrentResidenceCubit>().startFreshAdd) return;
     final accountDetailsCubit = context.read<AccountDetailsCubit>();
     final currentResidence = accountDetailsCubit.getCurrentResidence();
     if (currentResidence != null) {
@@ -142,11 +145,6 @@ class _CurrentResidenceView3State extends State<CurrentResidenceView3> {
                       ),
                       children: [
                         10.verticalSpace,
-                        // Text(
-                        //   "Current housing status",
-                        //   style: AppTextStyleSU.semiBold18(AppColors.primaryText),
-                        // ),
-                        // 12.verticalSpace,
                         Text(
                           AppLocalizations.of(
                             context,
@@ -373,8 +371,8 @@ class _CurrentResidenceView3State extends State<CurrentResidenceView3> {
                                           .isForm3Valid
                                       ? AppColors.newPrimaryColor
                                       : AppColors.lightWhiteTextColor,
-                              text:
-                                  '', // Empty text since we're using child property
+                              text: '',
+                              // Empty text since we're using child property
                               borderRadius: BorderRadius.circular(16.r),
                               child:
                                   state.isLoading

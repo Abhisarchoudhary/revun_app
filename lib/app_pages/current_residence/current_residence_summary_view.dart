@@ -103,56 +103,80 @@ class _CurrentResidenceSummaryViewState
     NavigationService.navigateTo(AppRoutes.propertyStepOne);
   }
 
+  /// Back from this summary always unwinds straight to the launching account
+  /// details screen, skipping any residence-flow screens still on the stack.
+  /// Matches either account-details entry point; `isFirst` is a safety net so
+  /// popUntil can never empty the whole stack.
+  void _popToAccountDetails(BuildContext context) {
+    Navigator.of(context).popUntil(
+      (route) =>
+          route.isFirst ||
+          route.settings.name == AppRoutes.accountDetailsView ||
+          route.settings.name == AppRoutes.accountDetailFlow,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     // The API returns a list of residences — render one card per entry.
     final residences = context.read<AccountDetailsCubit>().getCurrentResidences();
 
-    return Scaffold(
-      backgroundColor: AppColors.textWhiteColor,
-      appBar: CommonAppbar(
-        title: AppLocalizations.of(context).currentResidenceTitle,
-      ),
-      body: SafeArea(
-        child: Column(
-          children: [
-            Expanded(
-              child: ValueListenableBuilder<String?>(
-                valueListenable: _currentId,
-                builder: (context, currentId, _) {
-                  return ListView.separated(
-                    padding: EdgeInsets.fromLTRB(16.w, 20.h, 16.w, 16.h),
-                    itemCount: residences.length,
-                    separatorBuilder: (_, __) => 16.verticalSpace,
-                    itemBuilder: (context, index) {
-                      final residence = residences[index];
-                      return _buildResidenceCard(
-                        context,
-                        residence,
-                        _formatAddress(residence),
-                        isCurrent: residence.id == currentId,
-                      );
-                    },
-                  );
-                },
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, _) {
+        if (didPop) return;
+        _popToAccountDetails(context);
+      },
+      child: Scaffold(
+        backgroundColor: AppColors.textWhiteColor,
+        appBar: CommonAppbar(
+          title: AppLocalizations.of(context).currentResidenceTitle,
+          onBackPressed: () => _popToAccountDetails(context),
+        ),
+        body: SafeArea(
+          child: Column(
+            children: [
+              Expanded(
+                child: ValueListenableBuilder<String?>(
+                  valueListenable: _currentId,
+                  builder: (context, currentId, _) {
+                    return ListView.separated(
+                      padding: EdgeInsets.fromLTRB(16.w, 20.h, 16.w, 16.h),
+                      itemCount: residences.length,
+                      separatorBuilder: (_, __) => 16.verticalSpace,
+                      itemBuilder: (context, index) {
+                        final residence = residences[index];
+                        return _buildResidenceCard(
+                          context,
+                          residence,
+                          _formatAddress(residence),
+                          isCurrent: residence.id == currentId,
+                        );
+                      },
+                    );
+                  },
+                ),
               ),
-            ),
-            Padding(
-              padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 24.h),
-              child: AppCommonButton(
-                width: double.infinity,
-                text: AppLocalizations.of(context).currentResidenceAddResidence,
-                onPressed: () => _onAddResidence(context),
-                height: 50.h,
-                backgroundColor: AppColors.textWhiteColor,
-                borderColor: AppColors.newPrimaryColor,
-                borderWidth: 1.5,
-                borderRadius: BorderRadius.circular(16.r),
-                textColor: AppColors.newPrimaryColor,
-                fontStyle: AppTextStyleSU.semiBold18(AppColors.newPrimaryColor),
+              Padding(
+                padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 24.h),
+                child: AppCommonButton(
+                  width: double.infinity,
+                  text:
+                      AppLocalizations.of(context).currentResidenceAddResidence,
+                  onPressed: () => _onAddResidence(context),
+                  height: 50.h,
+                  backgroundColor: AppColors.textWhiteColor,
+                  borderColor: AppColors.newPrimaryColor,
+                  borderWidth: 1.5,
+                  borderRadius: BorderRadius.circular(16.r),
+                  textColor: AppColors.newPrimaryColor,
+                  fontStyle: AppTextStyleSU.semiBold18(
+                    AppColors.newPrimaryColor,
+                  ),
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );

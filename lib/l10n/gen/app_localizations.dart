@@ -26059,6 +26059,12 @@ abstract class AppLocalizations {
   /// **'Current rent'**
   String get currentResidenceCurrentRent;
 
+  /// No description provided for @currentResidenceCurrentMortgagePayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Current mortgage payment'**
+  String get currentResidenceCurrentMortgagePayment;
+
   /// No description provided for @currentResidencePaymentObligation.
   ///
   /// In en, this message translates to:

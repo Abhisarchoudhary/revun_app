@@ -14077,6 +14077,10 @@ class AppLocalizationsFil extends AppLocalizations {
   String get currentResidenceCurrentRent => 'Kasalukuyang upa';
 
   @override
+  String get currentResidenceCurrentMortgagePayment =>
+      'Kasalukuyang bayad sa mortgage';
+
+  @override
   String get currentResidencePaymentObligation => 'Obligasyon sa pagbabayad';
 
   @override

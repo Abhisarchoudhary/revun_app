@@ -4327,6 +4327,7 @@
   "currentResidenceChooseDate": "Choose date",
   "currentResidenceLivingHereSince": "Living Here Since",
   "currentResidenceCurrentRent": "Current rent",
+  "currentResidenceCurrentMortgagePayment": "Current mortgage payment",
   "currentResidencePaymentObligation": "Payment obligation",
   "currentResidencePleaseSelectOption": "Please select an option.",
   "currentResidenceMortgageAfterTenancyQuestion": "Will you still need to pay mortgage after the new\ntenancy starts?",

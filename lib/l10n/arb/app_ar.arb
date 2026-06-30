@@ -4311,6 +4311,7 @@
   "currentResidenceChooseDate": "اختر التاريخ",
   "currentResidenceLivingHereSince": "يقيم هنا منذ",
   "currentResidenceCurrentRent": "الإيجار الحالي",
+  "currentResidenceCurrentMortgagePayment": "دفعة الرهن العقاري الحالية",
   "currentResidencePaymentObligation": "التزام الدفع",
   "currentResidencePleaseSelectOption": "يرجى اختيار خيار.",
   "currentResidenceMortgageAfterTenancyQuestion": "هل ستظل بحاجة إلى دفع الرهن العقاري بعد بدء\nالإيجار الجديد؟",

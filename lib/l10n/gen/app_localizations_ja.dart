@@ -13279,6 +13279,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get currentResidenceCurrentRent => '現在の家賃';
 
   @override
+  String get currentResidenceCurrentMortgagePayment => '現在の住宅ローン返済額';
+
+  @override
   String get currentResidencePaymentObligation => '支払い義務';
 
   @override
