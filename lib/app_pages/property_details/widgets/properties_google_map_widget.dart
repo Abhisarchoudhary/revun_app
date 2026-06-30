@@ -8,6 +8,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:revun/app_pages/properties/widgets/nearby_list_widget.dart';
 import 'package:revun/app_pages/property_details/cubit/property_detail_state.dart';
+import 'package:revun/models/property_details_model.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/constants.dart';
@@ -33,10 +34,11 @@ class _PropertiesGoogleMapWidgetState extends State<PropertiesGoogleMapWidget>
   final ItemScrollController _scrollController = ItemScrollController();
   final ScrollController _nearbyScrollController = ScrollController();
 
+  bool _seededFromArgs = false;
+
   @override
   void initState() {
     final cubit = context.read<PropertyDetailCubit>();
-    cubit.addPropertyMarker();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _scrollController.scrollTo(
         index: cubit.state.selectedIndex, // approx width of each item
@@ -294,6 +296,20 @@ class _PropertiesGoogleMapWidgetState extends State<PropertiesGoogleMapWidget>
     super.didChangeDependencies();
     _PropertyDetailCubit = context.read<PropertyDetailCubit>();
     NavigationService.routeObserver.subscribe(this, ModalRoute.of(context)!);
+
+    // Runs once, before the first build — seed the property location/details
+    // from the route arguments so the GoogleMap's initialCameraPosition and the
+    // marker are correct on first paint.
+    if (_seededFromArgs) return;
+    _seededFromArgs = true;
+    final args = ModalRoute.of(context)?.settings.arguments;
+    if (args is Map) {
+      _PropertyDetailCubit.seedFromArgs(
+        location: args['propertyLocation'] as LatLng?,
+        model: args['propertyDetailsModel'] as PropertyDetailsModel?,
+      );
+    }
+    _PropertyDetailCubit.addPropertyMarker();
   }
 
   @override

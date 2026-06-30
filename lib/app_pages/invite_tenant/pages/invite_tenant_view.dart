@@ -128,7 +128,7 @@ class _InviteTenantViewState extends State<InviteTenantView> {
     // Only ever upgrade the face-verification flag to `true` from the API.
     // Once the user is verified locally we keep that local `true` value and
     // never let an API `false` downgrade it back.
-    if (response?.isUserFaceVerified == true && !isUserFaceVerified) {
+    if (response?.isVerified == true && !isUserFaceVerified) {
       isUserFaceVerified = true;
       await PreferencesManager.setBool(
         PreferencesKeys.isUserFaceVerified,

@@ -9,6 +9,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:revun/l10n/app_locales.dart';
 import 'package:revun/l10n/cubit/locale_cubit.dart';
 import 'package:revun/l10n/gen/app_localizations.dart';
+import 'package:revun/api/api_service/account_details.dart';
 import 'package:revun/app_pages/account_details/cubit/account_details_cubit.dart';
 import 'package:revun/app_pages/add_event/cubit/add_event_cubit.dart';
 import 'package:revun/app_pages/add_property/add_property_cubit.dart';
@@ -160,6 +161,10 @@ Future<void> main() async {
         // isUserFaceVerified = true;
         print('token: $token');
         runApp(const MyApp());
+        // Best-effort: refresh face-verification status from the API. Fired
+        // after runApp and never awaited so a slow/failed call can't block
+        // startup (the pref-loaded value above is the instant-boot fallback).
+        AccountDetailsService.syncFaceVerificationStatus();
       });
     },
     (error, stackTrace) {

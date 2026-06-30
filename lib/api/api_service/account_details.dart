@@ -4,11 +4,13 @@ import 'dart:io';
 import 'package:dio/dio.dart';
 import 'package:revun/api/api_url.dart';
 import 'package:revun/api/base_service.dart';
+import 'package:revun/config/preferences_manager.dart';
 import 'package:revun/models/account_details/account_information_model.dart';
 import 'package:revun/models/account_details/current_residence_model.dart';
 import 'package:revun/models/account_details/personal_information_step1_model.dart';
 import 'package:revun/models/account_details/personal_information_step2_model.dart';
 import 'package:revun/models/all_account_detail_model.dart';
+import 'package:revun/utils/constants.dart';
 
 import '../../models/account_details/bank_details_model.dart';
 import '../../models/account_details/emergency_contact_model.dart';
@@ -145,8 +147,7 @@ class AccountDetailsService {
     try {
       var data = await BaseService().get(
         ApiUrl.getAccountDetails,
-        queryParameters:
-            tenantId != null ? {'tenant_id': tenantId} : null,
+        queryParameters: tenantId != null ? {'tenant_id': tenantId} : null,
       );
       log('Account information data: $data');
 
@@ -158,6 +159,31 @@ class AccountDetailsService {
       print('Error getting account information: $e');
       return null;
     }
+  }
+
+  /// Best-effort refresh of the global [isUserFaceVerified] from the API.
+  ///
+  /// The bearer token identifies the user, so no tenant id is needed. Mirrors
+  /// the invite-tenant rule: only ever UPGRADE the flag to `true` — never let an
+  /// API `false` downgrade a locally-verified user. Skips the network call when
+  /// logged out or already verified locally. Returns the resulting flag value.
+  /// Never throws — callers can await it inline without guarding.
+  static Future<bool> syncFaceVerificationStatus() async {
+    if (token == null || token!.isEmpty) return isUserFaceVerified;
+    if (isUserFaceVerified) return true;
+    try {
+      final response = await getAccountInformation();
+      if (response?.isVerified == true) {
+        isUserFaceVerified = true;
+        await PreferencesManager.setBool(
+          PreferencesKeys.isUserFaceVerified,
+          true,
+        );
+      }
+    } catch (_) {
+      // Keep the existing value on any failure.
+    }
+    return isUserFaceVerified;
   }
 
   static Future<GetAllAccountDeatils?> saveReferenceDetails(
@@ -218,14 +244,13 @@ class AccountDetailsService {
   }
 
   /// Save source of income
-  static Future<Map<String, dynamic>?> saveSourceOfIncome(List<Map<String, dynamic>> saveData) async {
+  static Future<Map<String, dynamic>?> saveSourceOfIncome(
+    List<Map<String, dynamic>> saveData,
+  ) async {
     try {
       final data = await BaseService().post(
         ApiUrl.getAccountDetails, // same endpoint: /api/v2/account-information
-        data: {
-          "type": "SOURCE_OF_INCOME",
-          "data": saveData
-        },
+        data: {"type": "SOURCE_OF_INCOME", "data": saveData},
         isShowMessage: true,
       );
 

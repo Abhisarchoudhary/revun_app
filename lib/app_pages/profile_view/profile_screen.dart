@@ -32,12 +32,16 @@ import 'package:stream_chat_flutter/stream_chat_flutter.dart';
 
 class ProfileScreen extends StatefulWidget {
   final bool isReviews;
+
+  /// When true the screen auto-scrolls to the tours section after load.
+  final bool isTours;
   final String? userId;
   final String? userName;
 
   const ProfileScreen({
     super.key,
     this.isReviews = false,
+    this.isTours = false,
     this.userId,
     this.userName,
   });
@@ -50,6 +54,13 @@ class _ProfileScreenState extends State<ProfileScreen>
     with SingleTickerProviderStateMixin {
   late TabController _controller;
   final ScrollController _scrollController = ScrollController();
+
+  // Anchors the reviews/ratings section so tapping the rating stat can scroll
+  // straight to it.
+  final GlobalKey _reviewsKey = GlobalKey();
+
+  // Anchors the tours section for the tours stat tap.
+  final GlobalKey _toursKey = GlobalKey();
 
   bool isShowVideo = false;
   bool isExpanded = false;
@@ -88,6 +99,8 @@ class _ProfileScreenState extends State<ProfileScreen>
     WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
       if (widget.isReviews) {
         _maybeScrollToReviews();
+      } else if (widget.isTours) {
+        _scrollToTours();
       }
     });
     _fetchAgentRatings();
@@ -106,20 +119,43 @@ class _ProfileScreenState extends State<ProfileScreen>
       _isLoadingRatings = false;
     });
     // Loader is gone and the scroll view is built now — honor a
-    // deep-link-to-reviews entry once the new frame is laid out.
+    // deep-link-to-reviews / -tours entry once the new frame is laid out.
     if (widget.isReviews) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         _maybeScrollToReviews();
+      });
+    } else if (widget.isTours) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        _scrollToTours();
       });
     }
   }
 
   void _maybeScrollToReviews() {
-    if (!_scrollController.hasClients) return;
-    _scrollController.animateTo(
-      400,
-      duration: const Duration(milliseconds: 200),
-      curve: Curves.bounceIn,
+    // Use the keyed reviews section (reliable) instead of a fixed offset, so an
+    // `isReviews` entry always lands on the reviews at the bottom.
+    _scrollToReviews();
+  }
+
+  /// Scroll the page down to bring the reviews/ratings section into view.
+  void _scrollToReviews() {
+    final ctx = _reviewsKey.currentContext;
+    if (ctx == null) return;
+    Scrollable.ensureVisible(
+      ctx,
+      duration: const Duration(milliseconds: 400),
+      curve: Curves.easeInOut,
+    );
+  }
+
+  /// Scroll the page down to bring the tours section into view.
+  void _scrollToTours() {
+    final ctx = _toursKey.currentContext;
+    if (ctx == null) return;
+    Scrollable.ensureVisible(
+      ctx,
+      duration: const Duration(milliseconds: 400),
+      curve: Curves.easeInOut,
     );
   }
 
@@ -217,28 +253,29 @@ class _ProfileScreenState extends State<ProfileScreen>
 
       // Fetch the agent profile first; show a loader until it returns so the
       // UI never flashes placeholder data before the real values arrive.
-      body: _isLoadingRatings
-          ? const AppLoader()
-          : SingleChildScrollView(
-              controller: _scrollController,
-              child: Column(
-                children: [
-                  16.verticalSpace,
-                  _buildHeader(),
-                  24.verticalSpace,
-                  _disclaimer(),
-                  32.verticalSpace,
-                  _statItem(),
-                  40.verticalSpace,
-                  _buildIntroductionTab(),
-                  40.verticalSpace,
-                  _tours(),
-                  40.verticalSpace,
-                  _buildReviewsTab(),
-                  42.verticalSpace,
-                ],
+      body:
+          _isLoadingRatings
+              ? const AppLoader()
+              : SingleChildScrollView(
+                controller: _scrollController,
+                child: Column(
+                  children: [
+                    16.verticalSpace,
+                    _buildHeader(),
+                    24.verticalSpace,
+                    _disclaimer(),
+                    32.verticalSpace,
+                    _statItem(),
+                    40.verticalSpace,
+                    _buildIntroductionTab(),
+                    40.verticalSpace,
+                    KeyedSubtree(key: _toursKey, child: _tours()),
+                    40.verticalSpace,
+                    KeyedSubtree(key: _reviewsKey, child: _buildReviewsTab()),
+                    42.verticalSpace,
+                  ],
+                ),
               ),
-            ),
     );
   }
 
@@ -431,12 +468,11 @@ class _ProfileScreenState extends State<ProfileScreen>
           children: [
             Expanded(
               child: InkWell(
-                onTap: () {},
+                onTap: _scrollToReviews,
                 child: Column(
                   children: [
                     Text(
-                      (_ratings?.averageRating ?? 4.7)
-                          .toStringAsFixed(1),
+                      (_ratings?.averageRating ?? 4.7).toStringAsFixed(1),
                       style: AppTextStyleSU.regular18(AppColors.primaryText),
                     ),
                     8.verticalSpace,
@@ -473,38 +509,41 @@ class _ProfileScreenState extends State<ProfileScreen>
               color: AppColors.lightGrayBorderColor,
             ),
             Expanded(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Text(
-                    "${_ratings?.toursCount ?? 1358}",
-                    style: AppTextStyleSU.regular18(AppColors.primaryText),
-                  ),
-                  8.verticalSpace,
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      SvgPicture.string(
-                        '''<svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+              child: InkWell(
+                onTap: _scrollToTours,
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text(
+                      "${_ratings?.toursCount ?? 1358}",
+                      style: AppTextStyleSU.regular18(AppColors.primaryText),
+                    ),
+                    8.verticalSpace,
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        SvgPicture.string(
+                          '''<svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M3.75 16.5V6C3.75 3.879 3.75 2.81775 4.40925 2.15925C5.06775 1.5 6.129 1.5 8.25 1.5H9.75C11.871 1.5 12.9323 1.5 13.5908 2.15925C14.25 2.81775 14.25 3.879 14.25 6V16.5H3.75Z" stroke="#6A7282" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M2.25 16.5H15.75M9 3.75V9.75M12 6.75H6M6 8.25V5.25C6 4.00875 6.25875 3.75 7.5 3.75H10.5C11.7412 3.75 12 4.00875 12 5.25V8.25C12 9.49125 11.7412 9.75 10.5 9.75H7.5C6.25875 9.75 6 9.49125 6 8.25Z" stroke="#6A7282" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M6.00502 12.75H5.99902" stroke="#6A7282" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
 ''',
-                      ),
-                      4.horizontalSpace,
-                      Padding(
-                        padding: const EdgeInsets.only(top: 3.0),
-                        child: Text(
-                          AppLocalizations.of(context).profileTours,
-                          style: AppTextStyleSU.regular16(
-                            AppColors.subTextColor,
+                        ),
+                        4.horizontalSpace,
+                        Padding(
+                          padding: const EdgeInsets.only(top: 3.0),
+                          child: Text(
+                            AppLocalizations.of(context).profileTours,
+                            style: AppTextStyleSU.regular16(
+                              AppColors.subTextColor,
+                            ),
                           ),
                         ),
-                      ),
-                    ],
-                  ),
-                ],
+                      ],
+                    ),
+                  ],
+                ),
               ),
             ),
             Container(
@@ -1109,13 +1148,14 @@ class _ProfileScreenState extends State<ProfileScreen>
                           ? 'Unmute'
                           : AppLocalizations.of(context).profileMenuMute,
                       ImagePath.muteIcon,
-                      iconWidget: _isMuted
-                          ? SvgPicture.string(
-                              _unmuteIconSvg,
-                              width: 20,
-                              height: 20,
-                            )
-                          : null,
+                      iconWidget:
+                          _isMuted
+                              ? SvgPicture.string(
+                                _unmuteIconSvg,
+                                width: 20,
+                                height: 20,
+                              )
+                              : null,
                       onTap: () async {
                         NavigationService.goBack;
                         if (_isMuted) {
@@ -1275,9 +1315,10 @@ class _ProfileScreenState extends State<ProfileScreen>
     }
     final query = {'name': _profiledUserName};
     // Canonical short link is built synchronously (instant share)...
-    final link = Uri.parse(ChottuLinkService.shortLink('profile/$userId'))
-        .replace(queryParameters: query)
-        .toString();
+    final link =
+        Uri.parse(
+          ChottuLinkService.shortLink('profile/$userId'),
+        ).replace(queryParameters: query).toString();
     // ...and registered with Chottu in the background (best-effort).
     ChottuLinkService.generateLink(path: 'profile/$userId', queryParams: query);
     // iOS needs a non-zero source rect for the share popover.
@@ -1298,7 +1339,8 @@ class _ProfileScreenState extends State<ProfileScreen>
     Widget? iconWidget,
   }) {
     return InkWell(
-      onTap: onTap ??
+      onTap:
+          onTap ??
           () {
             NavigationService.goBack;
             print("Tapped → $title");

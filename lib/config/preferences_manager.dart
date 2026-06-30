@@ -40,6 +40,11 @@ class PreferencesKeys {
   // Set once the tour credit report has been generated or skipped, so the
   // credit report screen isn't shown again on later tour scheduling.
   static const String tourCreditReportHandled = 'tourCreditReportHandled';
+
+  /// Ids of tours for which the user has submitted a "Running late" update. The
+  /// Running late button is hidden for these tours.
+  static const String runningLateSubmittedTourIds =
+      'runningLateSubmittedTourIds';
 }
 
 class PreferencesManager {
@@ -77,6 +82,21 @@ class PreferencesManager {
 
   static Future<bool> containsKey(String key) async =>
       _preferences.containsKey(key);
+
+  /// Mark a tour as having a submitted "Running late" update (persisted).
+  static Future<void> addRunningLateSubmittedTour(String tourId) async {
+    final ids = getStringList(PreferencesKeys.runningLateSubmittedTourIds);
+    if (!ids.contains(tourId)) {
+      ids.add(tourId);
+      await setStringList(PreferencesKeys.runningLateSubmittedTourIds, ids);
+    }
+  }
+
+  /// Whether the user already submitted a "Running late" update for [tourId].
+  static bool isRunningLateSubmitted(String tourId) =>
+      getStringList(
+        PreferencesKeys.runningLateSubmittedTourIds,
+      ).contains(tourId);
 
   static Future<bool> remove(String key) => _preferences.remove(key);
 

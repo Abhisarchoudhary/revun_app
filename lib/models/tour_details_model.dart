@@ -174,7 +174,21 @@ class Agent {
   dynamic phoneNumber;
   String? profilePhoto;
 
-  Agent({this.id, this.name, this.email, this.phoneNumber, this.profilePhoto});
+  /// Agent avatar URL (API `image`).
+  String? image;
+
+  /// Whether the agent is verified (API `is_verified`). Drives the blue tick.
+  bool? isVerified;
+
+  Agent({
+    this.id,
+    this.name,
+    this.email,
+    this.phoneNumber,
+    this.profilePhoto,
+    this.image,
+    this.isVerified,
+  });
 
   factory Agent.fromJson(Map<String, dynamic> json) => Agent(
     id: json["id"],
@@ -182,6 +196,8 @@ class Agent {
     email: json["email"],
     phoneNumber: json["phone_number"],
     profilePhoto: json["profile_photo"],
+    image: json["image"],
+    isVerified: json["is_verified"],
   );
 
   Map<String, dynamic> toJson() => {
@@ -190,6 +206,8 @@ class Agent {
     "email": email,
     "phone_number": phoneNumber,
     "profile_photo": profilePhoto,
+    "image": image,
+    "is_verified": isVerified,
   };
 }
 

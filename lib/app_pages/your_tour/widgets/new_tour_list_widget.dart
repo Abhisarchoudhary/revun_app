@@ -5,6 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:intl/intl.dart';
+import 'package:revun/config/preferences_manager.dart';
 import 'package:revun/app_pages/schedule_tour/schedule_tour_view.dart';
 import 'package:revun/app_pages/your_tour/cubit/your_tour_cubit.dart';
 import 'package:revun/app_pages/your_tour/widgets/donnot_miss_tour_widget.dart';
@@ -240,29 +241,45 @@ class NewTourListWidget extends StatelessWidget {
           ],
         );
       case PropertyScheduleStatus.confirmed:
-        return Row(
-          children: [
-            buildCancelButton(),
-            const Spacer(),
-            AppCommonButton(
-              height: 42.h,
-              backgroundColor: Colors.transparent,
-              borderColor: Colors.white,
-              borderWidth: 1.5,
-              width: 229,
-              fontStyle: AppTextStyleSU.semiBold16(AppColors.textWhiteColor),
-              borderRadius: BorderRadius.circular(16.r),
-              padding: EdgeInsets.symmetric(horizontal: 16.w),
-              text: AppLocalizations.of(context).tourRunningLate,
-              onPressed: () {
-                NavigationService.navigateTo(
-                  AppRoutes.runningLateView,
-                  arguments: tour,
-                );
-              },
-            ),
-          ],
-        );
+        {
+          // Hide the Running late button once the user has submitted a Running
+          // late update for this tour (persisted locally).
+          final runningLateSubmitted = PreferencesManager.isRunningLateSubmitted(
+            tour.id ?? '',
+          );
+          return Row(
+            // No Running late button → center the lone Cancel button.
+            mainAxisAlignment:
+                runningLateSubmitted
+                    ? MainAxisAlignment.center
+                    : MainAxisAlignment.start,
+            children: [
+              buildCancelButton(),
+              if (!runningLateSubmitted) ...[
+                const Spacer(),
+                AppCommonButton(
+                  height: 42.h,
+                  backgroundColor: Colors.transparent,
+                  borderColor: Colors.white,
+                  borderWidth: 1.5,
+                  width: 229,
+                  fontStyle: AppTextStyleSU.semiBold16(
+                    AppColors.textWhiteColor,
+                  ),
+                  borderRadius: BorderRadius.circular(16.r),
+                  padding: EdgeInsets.symmetric(horizontal: 16.w),
+                  text: AppLocalizations.of(context).tourRunningLate,
+                  onPressed: () {
+                    NavigationService.navigateTo(
+                      AppRoutes.runningLateView,
+                      arguments: tour,
+                    );
+                  },
+                ),
+              ],
+            ],
+          );
+        }
       case PropertyScheduleStatus.pending:
         return Row(
           children: [

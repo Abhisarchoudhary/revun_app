@@ -33,10 +33,33 @@ class RunningLateView extends StatefulWidget {
 }
 
 class _RunningLateViewState extends State<RunningLateView> {
+  // Hide the "Share location" button once location permission is granted
+  // (the user has already shared their location).
+  final ValueNotifier<bool> _showShareLocationNotifier = ValueNotifier(true);
+
   @override
   void initState() {
     context.read<YourTourCubit>().selectTime(null);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _refreshShareLocationVisibility();
+    });
     super.initState();
+  }
+
+  @override
+  void dispose() {
+    _showShareLocationNotifier.dispose();
+    super.dispose();
+  }
+
+  // Check-only: hides the Share location button when permission is already
+  // granted. The actual request happens on tap (_onCurrentLocationSelected).
+  Future<void> _refreshShareLocationVisibility() async {
+    final permission = await Geolocator.checkPermission();
+    final granted =
+        permission == LocationPermission.whileInUse ||
+        permission == LocationPermission.always;
+    _showShareLocationNotifier.value = !granted;
   }
 
   Future<void> _onCurrentLocationSelected() async {
@@ -82,6 +105,8 @@ class _RunningLateViewState extends State<RunningLateView> {
     );
 
     if (position != null) {
+      // Shared — keep the button hidden if the user returns to this screen.
+      _showShareLocationNotifier.value = false;
       NavigationService.goBack;
       ShowAppMessage.showToast(
         AppLocalizations.of(context).runningLateLocationRetrieved,
@@ -275,7 +300,9 @@ class _RunningLateViewState extends State<RunningLateView> {
                                   borderRadius: BorderRadius.circular(16.r),
                                 ),
                                 child: Text(
-                                  AppLocalizations.of(context).runningLateTourBadge,
+                                  AppLocalizations.of(
+                                    context,
+                                  ).runningLateTourBadge,
                                   style: AppTextStyleSU.semiBold16(
                                     AppColors.textWhiteColor,
                                   ),
@@ -366,70 +393,83 @@ class _RunningLateViewState extends State<RunningLateView> {
               Spacer(),
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: 16.h),
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: AppCommonOutlineButton(
-                        text: "",
-                        borderColor: AppColors.newPrimaryColor,
-                        onPressed: () {
-                          _onCurrentLocationSelected();
-                        },
-                        padding: EdgeInsets.symmetric(
-                          horizontal: 18,
-                          vertical: 15,
-                        ),
-                        borderRadius: BorderRadius.circular(16.r),
-                        child: Row(
-                          children: [
-                            SvgIcon(
-                              assetPath: ImagePath.currentLocationIcon,
-                              height: 20,
-                              width: 20,
-                              color: AppColors.newPrimaryColor,
-                            ),
-                            8.horizontalSpace,
-                            Text(
-                              AppLocalizations.of(context).runningLateShareLocation,
-                              style: AppTextStyleSU.semiBold15(
-                                AppColors.newPrimaryColor,
+                child: ValueListenableBuilder<bool>(
+                  valueListenable: _showShareLocationNotifier,
+                  builder: (context, showShareLocation, _) {
+                    return Row(
+                      children: [
+                        // Only shown until the user grants permission / shares.
+                        if (showShareLocation) ...[
+                          Expanded(
+                            child: AppCommonOutlineButton(
+                              text: "",
+                              borderColor: AppColors.newPrimaryColor,
+                              onPressed: () {
+                                _onCurrentLocationSelected();
+                              },
+                              padding: EdgeInsets.symmetric(
+                                horizontal: 18,
+                                vertical: 15,
+                              ),
+                              borderRadius: BorderRadius.circular(16.r),
+                              child: Row(
+                                children: [
+                                  SvgIcon(
+                                    assetPath: ImagePath.currentLocationIcon,
+                                    height: 20,
+                                    width: 20,
+                                    color: AppColors.newPrimaryColor,
+                                  ),
+                                  8.horizontalSpace,
+                                  Text(
+                                    AppLocalizations.of(
+                                      context,
+                                    ).runningLateShareLocation,
+                                    style: AppTextStyleSU.semiBold15(
+                                      AppColors.newPrimaryColor,
+                                    ),
+                                  ),
+                                ],
                               ),
                             ),
-                          ],
+                          ),
+                          16.horizontalSpace,
+                        ],
+                        Expanded(
+                          child: AppCommonButton(
+                            isDisabled: state.runningLateSelectedTime == null,
+                            height: 50.h,
+                            width: double.infinity,
+                            backgroundColor: AppColors.newPrimaryColor,
+                            borderColor: AppColors.newPrimaryColor,
+                            text:
+                                AppLocalizations.of(context).runningLateConfirm,
+                            onPressed: () {
+                              if (state.runningLateSelectedTime != null) {
+                                context
+                                    .read<YourTourCubit>()
+                                    .runningLateTourUpdate(
+                                      context,
+                                      widget.tour,
+                                    );
+                              } else {
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  SnackBar(
+                                    content: Text(
+                                      AppLocalizations.of(
+                                        context,
+                                      ).runningLateSelectTimeSlot,
+                                    ),
+                                    backgroundColor: AppColors.primaryColor,
+                                  ),
+                                );
+                              }
+                            },
+                          ),
                         ),
-                      ),
-                    ),
-                    16.horizontalSpace,
-                    Expanded(
-                      child: AppCommonButton(
-                        isDisabled: state.runningLateSelectedTime == null,
-                        height: 50.h,
-                        width: double.infinity,
-                        backgroundColor: AppColors.newPrimaryColor,
-                        borderColor: AppColors.newPrimaryColor,
-                        text: AppLocalizations.of(context).runningLateConfirm,
-                        onPressed: () {
-                          if (state.runningLateSelectedTime != null) {
-                            context.read<YourTourCubit>().runningLateTourUpdate(
-                              context,
-                              widget.tour,
-                            );
-                          } else {
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              SnackBar(
-                                content: Text(
-                                  AppLocalizations.of(
-                                    context,
-                                  ).runningLateSelectTimeSlot,
-                                ),
-                                backgroundColor: AppColors.primaryColor,
-                              ),
-                            );
-                          }
-                        },
-                      ),
-                    ),
-                  ],
+                      ],
+                    );
+                  },
                 ),
               ),
               24.verticalSpace,

@@ -470,6 +470,19 @@ class PropertyDetailCubit extends Cubit<PropertyDetailState> {
   //   clusterManager!.setMapId(controller.mapId);
   // }
 
+  /// Seed a freshly-created cubit (the full-screen map route builds its own)
+  /// with the property's actual location + details passed via navigation
+  /// arguments, so the map centers on the real address and the marker uses the
+  /// property thumbnail — instead of the default placeholder location.
+  void seedFromArgs({LatLng? location, PropertyDetailsModel? model}) {
+    emit(
+      state.copyWith(
+        propertyLocation: location ?? state.propertyLocation,
+        propertyDetailsModel: model ?? state.propertyDetailsModel,
+      ),
+    );
+  }
+
   Future<void> addPropertyMarker() async {
     Uint8List? markerBytes;
 

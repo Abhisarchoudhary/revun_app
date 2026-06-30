@@ -62,6 +62,10 @@ class _TourDetailsViewState extends State<TourDetailsView> {
   // Share-location button hides once permission is granted.
   final ValueNotifier<bool> _showShareLocationNotifier = ValueNotifier(false);
 
+  // The tenant's actual shared location, captured from the device once location
+  // permission is granted. Drives the user marker on the map; null until shared.
+  LatLng? _userLatLng;
+
   @override
   void initState() {
     super.initState();
@@ -80,6 +84,25 @@ class _TourDetailsViewState extends State<TourDetailsView> {
         permission == LocationPermission.whileInUse ||
         permission == LocationPermission.always;
     _showShareLocationNotifier.value = !granted;
+    // Already shared → capture the real position so the user marker shows at the
+    // actual location on load (no need to wait for a tap).
+    if (granted) {
+      _captureUserLocation();
+    }
+  }
+
+  /// Read the device's current position and redraw the markers so the user
+  /// marker sits at the tenant's actual location. Best-effort — keeps the
+  /// fallback offset if the fix fails. Assumes permission is already granted.
+  Future<void> _captureUserLocation() async {
+    try {
+      final position = await Geolocator.getCurrentPosition();
+      _userLatLng = LatLng(position.latitude, position.longitude);
+      if (!mounted) return;
+      _addMarkers();
+    } catch (_) {
+      // Keep whatever marker position we already had.
+    }
   }
 
   Future<void> _onShareLocationTap() async {
@@ -107,8 +130,10 @@ class _TourDetailsViewState extends State<TourDetailsView> {
       );
       return;
     }
-    // Permission granted — hide the button.
+    // Permission granted — hide the button and capture the real location so the
+    // user marker jumps to the tenant's actual position.
     _showShareLocationNotifier.value = false;
+    await _captureUserLocation();
     // TODO: send shared location to backend.
   }
 
@@ -265,12 +290,20 @@ class _TourDetailsViewState extends State<TourDetailsView> {
             : AssetImage(ImagePath.person1) as ImageProvider;
 
     if (mounted) {
-      await Future.wait([
-        precacheImage(propertyImage, context),
-        if (showPeopleMarkers) precacheImage(agentImage, context),
-        if (showPeopleMarkers && tourDetailsData?.typeOfTour == "in_person")
-          precacheImage(tenantImage, context),
-      ]);
+      // Pre-decode avatars, but NEVER let a failed/slow network image abort the
+      // whole marker build — that was dropping the user (and property) markers.
+      try {
+        await Future.wait([
+          precacheImage(propertyImage, context),
+          if (showPeopleMarkers) precacheImage(agentImage, context),
+          // Tenant avatar pre-decode mirrors the user-marker condition (shared +
+          // in_person), independent of the 24h window.
+          if (tourDetailsData?.typeOfTour == "in_person" && _userLatLng != null)
+            precacheImage(tenantImage, context),
+        ]);
+      } catch (_) {
+        // Ignore — markers fall back to a default icon below.
+      }
     }
     if (!mounted) return;
 
@@ -318,13 +351,6 @@ class _TourDetailsViewState extends State<TourDetailsView> {
 
     // Agent marker (only if tour within 24 hours)
     if (showPeopleMarkers) {
-      final double propertyLat = double.parse(
-        tourDetailsData?.property?.latitude ?? "0.0",
-      );
-      final double propertyLng = double.parse(
-        tourDetailsData?.property?.longitude ?? "0.0",
-      );
-
       ///to be shown after revun agent is done
       // var agentIcon = await Container(
       //   clipBehavior: Clip.hardEdge,
@@ -348,10 +374,18 @@ class _TourDetailsViewState extends State<TourDetailsView> {
       //     icon: agentIcon,
       //   ),
       // );
+    }
 
-      /// User/Tenant marker to be shown in in_person only
-      if (tourDetailsData?.typeOfTour == "in_person") {
-        var userIcon = await Container(
+    /// User/Tenant marker — in_person tours only, once the tenant has shared
+    /// their location. Kept OUTSIDE the 24h people-marker window so it ALWAYS
+    /// shows after the user shares, regardless of how far off the tour is.
+    if (tourDetailsData?.typeOfTour == "in_person" && _userLatLng != null) {
+      // Build the avatar marker, but ALWAYS add a user marker — if rendering
+      // the avatar fails (network image not ready), fall back to a default pin
+      // so the user marker is never missing.
+      BitmapDescriptor userIcon;
+      try {
+        userIcon = await Container(
           clipBehavior: Clip.hardEdge,
           height: 32.h,
           width: 32.w,
@@ -365,19 +399,64 @@ class _TourDetailsViewState extends State<TourDetailsView> {
           logicalSize: const Size(50, 50),
           imageSize: const Size(150, 150),
         );
-
-        newMarkers.add(
-          Marker(
-            markerId: MarkerId('user_location'),
-            position: LatLng(propertyLat + 0.0015, propertyLng + 0.002),
-            icon: userIcon,
-          ),
+      } catch (_) {
+        userIcon = BitmapDescriptor.defaultMarkerWithHue(
+          BitmapDescriptor.hueAzure,
         );
       }
+
+      newMarkers.add(
+        Marker(
+          markerId: MarkerId('user_location'),
+          position: _userLatLng!,
+          icon: userIcon,
+        ),
+      );
     }
 
     _markersNotifier.value = newMarkers;
     markersBackup = Set<Marker>.from(newMarkers);
+
+    // Once the tenant shares their location, zoom out so BOTH the property and
+    // the user markers fit in view.
+    if (_userLatLng != null) {
+      _fitPropertyAndUserBounds();
+    }
+  }
+
+  /// Animate the camera to a bounds that contains both the property and the
+  /// shared user location, with padding so neither marker sits on the edge.
+  void _fitPropertyAndUserBounds() {
+    final controller = _mapController;
+    final userLatLng = _userLatLng;
+    if (controller == null || userLatLng == null) return;
+
+    final propertyLatLng = LatLng(
+      double.parse(tourDetailsData?.property?.latitude ?? "0.0"),
+      double.parse(tourDetailsData?.property?.longitude ?? "0.0"),
+    );
+
+    final bounds = LatLngBounds(
+      southwest: LatLng(
+        propertyLatLng.latitude < userLatLng.latitude
+            ? propertyLatLng.latitude
+            : userLatLng.latitude,
+        propertyLatLng.longitude < userLatLng.longitude
+            ? propertyLatLng.longitude
+            : userLatLng.longitude,
+      ),
+      northeast: LatLng(
+        propertyLatLng.latitude > userLatLng.latitude
+            ? propertyLatLng.latitude
+            : userLatLng.latitude,
+        propertyLatLng.longitude > userLatLng.longitude
+            ? propertyLatLng.longitude
+            : userLatLng.longitude,
+      ),
+    );
+
+    // Generous padding so neither marker hugs the edge (extra zoom-out).
+    controller.animateCamera(CameraUpdate.newLatLngBounds(bounds, 180));
   }
 
   @override
@@ -560,13 +639,28 @@ class _TourDetailsViewState extends State<TourDetailsView> {
                             ),
                             onMapCreated: (controller) {
                               _mapController = controller;
+                              // If the location was already shared before the
+                              // map existed, the earlier fit was a no-op (null
+                              // controller). Retry now that the map is ready.
+                              if (_userLatLng != null) {
+                                WidgetsBinding.instance.addPostFrameCallback((
+                                  _,
+                                ) {
+                                  _fitPropertyAndUserBounds();
+                                });
+                              }
                             },
                             markers: markers,
-                            compassEnabled: true,
+                            compassEnabled: false,
                             myLocationEnabled: true,
-                            zoomControlsEnabled: true,
+                            // Static map — no pan / zoom / tilt / rotate.
+                            zoomControlsEnabled: false,
+                            scrollGesturesEnabled: false,
+                            zoomGesturesEnabled: false,
+                            tiltGesturesEnabled: false,
+                            rotateGesturesEnabled: false,
                             mapToolbarEnabled: false,
-                            myLocationButtonEnabled: true,
+                            myLocationButtonEnabled: false,
                           ),
                     ),
                     builder: (context, sheetSize, child) {
@@ -1231,21 +1325,29 @@ class _TourDetailsViewState extends State<TourDetailsView> {
                     width: 120.w,
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
+                      // Load the agent avatar from the API `image`; fall back to
+                      // the placeholder asset when it's missing.
                       image: DecorationImage(
-                        image: AssetImage(ImagePath.profileImage1),
+                        image:
+                            (tourDetailsData?.agent?.image?.isNotEmpty == true)
+                                ? NetworkImage(tourDetailsData!.agent!.image!)
+                                : AssetImage(ImagePath.profileImage1)
+                                    as ImageProvider,
                         fit: BoxFit.cover,
                       ),
                     ),
                   ),
-                  Positioned(
-                    bottom: 10,
-                    right: 4,
-                    child: SvgIcon(
-                      assetPath: ImagePath.verifiedBlueIcon,
-                      height: 24.h,
-                      width: 24.w,
+                  // Blue verified tick only when the agent is verified.
+                  if (tourDetailsData?.agent?.isVerified == true)
+                    Positioned(
+                      bottom: 10,
+                      right: 4,
+                      child: SvgIcon(
+                        assetPath: ImagePath.verifiedBlueIcon,
+                        height: 24.h,
+                        width: 24.w,
+                      ),
                     ),
-                  ),
                 ],
               ),
             ),
@@ -1307,11 +1409,12 @@ class _TourDetailsViewState extends State<TourDetailsView> {
                     Navigator.push(
                       context,
                       MaterialPageRoute(
-                        builder: (context) => ProfileScreen(
-                        isReviews: true,
-                        userId: tourDetailsData?.agent?.id,
-                        userName: tourDetailsData?.agent?.name,
-                      ),
+                        builder:
+                            (context) => ProfileScreen(
+                              isReviews: true,
+                              userId: tourDetailsData?.agent?.id,
+                              userName: tourDetailsData?.agent?.name,
+                            ),
                       ),
                     );
                   },
@@ -1355,38 +1458,53 @@ class _TourDetailsViewState extends State<TourDetailsView> {
                 color: AppColors.lightGrayBorderColor,
               ),
               Expanded(
-                child: Column(
-                  children: [
-                    Text(
-                      "1358",
-                      style: AppTextStyleSU.regular18(AppColors.primaryText),
-                    ),
-                    8.verticalSpace,
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      children: [
-                        SvgPicture.string(
-                          '''<svg width="15" height="16" viewBox="0 0 15 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                child: InkWell(
+                  onTap: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder:
+                            (context) => ProfileScreen(
+                              isTours: true,
+                              userId: tourDetailsData?.agent?.id,
+                              userName: tourDetailsData?.agent?.name,
+                            ),
+                      ),
+                    );
+                  },
+                  child: Column(
+                    children: [
+                      Text(
+                        "1358",
+                        style: AppTextStyleSU.regular18(AppColors.primaryText),
+                      ),
+                      8.verticalSpace,
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
+                          SvgPicture.string(
+                            '''<svg width="15" height="16" viewBox="0 0 15 16" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M2 15.5V5C2 2.879 2 1.81775 2.65925 1.15925C3.31775 0.5 4.379 0.5 6.5 0.5H8C10.121 0.5 11.1823 0.5 11.8408 1.15925C12.5 1.81775 12.5 2.879 12.5 5V15.5H2Z" stroke="#6A7282" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M0.5 15.5H14M7.25 2.75V8.75M10.25 5.75H4.25M4.25 7.25V4.25C4.25 3.00875 4.50875 2.75 5.75 2.75H8.75C9.99125 2.75 10.25 3.00875 10.25 4.25V7.25C10.25 8.49125 9.99125 8.75 8.75 8.75H5.75C4.50875 8.75 4.25 8.49125 4.25 7.25Z" stroke="#6A7282" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M4.25502 11.75H4.24902" stroke="#6A7282" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
 ''',
-                        ),
-                        4.horizontalSpace,
-                        Padding(
-                          padding: const EdgeInsets.only(top: 3.0),
-                          child: Text(
-                            AppLocalizations.of(context).scheduleTourTours,
-                            style: AppTextStyleSU.regular16(
-                              AppColors.subTextColor,
+                          ),
+                          4.horizontalSpace,
+                          Padding(
+                            padding: const EdgeInsets.only(top: 3.0),
+                            child: Text(
+                              AppLocalizations.of(context).scheduleTourTours,
+                              style: AppTextStyleSU.regular16(
+                                AppColors.subTextColor,
+                              ),
                             ),
                           ),
-                        ),
-                      ],
-                    ),
-                  ],
+                        ],
+                      ),
+                    ],
+                  ),
                 ),
               ),
               Container(
@@ -1395,37 +1513,47 @@ class _TourDetailsViewState extends State<TourDetailsView> {
                 color: AppColors.lightGrayBorderColor,
               ),
               Expanded(
-                child: Column(
-                  children: [
-                    Text(
-                      "6",
-                      style: AppTextStyleSU.regular18(AppColors.primaryText),
-                    ),
-                    8.verticalSpace,
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      children: [
-                        SvgPicture.string(
-                          '''<svg width="15" height="15" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+                child: InkWell(
+                  onTap: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => OwnerPropertiesPage(),
+                      ),
+                    );
+                  },
+                  child: Column(
+                    children: [
+                      Text(
+                        "6",
+                        style: AppTextStyleSU.regular18(AppColors.primaryText),
+                      ),
+                      8.verticalSpace,
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
+                          SvgPicture.string(
+                            '''<svg width="15" height="15" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M8.12432 0.716651L14.1407 5.46553C14.2947 5.58686 14.407 5.75316 14.4621 5.94131C14.5171 6.12945 14.5121 6.33007 14.4479 6.51526C14.3836 6.70044 14.2631 6.86098 14.1033 6.97453C13.9436 7.08808 13.7523 7.149 13.5563 7.14881H13.0993V9.59849C13.0993 11.5778 13.0993 12.5682 12.4841 13.1827C11.8695 13.7979 10.8792 13.7979 8.89982 13.7979H6.10019C4.12084 13.7979 3.13047 13.7979 2.51595 13.1827C1.90073 12.5682 1.90073 11.5778 1.90073 9.59849V7.14881H1.44369C1.24766 7.149 1.05645 7.08808 0.896659 6.97453C0.736869 6.86098 0.616448 6.70044 0.552153 6.51526C0.487858 6.33007 0.482886 6.12945 0.537931 5.94131C0.592975 5.75316 0.705298 5.58686 0.859268 5.46553L6.87568 0.716651C7.05353 0.576322 7.27346 0.5 7.5 0.5C7.72654 0.5 7.94648 0.576322 8.12432 0.716651Z" stroke="#6A7282" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M9.24954 13.7978V10.6482C9.24954 9.99379 9.24954 9.66694 9.10886 9.42337C9.01672 9.26378 8.8842 9.13126 8.72461 9.03912C8.48104 8.89844 8.15419 8.89844 7.49977 8.89844C6.84536 8.89844 6.5185 8.89844 6.27493 9.03912C6.11535 9.13126 5.98282 9.26378 5.89068 9.42337C5.75 9.66694 5.75 9.99379 5.75 10.6482V13.7978" stroke="#6A7282" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
 ''',
-                        ),
-                        4.horizontalSpace,
-                        Padding(
-                          padding: const EdgeInsets.only(top: 3.0),
-                          child: Text(
-                            AppLocalizations.of(context).scheduleTourListings,
-                            style: AppTextStyleSU.regular16(
-                              AppColors.lightText,
+                          ),
+                          4.horizontalSpace,
+                          Padding(
+                            padding: const EdgeInsets.only(top: 3.0),
+                            child: Text(
+                              AppLocalizations.of(context).scheduleTourListings,
+                              style: AppTextStyleSU.regular16(
+                                AppColors.lightText,
+                              ),
                             ),
                           ),
-                        ),
-                      ],
-                    ),
-                  ],
+                        ],
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ],
@@ -2392,6 +2520,9 @@ class BottomTourButton extends StatelessWidget {
                 final timeDifference = tourDetails.date?.difference(
                   DateTime.now(),
                 );
+                // Always refresh from the API before gating on verification so a
+                // user verified elsewhere isn't wrongly shown the dialog.
+                await AccountDetailsService.syncFaceVerificationStatus();
                 if (!isUserFaceVerified) {
                   await showDialog(
                     context: NavigationService.context,

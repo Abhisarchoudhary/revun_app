@@ -1368,8 +1368,15 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
                     child: GestureDetector(
                       behavior: HitTestBehavior.translucent, // important!
                       onTap: () {
+                        // Carry the property's actual location + details so the
+                        // full-screen map centers on this property's address.
                         NavigationService.navigateTo(
                           AppRoutes.propertyGoogleMapView,
+                          arguments: {
+                            'propertyLocation': cubit.state.propertyLocation,
+                            'propertyDetailsModel':
+                                cubit.state.propertyDetailsModel,
+                          },
                         );
                       },
                     ),
@@ -1379,8 +1386,15 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
                     top: 10.h,
                     child: InkWell(
                       onTap: () {
+                        // Carry the property's actual location + details so the
+                        // full-screen map centers on this property's address.
                         NavigationService.navigateTo(
                           AppRoutes.propertyGoogleMapView,
+                          arguments: {
+                            'propertyLocation': cubit.state.propertyLocation,
+                            'propertyDetailsModel':
+                                cubit.state.propertyDetailsModel,
+                          },
                         );
                       },
                       child: SvgPicture.asset(

@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:revun/api/api_service/tour_and_task_services.dart';
+import 'package:revun/config/preferences_manager.dart';
 import 'package:revun/app_pages/documents/cubit/documents_state.dart';
 import 'package:revun/app_pages/identity_verification/widgets/tour_confirm_dialog_widget.dart';
 import 'package:revun/app_pages/properties/widgets/location_permission_widget.dart';
@@ -188,6 +189,11 @@ class YourTourCubit extends Cubit<YourTourState> {
     Navigator.of(context).pop(); // Close the loading dialog
     if (response?.data == null) {
       return;
+    }
+    // Submitted successfully — persist so the Running late button stays hidden
+    // for this tour.
+    if (tour.id != null) {
+      await PreferencesManager.addRunningLateSubmittedTour(tour.id!);
     }
     await showDialog(
       context: NavigationService.context,

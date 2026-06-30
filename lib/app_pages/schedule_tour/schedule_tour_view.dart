@@ -18,6 +18,7 @@ import 'package:revun/app_pages/invite_to_tour/invite_guest_view.dart';
 import 'package:revun/app_pages/personal_information/personal_information_view.dart';
 import 'package:revun/app_pages/properties/widgets/auth_verification.dart';
 import 'package:revun/app_pages/properties/widgets/location_permission_widget.dart';
+import 'package:revun/app_pages/property_details/owner_properties_page.dart';
 import 'package:revun/app_pages/property_details/property_action_helper.dart';
 import 'package:revun/app_pages/schedule_tour/cubit/schedule_tour_cubit.dart';
 import 'package:revun/app_pages/schedule_tour/cubit/schedule_tour_state.dart';
