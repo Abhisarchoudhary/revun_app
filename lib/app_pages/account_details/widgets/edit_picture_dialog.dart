@@ -32,15 +32,21 @@ class EditPictureDialog extends StatefulWidget {
   /// Existing network photo to preview (edit flow, before a new pick).
   final String? imageUrl;
 
-  /// When false the Save button is disabled — used in the edit flow where the
-  /// user must first pick a new image before saving.
+  /// When false the Save button is disabled. Defaults to true so both the add
+  /// flow and the edit flow (adjusting the existing photo) can save directly.
   final bool canSave;
+
+  /// When true, Save stays disabled until the user actually adjusts the image
+  /// (pan or zoom) — used in the edit flow so re-saving the unchanged existing
+  /// photo is blocked.
+  final bool requireAdjustment;
 
   const EditPictureDialog({
     super.key,
     this.imagePath,
     this.imageUrl,
     this.canSave = true,
+    this.requireAdjustment = false,
   }) : assert(imagePath != null || imageUrl != null);
 
   @override
@@ -59,6 +65,10 @@ class _EditPictureDialogState extends State<EditPictureDialog> {
 
   bool _isProcessing = false;
 
+  // True once the user has panned or zoomed the image. Drives Save enablement
+  // when [widget.requireAdjustment] is set (the edit flow).
+  bool _adjusted = false;
+
   void _onScaleStart(ScaleStartDetails d) {
     _baseScale = _scale;
   }
@@ -67,11 +77,15 @@ class _EditPictureDialogState extends State<EditPictureDialog> {
     setState(() {
       _scale = (_baseScale * d.scale).clamp(_minScale, _maxScale);
       _offset += d.focalPointDelta;
+      _adjusted = true;
     });
   }
 
   void _onSliderChanged(double value) {
-    setState(() => _scale = value);
+    setState(() {
+      _scale = value;
+      _adjusted = true;
+    });
   }
 
   /// Renders the source image — a local file (new pick) or a network URL
@@ -262,7 +276,11 @@ class _EditPictureDialogState extends State<EditPictureDialog> {
                 Expanded(
                   child: TextButton(
                     onPressed:
-                        (_isProcessing || !widget.canSave) ? null : _save,
+                        (_isProcessing ||
+                                !widget.canSave ||
+                                (widget.requireAdjustment && !_adjusted))
+                            ? null
+                            : _save,
                     child:
                         _isProcessing
                             ? SizedBox(

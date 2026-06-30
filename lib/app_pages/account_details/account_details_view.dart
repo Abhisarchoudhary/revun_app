@@ -622,8 +622,8 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
     }
   }
 
-  /// Edit flow: show the current photo first (Save disabled). The user taps the
-  /// swap icon to pick a new image, which re-opens the dialog with Save enabled.
+  /// Edit flow: show the current photo first. The user can adjust (pan/zoom) and
+  /// Save the existing photo directly, or tap the swap icon to pick a new image.
   Future<void> _onEditExistingPhoto(
     BuildContext context, {
     String? url,
@@ -638,8 +638,16 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
       builder:
           (_) =>
               localPath != null
-                  ? EditPictureDialog(imagePath: localPath, canSave: false)
-                  : EditPictureDialog(imageUrl: url, canSave: false),
+                  ? EditPictureDialog(
+                    imagePath: localPath,
+                    canSave: true,
+                    requireAdjustment: true,
+                  )
+                  : EditPictureDialog(
+                    imageUrl: url,
+                    canSave: true,
+                    requireAdjustment: true,
+                  ),
     );
 
     while (result != null) {
