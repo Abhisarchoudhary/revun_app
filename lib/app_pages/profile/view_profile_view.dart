@@ -1,8 +1,15 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:revun/api/api_service/account_details.dart';
+import 'package:revun/app_pages/auth/cubit/auth_cubit.dart';
+import 'package:revun/app_pages/auth/cubit/auth_state.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/common_widget/profile_photo_shimmer.dart';
 import 'package:revun/l10n/gen/app_localizations.dart';
+import 'package:revun/models/account_details/account_information_model.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
@@ -18,30 +25,144 @@ class ViewProfileView extends StatefulWidget {
 class _ViewProfileViewState extends State<ViewProfileView> {
   bool _isExpanded = false;
 
+  // Current user's account information (fetched from the account-info API; the
+  // bearer token identifies the user).
+  AccountData? _account;
+  bool _isLoading = true;
+
+  @override
+  void initState() {
+    super.initState();
+    _fetchAccount();
+  }
+
+  Future<void> _fetchAccount() async {
+    final response = await AccountDetailsService.getAccountInformation();
+    if (!mounted) return;
+    setState(() {
+      _account = response?.data;
+      _isLoading = false;
+    });
+  }
+
+  PersonalInformation? get _personal => _account?.personalInformation;
+
+  /// First name + last-name initial, e.g. "John D". Falls back to the email or
+  /// a generic label when no name is set.
+  String get _displayName {
+    final first = _personal?.firstName?.trim() ?? '';
+    final last = _personal?.surName?.trim() ?? '';
+    if (first.isEmpty && last.isEmpty) {
+      return _personal?.email?.split('@').first ?? 'User';
+    }
+    final initial = last.isNotEmpty ? ' ${last[0]}' : '';
+    return '$first$initial'.trim();
+  }
+
+  /// Age in whole years from a `YYYY-MM-DD` (or ISO) date-of-birth string, or
+  /// null when it can't be parsed.
+  int? _ageFromDob(String? dob) {
+    if (dob == null || dob.isEmpty) return null;
+    final birth = DateTime.tryParse(dob);
+    if (birth == null) return null;
+    final now = DateTime.now();
+    var age = now.year - birth.year;
+    if (now.month < birth.month ||
+        (now.month == birth.month && now.day < birth.day)) {
+      age--;
+    }
+    return age < 0 ? null : age;
+  }
+
+  /// Build a short intro from the user's name, job position and age only.
+  /// Falls back to the localized sample when none of those are available.
+  String _composeBio(BuildContext context) {
+    final pi = _personal;
+    final income =
+        (_account?.sourceOfIncome != null &&
+                _account!.sourceOfIncome!.isNotEmpty)
+            ? _account!.sourceOfIncome!.first
+            : null;
+
+    final name = pi?.firstName?.trim();
+    final age = _ageFromDob(pi?.dateOfBirth);
+    final position =
+        income?.positionTitle ?? income?.occupation ?? income?.sourceOfIncome;
+    final hasPosition = position != null && position.trim().isNotEmpty;
+
+    final sentences = <String>[];
+    if (name != null && name.isNotEmpty) {
+      sentences.add('Hi, I\'m $name.');
+    }
+    if (age != null && hasPosition) {
+      sentences.add('I\'m $age years old and work as ${position.trim()}.');
+    } else if (age != null) {
+      sentences.add('I\'m $age years old.');
+    } else if (hasPosition) {
+      sentences.add('I work as ${position.trim()}.');
+    }
+
+    if (sentences.isEmpty) {
+      // Nothing structured to describe yet — keep the sample copy.
+      return AppLocalizations.of(context).viewProfileBio;
+    }
+    return sentences.join(' ');
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: CommonAppbar(title: AppLocalizations.of(context).profileTitle),
-      body: SingleChildScrollView(
-        padding: EdgeInsets.symmetric(horizontal: 16.w),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            24.verticalSpace,
-            _buildProfileHeader(),
-            24.verticalSpace,
-            _buildStatsRow(),
-            24.verticalSpace,
+      body:
+          _isLoading
+              ? const Center(child: CircularProgressIndicator())
+              : SingleChildScrollView(
+                padding: EdgeInsets.symmetric(horizontal: 16.w),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    24.verticalSpace,
+                    _buildProfileHeader(),
+                    24.verticalSpace,
+                    _buildStatsRow(),
+                    24.verticalSpace,
 
-            24.verticalSpace,
-            _buildIntroductionSection(),
-            40.verticalSpace,
-            _buildReviewsSection(),
-            40.verticalSpace,
-          ],
-        ),
-      ),
+                    24.verticalSpace,
+                    _buildIntroductionSection(),
+                    40.verticalSpace,
+                    _buildReviewsSection(),
+                    40.verticalSpace,
+                  ],
+                ),
+              ),
+    );
+  }
+
+  /// Clean default avatar (person silhouette, no "Edit" baked in) shown when
+  /// the user has no photo. This is a display page, so no edit affordance.
+  Widget _placeholderAvatar() {
+    return SvgPicture.asset(ImagePath.profileDefaultIcon, fit: BoxFit.cover);
+  }
+
+  /// Profile photo from the saved user data (AuthCubit) — falls back to the
+  /// clean placeholder avatar when none is set.
+  Widget _buildProfilePhoto() {
+    return BlocBuilder<AuthCubit, AuthState>(
+      buildWhen: (a, b) => a.userData?.profilePhoto != b.userData?.profilePhoto,
+      builder: (context, authState) {
+        final url = authState.userData?.profilePhoto;
+        if (url != null && url.isNotEmpty) {
+          return CachedNetworkImage(
+            imageUrl: url,
+            fit: BoxFit.cover,
+            fadeInDuration: const Duration(milliseconds: 150),
+            placeholder: (context, _) => const ProfilePhotoShimmer(),
+            errorWidget: (context, _, __) => _placeholderAvatar(),
+          );
+        }
+        return _placeholderAvatar();
+      },
     );
   }
 
@@ -57,17 +178,18 @@ class _ViewProfileViewState extends State<ViewProfileView> {
               height: 120.h,
               clipBehavior: Clip.antiAlias,
               decoration: const BoxDecoration(shape: BoxShape.circle),
-              child: Image.asset(ImagePath.profileImage2, fit: BoxFit.cover),
+              child: _buildProfilePhoto(),
             ),
-            Positioned(
-              bottom: 10,
-              right: 5,
-              child: SvgIcon(
-                assetPath: ImagePath.blueVerifyTickIcon,
-                height: 24.h,
-                width: 24.w,
+            if (_account?.isVerified == true)
+              Positioned(
+                bottom: 10,
+                right: 5,
+                child: SvgIcon(
+                  assetPath: ImagePath.blueVerifyTickIcon,
+                  height: 24.h,
+                  width: 24.w,
+                ),
               ),
-            ),
           ],
         ),
         // SizedBox(
@@ -102,7 +224,12 @@ class _ViewProfileViewState extends State<ViewProfileView> {
         //   ),
         // ),
         16.horizontalSpace,
-        Text("John D", style: AppTextStyleSU.semiBold20(AppColors.primaryText)),
+        Expanded(
+          child: Text(
+            _displayName,
+            style: AppTextStyleSU.semiBold20(AppColors.primaryText),
+          ),
+        ),
       ],
     );
   }
@@ -229,9 +356,9 @@ class _ViewProfileViewState extends State<ViewProfileView> {
           ],
         ),
         16.verticalSpace,
-        // Bio text
+        // Bio text — composed from the account data (falls back to sample copy).
         Text(
-          AppLocalizations.of(context).viewProfileBio,
+          _composeBio(context),
           style: AppTextStyleSU.regular16(
             AppColors.primaryText,
             textHeight: 24 / 16,

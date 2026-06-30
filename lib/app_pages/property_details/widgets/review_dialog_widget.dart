@@ -10,6 +10,7 @@ import 'package:revun/utils/svg_icon.dart';
 
 class ReviewDialogWidget extends StatelessWidget {
   final String avatar;
+
   const ReviewDialogWidget({super.key, required this.avatar});
 
   @override
@@ -24,15 +25,18 @@ class ReviewDialogWidget extends StatelessWidget {
             Container(
               margin: EdgeInsets.symmetric(horizontal: 16.w),
               decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(24.r),
-                  color: Colors.white
+                borderRadius: BorderRadius.circular(24.r),
+                color: Colors.white,
               ),
               child: Material(
                 color: Colors.transparent,
                 child: Stack(
                   children: [
                     Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 24.0,vertical: 32),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 24.0,
+                        vertical: 32,
+                      ),
                       child: Column(
                         children: [
                           Row(
@@ -66,27 +70,68 @@ class ReviewDialogWidget extends StatelessWidget {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   26.verticalSpace,
-                                  Text(AppLocalizations.of(context).reviewDialogReviewerName,style: AppTextStyleSU.semiBold20(AppColors.primaryColor),),
+                                  Text(
+                                    AppLocalizations.of(
+                                      context,
+                                    ).reviewDialogReviewerName,
+                                    style: AppTextStyleSU.semiBold20(
+                                      AppColors.primaryColor,
+                                    ),
+                                  ),
                                   8.verticalSpace,
-                                  Text(AppLocalizations.of(context).reviewDialogReviewerRole,style: AppTextStyleSU.regular16(AppColors.subTextColor),)
+                                  Text(
+                                    AppLocalizations.of(
+                                      context,
+                                    ).reviewDialogReviewerRole,
+                                    style: AppTextStyleSU.regular16(
+                                      AppColors.subTextColor,
+                                    ),
+                                  ),
                                 ],
                               ),
                             ],
                           ),
                           24.verticalSpace,
-                          Text(AppLocalizations.of(context).reviewDialogReviewBody,style: AppTextStyleSU.regular16(AppColors.subTextColor,textHeight: 1.25),textAlign: TextAlign.center,),
+                          Text(
+                            AppLocalizations.of(context).reviewDialogReviewBody,
+                            style: AppTextStyleSU.regular16(
+                              AppColors.subTextColor,
+                              textHeight: 1.25,
+                            ),
+                            textAlign: TextAlign.center,
+                          ),
                           24.verticalSpace,
                           Row(
                             spacing: 4,
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              Icon(Icons.star, color: AppColors.primaryText,size: 18,),
-                              Icon(Icons.star, color: AppColors.primaryText,size: 18,),
-                              Icon(Icons.star, color: AppColors.primaryText,size: 18,),
-                              Icon(Icons.star, color: AppColors.primaryText,size: 18,),
-                              Icon(Icons.star_border, color: AppColors.primaryText,size: 18,),
+                              Icon(
+                                Icons.star,
+                                color: AppColors.newPrimaryColor,
+                                size: 18,
+                              ),
+                              Icon(
+                                Icons.star,
+                                color: AppColors.newPrimaryColor,
+                                size: 18,
+                              ),
+                              Icon(
+                                Icons.star,
+                                color: AppColors.newPrimaryColor,
+                                size: 18,
+                              ),
+                              Icon(
+                                Icons.star,
+                                color: AppColors.newPrimaryColor,
+                                size: 18,
+                              ),
+                              Icon(
+                                Icons.star_border,
+                                color: AppColors.newPrimaryColor,
+                                size: 18,
+                              ),
                             ],
-                          )
+                          ),
                         ],
                       ),
                     ),
@@ -99,10 +144,15 @@ class ReviewDialogWidget extends StatelessWidget {
                         },
                         child: Padding(
                           padding: const EdgeInsets.all(25.0),
-                          child: SvgIcon(assetPath: ImagePath.closeIcon,color: AppColors.primaryColor,height: 14.h,width: 14.w,),
+                          child: SvgIcon(
+                            assetPath: ImagePath.closeIcon,
+                            color: AppColors.primaryColor,
+                            height: 14.h,
+                            width: 14.w,
+                          ),
                         ),
                       ),
-                    )
+                    ),
                   ],
                 ),
               ),
